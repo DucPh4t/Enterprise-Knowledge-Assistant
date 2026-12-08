@@ -1,4 +1,4 @@
-.PHONY: doctor setup setup-models lint test api generate-corpus audit-corpus
+.PHONY: doctor setup setup-models lint test api generate-corpus audit-corpus freeze-benchmark dev-baseline
 
 SHELL := /bin/zsh
 ROOT_DIR := $(CURDIR)
@@ -20,6 +20,12 @@ generate-corpus:
 
 audit-corpus:
 	$(UV) run --directory "$(BACKEND_DIR)" python "$(ROOT_DIR)/scripts/audit_corpus.py"
+
+freeze-benchmark:
+	$(UV) run --directory "$(BACKEND_DIR)" python "$(ROOT_DIR)/scripts/freeze_benchmark.py"
+
+dev-baseline:
+	ALLOW_EXTERNAL_LLM=false $(UV) run --directory "$(BACKEND_DIR)" python "$(ROOT_DIR)/scripts/run_dev_baseline.py"
 
 lint:
 	$(UV) run --directory "$(BACKEND_DIR)" ruff check app tests

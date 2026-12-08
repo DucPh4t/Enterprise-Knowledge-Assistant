@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0",
+  "evaluation_as_of": "2026-01-01",
+  "corpus_freeze_hash": "cb35d6866fdf4d3ba4fe5b770a5736e799ba77157b6eabde044d1ca6fdf4bfaf",
+  "chunks_mapping_source": "chunks.jsonl",
+  "chunks_mapping_sha256": "e15e410aaa77616f60e1d82c04e07590465c43bf230ab464518c01c9159b2780",
+  "counts": {
+    "dev_single_turn": 50,
+    "dev_positive_mapped": 36,
+    "test_single_turn": 150,
+    "test_positive_mapped": 110,
+    "test_groups": {
+      "ordinary_answerable": 100,
+      "ordinary_unanswerable": 30,
+      "version_resolvable": 10,
+      "ambiguous_unresolved": 10
+    },
+    "test_positive_categories": {
+      "exact_code": 25,
+      "semantic": 30,
+      "multi_evidence": 25,
+      "table_numeric": 20,
+      "version_sensitive": 10
+    },
+    "test_strata": {
+      "cross_lingual_vi_to_en": 10,
+      "cross_lingual_en_to_vi": 10,
+      "vi_unaccented": 15,
+      "near_miss_unanswerable": 15
+    },
+    "generation_subset": {
+      "ordinary_answerable": 40,
+      "ordinary_unanswerable": 12,
+      "version_resolvable": 4,
+      "ambiguous_unresolved": 4
+    },
+    "generation_subset_strata": {
+      "cross_lingual_vi_to_en": 6,
+      "cross_lingual_en_to_vi": 4,
+      "vi_unaccented": 8,
+      "near_miss_unanswerable": 6
+    },
+    "multi_turn_dev": {
+      "conversations": 5,
+      "total_turns": 15,
+      "total_followups": 10,
+      "patterns": {
+        "coreference_ellipsis": 2,
+        "multi_evidence_followup": 2,
+        "topic_shift_abstain": 1
+      },
+      "followup_cross_lingual": 3,
+      "followup_vi_unaccented": 2,
+      "followup_abstain": 2,
+      "followup_new_evidence": 7
+    },
+    "multi_turn_test": {
+      "conversations": 15,
+      "total_turns": 45,
+      "total_followups": 30,
+      "patterns": {
+        "coreference_ellipsis": 5,
+        "multi_evidence_followup": 5,
+        "topic_shift_ambiguous": 5
+      },
+      "followup_cross_lingual": 9,
+      "followup_vi_unaccented": 5,
+      "followup_abstain": 9,
+      "followup_new_evidence": 20
+    },
+    "dev_fact_families": 35,
+    "test_fact_families": 117,
+    "fact_family_overlap": 0
+  },
+  "files": {
+    "principals": "08404440bcf4cb5608e12b296d0a56181966758c337d7566175198be1e6709bb",
+    "dev_questions": "7760c4cb2d59b368298f9e56ee871980217daf24b127fab8a71a042af0296ee5",
+    "dev_gold_mapping": "193a514f8acfe77fc1cac92327ec765c4de70934897bdf54bdd5da30d1004e71",
+    "test_questions": "9cf7e18f8d0ed603657c15e563074b0f12a329e5c3db1a89dce66ee8078f0a84",
+    "test_gold_mapping": "4921c3ee67edad6b6cb4ef24e768b8d814a5dd112f4b51e2639eb75893e81808",
+    "test_generation_subset": "dc478b862fe1d1aed7e6fe26b084c386636b208a26697a8ce3265dbbcc2540e3",
+    "multi_turn_dev": "f0009446ef05902486bdb723935b060d5b121724448f620d97e945abab638b9c",
+    "multi_turn_test": "7d1e9af2d015bd41d3be9c1e9098ff5bf8f7663df70260676cf286e3a0e7a5b9",
+    "review_log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "human_review_entries": 0,
+  "a02_9_human_review_status": "BLOCKED"
+}

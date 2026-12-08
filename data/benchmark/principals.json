@@ -1,0 +1,37 @@
+{
+  "employee_general": {
+    "user_id": "bench-emp-general",
+    "role": "employee",
+    "group_slugs": ["all"]
+  },
+  "employee_hr": {
+    "user_id": "bench-emp-hr",
+    "role": "employee",
+    "group_slugs": ["all", "hr"]
+  },
+  "employee_eng": {
+    "user_id": "bench-emp-eng",
+    "role": "employee",
+    "group_slugs": ["all", "engineering"]
+  },
+  "employee_finance": {
+    "user_id": "bench-emp-finance",
+    "role": "employee",
+    "group_slugs": ["all", "finance"]
+  },
+  "manager_hr": {
+    "user_id": "bench-mgr-hr",
+    "role": "manager",
+    "group_slugs": ["all", "hr", "management"]
+  },
+  "manager_general": {
+    "user_id": "bench-mgr-general",
+    "role": "manager",
+    "group_slugs": ["all", "management"]
+  },
+  "admin_user": {
+    "user_id": "bench-admin",
+    "role": "admin",
+    "group_slugs": ["all", "hr", "engineering", "finance", "management"]
+  }
+}
