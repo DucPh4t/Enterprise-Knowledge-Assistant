@@ -7,6 +7,7 @@
   - Embedding: `BAAI/bge-m3` (`5617a9f61b028005a4858fdac845db406aefb181`)
   - Reranker: `BAAI/bge-reranker-v2-m3` (`953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e`, `rerank_truncations=0`)
 - **Dev Split Only:** `50` dev queries (`36` positive, `14` abstain/diagnostic); TEST split remains sealed until Phase 7.
+- **Artifact Provenance:** `.local/phase3_dev_retrieval.json` (`sha256: 67c2b7143fa92e81867edf1ab8d6655a8d70cf7503f597dd3da2342a949617e7`, `mtime: 2026-12-09T03:21:26+07:00`) was produced by the dirty working tree matching `0b95b40` before commit (while `HEAD` was `50f0c17`). See [phase3-provenance-supplement.md](../results/phase3-provenance-supplement.md) for proven schema/log markers and verification limits. `evaluation/run_retrieval.py` now also records `git_dirty` and `code_file_sha256` for future runs.
 - **Historical Traceability (NOT used for final selection):** `.local/phase3_dev_retrieval_historical_v1.json`, `.local/phase3_dev_retrieval_historical_v2.json`.
 
 ---

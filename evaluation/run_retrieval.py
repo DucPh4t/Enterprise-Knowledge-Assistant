@@ -16,7 +16,7 @@ import statistics
 import subprocess
 import sys
 import time
-from datetime import date
+from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 
@@ -87,6 +87,33 @@ def _verify_frozen_artifacts(repo: FileBackedChunkRepository) -> dict[str, str]:
         "dev_gold_mapping_sha256": dev_gm_sha,
         "embedding_model": repo.embedding_model,
         "embedding_revision": repo.embedding_revision,
+    }
+
+
+def _collect_code_provenance() -> dict[str, Any]:
+    """Capture git HEAD, dirty status, and SHA-256 hashes of Phase 3 retrieval/eval code."""
+    files = [
+        REPO_ROOT / "evaluation" / "run_retrieval.py",
+        REPO_ROOT / "backend" / "app" / "retrieval" / "milvus_store.py",
+        REPO_ROOT / "backend" / "app" / "retrieval" / "hybrid.py",
+        REPO_ROOT / "backend" / "app" / "retrieval" / "fusion.py",
+        REPO_ROOT / "backend" / "app" / "providers" / "reranker.py",
+        REPO_ROOT / "backend" / "app" / "providers" / "embedding.py",
+    ]
+    commit = subprocess.check_output(
+        ["git", "rev-parse", "HEAD"], cwd=REPO_ROOT, text=True
+    ).strip()
+    dirty = bool(
+        subprocess.check_output(
+            ["git", "status", "--porcelain"], cwd=REPO_ROOT, text=True
+        ).strip()
+    )
+    return {
+        "code_commit": commit,
+        "git_dirty": dirty,
+        "code_file_sha256": {
+            str(p.relative_to(REPO_ROOT)): _sha256_file(p) for p in files if p.is_file()
+        },
     }
 
 
@@ -317,6 +344,8 @@ def main() -> int:
     parser.add_argument("--baseline-only", action="store_true", help="Skip tuning and selection.")
     parser.add_argument("--analyzer", choices=tuple(GRID_ANALYZERS), help="Run one BM25 analyzer.")
     args = parser.parse_args()
+    started_at = datetime.now(UTC).isoformat()
+    code_provenance = _collect_code_provenance()
     analyzers = (args.analyzer,) if args.analyzer else tuple(GRID_ANALYZERS)
     dev_rows = _jsonl(BENCH / "dev" / "questions.jsonl")
     assert all(r["split"] == "dev" for r in dev_rows), "Phase 3 tuning must never touch test."
@@ -687,12 +716,11 @@ def main() -> int:
                 "delta_source_ndcg@5": round(a["source"]["ndcg@5"] - b["source"]["ndcg@5"], 4),
                 "delta_latency_ms_p95": round(a["latency_ms_p95"] - b["latency_ms_p95"], 1),
             }
-    code_commit = subprocess.check_output(
-        ["git", "rev-parse", "HEAD"], cwd=REPO_ROOT, text=True
-    ).strip()
     payload = {
         "split": "dev",
-        "code_commit": code_commit,
+        "started_at": started_at,
+        "finished_at": datetime.now(UTC).isoformat(),
+        **code_provenance,
         "baseline_only": args.baseline_only,
         "artifact_checks": artifact_checks,
         "collection_verifications": collection_verifications,
