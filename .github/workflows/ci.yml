@@ -31,7 +31,7 @@ jobs:
         run: uv python install 3.12
 
       - name: Install locked backend dependencies
-        run: uv sync --directory backend --python 3.12 --group dev --frozen
+        run: uv sync --directory backend --python 3.12 --group dev --group corpus --frozen
 
       - name: Ruff lint
         run: uv run --directory backend ruff check app tests

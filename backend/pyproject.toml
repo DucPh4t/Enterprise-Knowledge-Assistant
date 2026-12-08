@@ -13,13 +13,27 @@ dependencies = [
     "pydantic>=2.10.0,<3.0.0",
     "pydantic-settings>=2.7.0,<3.0.0",
     "httpx>=0.28.0,<1.0.0",
+    "pypdf>=5.0.0,<7.0.0",
+    "python-docx>=1.1.2,<2.0.0",
+    "pyyaml>=6.0.2,<7.0.0",
+    "numpy>=2.0.0,<3.0.0",
 ]
 
 [dependency-groups]
+corpus = [
+    "reportlab>=4.3.0,<5.0.0",
+    "pillow>=11.0.0,<13.0.0",
+]
+models = [
+    "sentence-transformers>=3.4.0,<6.0.0",
+    "transformers>=4.48.0,<6.0.0",
+    "torch>=2.5.0,<3.0.0",
+]
 dev = [
     "pytest>=8.3.0,<10.0.0",
     "ruff>=0.11.0,<1.0.0",
     "mypy>=1.15.0,<2.0.0",
+    "types-pyyaml>=6.0.12.20241230,<7.0.0",
 ]
 
 [tool.hatch.build.targets.wheel]
@@ -43,6 +57,10 @@ strict = true
 warn_unused_configs = true
 disallow_untyped_defs = true
 packages = ["app"]
+
+[[tool.mypy.overrides]]
+module = ["torch", "transformers", "sentence_transformers", "huggingface_hub"]
+ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

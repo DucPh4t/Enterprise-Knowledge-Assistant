@@ -6,6 +6,8 @@
 # Local runtime state & private storage
 .local/
 data/synthetic/generated/
+data/fixtures/canaries_generated/
+data/fixtures/negative/
 runs/
 
 # Python

@@ -1,4 +1,4 @@
-.PHONY: doctor setup lint test api
+.PHONY: doctor setup setup-models lint test api generate-corpus audit-corpus
 
 SHELL := /bin/zsh
 ROOT_DIR := $(CURDIR)
@@ -10,7 +10,16 @@ doctor:
 	@python3 "$(ROOT_DIR)/scripts/doctor.py"
 
 setup:
-	$(UV) sync --directory "$(BACKEND_DIR)" --python $(PYTHON_VERSION) --group dev
+	$(UV) sync --directory "$(BACKEND_DIR)" --python $(PYTHON_VERSION) --group dev --group corpus
+
+setup-models:
+	$(UV) sync --directory "$(BACKEND_DIR)" --python $(PYTHON_VERSION) --group dev --group corpus --group models
+
+generate-corpus:
+	$(UV) run --directory "$(BACKEND_DIR)" python "$(ROOT_DIR)/scripts/generate_corpus.py" --seed 42
+
+audit-corpus:
+	$(UV) run --directory "$(BACKEND_DIR)" python "$(ROOT_DIR)/scripts/audit_corpus.py"
 
 lint:
 	$(UV) run --directory "$(BACKEND_DIR)" ruff check app tests
