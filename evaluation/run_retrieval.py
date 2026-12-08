@@ -13,6 +13,7 @@ import itertools
 import json
 import math
 import statistics
+import subprocess
 import sys
 import time
 from datetime import date
@@ -25,13 +26,14 @@ sys.path.insert(0, str(REPO_ROOT / "backend"))
 from app.domain.rag import AuthoritativeChunk, Principal, RetrievalConfig  # noqa: E402
 from app.providers.embedding import BgeM3EmbeddingProvider  # noqa: E402
 from app.providers.reranker import BgeRerankerProvider  # noqa: E402
+from app.retrieval.fusion import rrf_fuse  # noqa: E402
 from app.retrieval.hybrid import VALID_MODES, MilvusRetriever  # noqa: E402
 from app.retrieval.milvus_store import (  # noqa: E402
     ANALYZER_ASCIIFOLDING,
     ANALYZER_STANDARD,
     MilvusConfig,
     MilvusStore,
-    analyzer_hash,
+    combined_index_config_hash,
     eval_collection_name,
 )
 from app.retrieval.repository import FileBackedChunkRepository  # noqa: E402
@@ -163,13 +165,14 @@ def _build_store(
     analyzer_name: str,
     analyzer: dict[str, Any],
 ) -> tuple[MilvusStore, dict[str, Any]]:
-    cfg_hash = f"{repo.policy.index_config_hash}{analyzer_hash(analyzer)}"
+    cfg_hash = combined_index_config_hash(repo.policy.index_config_hash, analyzer)
     name = eval_collection_name(corpus_hash, cfg_hash)
     store = MilvusStore(MilvusConfig(collection=name, analyzer_params=analyzer))
     created = store.ensure_collection()
     if created or store.count() == 0:
         store.insert_chunks(chunks, vectors)
     verification = store.verify_collection_chunks(chunks)
+    verification["index_config_hash"] = cfg_hash
     return store, verification
 
 
@@ -441,7 +444,7 @@ def main() -> int:
             )
             for label, _, an_name, _ in entries
         }
-        for row in rows:
+        for q_idx, row in enumerate(rows):
             pc = principals[str(row["principal_fixture"])]
             pr = Principal(
                 user_id=pc["user_id"], role=pc["role"], group_slugs=tuple(pc["group_slugs"])
@@ -449,7 +452,8 @@ def main() -> int:
             sc = repo.policy.build_retrieval_scope(
                 pr, as_of=date.fromisoformat(str(row["evaluation_as_of"]))
             )
-            for label, mode, _, cfg in entries:
+            rotated = entries[q_idx % len(entries) :] + entries[: q_idx % len(entries)]
+            for label, mode, _, cfg in rotated:
                 rc = RetrievalConfig(
                     mode=mode,
                     dense_top_k=cfg["topk"],
@@ -510,6 +514,7 @@ def main() -> int:
 
     selected = {} if args.baseline_only else {m: _best_quality(m) for m in VALID_MODES}
     tie_break_latency: dict[str, Any] = {}
+    equivalence_groups: list[dict[str, Any]] = []
     matched_ablation: dict[str, dict[str, Any]] = {}
     paired_deltas: dict[str, dict[str, float]] = {}
     selected_overall: dict[str, Any] = {}
@@ -535,33 +540,83 @@ def main() -> int:
             )
             unique_tied.setdefault(k, r)
 
-        rep_entries: list[tuple[str, str, str, dict[str, int]]] = []
-        seen_rep: set[tuple[str, str, int, int, int]] = set()
-        min_fusion = min(x[3] for x in unique_tied)
-        for k, r in sorted(
-            unique_tied.items(), key=lambda kv: (kv[0][3], kv[0][2], -kv[0][4], kv[0][1])
-        ):
+        # Group tied configs ONLY if they have identical (mode, analyzer, fusion) AND
+        # identical ordered pre-rerank candidate chunk_ids across all 30 measurement queries.
+        cached_emb = _CachedEmbedder(embedder)
+
+        def _pre_rerank_sig(
+            mode: str, an_name: str, cfg: dict[str, int], rows: list[dict[str, Any]]
+        ) -> tuple[tuple[str, ...], ...]:
+            store = stores[an_name]
+            sig: list[tuple[str, ...]] = []
+            for row in rows:
+                pc = principals[str(row["principal_fixture"])]
+                pr = Principal(
+                    user_id=pc["user_id"], role=pc["role"], group_slugs=tuple(pc["group_slugs"])
+                )
+                sc = repo.policy.build_retrieval_scope(
+                    pr, as_of=date.fromisoformat(str(row["evaluation_as_of"]))
+                )
+                gens = sorted(sc.allowed_generation_ids, key=str)
+                q = str(row["question"])
+                dense = (
+                    store.search_dense(cached_emb.embed_query(q), gens, cfg["topk"])
+                    if mode in ("R0", "R2", "R3", "R4")
+                    else []
+                )
+                sparse = (
+                    store.search_bm25(q, gens, cfg["topk"])
+                    if mode in ("R1", "R2", "R3", "R5")
+                    else []
+                )
+                if mode == "R0":
+                    cands = dense
+                elif mode == "R1":
+                    cands = sparse
+                elif mode == "R4":
+                    cands = dense[: cfg["fusion"]]
+                elif mode == "R5":
+                    cands = sparse[: cfg["fusion"]]
+                else:
+                    cands = rrf_fuse([dense, sparse], rrf_k=cfg["rrf_k"], top_k=cfg["fusion"])
+                sig.append(tuple(str(h.chunk_id) for h in cands))
+            return tuple(sig)
+
+        sig_groups: dict[tuple[Any, ...], list[tuple[str, str, int, int, int]]] = {}
+        for k in sorted(unique_tied):
             mode, an_name, topk, fusion, rrf_k = k
-            if (
-                fusion == min_fusion
-                and rrf_k == 60
-                and an_name == "standard+lowercase+asciifolding"
-            ):
-                lbl = f"{mode}_{an_name}_t{topk}_f{fusion}_r{rrf_k}"
-                rep_entries.append((lbl, mode, an_name, dict(r["config"])))
-                seen_rep.add(k)
-        for k, r in sorted(unique_tied.items()):
-            if k not in seen_rep and k[3] > min_fusion:
-                mode, an_name, topk, fusion, rrf_k = k
-                lbl = f"{mode}_{an_name}_t{topk}_f{fusion}_r{rrf_k}"
-                rep_entries.append((lbl, mode, an_name, dict(r["config"])))
-                break
+            cfg = {"topk": topk, "fusion": fusion, "rrf_k": rrf_k}
+            sig = _pre_rerank_sig(mode, an_name, cfg, dev_rows[:30])
+            sig_groups.setdefault((mode, an_name, fusion, sig), []).append(k)
+
+        rep_entries: list[tuple[str, str, str, dict[str, int]]] = []
+        for grp_keys in sig_groups.values():
+            rep_k = grp_keys[0]
+            mode, an_name, topk, fusion, rrf_k = rep_k
+            lbl = f"{mode}_{an_name}_t{topk}_f{fusion}_r{rrf_k}"
+            rep_entries.append((lbl, mode, an_name, {"topk": topk, "fusion": fusion, "rrf_k": rrf_k}))
+            equivalence_groups.append(
+                {
+                    "representative": lbl,
+                    "proof": "identical (mode, analyzer, fusion) and ordered pre-rerank candidates on all 30q",
+                    "members": [
+                        {
+                            "mode": m,
+                            "analyzer": a,
+                            "topk": t,
+                            "fusion": f,
+                            "rrf_k": rk,
+                        }
+                        for m, a, t, f, rk in grp_keys
+                    ],
+                }
+            )
 
         print("[warmup] Running 5 uncached warm-up queries...", flush=True)
         _warmup_models(dev_rows[:5])
         print(
-            f"[tie-break] Measuring {len(rep_entries)} tied configs interleaved over 30 "
-            "uncached queries...",
+            f"[tie-break] Measuring {len(rep_entries)} distinct tied groups (from {len(unique_tied)} "
+            "tied configs) interleaved over 30 uncached queries...",
             flush=True,
         )
         tie_break_latency = _run_interleaved_uncached(rep_entries, dev_rows[:30])
@@ -590,7 +645,7 @@ def main() -> int:
         )
         selected_overall["latency_ms_p50"] = best_rep["latency_ms_p50"]
         selected_overall["latency_ms_p95"] = best_rep["latency_ms_p95"]
-        selected_overall["latency_protocol"] = "interleaved_30q_uncached_after_5_warmup"
+        selected_overall["latency_protocol"] = "rotated_interleaved_30q_uncached_after_5_warmup"
 
         print(
             f"[matched] Measuring R0-R5 interleaved over all {len(dev_rows)} uncached queries "
@@ -632,8 +687,12 @@ def main() -> int:
                 "delta_source_ndcg@5": round(a["source"]["ndcg@5"] - b["source"]["ndcg@5"], 4),
                 "delta_latency_ms_p95": round(a["latency_ms_p95"] - b["latency_ms_p95"], 1),
             }
+    code_commit = subprocess.check_output(
+        ["git", "rev-parse", "HEAD"], cwd=REPO_ROOT, text=True
+    ).strip()
     payload = {
         "split": "dev",
+        "code_commit": code_commit,
         "baseline_only": args.baseline_only,
         "artifact_checks": artifact_checks,
         "collection_verifications": collection_verifications,
@@ -652,9 +711,11 @@ def main() -> int:
         },
         "selection_rule": (
             "max EvidenceCoverage@5, then max Chunk nDCG@5, then min uncached interleaved p95 "
-            "(5-warmup + 30q), then deterministic tie-break (mode, fusion, topk, -rrf_k, analyzer)"
+            "(5-warmup + 30q rotated), then mode ID, then deterministic intra-mode tie-break "
+            "(fusion, topk, -rrf_k, analyzer)"
         ),
         "selected": selected,
+        "equivalence_groups": equivalence_groups,
         "tie_break_latency": {
             k: {kk: vv for kk, vv in v.items() if kk != "per_query_latency"}
             for k, v in tie_break_latency.items()

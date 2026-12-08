@@ -31,6 +31,13 @@ def analyzer_hash(params: dict[str, Any]) -> str:
     return hashlib.sha256(json.dumps(params, sort_keys=True).encode()).hexdigest()[:8]
 
 
+def combined_index_config_hash(base_index_hash: str, analyzer_params: dict[str, Any] | None) -> str:
+    """Hash both base index config and analyzer params so different analyzers never collide."""
+    effective_analyzer = analyzer_params or ANALYZER_ASCIIFOLDING
+    payload = f"{base_index_hash}:{analyzer_hash(effective_analyzer)}"
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()[:12]
+
+
 def eval_collection_name(corpus_hash: str, index_config_hash: str) -> str:
     """eka_eval_<corpus_hash>_<index_config_hash> (§7)."""
     return f"eka_eval_{corpus_hash[:12]}_{index_config_hash[:12]}"
@@ -163,7 +170,67 @@ class MilvusStore:
         self._client.load_collection(self._cfg.collection)
 
     def verify_collection_chunks(self, expected: list[AuthoritativeChunk]) -> dict[str, Any]:
-        """Verify exact chunk IDs, version IDs, generation IDs, and content hashes (A03-12)."""
+        """Verify schema, analyzer, index types/metrics, chunk IDs, metadata, and hashes."""
+        desc = self._client.describe_collection(self._cfg.collection)
+        fields_by_name = {f["name"]: f for f in desc.get("fields", [])}
+        required_fields = {
+            "vector_id",
+            "chunk_id",
+            "index_generation_id",
+            "document_id",
+            "version_id",
+            "text",
+            "dense",
+            "sparse",
+        }
+        if not required_fields.issubset(fields_by_name):
+            missing_f = sorted(required_fields - set(fields_by_name))
+            raise ValueError(
+                f"Collection {self._cfg.collection} schema missing fields: {missing_f}"
+            )
+        dense_params = fields_by_name["dense"].get("params", {})
+        if int(dense_params.get("dim", 0)) != DENSE_DIM:
+            raise ValueError(
+                f"Collection {self._cfg.collection} dense dim "
+                f"{dense_params.get('dim')} != {DENSE_DIM}"
+            )
+        text_params = fields_by_name["text"].get("params", {})
+        if str(text_params.get("enable_analyzer", "")).lower() != "true":
+            raise ValueError(f"Collection {self._cfg.collection} text analyzer is not enabled")
+        raw_analyzer = text_params.get("analyzer_params")
+        actual_analyzer = (
+            json.loads(raw_analyzer) if isinstance(raw_analyzer, str) else raw_analyzer
+        )
+        expected_analyzer = self._cfg.analyzer_params or ANALYZER_ASCIIFOLDING
+        if actual_analyzer != expected_analyzer:
+            raise ValueError(
+                f"Collection {self._cfg.collection} analyzer mismatch: "
+                f"actual={actual_analyzer} != expected={expected_analyzer}"
+            )
+
+        expected_indexes = {
+            "dense": ("FLAT", "COSINE"),
+            "sparse": ("SPARSE_INVERTED_INDEX", "BM25"),
+            "index_generation_id": ("INVERTED", None),
+            "version_id": ("INVERTED", None),
+        }
+        actual_indexes: dict[str, dict[str, Any]] = {}
+        for idx_name, (exp_type, exp_metric) in expected_indexes.items():
+            idx_desc = self._client.describe_index(self._cfg.collection, idx_name)
+            act_type = idx_desc.get("index_type")
+            act_metric = idx_desc.get("metric_type")
+            if act_type != exp_type:
+                raise ValueError(
+                    f"Collection {self._cfg.collection} index {idx_name} type "
+                    f"{act_type} != {exp_type}"
+                )
+            if exp_metric is not None and act_metric != exp_metric:
+                raise ValueError(
+                    f"Collection {self._cfg.collection} index {idx_name} metric "
+                    f"{act_metric} != {exp_metric}"
+                )
+            actual_indexes[idx_name] = {"index_type": act_type, "metric_type": act_metric}
+
         actual_count = self.count()
         if actual_count != len(expected):
             raise ValueError(
@@ -216,6 +283,9 @@ class MilvusStore:
             )
         return {
             "collection": self._cfg.collection,
+            "requested_analyzer": expected_analyzer,
+            "actual_analyzer": actual_analyzer,
+            "indexes": actual_indexes,
             "verified_chunks": len(actual_map),
             "verified_versions": len({v[0] for v in actual_map.values()}),
             "verified_generations": len({v[1] for v in actual_map.values()}),
