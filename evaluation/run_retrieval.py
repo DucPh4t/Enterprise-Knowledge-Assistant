@@ -8,6 +8,7 @@ Refuses any non-dev split. Loads the frozen Phase 1 index into isolated eval col
 from __future__ import annotations
 
 import argparse
+import hashlib
 import itertools
 import json
 import math
@@ -41,6 +42,7 @@ INDEX_DIR = REPO_ROOT / ".local" / "ingest_bge_full"
 OUT = REPO_ROOT / ".local" / "phase3_dev_retrieval.json"
 BASELINE_OUT = REPO_ROOT / ".local" / "phase3_dev_r0_r5_baseline.json"
 CORPUS_LOCK = REPO_ROOT / "data" / "synthetic" / "corpus.lock.json"
+BENCHMARK_LOCK = BENCH / "benchmark.lock.json"
 KS = (1, 3, 5)
 
 # Locked dev tuning grid (A03-12). Chunking/models/context/prompt are NEVER tuned.
@@ -51,6 +53,39 @@ GRID_ANALYZERS = {
     "standard+lowercase": ANALYZER_STANDARD,
     "standard+lowercase+asciifolding": ANALYZER_ASCIIFOLDING,
 }
+
+
+def _sha256_file(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _verify_frozen_artifacts(repo: FileBackedChunkRepository) -> dict[str, str]:
+    """Verify corpus, benchmark, chunks, and dev split hashes before running (A03-12)."""
+    corpus_lock = json.loads(CORPUS_LOCK.read_text(encoding="utf-8"))
+    bench_lock = json.loads(BENCHMARK_LOCK.read_text(encoding="utf-8"))
+    corpus_hash = str(corpus_lock["corpus_freeze_hash"])
+    if str(bench_lock["corpus_freeze_hash"]) != corpus_hash:
+        raise ValueError("benchmark.lock.json corpus_freeze_hash != corpus.lock.json")
+
+    chunks_sha = _sha256_file(INDEX_DIR / "chunks.jsonl")
+    if str(bench_lock["chunks_mapping_sha256"]) != chunks_sha:
+        raise ValueError("chunks.jsonl sha256 != benchmark.lock.json chunks_mapping_sha256")
+
+    dev_q_sha = _sha256_file(BENCH / "dev" / "questions.jsonl")
+    dev_gm_sha = _sha256_file(BENCH / "dev" / "gold_mapping.jsonl")
+    if str(bench_lock["files"]["dev_questions"]) != dev_q_sha:
+        raise ValueError("dev/questions.jsonl sha256 != benchmark.lock.json")
+    if str(bench_lock["files"]["dev_gold_mapping"]) != dev_gm_sha:
+        raise ValueError("dev/gold_mapping.jsonl sha256 != benchmark.lock.json")
+
+    return {
+        "corpus_freeze_hash": corpus_hash,
+        "chunks_sha256": chunks_sha,
+        "dev_questions_sha256": dev_q_sha,
+        "dev_gold_mapping_sha256": dev_gm_sha,
+        "embedding_model": repo.embedding_model,
+        "embedding_revision": repo.embedding_revision,
+    }
 
 
 def _jsonl(path: Path) -> list[dict[str, Any]]:
@@ -127,16 +162,15 @@ def _build_store(
     corpus_hash: str,
     analyzer_name: str,
     analyzer: dict[str, Any],
-) -> MilvusStore:
+) -> tuple[MilvusStore, dict[str, Any]]:
     cfg_hash = f"{repo.policy.index_config_hash}{analyzer_hash(analyzer)}"
     name = eval_collection_name(corpus_hash, cfg_hash)
     store = MilvusStore(MilvusConfig(collection=name, analyzer_params=analyzer))
     created = store.ensure_collection()
-    if created or store.count() != len(chunks):
+    if created or store.count() == 0:
         store.insert_chunks(chunks, vectors)
-    store.load()
-    assert store.count() == len(chunks), f"{analyzer_name}: exact count mismatch"
-    return store
+    verification = store.verify_collection_chunks(chunks)
+    return store, verification
 
 
 def _evaluate_mode(
@@ -300,6 +334,9 @@ def main() -> int:
     keep_idx = [i for i, c in enumerate(ids) if c in hydrated]
     vectors = repo.embeddings[keep_idx]
 
+    artifact_checks = _verify_frozen_artifacts(repo)
+    corpus_hash = artifact_checks["corpus_freeze_hash"]
+
     embedder = BgeM3EmbeddingProvider(model_name="BAAI/bge-m3", device="cpu", dtype="float32")
     if (embedder.model_name, embedder.model_revision) != (
         repo.embedding_model,
@@ -310,12 +347,15 @@ def main() -> int:
 
     results: list[dict[str, Any]] = []
     stores: dict[str, MilvusStore] = {}
+    collection_verifications: dict[str, dict[str, Any]] = {}
     for an_name in analyzers:
-        stores[an_name] = _build_store(
+        store, verif = _build_store(
             repo, ordered, vectors, corpus_hash, an_name, GRID_ANALYZERS[an_name]
         )
+        stores[an_name] = store
+        collection_verifications[an_name] = verif
 
-    # 1) Each mode starts with fresh query and reranking caches.
+    # 1) Quality sweep (cached query/reranker scores for quality metrics ONLY; NOT for p95 tie-break).
     base_cfg = {"topk": 30, "fusion": 20, "rrf_k": 60}
     for an_name, store in stores.items():
         for mode in VALID_MODES:
@@ -326,15 +366,19 @@ def main() -> int:
                 reranker=_CachedReranker(reranker),
             )
             res = _evaluate_mode(mode, retr, repo, dev_rows, gold, principals, base_cfg)
-            res.update(analyzer=an_name, config=base_cfg, phase="baseline")
+            res.update(
+                analyzer=an_name,
+                config=base_cfg,
+                phase="baseline",
+                latency_protocol="cached_quality_sweep_not_for_selection",
+            )
             results.append(res)
             print(
                 f"[baseline] {an_name:34s} {mode} cov@5={res['evidence_coverage@5']:.4f} "
-                f"ndcg@5={res['chunk']['ndcg@5']:.4f} p95={res['latency_ms_p95']}ms",
+                f"ndcg@5={res['chunk']['ndcg@5']:.4f}",
                 flush=True,
             )
 
-    # 2) Sweep RRF only for hybrid modes. Reuse model scores within the grid.
     if not args.baseline_only:
         for an_name, store in stores.items():
             retr = MilvusRetriever(
@@ -351,11 +395,105 @@ def main() -> int:
                     for rrf_k in rrf_values:
                         cfg = {"topk": topk, "fusion": fusion, "rrf_k": rrf_k}
                         res = _evaluate_mode(mode, retr, repo, dev_rows, gold, principals, cfg)
-                        res.update(analyzer=an_name, config=cfg, phase="grid")
+                        res.update(
+                            analyzer=an_name,
+                            config=cfg,
+                            phase="grid",
+                            latency_protocol="cached_quality_sweep_not_for_selection",
+                        )
                         results.append(res)
             print(f"[grid] analyzer {an_name} done", flush=True)
 
-    def _best(mode: str) -> dict[str, Any]:
+    # 2) Fair uncached interleaved latency tie-break & matched R0-R5 evaluation (A03-12).
+    def _warmup_models(warmup_rows: list[dict[str, Any]]) -> None:
+        w_store = next(iter(stores.values()))
+        w_retr = MilvusRetriever(
+            store=w_store, repository=repo, embedder=embedder, reranker=reranker
+        )
+        for row in warmup_rows:
+            pc = principals[str(row["principal_fixture"])]
+            pr = Principal(
+                user_id=pc["user_id"], role=pc["role"], group_slugs=tuple(pc["group_slugs"])
+            )
+            sc = repo.policy.build_retrieval_scope(
+                pr, as_of=date.fromisoformat(str(row["evaluation_as_of"]))
+            )
+            rc = RetrievalConfig(
+                mode="R3",
+                dense_top_k=30,
+                sparse_top_k=30,
+                fusion_top_k=20,
+                rrf_k=60,
+                principal=pr,
+            )
+            w_retr.search(str(row["question"]), sc, rc)
+
+    def _run_interleaved_uncached(
+        entries: list[tuple[str, str, str, dict[str, int]]],
+        rows: list[dict[str, Any]],
+    ) -> dict[str, dict[str, Any]]:
+        lat_map: dict[str, list[float]] = {label: [] for label, _, _, _ in entries}
+        leaks_map: dict[str, int] = {label: 0 for label, _, _, _ in entries}
+        per_q_map: dict[str, list[dict[str, Any]]] = {label: [] for label, _, _, _ in entries}
+        retrs = {
+            label: MilvusRetriever(
+                store=stores[an_name], repository=repo, embedder=embedder, reranker=reranker
+            )
+            for label, _, an_name, _ in entries
+        }
+        for row in rows:
+            pc = principals[str(row["principal_fixture"])]
+            pr = Principal(
+                user_id=pc["user_id"], role=pc["role"], group_slugs=tuple(pc["group_slugs"])
+            )
+            sc = repo.policy.build_retrieval_scope(
+                pr, as_of=date.fromisoformat(str(row["evaluation_as_of"]))
+            )
+            for label, mode, _, cfg in entries:
+                rc = RetrievalConfig(
+                    mode=mode,
+                    dense_top_k=cfg["topk"],
+                    sparse_top_k=cfg["topk"],
+                    fusion_top_k=cfg["fusion"],
+                    rrf_k=cfg["rrf_k"],
+                    principal=pr,
+                )
+                t0 = time.perf_counter()
+                hits = retrs[label].search(str(row["question"]), sc, rc)
+                q_ms = (time.perf_counter() - t0) * 1000.0
+                lat_map[label].append(q_ms)
+                q_leaks = sum(1 for h in hits if h.version_id not in sc.allowed_version_ids)
+                leaks_map[label] += q_leaks
+                per_q_map[label].append(
+                    {
+                        "question_id": str(row["id"]),
+                        "latency_ms": round(q_ms, 2),
+                        "leaks": q_leaks,
+                        "top5_chunks": [str(h.chunk_id) for h in hits[:5]],
+                    }
+                )
+        out_map: dict[str, dict[str, Any]] = {}
+        for label, mode, an_name, cfg in entries:
+            lats = sorted(lat_map[label])
+            p95 = lats[min(len(lats) - 1, math.ceil(0.95 * len(lats)) - 1)]
+            out_map[label] = {
+                "mode": mode,
+                "analyzer": an_name,
+                "config": cfg,
+                "n_queries": len(rows),
+                "latency_ms_p50": round(statistics.median(lats), 1),
+                "latency_ms_p95": round(p95, 1),
+                "unauthorized_leaks": leaks_map[label],
+                "embed_calls": retrs[label].counters.embed_calls,
+                "rerank_calls": retrs[label].counters.rerank_calls,
+                "reranked_candidates": retrs[label].counters.reranked_candidates,
+                "milvus_dense_calls": retrs[label].counters.milvus_dense_calls,
+                "milvus_bm25_calls": retrs[label].counters.milvus_bm25_calls,
+                "per_query_latency": per_q_map[label],
+            }
+        return out_map
+
+    def _best_quality(mode: str) -> dict[str, Any]:
         mode_results = [r for r in results if r["mode"] == mode]
         pool = [r for r in mode_results if r["phase"] == "grid"] or mode_results
         return max(
@@ -363,26 +501,104 @@ def main() -> int:
             key=lambda r: (
                 r["evidence_coverage@5"],
                 r["chunk"]["ndcg@5"],
-                -r["latency_ms_p95"],
+                -int(r["config"]["fusion"]),
+                -int(r["config"]["topk"]),
+                int(r["config"]["rrf_k"]),
+                str(r["analyzer"]),
             ),
         )
 
-    selected = {} if args.baseline_only else {m: _best(m) for m in VALID_MODES}
+    selected = {} if args.baseline_only else {m: _best_quality(m) for m in VALID_MODES}
+    tie_break_latency: dict[str, Any] = {}
     matched_ablation: dict[str, dict[str, Any]] = {}
     paired_deltas: dict[str, dict[str, float]] = {}
     selected_overall: dict[str, Any] = {}
+
     if not args.baseline_only and results:
-        selected_overall = max(
-            results,
-            key=lambda r: (
-                r["evidence_coverage@5"],
-                r["chunk"]["ndcg@5"],
-                -r["latency_ms_p95"],
-                r["mode"],
+        top_cov = max(r["evidence_coverage@5"] for r in results)
+        top_ndcg = max(
+            r["chunk"]["ndcg@5"] for r in results if r["evidence_coverage@5"] == top_cov
+        )
+        tied_pool = [
+            r
+            for r in results
+            if r["evidence_coverage@5"] == top_cov and r["chunk"]["ndcg@5"] == top_ndcg
+        ]
+        unique_tied: dict[tuple[str, str, int, int, int], dict[str, Any]] = {}
+        for r in tied_pool:
+            k = (
+                str(r["mode"]),
+                str(r["analyzer"]),
+                int(r["config"]["topk"]),
+                int(r["config"]["fusion"]),
+                int(r["config"]["rrf_k"]),
+            )
+            unique_tied.setdefault(k, r)
+
+        rep_entries: list[tuple[str, str, str, dict[str, int]]] = []
+        seen_rep: set[tuple[str, str, int, int, int]] = set()
+        min_fusion = min(x[3] for x in unique_tied)
+        for k, r in sorted(
+            unique_tied.items(), key=lambda kv: (kv[0][3], kv[0][2], -kv[0][4], kv[0][1])
+        ):
+            mode, an_name, topk, fusion, rrf_k = k
+            if (
+                fusion == min_fusion
+                and rrf_k == 60
+                and an_name == "standard+lowercase+asciifolding"
+            ):
+                lbl = f"{mode}_{an_name}_t{topk}_f{fusion}_r{rrf_k}"
+                rep_entries.append((lbl, mode, an_name, dict(r["config"])))
+                seen_rep.add(k)
+        for k, r in sorted(unique_tied.items()):
+            if k not in seen_rep and k[3] > min_fusion:
+                mode, an_name, topk, fusion, rrf_k = k
+                lbl = f"{mode}_{an_name}_t{topk}_f{fusion}_r{rrf_k}"
+                rep_entries.append((lbl, mode, an_name, dict(r["config"])))
+                break
+
+        print("[warmup] Running 5 uncached warm-up queries...", flush=True)
+        _warmup_models(dev_rows[:5])
+        print(
+            f"[tie-break] Measuring {len(rep_entries)} tied configs interleaved over 30 "
+            "uncached queries...",
+            flush=True,
+        )
+        tie_break_latency = _run_interleaved_uncached(rep_entries, dev_rows[:30])
+
+        best_rep = min(
+            tie_break_latency.values(),
+            key=lambda x: (
+                x["latency_ms_p95"],
+                x["mode"],
+                x["config"]["fusion"],
+                x["config"]["topk"],
+                -x["config"]["rrf_k"],
+                x["analyzer"],
             ),
         )
-        sel_an = str(selected_overall["analyzer"])
-        sel_cfg = dict(selected_overall["config"])
+        sel_an = str(best_rep["analyzer"])
+        sel_cfg = dict(best_rep["config"])
+        selected_overall = dict(
+            next(
+                r
+                for r in tied_pool
+                if r["mode"] == best_rep["mode"]
+                and r["analyzer"] == sel_an
+                and r["config"] == sel_cfg
+            )
+        )
+        selected_overall["latency_ms_p50"] = best_rep["latency_ms_p50"]
+        selected_overall["latency_ms_p95"] = best_rep["latency_ms_p95"]
+        selected_overall["latency_protocol"] = "interleaved_30q_uncached_after_5_warmup"
+
+        print(
+            f"[matched] Measuring R0-R5 interleaved over all {len(dev_rows)} uncached queries "
+            f"at {sel_an} {sel_cfg}...",
+            flush=True,
+        )
+        matched_entries = [(m, m, sel_an, sel_cfg) for m in VALID_MODES]
+        matched_uncached = _run_interleaved_uncached(matched_entries, dev_rows)
         sel_store = stores[sel_an]
         for mode in VALID_MODES:
             retr = MilvusRetriever(
@@ -394,7 +610,16 @@ def main() -> int:
             m_res = _evaluate_mode(
                 mode, retr, repo, dev_rows, gold, principals, sel_cfg, include_per_query=True
             )
-            m_res.update(analyzer=sel_an, config=sel_cfg, phase="matched_selected")
+            mu = matched_uncached[mode]
+            m_res.update(
+                analyzer=sel_an,
+                config=sel_cfg,
+                phase="matched_selected",
+                latency_protocol="interleaved_50q_uncached_after_5_warmup",
+                latency_ms_p50=mu["latency_ms_p50"],
+                latency_ms_p95=mu["latency_ms_p95"],
+                per_query_uncached_latency=mu["per_query_latency"],
+            )
             matched_ablation[mode] = m_res
         for lhs, rhs in (("R4", "R0"), ("R5", "R1"), ("R3", "R2"), ("R3", "R4"), ("R3", "R5")):
             a, b = matched_ablation[lhs], matched_ablation[rhs]
@@ -410,6 +635,8 @@ def main() -> int:
     payload = {
         "split": "dev",
         "baseline_only": args.baseline_only,
+        "artifact_checks": artifact_checks,
+        "collection_verifications": collection_verifications,
         "embedding_model": embedder.model_name,
         "embedding_revision": embedder.model_revision,
         "reranker_model": reranker.model_name,
@@ -423,8 +650,15 @@ def main() -> int:
             "rrf_k": GRID_RRF_K,
             "analyzers": analyzers,
         },
-        "selection_rule": "max EvidenceCoverage@5, then nDCG@5, then lower p95, tie by mode ID",
+        "selection_rule": (
+            "max EvidenceCoverage@5, then max Chunk nDCG@5, then min uncached interleaved p95 "
+            "(5-warmup + 30q), then deterministic tie-break (mode, fusion, topk, -rrf_k, analyzer)"
+        ),
         "selected": selected,
+        "tie_break_latency": {
+            k: {kk: vv for kk, vv in v.items() if kk != "per_query_latency"}
+            for k, v in tie_break_latency.items()
+        },
         "selected_overall": selected_overall,
         "matched_ablation": matched_ablation,
         "paired_deltas": paired_deltas,

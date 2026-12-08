@@ -162,6 +162,65 @@ class MilvusStore:
     def load(self) -> None:
         self._client.load_collection(self._cfg.collection)
 
+    def verify_collection_chunks(self, expected: list[AuthoritativeChunk]) -> dict[str, Any]:
+        """Verify exact chunk IDs, version IDs, generation IDs, and content hashes (A03-12)."""
+        actual_count = self.count()
+        if actual_count != len(expected):
+            raise ValueError(
+                f"Collection {self._cfg.collection} count {actual_count} "
+                f"!= expected {len(expected)}"
+            )
+        self.load()
+        rows = self._client.query(
+            collection_name=self._cfg.collection,
+            filter="",
+            output_fields=[
+                "chunk_id",
+                "version_id",
+                "index_generation_id",
+                "document_id",
+                "text",
+            ],
+            limit=max(len(expected) + 10, 100),
+        )
+        expected_map = {
+            str(ch.chunk_id): (
+                str(ch.version_id),
+                str(ch.generation_id),
+                str(ch.document_id),
+                hashlib.sha256(ch.text.encode("utf-8")).hexdigest(),
+            )
+            for ch in expected
+        }
+        actual_map = {
+            str(r["chunk_id"]): (
+                str(r["version_id"]),
+                str(r["index_generation_id"]),
+                str(r["document_id"]),
+                hashlib.sha256(str(r["text"]).encode("utf-8")).hexdigest(),
+            )
+            for r in rows
+        }
+        if set(actual_map) != set(expected_map):
+            missing = len(set(expected_map) - set(actual_map))
+            extra = len(set(actual_map) - set(expected_map))
+            raise ValueError(
+                f"Collection {self._cfg.collection} chunk ID mismatch "
+                f"(missing={missing}, extra={extra})"
+            )
+        mismatched = [cid for cid, exp in expected_map.items() if actual_map[cid] != exp]
+        if mismatched:
+            raise ValueError(
+                f"Collection {self._cfg.collection} metadata/hash mismatch on {len(mismatched)} "
+                f"chunks (first={mismatched[0]})"
+            )
+        return {
+            "collection": self._cfg.collection,
+            "verified_chunks": len(actual_map),
+            "verified_versions": len({v[0] for v in actual_map.values()}),
+            "verified_generations": len({v[1] for v in actual_map.values()}),
+        }
+
     def _to_hits(self, raw: list[dict[str, Any]], channel: str) -> list[SearchHit]:
         hits: list[SearchHit] = []
         for rank, item in enumerate(raw, start=1):
