@@ -1,0 +1,16 @@
+# EKA Implementation Status
+
+Active specification: `ENTERPRISE_RAG_IMPLEMENTATION_SPEC_V1_6.md`
+
+| Phase | Scope | Status | Report |
+|---|---|---|---|
+| Phase 0 | Bootstrap, Environment & Compatibility Audit | DONE | [docs/implementation/phase-0.md](implementation/phase-0.md) |
+| Phase 1 | Canonical Corpus Freeze, Parsing, Chunking & Local Embedding | TODO | — |
+| Phase 2 | Naive RAG from Scratch, DeepSeek API Verification & Benchmark Freeze | TODO | — |
+| Phase 3 | Milvus (`FLAT`), BM25, Hybrid Retrieval & Reranking | TODO | — |
+| Phase 4 | Persistence, Shared Model Sidecar, Real `AuthorizationService` & PG Job Queue | TODO | — |
+| Phase 5 | Authentication, Multi-Tab Refresh, Admin Routes & Security Suite | TODO | — |
+| Phase 6 | Frontend, Multi-Tab Auth UX & Validated SSE | TODO | — |
+| Phase 7 | Evaluation, Ablation, Human Rubric, Security & Latency | TODO | — |
+| Phase 8 | Deployment, Observability & Portfolio Release | TODO | — |
+| Phase 9 | Optional Extensions | TODO | — |

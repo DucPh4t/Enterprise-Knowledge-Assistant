@@ -1,0 +1,25 @@
+.PHONY: doctor setup lint test api
+
+SHELL := /bin/zsh
+ROOT_DIR := $(CURDIR)
+BACKEND_DIR := $(ROOT_DIR)/backend
+UV := uv
+PYTHON_VERSION := 3.12
+
+doctor:
+	@python3 "$(ROOT_DIR)/scripts/doctor.py"
+
+setup:
+	$(UV) sync --directory "$(BACKEND_DIR)" --python $(PYTHON_VERSION) --group dev
+
+lint:
+	$(UV) run --directory "$(BACKEND_DIR)" ruff check app tests
+	$(UV) run --directory "$(BACKEND_DIR)" ruff format --check app tests
+	$(UV) run --directory "$(BACKEND_DIR)" mypy app
+
+test:
+	ALLOW_EXTERNAL_LLM=false $(UV) run --directory "$(BACKEND_DIR)" pytest
+
+api:
+	@mkdir -p -m 700 "$(ROOT_DIR)/.local/storage/documents"
+	$(UV) run --directory "$(BACKEND_DIR)" uvicorn app.main:app_factory --factory --host 127.0.0.1 --port 8000 --workers 1
