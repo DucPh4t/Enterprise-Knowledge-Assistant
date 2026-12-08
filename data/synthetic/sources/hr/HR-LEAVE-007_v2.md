@@ -95,8 +95,8 @@ Nhân viên cần tải bản chụp chứng từ lên cổng EKA HRM trong vòn
 
 Đơn nghỉ phép năm và nghỉ ốm được khởi tạo trên cổng **EKA HRM** và tự động đồng bộ trạng thái vắng mặt sang Google Workspace và Slack sau khi duyệt. Thời hạn báo trước tối thiểu đối với nghỉ phép năm:
 
-1. **Nghỉ 0,5 đến 1 ngày:** Báo trước tối thiểu 1 ngày làm việc.
-2. **Nghỉ 2 đến 4 ngày liên tiếp:** Báo trước tối thiểu 3 ngày làm việc.
+1. **Nghỉ từ 0,5 đến hết 1 ngày:** Báo trước tối thiểu 1 ngày làm việc.
+2. **Nghỉ trên 1 ngày đến dưới 5 ngày liên tiếp:** Báo trước tối thiểu 3 ngày làm việc.
 3. **Nghỉ từ 5 ngày liên tiếp trở lên:** Báo trước tối thiểu 7 ngày làm việc và chỉ định rõ người phụ trách dự phòng.
 
 Trường hợp nghỉ ốm đột xuất, nhân viên báo trực tiếp cho Quản lý trước 09:00 sáng ngày nghỉ đầu tiên và hoàn tất đơn trên EKA HRM trong vòng 24 giờ sau khi đi làm trở lại.

@@ -52,7 +52,7 @@ Deployments to staging are triggered automatically upon every merge commit to th
 | Rollout Strategy | RollingUpdate (`maxSurge=1`, `maxUnavailable=0`) | Kubernetes Deployment spec | `DEP-STG-104` |
 | Synthetic DB Reset Window | Daily at `02:00 UTC` (09:00 ICT) | CronJob `stg-db-seed-reset` | `DEP-STG-108` |
 | Smoke Test Timeout | 180 seconds post-readiness | `eka-deploy --verify-smoke` | `DEP-STG-105` |
-| Auto-Rollback Trigger | Readiness probe failure > 3 min or smoke failure | ArgoCD Rollback Hook | `DEP-STG-106` |
+| Auto-Rollback Trigger | Readiness probe failure > 3 min, `CrashLoopBackOff` > 3 min, or smoke failure | ArgoCD Rollback Hook | `DEP-STG-106` |
 | Log Retention (Staging) | 7 days hot storage in Loki | Cluster logging operator | N/A |
 
 ## 3. Automated Deployment Pipeline Walkthrough
@@ -85,7 +85,7 @@ eka-deploy verify \
   --output json
 ```
 
-The smoke suite validates authentication token issuance against the staging IdP mock, executes 10 golden retrieval queries against the synthetic corpus, verifies hybrid vector+BM25 response latency stays below `1200ms` p95 on staging hardware, and confirms zero unhandled `5xx` responses across the sample batch.
+The smoke suite validates authentication token issuance against the staging IdP mock, executes 10 golden retrieval queries against the synthetic corpus, verifies hybrid vector+BM25 response latency stays strictly below `1200ms` p95 (`p95 < 1,200 ms` passes; `p95 >= 1,200 ms` fails) on staging hardware, and confirms zero unhandled `5xx` responses across the sample batch.
 
 ### 3.5 Stage 5: Deployment Telemetry and Notification
 
@@ -123,7 +123,7 @@ Although staging deploys automatically on merge to `develop`, engineers frequent
 
 ### 5.1 Rollback Triggers and Execution
 
-If a staging rollout fails smoke verification (`DEP-STG-105`) or leaves pods in `CrashLoopBackOff` for more than 3 minutes (`DEP-STG-106`), ArgoCD automatically reverts the `overlays/staging/<service>` manifest to the previous healthy Git SHA. To trigger a manual rollback when a subtle functional regression escapes the smoke suite, run:
+If a staging rollout fails smoke verification (`DEP-STG-105`), or independently experiences a readiness probe failure > 3 minutes or leaves pods in `CrashLoopBackOff` > 3 minutes (`DEP-STG-106`), ArgoCD automatically reverts the `overlays/staging/<service>` manifest to the previous healthy Git SHA. To trigger a manual rollback when a subtle functional regression escapes the smoke suite, run:
 
 ```bash
 eka-deploy rollback \
@@ -142,7 +142,7 @@ After rolling back staging, the author of the offending commit must open a rever
 | `DEP-STG-101` | Webhook delivery timeout between GitHub and ArgoCD | Run `eka-deploy sync --env staging --service <name> --force-refresh` |
 | `DEP-STG-102` | PR merged via admin override without 1 peer approval | Audit event logged; trigger manual peer sign-off and document in `#eng-staging-deploys` |
 | `DEP-STG-104` | Insufficient cluster CPU/RAM quota during rolling surge | Inspect `kubectl describe pod -n staging`; terminate stale `dev-pr-*` pods if needed |
-| `DEP-STG-105` | Smoke suite returned HTTP 5xx or latency > 1200ms | Inspect Grafana staging dashboard and Loki logs filtered by `revision=<sha>` |
+| `DEP-STG-105` | Smoke suite returned an unhandled HTTP 5xx or p95 latency >= 1200ms | Inspect Grafana staging dashboard and Loki logs filtered by `revision=<sha>` |
 | `DEP-STG-107` | Alembic migration failed lock or syntax constraint | Check migration job logs; ensure migration follows `ENG-DB-001` expand-contract rules |
 | `DEP-STG-108` | Daily `02:00 UTC` synthetic DB reset failed checksum | Page Platform on-call in Slack (non-paging severity); re-run `stg-db-seed-reset` manually |
 

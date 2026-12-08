@@ -19,7 +19,7 @@ from app.ingestion.models import (
 from app.ingestion.parsers.base import ParseLimits
 
 _HEADING_PATTERN = re.compile(
-    r"^(?:(?:\d+(?:\.\d+)*\.?\s+)|(?:Điều\s+\d+[:.\s]+)|(?:Mục\s+\d+[:.\s]+)|(?:Section\s+\d+[:.\s]+))\S.{1,140}$"
+    r"^(?:(?:\d{1,2}(?:\.\d{1,2})+\.?\s+)|(?:\d{1,2}\.\s+)|(?:Điều\s+\d+[:.\s]+)|(?:Mục\s+\d+[:.\s]+)|(?:Section\s+\d+[:.\s]+))\S.{1,140}$"
 )
 
 

@@ -20,7 +20,7 @@ Mã tài liệu: `GEN-TRV-001` | Phiên bản: `1.0` | Hiệu lực: `01/01/2026
 
 Chính sách công tác nội địa quy định thẩm quyền phê duyệt, đặt vé phương tiện, hạn mức lưu trú, phụ cấp công tác phí theo vùng và quy trình hoàn ứng cho mọi chuyến công tác **trong lãnh thổ Việt Nam**. Các chuyến công tác ra nước ngoài áp dụng riêng theo tài liệu `GEN-TRV-002`.
 
-Chuyến công tác nội địa hợp lệ phải phục vụ mục tiêu công việc, có địa điểm cách văn phòng thường xuyên từ **40 km trở lên** (một chiều), thời lượng từ 01 ngày làm việc trở lên và có phiếu `TRV-DOM-REQ` được phê duyệt trước trên cổng `EKA-Travel`.
+Chuyến công tác nội địa hợp lệ phải phục vụ mục tiêu công việc, có địa điểm cách văn phòng thường xuyên từ **40 km trở lên** (một chiều), thời lượng từ 06 giờ trở lên (đối với công tác trong ngày) hoặc nhiều ngày và có phiếu `TRV-DOM-REQ` được phê duyệt trước trên cổng `EKA-Travel`.
 
 ## 2. Phê duyệt và quy định đặt vé phương tiện nội địa
 
@@ -53,13 +53,19 @@ Chuyến công tác nội địa hợp lệ phải phục vụ mục tiêu công
 
 ### 3.3 Quy tắc tính ngày phụ cấp và ví dụ minh họa
 
-- Khởi hành trước 12:00 trưa hoặc trở về sau 18:00 chiều tính 1,0 ngày phụ cấp; khởi hành từ 12:00 trở đi hoặc về trước 14:00 tính 0,5 ngày. Công tác trong ngày từ 06 giờ trở lên hưởng 0,5 ngày phụ cấp.
+- **Chuyến công tác đi và về trong cùng ngày:** Thời lượng dưới 06 giờ không hưởng phụ cấp ăn uống theo ngày; thời lượng từ 06 giờ trở lên hưởng 0,5 ngày phụ cấp. Quy tắc công tác trong ngày được ưu tiên, không cộng thêm phụ cấp theo giờ khởi hành hoặc giờ trở về, và vẫn phải đáp ứng điều kiện chuyến công tác hợp lệ tại mục 1.1.
+- **Chuyến công tác kéo dài nhiều ngày:**
+  - Ngày khởi hành: trước 12:00 hưởng 1,0 ngày; từ 12:00 trở đi hưởng 0,5 ngày.
+  - Ngày trở về: trước 14:00 hưởng 0,5 ngày; từ 14:00 đến hết 18:00 hưởng 0,5 ngày; sau 18:00 hưởng 1,0 ngày.
+  - Các ngày công tác trọn vẹn nằm giữa ngày khởi hành và ngày trở về: hưởng 1,0 ngày phụ cấp mỗi ngày (không tính trùng ngày khởi hành và ngày trở về).
 - Phụ cấp ăn uống khoán trọn gói không cần hóa đơn lẻ. Nếu hội thảo hoặc đối tác tài trợ bữa trưa/tối, giảm 30% phụ cấp ngày cho mỗi bữa được tài trợ. Lưu trú nhà người thân không thanh toán khách sạn nhưng hỗ trợ khoán 250.000 VND/đêm.
 - **Ví dụ minh họa**: Kỹ sư cấp IC3 đi công tác từ TP.HCM ra Hà Nội (Vùng I) 03 ngày 02 đêm (bay 08:00 Thứ Ba, về 19:30 Thứ Năm): hưởng 3,0 ngày phụ cấp = `3 × 350.000 = 1.050.000 VND`; khách sạn 02 đêm × 1.350.000 = `2.700.000 VND`; vé máy bay Economy đặt trước 07 ngày làm việc = `3.400.000 VND`; taxi sân bay = `1.100.000 VND`. Tổng `8.250.000 VND` (dưới 15 triệu nên chỉ cần Quản lý trực tiếp và Trưởng bộ phận duyệt).
 
 ## 4. Tạm ứng, chứng từ và hoàn ứng nội địa
 
 ### 4.1 Tạm ứng và thời hạn hoàn ứng
+
+Hồ sơ `EXP-DOM` dùng định mức và quy trình công tác nội địa tại văn bản này, gồm điều kiện và mức tạm ứng, hạn nộp chứng từ và hạn chi trả sau duyệt. Các khoản tiếp khách làm hồ sơ riêng áp dụng quy định tài chính được dẫn chiếu tại mục 4.3.
 
 1. Nhân viên được tạm ứng tối đa **70%** dự toán chi phí tự chi trả cho chuyến đi từ 03 ngày trở lên (không tính vé máy bay và phòng khách sạn do đại lý công ty thanh toán công nợ trực tiếp). Đề nghị tạm ứng gửi trên `EKA-Finance` tối thiểu 03 ngày làm việc trước ngày khởi hành để Phòng Tài chính kịp chuyển khoản.
 2. Nhân viên lập hồ sơ hoàn ứng `EXP-DOM` trên `EKA-Finance` trong vòng **07 ngày làm việc** sau khi kết thúc chuyến công tác, đính kèm đầy đủ hóa đơn GTGT điện tử đứng tên Công ty Cổ phần Công nghệ EKA Tech (đúng mã số thuế và địa chỉ trụ sở), cuống vé lên máy bay (Boarding Pass bản giấy hoặc ảnh chụp điện tử) và biên lai taxi/xe công nghệ hợp lệ.

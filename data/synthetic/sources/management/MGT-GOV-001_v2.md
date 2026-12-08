@@ -26,14 +26,14 @@ Phiên bản 2.0 thay thế hoàn toàn Phiên bản 1.0 kể từ ngày 01/01/2
 
 ## 2. Ma trận phân quyền phê duyệt điều hành (Phiên bản 2026)
 
-Ngưỡng giá trị được tính theo Tổng giá trị hợp đồng (Total Contract Value — TCV) trước thuế GTGT trong toàn bộ kỳ hạn cam kết. Hệ thống ERP tự động cộng dồn giao dịch theo từng đối tác trong 12 tháng để ngăn chặn hành vi chia nhỏ đơn hàng.
+Ngưỡng giá trị được tính theo Tổng giá trị hợp đồng (Total Contract Value — TCV) trước thuế GTGT trong toàn bộ kỳ hạn cam kết. Hệ thống ERP tự động cộng dồn giao dịch theo từng đối tác trong 12 tháng để ngăn chặn hành vi chia nhỏ đơn hàng. Khi tiêu chí giá trị và tiêu chí kỳ hạn dẫn tới hai cấp phê duyệt khác nhau, luôn áp dụng cấp kiểm soát cao hơn. Phê duyệt quản trị theo ma trận này phải được đáp ứng đồng thời với quy trình mua sắm (`FIN-PRC-001`, `FIN-PRC-002`) và kiểm soát thanh toán (`FIN-AUD-001`); phê duyệt ở một quy trình không mặc nhiên thay thế quy trình còn lại.
 
 | Nhóm quyết định | Điều kiện / Ngưỡng áp dụng | Cấp đề xuất | Cấp thẩm định | Cấp phê duyệt cuối |
 | :--- | :--- | :--- | :--- | :--- |
 | Tuyển dụng mới trong định biên | Chuyên viên đến Quản lý cấp trung | Trưởng bộ phận | Nhân sự (HR) | VP phụ trách khối + Giám đốc Nhân sự (VP + HR) |
 | Tuyển dụng ngoài định biên hoặc cấp lãnh đạo | Ngoài kế hoạch năm hoặc cấp Director trở lên | VP phụ trách khối | HR & CFO | Tổng Giám đốc (CEO) |
 | Hợp đồng đối tác / nhà cung cấp cấp 1 | Giá trị <= 200 triệu VND và kỳ hạn <= 12 tháng | Trưởng bộ phận | Mua sắm | VP phụ trách khối |
-| Hợp đồng đối tác / nhà cung cấp cấp 2 | Trên 200 đến 500 triệu VND và kỳ hạn <= 24 tháng | Trưởng bộ phận | CFO & Pháp chế | VP phụ trách khối + CFO |
+| Hợp đồng đối tác / nhà cung cấp cấp 2 | Trên 200 đến 500 triệu VND và kỳ hạn <= 24 tháng, hoặc giá trị <= 200 triệu VND và kỳ hạn trên 12 đến 24 tháng | Trưởng bộ phận | CFO & Pháp chế | VP phụ trách khối + CFO |
 | Hợp đồng đối tác / nhà cung cấp trọng yếu | Giá trị > 500 triệu VND hoặc kỳ hạn > 24 tháng | VP phụ trách khối | CFO & CISO (nếu có dữ liệu) | Tổng Giám đốc + Pháp chế (CEO + Legal) |
 | Hợp đồng khách hàng điều khoản đặc thù | Giá trị > 1 tỷ VND hoặc sửa giới hạn bồi thường | VP Kinh doanh (CRO) | CFO & CISO | Tổng Giám đốc + Pháp chế (CEO + Legal) |
 | Cam kết hạ tầng Cloud / API mô hình AI | Tổng cam kết > 500 triệu VND hoặc kỳ hạn > 24 tháng | CTO / VP Kỹ thuật | CFO & CISO | Tổng Giám đốc + Pháp chế (CEO + Legal) |

@@ -26,7 +26,7 @@ Chính sách áp dụng bắt buộc cho thành viên Hội đồng quản trị
 
 Mọi sáng chế, mã nguồn phần mềm, tập dữ liệu kiểm thử, kiến trúc hệ thống, tài liệu thiết kế, quy trình vận hành và tài liệu kinh doanh được tạo ra trong phạm vi công việc được giao hoặc sử dụng hạ tầng, dữ liệu bảo mật của EKA Tech đều thuộc quyền sở hữu trí tuệ duy nhất của Công ty Công nghệ EKA Tech.
 
-Tất cả nhân sự và nhà thầu tư vấn bắt buộc ký Thỏa thuận Bảo mật Thông tin và Chuyển giao Quyền Sở hữu Trí tuệ (NDA & IP Assignment) trước ngày làm việc đầu tiên. Các sản phẩm cá nhân phát triển độc lập trước khi gia nhập công ty phải được kê khai bằng văn bản trong Phụ lục tài sản trí tuệ loại trừ ngay khi nhận việc.
+Tất cả nhân sự và nhà thầu tư vấn bắt buộc ký Thỏa thuận Bảo mật Thông tin và Chuyển giao Quyền Sở hữu Trí tuệ (NDA & IP Assignment) trước ngày làm việc đầu tiên. Mốc này áp dụng cả khi tiếp nhận nhân viên thử việc, thực tập sinh và cộng tác viên. Phòng Nhân sự xác nhận chữ ký trước khi giao tài liệu nội bộ hoặc mở quyền truy cập, kể cả khi một trong các bước đó được lên lịch trước ngày làm việc đầu tiên. Các sản phẩm cá nhân phát triển độc lập trước khi gia nhập công ty phải được kê khai bằng văn bản trong Phụ lục tài sản trí tuệ loại trừ ngay khi nhận việc.
 
 ### 2.2 Kiểm soát mã nguồn mở và công cụ AI bên ngoài
 
@@ -65,6 +65,8 @@ Mọi tài liệu tạo mới hoặc đưa vào hệ thống Enterprise Knowledg
 Nhằm ngăn ngừa tích tụ đặc quyền khi nhân sự luân chuyển hoặc nghỉ việc, EKA Tech quy định bắt buộc thực hiện **đánh giá quyền truy cập (Quarterly Access Review) định kỳ hàng quý** vào tuần đầu tiên của tháng 1, tháng 4, tháng 7 và tháng 10.
 
 Bộ phận An toàn thông tin và Quản trị IT xuất danh sách phân quyền hiện hành trên tất cả các nhóm ACL (`management`, `finance`, `hr`, `engineering` và kho `Restricted`) gửi từng Phó Tổng Giám đốc khối và Chủ sở hữu tài liệu. Trong vòng 10 ngày làm việc, đơn vị phải hoàn tất ba yêu cầu: (1) rà soát và thu hồi ngay quyền dư thừa đối với tài liệu `Confidential` và `Restricted`; (2) xác minh 100% tài khoản nhân sự nghỉ việc đã khóa trong vòng 4 giờ và nhân sự chuyển phòng ban đã gỡ quyền cũ trong vòng 24 giờ; (3) ký xác nhận hoàn tất đánh giá quyền truy cập gửi CISO lưu hồ sơ kiểm toán ISO 27001 và SOC 2 Type II.
+
+Mốc 4 giờ ở bước audit không phải SLA vận hành cho phép chờ khóa quyền. Thu hồi khi nghỉ việc phải đáp ứng `HR-OFF-001`: luồng thông thường trong 2 giờ từ kết thúc giờ làm việc thực tế; luồng khẩn cấp trong tối đa 30 phút từ yêu cầu hợp lệ của HRBP được ghi log và không muộn hơn công bố quyết định. Nếu expiry thực tế của tài khoản hoặc thời điểm kết thúc hợp đồng theo quy trình onboarding đến sớm hơn thì phải áp dụng thời điểm sớm hơn. Đạt ngưỡng audit 4 giờ không làm một vi phạm SLA 2 giờ/30 phút hoặc expiry trở thành hợp lệ; hạn hoàn tất audit 10 ngày làm việc cũng không cho phép trì hoãn thu hồi.
 
 Đơn vị quá hạn 10 ngày làm việc sẽ bị CISO tạm khóa các quyền mở rộng không thiết yếu và báo cáo trực tiếp tại kỳ họp tháng kế tiếp của Ủy ban Rủi ro điều hành.
 

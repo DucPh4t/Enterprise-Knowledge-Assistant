@@ -60,7 +60,7 @@ Kỹ sư chấm công vào lúc 08:15 và nghỉ trưa 12:00–13:00 hoàn thàn
 
 1. Trước 16:00 Thứ Sáu hằng tuần, nhân viên khai báo 02 ngày WFH của tuần kế tiếp trên `EKA-HR`.
 2. Các phòng ban duy trì 02 ngày hiện diện tập trung tại văn phòng (Team Anchor Days, mặc định Thứ Ba và Thứ Năm).
-3. Trong ngày WFH, nhân viên trực tuyến đầy đủ khung giờ lõi 10:00–16:00, sử dụng VPN công ty và tuân thủ hướng dẫn tại `GEN-REM-001`. Trưởng bộ phận có quyền điều chỉnh lịch WFH với thông báo trước 24 giờ khi có sự kiện khách hàng đột xuất.
+3. Trong ngày WFH, nhân viên trực tuyến đầy đủ khung giờ lõi 10:00–16:00, tuân thủ `GEN-REM-001` và bật VPN công ty khi dùng mạng công cộng hoặc không tin cậy, hoặc khi truy cập hệ thống nội bộ nhạy cảm kể cả từ mạng tại nhà. Các ứng dụng SaaS thông thường đã được phê duyệt có thể dùng qua mạng gia đình tin cậy mà không cần VPN, trừ khi ứng dụng có kiểm soát truy cập riêng. Trưởng bộ phận có quyền điều chỉnh lịch WFH với thông báo trước 24 giờ khi có sự kiện khách hàng đột xuất.
 
 ## 4. Chính sách trợ cấp ăn trưa và đối chiếu phiên bản
 
@@ -85,7 +85,7 @@ Kỹ sư chấm công vào lúc 08:15 và nghỉ trưa 12:00–13:00 hoàn thàn
 
 ### 5.1 Hội nhập và đánh giá định kỳ
 
-Thời gian thử việc giữ nguyên 60 ngày dương lịch (hưởng 85% lương gộp), hoàn thành khóa học `SEC-101`, `ETH-101`, `PRD-101` trong 14 ngày làm việc và đánh giá thử việc ngày thứ 50 trên `EKA-Grow`. Hai chu kỳ đánh giá hiệu suất tháng 06 và tháng 12 tiếp tục duy trì như phiên bản 1.0.
+Theo `HR-ONB-001` v2.0, thời gian thử việc tiêu chuẩn là 60 ngày dương lịch với mức 90% lương chính thức cho khối Kỹ thuật và 85% cho các khối khác. Nhân viên mới hoàn thành khóa An toàn thông tin & Quy tắc sử dụng AI nội bộ (`SEC-101`) trong 7 ngày làm việc đầu tiên và hoàn thành `ETH-101`, `PRD-101` trong 14 ngày làm việc. Mốc nội bộ của `ETH-101` nằm trong hạn tối đa 30 ngày lịch theo `GEN-ETH-001` và không miễn hạn tối đa này. Đánh giá thử việc trên `EKA-Grow` diễn ra trong cửa sổ ngày 48–53; ngày 50 là mốc dự kiến và Hội đồng chốt vào ngày 53. Hai chu kỳ đánh giá hiệu suất tháng 06 và tháng 12 tiếp tục duy trì như phiên bản 1.0.
 
 ### 5.2 Trang phục Smart-Casual và bảo mật
 

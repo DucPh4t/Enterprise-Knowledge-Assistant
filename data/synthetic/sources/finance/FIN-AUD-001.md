@@ -59,13 +59,13 @@ EKA Tech maintains strict electronic banking controls across all domestic VND an
 Single-user payment initiation and release is permanently disabled at the bank portal configuration level for any transfer above $2,000. Splitting a vendor invoice or payroll disbursement into multiple sub-$2,000 transfers to bypass maker-checker review constitutes a severe control breach.
 
 ### 3.2 Tiered Outbound Wire Authorization Table
-All electronic fund transfers, ACH batches, and international SWIFT wires follow the tiered approval schedule below:
+All electronic fund transfers, ACH batches, and international SWIFT wires follow the tiered approval schedule below. Convert to USD equivalent at the prevailing corporate treasury rate and apply the thresholds to the amount including cents. Above $2,000, the independent checker approves before release, followed by the second executive approver where required. At or below $2,000, the Finance Manager performs the post-release review shown in the table. Outbound wire authorization is an independent payment-release control and does not replace separate procurement or executive contract approvals required under `FIN-PRC-001`, `FIN-PRC-002`, or `MGT-GOV-001`.
 
 | Outbound Transfer Amount (USD Equivalent) | Payment Preparer (Maker) | Mandatory First Approver (Checker) | Mandatory Second Executive Approver | Supporting Documentation Required |
 |---|---|---|---|---|
 | Up to $2,000 | AP / Treasury Accountant | Finance Manager (post-release daily log review) | Not required | Approved PO/Expense claim + valid VAT invoice |
-| **$2,001 to $25,000** | **AP / Treasury Accountant** | **Finance Controller (Maker-Checker Dual Approval)** | Not required | Approved PO, 3-way match GRN, verified vendor bank details |
-| $25,001 to $100,000 | Treasury Accountant | Finance Controller | CFO (second bank portal release) | Executed contract, Finance VP/CFO PO sign-off, callback log |
+| **Over $2,000 through $25,000** | **AP / Treasury Accountant** | **Finance Controller (Maker-Checker Dual Approval)** | Not required | Approved PO, 3-way match GRN, verified vendor bank details |
+| Over $25,000 through $100,000 | Treasury Accountant | Finance Controller | CFO (second bank portal release) | Executed contract, Finance VP/CFO PO sign-off, callback log |
 | Above $100,000 | Treasury Manager | CFO | CEO (dual executive bank release) | Board/CEO approval memo + Treasury liquidity check |
 
 ### 3.3 Vendor Bank Detail Change Verification
@@ -97,7 +97,7 @@ Any reconciling item remaining unresolved for more than **30 calendar days** mus
 ## 6. ERP Access Governance, Exceptions and Audit Remediation
 
 ### 6.1 Quarterly User Access Reviews and Audit Trail Retention
-IT Security and Corporate Controllership perform a joint quarterly User Access Review (UAR) of all ERP financial modules and online banking portals to confirm that terminated or transferred employees have had access revoked within 24 hours and that zero Segregation of Duties conflicts exist. Banking portal audit logs, signed monthly bank reconciliations, petty cash count sheets, and wire approval packets are archived securely for a minimum of 10 years.
+IT Security and Corporate Controllership perform a joint quarterly User Access Review (UAR) of all ERP financial modules and online banking portals to confirm that terminated or transferred employees have had access revoked within 24 hours and that zero Segregation of Duties conflicts exist. This 24-hour quarterly UAR verification threshold is an independent audit and reconciliation control only; it never extends or replaces the operational offboarding revocation SLAs (2 hours for ordinary exits, 30 minutes for emergency exits) or contractor account expiry cutoffs. Banking portal audit logs, signed monthly bank reconciliations, petty cash count sheets, and wire approval packets are archived securely for a minimum of 10 years.
 
 ### 6.2 Reporting Control Deficiencies and Whistleblower Channel
 Employees who observe policy overrides, suspicious vendor banking changes, or petty cash irregularities are obligated to report them promptly to the Finance Controller, Internal Audit, or EKA Tech's confidential Ethics & Whistleblower Hotline (`ethics@ekatech.example`). Retaliation against good-faith reporters is strictly prohibited, and confirmed control violations result in formal corrective action plans tracked to closure by Internal Audit.

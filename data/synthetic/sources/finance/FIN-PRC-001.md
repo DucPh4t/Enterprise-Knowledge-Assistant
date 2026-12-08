@@ -39,19 +39,19 @@ Every software and cloud acquisition must satisfy four foundational principles b
 For threshold determination under this policy, contract value is measured on an **Annualized Contract Value (ACV)** basis or total committed contract value for multi-year agreements, whichever is greater. Monthly recurring subscriptions are multiplied by twelve (12) to evaluate annual approval thresholds, while monthly billing rates are independently assessed against the Information Security review trigger. Splitting a single software purchase into multiple smaller requisitions, separate departmental workspaces, or staggered monthly invoices to evade review thresholds is strictly prohibited.
 
 ### 2.2 Approval Matrix and Competitive Bidding Table
-All software, cloud, and SaaS commitments must follow the tiered approval and documentation controls detailed below:
+Select one matrix row based on the contract value determined in Section 2.1, including fractional dollars. Apply the independent thresholds in Section 2.3 in addition to that row. Above $100,000, the scored RFP still requires at least three quotes unless a documented sole-source waiver under Section 5 is approved, and Finance VP sign-off precedes joint CFO and CEO approval.
 
 | Annualized Spend Tier (USD) | Competitive Quote Requirement | Required Operational & Security Reviews | Final Financial Approval Authority | Contracting Instrument |
 |---|---|---|---|---|
-| Up to $6,000 / year ($500/month or less) | Single vendor pricing sheet | Department Manager + IT Catalog check | Department Manager | Standard online terms or PO |
-| $6,001 to $10,000 / year (or any SaaS > $500/month) | Minimum 2 written vendor quotes recommended | Mandatory InfoSec Review + IT Architecture check | Department Manager + Finance Controller | Purchase Order + DPA |
-| $10,001 to $25,000 / year | Minimum 3 competitive vendor quotes required | Mandatory InfoSec Review + Legal MSA/DPA review | Department VP + Finance Controller | Countersigned MSA + PO |
-| Above $25,000 / year | Minimum 3 competitive vendor quotes (Formal RFP) | Mandatory InfoSec Audit + Legal Counsel review | Finance VP sign-off + Department VP | Countersigned MSA + Formal PO |
+| Up to $6,000 / year | Single vendor pricing sheet | Department Manager + IT Catalog check | Department Manager | Standard online terms or PO |
+| Over $6,000 through $10,000 / year | Minimum 2 written vendor quotes recommended | Mandatory InfoSec Review + IT Architecture check | Department Manager + Finance Controller | Purchase Order + DPA |
+| Over $10,000 through $25,000 / year | Minimum 3 competitive vendor quotes required | Mandatory InfoSec Review + Legal MSA/DPA review | Department VP + Finance Controller | Countersigned MSA + PO |
+| Over $25,000 through $100,000 / year | Minimum 3 competitive vendor quotes (Formal RFP) | Mandatory InfoSec Audit + Legal Counsel review | Finance VP sign-off + Department VP | Countersigned MSA + Formal PO |
 | Above $100,000 / year | Formal RFP with scored vendor matrix | InfoSec Audit + External Legal if required | CFO + CEO dual executive approval | Board-notified MSA + PO |
 
 ### 2.3 Mandatory Threshold Rules
 Three non-negotiable governance thresholds apply across all departments:
-- **Information Security Review Threshold:** Any SaaS application, cloud service, or third-party API subscription costing more than $500/month requires a completed Information Security and Data Privacy review before contract signature or corporate credit card enrollment. Subscriptions below $500/month that ingest confidential customer data or integrate with single sign-on (SSO) identity directories also trigger mandatory security review regardless of price.
+- **Information Security Review Threshold:** Any SaaS application, cloud service, or third-party API subscription costing more than $500/month requires a completed Information Security and Data Privacy review before contract signature or corporate credit card enrollment. Subscriptions that ingest corporate or confidential customer data or integrate with single sign-on (SSO) identity directories also trigger mandatory security review regardless of price, including at or below $500/month.
 - **Three-Quote Competitive Bidding Threshold:** Any software, cloud, or SaaS commitment exceeding $10,000/year requires at least 3 written competitive vendor quotes comparing functionality, licensing tiers, total cost of ownership, and implementation fees.
 - **Finance VP Sign-Off Threshold:** Any software, cloud, or SaaS contract exceeding $25,000/year requires explicit Finance VP sign-off in the procurement portal prior to vendor execution. Contracts signed without Finance VP authorization are considered unauthorized commitments and may result in personal accountability review.
 
@@ -61,7 +61,7 @@ Three non-negotiable governance thresholds apply across all departments:
 All software acquisitions follow a standardized five-stage lifecycle within the EKA Procurement Portal:
 1. **Software Intake Request:** The requester submits business justification, user seat forecast, data classification profile, cost center code, and vendor quotes (where required).
 2. **IT Consolidation Check:** IT Operations verifies within 2 business days whether unused licenses already exist in the enterprise pool or whether an approved incumbent tool satisfies the requirement.
-3. **Security and Privacy Vetting:** For any SaaS exceeding $500/month or handling restricted data, the Security team evaluates SOC 2 Type II or ISO 27001 attestations, encryption standards, data residency, and sub-processor lists within 5 business days.
+3. **Security and Privacy Vetting:** For any SaaS exceeding $500/month, or handling corporate/confidential/restricted data, or integrating with SSO regardless of price (including at or below $500/month), the Security team evaluates SOC 2 Type II or ISO 27001 attestations, encryption standards, data residency, and sub-processor lists within 5 business days.
 4. **Legal and Commercial Negotiation:** Legal reviews Master Services Agreements (MSAs), Data Processing Agreements (DPAs), liability caps, and service-level agreements (SLAs). Procurement negotiates multi-seat volume discounts and removes unfavorable auto-renewal traps.
 5. **Purchase Order Issuance and Provisioning:** Following final financial sign-off, Finance issues a numbered Purchase Order. Invoices referencing an unapproved or missing PO will be placed on payment hold by Accounts Payable.
 
@@ -82,7 +82,7 @@ Employees are strictly prohibited from purchasing recurring SaaS tools on person
 ## 5. Sole-Source Exceptions, Audit Trail and Compliance
 
 ### 5.1 Sole-Source Waiver Criteria
-When fewer than three competitive vendor quotes are obtainable for contracts above $10,000/year, the requester must submit a Sole-Source Justification Form proving one of the following criteria: proprietary compatibility with EKA Tech's core production architecture, exclusive intellectual property rights held by a single provider, or emergency security remediation required within 48 hours. Sole-source waivers between $10,001 and $25,000 require Finance Controller approval; waivers above $25,000 require Finance VP sign-off.
+When fewer than three competitive vendor quotes are obtainable for contracts above $10,000/year, the requester must submit a Sole-Source Justification Form proving one of the following criteria: proprietary compatibility with EKA Tech's core production architecture, exclusive intellectual property rights held by a single provider, or emergency security remediation required within 48 hours. Sole-source waivers over $10,000 through $25,000 require Finance Controller approval; waivers above $25,000 require Finance VP sign-off. An approved sole-source waiver waives only the competitive quote count requirement and does not waive mandatory Information Security review, Legal review, Finance VP sign-off above $25,000, or CFO and CEO approval above $100,000.
 
 ### 5.2 Recordkeeping and Non-Compliance
 All requisition packets, competitive quote comparisons, security sign-off certificates, executed MSAs, and Purchase Orders are archived digitally in the Finance ERP repository for a minimum of 7 years (or 10 years where required by statutory Vietnamese tax retention law). Repeated breaches of this policy—including unauthorized contract execution, quote splitting, or bypassing mandatory InfoSec review—are escalated to the Finance VP and Internal Audit for formal corrective action under EKA Tech's Code of Business Conduct.

@@ -60,6 +60,8 @@ Ngay khi ký hợp đồng chính thức, nhân viên được công ty chi tr�
 
 ### 4.1 Hạn mức và điều kiện xét duyệt
 
+Đây là ngân sách phúc lợi đào tạo chung được quản lý trên `EKA-Grow`. Lệ phí thi chứng chỉ nghề nghiệp, voucher thi, khóa học hoặc tài liệu được duyệt theo luồng chứng chỉ của HR L&D áp dụng `HR-TRN-001` trước, kể cả khi khoản đó có trong danh sách dưới đây. Phòng Nhân sự xác nhận chương trình và nguồn kinh phí trước khi duyệt. Chi phí đào tạo chung chưa được chương trình HR L&D tài trợ có thể xét theo mục này nếu đủ điều kiện. Mỗi khoản phí chỉ được ghi vào một chương trình và chỉ được hoàn một lần.
+
 - **Đối tượng**: Nhân viên chính thức thâm niên liên tục từ đủ 12 tháng trở lên và xếp loại hiệu suất kỳ gần nhất đạt từ mức 3 trở lên.
 - **Hạn mức hỗ trợ**: Tối đa **10.000.000 VND/năm** dương lịch cho mỗi nhân viên đủ điều kiện (không cộng dồn sang năm sau).
 - **Hạng mục hợp lệ**: Lệ phí thi chứng chỉ quốc tế (AWS, GCP, Kubernetes, PMP, CFA, IELTS/TOEIC phục vụ công việc), học phí khóa học chuyên sâu có chứng nhận, vé hội thảo chuyên ngành và sách kỹ thuật.
@@ -85,5 +87,5 @@ Ngay khi ký hợp đồng chính thức, nhân viên được công ty chi tr�
 Để tránh hiểu nhầm khi tra cứu, EKA Tech xác nhận các hạng mục sau đây hiện **không áp dụng** trong chính sách phúc lợi năm 2026:
 
 - **Hỗ trợ mua xe cá nhân**: Công ty không có chính sách trợ cấp, hỗ trợ lãi suất hay cho vay nội bộ để mua ô tô, xe máy hoặc phương tiện cá nhân.
-- **Chế độ nghỉ phép dài hạn Sabbatical**: Công ty không áp dụng chế độ nghỉ phép dài hạn Sabbatical (có lương hoặc không lương theo thâm niên) ngoài phép năm luật định và nghỉ không lương ngắn hạn tối đa 10 ngày/năm do VP duyệt cho việc gia đình khẩn cấp.
+- **Chế độ nghỉ phép dài hạn Sabbatical**: Công ty không áp dụng chế độ nghỉ phép dài hạn Sabbatical (có lương hoặc không lương theo thâm niên) ngoài phép năm luật định và nghỉ không lương ngắn hạn tối đa 10 ngày/năm do VP duyệt cho việc gia đình khẩn cấp. Hạn 10 ngày làm việc nằm trong tổng hạn 30 ngày làm việc/năm theo `HR-LEAVE-008`; VP duyệt bổ sung cho bậc duyệt tính theo số ngày.
 - **Trợ cấp thuê nhà và học phí con em**: Không thuộc danh mục phúc lợi tiêu chuẩn áp dụng đại trà.

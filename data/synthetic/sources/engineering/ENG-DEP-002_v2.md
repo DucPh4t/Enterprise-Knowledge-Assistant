@@ -26,7 +26,7 @@ Key operational upgrades introduced in Version 2:
 
 - **Progressive Canary Delivery:** Replaces single-step rolling updates with automated traffic shifting across **10% -> 50% -> 100%** canary stages backed by Argo Rollouts and Envoy weighted routing.
 - **Dual Approval Gate:** Increases production release sign-off from 1 senior engineer to **2 approvals, including the designated service owner**.
-- **Automated Rollback Guardrails:** Replaces manual 30-minute rollback targets with automated rollback completed within **10 minutes** whenever HTTP `5xx` error rate exceeds **0.5%** or p95 latency exceeds **800ms**.
+- **Automated Rollback Guardrails:** Replaces manual 30-minute rollback targets with automated rollback completed within **10 minutes** of a trigger in Section 4.1. Canary HTTP `5xx` must exceed **0.5%** in two consecutive 60-second windows with at least 200 requests each. Core synchronous endpoint p95 latency must exceed **800ms** in three consecutive 60-second windows. The canary-stage crash and OOM triggers apply independently.
 - **Continuous Weekday Delivery with Friday Freeze:** Replaces fixed Tue/Thu windows with weekday releases subject to a mandatory **Friday deploy freeze after 15:00 ICT**.
 
 ## 2. Deployment Eligibility, Freeze Windows, and Approvals
@@ -55,8 +55,8 @@ Every production release promotion pull request requires **2 independent approva
 | Minimum Approvals | **2 approvals including the service owner** | GitHub CODEOWNERS + Policy Bot | `DEP-PRD-202` |
 | Canary Traffic Stages | Progressive **10% -> 50% -> 100%** traffic split | Argo Rollouts + Envoy ingress | `DEP-PRD-203` |
 | Canary Bake Duration | 10 min at 10%, 15 min at 50%, full promotion at 100% | `Rollout.spec.strategy.canary` | `DEP-PRD-204` |
-| Error Rate Auto-Rollback | HTTP 5xx error rate **> 0.5%** (2 consecutive 1-min intervals) | Prometheus `AnalysisRun` | `DEP-PRD-205` |
-| Latency Auto-Rollback | Endpoint **p95 latency > 800ms** (3 consecutive 1-min intervals) | Prometheus `AnalysisRun` | `DEP-PRD-206` |
+| Error Rate Auto-Rollback | HTTP 5xx error rate **> 0.5%** (2 consecutive 1-min intervals with ≥200 canary requests each; see Section 4.1) | Prometheus `AnalysisRun` | `DEP-PRD-205` |
+| Latency Auto-Rollback | Endpoint **p95 latency > 800ms** (3 consecutive 1-min intervals on core synchronous endpoints; see Section 4.1) | Prometheus `AnalysisRun` | `DEP-PRD-206` |
 | Auto-Rollback Completion SLA | Automated abort & drain within **10 minutes** | Argo Rollouts abort controller | `DEP-PRD-207` |
 | Emergency Freeze Override | SEV-1 only with Incident Commander + VP Eng approval | `--break-glass-incident` | `DEP-PRD-208` |
 
@@ -120,8 +120,8 @@ eka-deploy rollout abort \
 | `DEP-PRD-201` | Rollout triggered after Friday `15:00 ICT` | Command blocked prior to sync | Wait until Monday `09:00 ICT` or escalate SEV-1 break-glass |
 | `DEP-PRD-202` | Fewer than 2 approvals or missing service owner | GitOps merge & CLI blocked | Request approval from listed `catalog-info.yaml` service owner |
 | `DEP-PRD-204` | Missing Prometheus `AnalysisTemplate` metrics | Canary halts at 10% step | Verify service metrics scrape targets in `ENG-OBS-001` |
-| `DEP-PRD-205` | Canary 5xx rate > `0.5%` | Auto-rollback triggered (<10 min) | Inspect canary trace IDs in Tempo/Loki; fix before re-promoting |
-| `DEP-PRD-206` | Canary p95 latency > `800ms` | Auto-rollback triggered (<10 min) | Profile slow DB queries or embedding batch stalls in staging |
+| `DEP-PRD-205` | Canary 5xx rate > `0.5%` in 2 consecutive 60-second windows with ≥200 requests each (Section 4.1) | Auto-rollback completes within 10 minutes of trigger detection | Inspect canary trace IDs in Tempo/Loki; fix before re-promoting |
+| `DEP-PRD-206` | Canary p95 latency > `800ms` on core synchronous endpoints in 3 consecutive 60-second windows (Section 4.1) | Auto-rollback completes within 10 minutes of trigger detection | Profile slow DB queries or embedding batch stalls in staging |
 | `DEP-PRD-207` | Automated rollback exceeded 10-minute SLA | PagerDuty SEV-2 page fired | Manually shift Envoy weight to `stable` and open incident channel |
 | `DEP-PRD-208` | Break-glass override used without SEV-1 ID | Command rejected by admission hook | Attach verified SEV-1 incident ID and VP Eng approval token |
 

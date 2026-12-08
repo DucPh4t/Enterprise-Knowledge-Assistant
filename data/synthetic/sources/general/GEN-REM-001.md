@@ -26,6 +26,8 @@ As EKA Tech operates under our Hybrid-First workplace model introduced in 2026 (
 - **Probationary Employees and Interns**: Expected to work primarily on-site during their first 45 calendar days to accelerate onboarding and mentorship. From day 46 onward, direct managers may authorize up to 1 WFH day per week, but probationary hires are not eligible for the Home-Office Ergonomic Stipend until their regular employment contract takes effect.
 - **Role-Specific Exceptions**: Certain on-site operational roles (such as Reception, Physical Security, and Hardware Lab Technicians) require physical presence and follow department-specific shift rosters rather than the standard hybrid WFH quota.
 
+Company-issued or loaned equipment may be used for approved remote work during probation or an internship, subject to the applicable onboarding procedure. The $350 USD ergonomic stipend applies only once regular full-time employment takes effect after probation.
+
 ## 2. Core Collaboration Hours and Remote Availability
 
 ### 2.1 Mandatory Core Collaboration Hours
@@ -82,10 +84,11 @@ Employees should configure their home workstation according to the following evi
 Working outside the corporate office perimeter introduces heightened network interception and shoulder-surfing risks. All employees working remotely must comply strictly with the following security controls:
 
 - **Mandatory VPN (`EKA-WireGuard`)**: Activating the company-managed VPN client **`EKA-WireGuard`** is **strictly mandatory** whenever connecting to any public, hotel, airport, co-working space, or untrusted Wi-Fi network—and required at all times when accessing internal staging environments, production infrastructure, source code repositories, or customer data stores, even from home networks.
+- **Approved SaaS on a Trusted Home Network**: Routine approved SaaS can be accessed without the VPN from a trusted home network unless the service has a separate access control.
 - **Home Router Hygiene**: Home Wi-Fi networks used for work must employ WPA2-AES or WPA3 encryption with a strong unique passphrase (minimum 12 characters) and must not use factory-default router administrator credentials.
 - **Visual Privacy in Shared Spaces**: When working temporarily from cafés, lounges, or transit hubs, employees must attach a physical privacy screen filter (available free of charge from Workplace Ops), sit with their backs to a wall where feasible, and never conduct confidential voice calls discussing customer names, unreleased features, or financial data where bystanders can overhear.
 - **Physical Device Security**: In accordance with IT Policy `GEN-IT-001` v2.0, laptops must lock automatically within 5 minutes of inactivity, must never be left unattended in public venues or parked vehicles, and must never be shared with family members or roommates for personal browsing.
 
 ### 5.2 Incident Escalation While Working Remotely
 
-If an employee working remotely experiences suspected phishing, unauthorized account alerts, unusual laptop behavior, or device theft, they must immediately disconnect from Wi-Fi if malware is suspected and contact the 24/7 IT & Security Incident line (`ext. 4111`, `#it-emergency-p1`, or `security@ekatech.example.com`) within 2 hours so responders can initiate P1 containment within the 30-minute SLA.
+If an employee working remotely experiences suspected phishing, unauthorized account alerts, unusual laptop behavior, or device theft, they must immediately disconnect from Wi-Fi if malware is suspected and contact the 24/7 IT & Security Incident line (`ext. 4111`, `#it-emergency-p1`, or `security@ekatech.example.com`) within 2 hours so responders can initiate the incident response process in accordance with the 30-minute initial response SLA defined in GEN-IT-001 v2.0.

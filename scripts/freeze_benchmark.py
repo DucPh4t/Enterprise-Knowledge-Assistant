@@ -19,6 +19,7 @@ CORPUS_LOCK_PATH = REPO_ROOT / "data" / "synthetic" / "corpus.lock.json"
 MANIFEST_PATH = REPO_ROOT / "data" / "synthetic" / "generated" / "manifest.jsonl"
 FACT_REGISTRY_PATH = REPO_ROOT / "data" / "synthetic" / "fact_registry.jsonl"
 PRINCIPALS_PATH = BENCH_DIR / "principals.json"
+EQUIV_EVIDENCE_PATH = BENCH_DIR / "equivalent_evidence.jsonl"
 REVIEW_LOG_PATH = BENCH_DIR / "review_log.jsonl"
 BENCHMARK_LOCK_PATH = BENCH_DIR / "benchmark.lock.json"
 
@@ -91,11 +92,21 @@ def _load_chunk_index(chunks_path: Path) -> dict[str, list[dict[str, Any]]]:
     return by_ver
 
 
-def _map_evidence_to_chunks(
+def _strip_heading_prefix(text: str, heading: str | None) -> str:
+    if not heading:
+        return text
+    h_norm = _norm_ws(heading)
+    if h_norm and text.startswith(h_norm):
+        return text[len(h_norm) :].strip()
+    return text
+
+
+def _map_evidence_to_sufficient_sets(
     evidence: dict[str, Any],
     manifest_by_fv: dict[tuple[str, int], dict[str, Any]],
     chunks_by_ver: dict[str, list[dict[str, Any]]],
-) -> list[str]:
+) -> list[list[str]]:
+    """Map an evidence item to single-chunk or minimal contiguous multi-chunk sufficient sets."""
     key = (str(evidence["fixture_id"]), int(evidence["version"]))
     meta = manifest_by_fv.get(key)
     if meta is None:
@@ -103,14 +114,65 @@ def _map_evidence_to_chunks(
     ver_id = str(meta["version_id"])
     ev_norm = _norm_ws(str(evidence["evidence_text"]))
     ev_plain = re.sub(r"[`*]", "", ev_norm)
+    if not ev_norm:
+        return []
 
-    matched_ids: list[str] = []
-    for ch in chunks_by_ver.get(ver_id, []):
+    ver_chunks = sorted(chunks_by_ver.get(ver_id, []), key=lambda c: int(c.get("ordinal", 0)))
+    ev_table = _norm_ws(re.sub(r"[`*|]", " ", ev_norm))
+    single_sets: list[list[str]] = []
+    for ch in ver_chunks:
         ch_norm = _norm_ws(str(ch["text"]))
         ch_plain = re.sub(r"[`*]", "", ch_norm)
-        if ev_norm in ch_norm or (ev_plain and ev_plain in ch_plain):
-            matched_ids.append(str(ch["chunk_id"]))
-    return matched_ids
+        ch_table = _norm_ws(re.sub(r"[`*|]", " ", ch_norm))
+        if (
+            ev_norm in ch_norm
+            or (ev_plain and ev_plain in ch_plain)
+            or (ev_table and ev_table in ch_table)
+        ):
+            single_sets.append([str(ch["chunk_id"])])
+    if single_sets:
+        return single_sets
+
+    # Multi-chunk contiguous span matching (handles evidence crossing chunk/page boundaries)
+    multi_sets: list[list[str]] = []
+    for window_size in (2, 3):
+        for idx in range(len(ver_chunks) - window_size + 1):
+            window = ver_chunks[idx : idx + window_size]
+            parts: list[str] = []
+            for pos, ch in enumerate(window):
+                ch_norm = _norm_ws(str(ch["text"]))
+                if pos > 0:
+                    sec = (ch.get("locator") or {}).get("section")
+                    ch_norm = _strip_heading_prefix(ch_norm, sec)
+                parts.append(ch_norm)
+            joined_norm = " ".join(p for p in parts if p)
+            joined_plain = re.sub(r"[`*]", "", joined_norm)
+            joined_table = _norm_ws(re.sub(r"[`*|]", " ", joined_norm))
+            if (
+                ev_norm in joined_norm
+                or (ev_plain and ev_plain in joined_plain)
+                or (ev_table and ev_table in joined_table)
+            ):
+                multi_sets.append([str(ch["chunk_id"]) for ch in window])
+        if multi_sets:
+            return multi_sets
+    return []
+
+
+def _map_evidence_to_chunks(
+    evidence: dict[str, Any],
+    manifest_by_fv: dict[tuple[str, int], dict[str, Any]],
+    chunks_by_ver: dict[str, list[dict[str, Any]]],
+) -> list[str]:
+    sets = _map_evidence_to_sufficient_sets(evidence, manifest_by_fv, chunks_by_ver)
+    if not sets:
+        return []
+    seen: list[str] = []
+    for s in sets:
+        for cid in s:
+            if cid not in seen:
+                seen.append(cid)
+    return seen
 
 
 def _is_authorized(
@@ -167,6 +229,16 @@ def _sample_generation_subset(
     raise RuntimeError("Could not satisfy generation subset stratum constraints.")
 
 
+def _load_equiv_index() -> dict[tuple[str, str], list[dict[str, Any]]]:
+    if not EQUIV_EVIDENCE_PATH.is_file():
+        return {}
+    out: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    for row in _load_jsonl(EQUIV_EVIDENCE_PATH):
+        key = (str(row["question_id"]), str(row["evidence_id"]))
+        out[key] = list(row.get("equivalent_supports") or [])
+    return out
+
+
 def _validate_and_map_split(
     *,
     rows: list[dict[str, Any]],
@@ -174,6 +246,7 @@ def _validate_and_map_split(
     principals: dict[str, Any],
     manifest_by_fv: dict[tuple[str, int], dict[str, Any]],
     chunks_by_ver: dict[str, list[dict[str, Any]]],
+    equiv_index: dict[tuple[str, str], list[dict[str, Any]]],
 ) -> tuple[list[dict[str, Any]], list[str]]:
     errors: list[str] = []
     mappings: list[dict[str, Any]] = []
@@ -233,21 +306,55 @@ def _validate_and_map_split(
                     p_name, principals, list(meta["group_slugs"])
                 ):
                     errors.append(f"{qid}: principal {p_name} not authorized for {fv}")
-                chunk_ids = _map_evidence_to_chunks(ev, manifest_by_fv, chunks_by_ver)
+                sufficient_sets = _map_evidence_to_sufficient_sets(
+                    ev, manifest_by_fv, chunks_by_ver
+                )
+                chunk_ids = [cid for s in sufficient_sets for cid in s]
+                chunk_ids = list(dict.fromkeys(chunk_ids))
                 if not chunk_ids:
                     errors.append(
                         f"{qid}: UNMAPPABLE gold_evidence {ev.get('evidence_id')} on {fv}"
                     )
-                ev_mappings.append(
-                    {
-                        "evidence_id": str(ev["evidence_id"]),
-                        "fixture_id": fv[0],
-                        "version": fv[1],
-                        "version_id": str(meta["version_id"]),
-                        "document_id": str(meta["document_id"]),
-                        "chunk_ids": chunk_ids,
-                    }
-                )
+                ev_id = str(ev["evidence_id"])
+                alt_sources: list[dict[str, Any]] = []
+                for eq in equiv_index.get((qid, ev_id), []):
+                    eq_fv = (str(eq["fixture_id"]), int(eq["version"]))
+                    eq_meta = manifest_by_fv.get(eq_fv)
+                    if eq_meta is None:
+                        errors.append(f"{qid}: unknown equiv doc {eq_fv} for {ev_id}")
+                        continue
+                    if p_name in principals and not _is_authorized(
+                        p_name, principals, list(eq_meta["group_slugs"])
+                    ):
+                        errors.append(f"{qid}: principal {p_name} not authorized for equiv {eq_fv}")
+                    eq_sets = _map_evidence_to_sufficient_sets(eq, manifest_by_fv, chunks_by_ver)
+                    eq_cids = list(dict.fromkeys(cid for s in eq_sets for cid in s))
+                    if not eq_cids:
+                        errors.append(f"{qid}: UNMAPPABLE equiv {ev_id} on {eq_fv}")
+                    else:
+                        sufficient_sets.extend(eq_sets)
+                        alt_sources.append(
+                            {
+                                "fixture_id": eq_fv[0],
+                                "version": eq_fv[1],
+                                "version_id": str(eq_meta["version_id"]),
+                                "document_id": str(eq_meta["document_id"]),
+                                "chunk_ids": eq_cids,
+                            }
+                        )
+
+                unit_rec: dict[str, Any] = {
+                    "evidence_id": ev_id,
+                    "fixture_id": fv[0],
+                    "version": fv[1],
+                    "version_id": str(meta["version_id"]),
+                    "document_id": str(meta["document_id"]),
+                    "chunk_ids": chunk_ids,
+                    "sufficient_chunk_sets": sufficient_sets,
+                }
+                if alt_sources:
+                    unit_rec["alternative_sources"] = alt_sources
+                ev_mappings.append(unit_rec)
 
             if "cross_lingual_vi_to_en" in strata and (
                 row.get("language") != "vi" or doc_langs != {"en"}
@@ -266,7 +373,12 @@ def _validate_and_map_split(
                     "fact_family": str(row["fact_family"]),
                     "evidence_units": ev_mappings,
                     "all_relevant_chunk_ids": sorted(
-                        {cid for item in ev_mappings for cid in item["chunk_ids"]}
+                        {
+                            cid
+                            for item in ev_mappings
+                            for s in item.get("sufficient_chunk_sets", [item["chunk_ids"]])
+                            for cid in s
+                        }
                     ),
                 }
             )
@@ -438,6 +550,8 @@ def main() -> int:
     if overlap_t_regd:
         errors.append(f"test uses dev registry fact_families: {sorted(overlap_t_regd)}")
 
+    equiv_index = _load_equiv_index()
+
     # Validate & map evidence spans
     dev_map, dev_errs = _validate_and_map_split(
         rows=dev_rows,
@@ -445,6 +559,7 @@ def main() -> int:
         principals=principals,
         manifest_by_fv=manifest_by_fv,
         chunks_by_ver=chunks_by_ver,
+        equiv_index=equiv_index,
     )
     test_map, test_errs = _validate_and_map_split(
         rows=test_rows,
@@ -452,6 +567,7 @@ def main() -> int:
         principals=principals,
         manifest_by_fv=manifest_by_fv,
         chunks_by_ver=chunks_by_ver,
+        equiv_index=equiv_index,
     )
     errors.extend(dev_errs)
     errors.extend(test_errs)
@@ -562,6 +678,7 @@ def main() -> int:
 
     lock_payload = {
         "schema_version": "1.0",
+        "freeze_status": "CANDIDATE_UNREVIEWED" if not review_lines else "REVIEW_LOG_PRESENT",
         "evaluation_as_of": "2026-01-01",
         "corpus_freeze_hash": corpus_lock["corpus_freeze_hash"],
         "chunks_mapping_source": chunks_path.name,

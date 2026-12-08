@@ -1,4 +1,16 @@
-.PHONY: doctor setup setup-models lint test api generate-corpus audit-corpus freeze-benchmark dev-baseline
+.PHONY: doctor setup setup-models lint test api generate-corpus audit-corpus freeze-benchmark dev-baseline infra-up infra-down test-milvus eval-retrieval
+
+infra-up:
+	docker compose -f "$(CURDIR)/infra/compose/milvus.compose.yaml" up -d
+
+infra-down:
+	docker compose -f "$(CURDIR)/infra/compose/milvus.compose.yaml" down
+
+test-milvus:
+	ALLOW_EXTERNAL_LLM=false $(UV) run --directory "$(CURDIR)/backend" pytest -m milvus -p no:cacheprovider tests/integration
+
+eval-retrieval:
+	ALLOW_EXTERNAL_LLM=false $(UV) run --directory "$(CURDIR)/backend" python "$(CURDIR)/evaluation/run_retrieval.py"
 
 SHELL := /bin/zsh
 ROOT_DIR := $(CURDIR)
