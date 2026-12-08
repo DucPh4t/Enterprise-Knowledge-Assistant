@@ -17,6 +17,7 @@ dependencies = [
     "python-docx>=1.1.2,<2.0.0",
     "pyyaml>=6.0.2,<7.0.0",
     "numpy>=2.0.0,<3.0.0",
+    "pymilvus>=2.5.6,<3.0.0",
 ]
 
 [dependency-groups]
@@ -59,9 +60,10 @@ disallow_untyped_defs = true
 packages = ["app"]
 
 [[tool.mypy.overrides]]
-module = ["torch", "transformers", "sentence_transformers", "huggingface_hub"]
+module = ["torch", "transformers", "sentence_transformers", "huggingface_hub", "pymilvus", "pymilvus.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests/unit"]
 addopts = "-ra -q"
+markers = ["milvus: requires a running local Milvus (make infra-up)"]

@@ -54,6 +54,11 @@ class RetrievalConfig:
     context_top_k: int = 5
     max_scope_versions: int = 500
     mode: str = "R0"
+    dense_top_k: int = 30
+    sparse_top_k: int = 30
+    fusion_top_k: int = 20
+    rrf_k: int = 60
+    principal: Principal | None = None  # set by RAGService for ACL-checked reranking
 
 
 class SearchHit(BaseModel):

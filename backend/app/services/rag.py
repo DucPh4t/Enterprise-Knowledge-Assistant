@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import dataclasses
 import logging
 import time
 import unicodedata
@@ -131,7 +132,9 @@ class RAGService:
             )
 
         # Step 2: Retrieve ranked candidate hits within RetrievalScope
-        hits = self._retriever.search(normalized_q, scope, ret_cfg)
+        hits = self._retriever.search(
+            normalized_q, scope, dataclasses.replace(ret_cfg, principal=principal)
+        )
         if not hits:
             return RAGResponse(
                 answer_status=AnswerStatus.INSUFFICIENT_EVIDENCE,

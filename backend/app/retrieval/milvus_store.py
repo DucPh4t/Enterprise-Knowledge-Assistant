@@ -1,0 +1,227 @@
+"""Milvus collection contract (§7): idempotent init, FLAT dense + BM25 sparse, allowlist search."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import logging
+from dataclasses import dataclass
+from typing import Any
+from uuid import UUID
+
+import numpy as np
+from pymilvus import DataType, Function, FunctionType, MilvusClient
+
+from app.core.errors import DomainErrorCode, ServiceUnavailableError
+from app.domain.rag import AuthoritativeChunk, SearchHit
+
+logger = logging.getLogger("eka.retrieval.milvus")
+
+TEXT_MAX_BYTES = 16384
+DENSE_DIM = 1024
+
+ANALYZER_STANDARD: dict[str, Any] = {"tokenizer": "standard", "filter": ["lowercase"]}
+ANALYZER_ASCIIFOLDING: dict[str, Any] = {
+    "tokenizer": "standard",
+    "filter": ["lowercase", "asciifolding"],
+}
+
+
+def analyzer_hash(params: dict[str, Any]) -> str:
+    return hashlib.sha256(json.dumps(params, sort_keys=True).encode()).hexdigest()[:8]
+
+
+def eval_collection_name(corpus_hash: str, index_config_hash: str) -> str:
+    """eka_eval_<corpus_hash>_<index_config_hash> (§7)."""
+    return f"eka_eval_{corpus_hash[:12]}_{index_config_hash[:12]}"
+
+
+@dataclass(frozen=True)
+class MilvusConfig:
+    uri: str = "http://127.0.0.1:19530"
+    collection: str = "eka_chunks_v1"
+    analyzer_params: dict[str, Any] | None = None
+    consistency_level: str = "Strong"
+    timeout_seconds: float = 30.0
+
+
+def _quote_uuid_list(ids: list[UUID]) -> str:
+    # Filter strings are built ONLY from server-validated UUID objects (never client strings).
+    return "[" + ", ".join(f'"{UUID(str(i))}"' for i in sorted(ids, key=str)) + "]"
+
+
+class MilvusStore:
+    """Thin fail-closed wrapper over MilvusClient for the `eka_chunks_v1` contract."""
+
+    def __init__(self, config: MilvusConfig) -> None:
+        self._cfg = config
+        try:
+            self._client = MilvusClient(uri=config.uri, timeout=config.timeout_seconds)
+        except Exception as exc:
+            raise ServiceUnavailableError(
+                "Không thể kết nối Milvus.", code=DomainErrorCode.RETRIEVAL_UNAVAILABLE
+            ) from exc
+
+    @property
+    def collection(self) -> str:
+        return self._cfg.collection
+
+    @property
+    def client(self) -> MilvusClient:
+        return self._client
+
+    def ensure_collection(self) -> bool:
+        """Idempotent create (A03-8: never drops). Returns True if newly created."""
+        if self._client.has_collection(self._cfg.collection):
+            return False
+        analyzer = self._cfg.analyzer_params or ANALYZER_STANDARD
+        schema = self._client.create_schema(auto_id=False, enable_dynamic_field=False)
+        schema.add_field("vector_id", DataType.VARCHAR, is_primary=True, max_length=36)
+        schema.add_field("chunk_id", DataType.VARCHAR, max_length=36)
+        schema.add_field("index_generation_id", DataType.VARCHAR, max_length=36)
+        schema.add_field("document_id", DataType.VARCHAR, max_length=36)
+        schema.add_field("version_id", DataType.VARCHAR, max_length=36)
+        schema.add_field(
+            "text",
+            DataType.VARCHAR,
+            max_length=TEXT_MAX_BYTES,
+            enable_analyzer=True,
+            analyzer_params=analyzer,
+        )
+        schema.add_field("dense", DataType.FLOAT_VECTOR, dim=DENSE_DIM)
+        schema.add_field("sparse", DataType.SPARSE_FLOAT_VECTOR)
+        schema.add_function(
+            Function(
+                name="text_bm25",
+                function_type=FunctionType.BM25,
+                input_field_names=["text"],
+                output_field_names=["sparse"],
+            )
+        )
+        index_params = self._client.prepare_index_params()
+        index_params.add_index(field_name="dense", index_type="FLAT", metric_type="COSINE")
+        index_params.add_index(
+            field_name="sparse", index_type="SPARSE_INVERTED_INDEX", metric_type="BM25"
+        )
+        index_params.add_index(field_name="index_generation_id", index_type="INVERTED")
+        index_params.add_index(field_name="version_id", index_type="INVERTED")
+        self._client.create_collection(
+            collection_name=self._cfg.collection,
+            schema=schema,
+            index_params=index_params,
+            consistency_level=self._cfg.consistency_level,
+        )
+        return True
+
+    def count(self) -> int:
+        self._client.flush(self._cfg.collection)
+        stats = self._client.get_collection_stats(self._cfg.collection)
+        return int(stats.get("row_count", 0))
+
+    def insert_chunks(
+        self,
+        chunks: list[AuthoritativeChunk],
+        vectors: np.ndarray,
+        *,
+        batch_size: int = 64,
+    ) -> int:
+        """Insert with UTF-8 byte cap validation before every insert (§7, A03-9)."""
+        if vectors.shape != (len(chunks), DENSE_DIM):
+            raise ValueError(f"vectors shape {vectors.shape} != ({len(chunks)}, {DENSE_DIM})")
+        rows: list[dict[str, Any]] = []
+        for chunk, vec in zip(chunks, vectors, strict=True):
+            if len(chunk.text.encode("utf-8")) > TEXT_MAX_BYTES:
+                raise ValueError(f"chunk {chunk.chunk_id} exceeds {TEXT_MAX_BYTES} UTF-8 bytes")
+            rows.append(
+                {
+                    "vector_id": str(chunk.chunk_id),
+                    "chunk_id": str(chunk.chunk_id),
+                    "index_generation_id": str(chunk.generation_id),
+                    "document_id": str(chunk.document_id),
+                    "version_id": str(chunk.version_id),
+                    "text": chunk.text,
+                    "dense": [float(x) for x in vec],
+                }
+            )
+        total = 0
+        for start in range(0, len(rows), batch_size):
+            batch = rows[start : start + batch_size]
+            res = self._client.upsert(collection_name=self._cfg.collection, data=batch)
+            total += int(res.get("upsert_count", len(batch)))
+        self._client.flush(self._cfg.collection)
+        return total
+
+    def delete_by_generation(self, generation_ids: list[UUID]) -> None:
+        if not generation_ids:
+            return
+        self._client.delete(
+            collection_name=self._cfg.collection,
+            filter=f"index_generation_id in {_quote_uuid_list(generation_ids)}",
+        )
+
+    def load(self) -> None:
+        self._client.load_collection(self._cfg.collection)
+
+    def _to_hits(self, raw: list[dict[str, Any]], channel: str) -> list[SearchHit]:
+        hits: list[SearchHit] = []
+        for rank, item in enumerate(raw, start=1):
+            ent = item.get("entity", {})
+            vid = item.get("id", item.get("vector_id", ent.get("chunk_id")))
+            hits.append(
+                SearchHit(
+                    vector_id=str(vid),
+                    chunk_id=UUID(str(ent["chunk_id"])),
+                    version_id=UUID(str(ent["version_id"])),
+                    generation_id=UUID(str(ent["index_generation_id"])),
+                    rank=rank,
+                    score=float(item["distance"]),
+                    channel=channel,
+                )
+            )
+        return hits
+
+    def search_dense(
+        self, query_vec: list[float], generation_ids: list[UUID], top_k: int
+    ) -> list[SearchHit]:
+        if not generation_ids:
+            return []
+        try:
+            res = self._client.search(
+                collection_name=self._cfg.collection,
+                data=[query_vec],
+                anns_field="dense",
+                limit=top_k,
+                filter=f"index_generation_id in {_quote_uuid_list(generation_ids)}",
+                output_fields=["chunk_id", "version_id", "index_generation_id"],
+                search_params={"metric_type": "COSINE"},
+            )
+        except Exception as exc:
+            logger.error("milvus_dense_search_failed", extra={"error": type(exc).__name__})
+            raise ServiceUnavailableError(
+                "Dịch vụ truy xuất tạm thời không khả dụng.",
+                code=DomainErrorCode.RETRIEVAL_UNAVAILABLE,
+            ) from exc
+        return self._to_hits(res[0], "dense")
+
+    def search_bm25(
+        self, query_text: str, generation_ids: list[UUID], top_k: int
+    ) -> list[SearchHit]:
+        if not generation_ids:
+            return []
+        try:
+            res = self._client.search(
+                collection_name=self._cfg.collection,
+                data=[query_text],
+                anns_field="sparse",
+                limit=top_k,
+                filter=f"index_generation_id in {_quote_uuid_list(generation_ids)}",
+                output_fields=["chunk_id", "version_id", "index_generation_id"],
+                search_params={"metric_type": "BM25"},
+            )
+        except Exception as exc:
+            logger.error("milvus_bm25_search_failed", extra={"error": type(exc).__name__})
+            raise ServiceUnavailableError(
+                "Dịch vụ truy xuất tạm thời không khả dụng.",
+                code=DomainErrorCode.RETRIEVAL_UNAVAILABLE,
+            ) from exc
+        return self._to_hits(res[0], "bm25")

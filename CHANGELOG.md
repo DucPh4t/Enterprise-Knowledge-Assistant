@@ -21,3 +21,10 @@ All notable changes to Enterprise Knowledge Assistant (EKA) are documented here.
 - Implemented direct `httpx` `DeepSeekLLMProvider` (`response_format=json_object`, `ALLOW_EXTERNAL_LLM` kill-switch `SEC30`, `CostTracker`, bounded 429/5xx backoff, `504 LLM_TIMEOUT`), offline `FakeLLMProvider` (`app/providers/llm.py`), and `docs/adr/0003-deepseek-llm-and-no-langchain.md`.
 - Implemented versioned `reference_date` prompts (`app/generation/prompts.py`), priority-ordered context budget dropping oldest history first (`app/generation/context.py`), strict citation normalizer/validator (`app/generation/citations.py`, `SEC21`, `SEC55`), `RAGService` (`app/services/rag.py`), and `app.cli.query`.
 - Drafted and mechanically froze 50 `dev` + 150 `test` single-turn questions, exact BGE-M3 chunk `gold_mapping.jsonl` (0 unmappable positives, 0 `fact_family` overlap), 60-query `generation_subset.json`, and 5 `dev` + 15 `test` multi-turn conversations (`data/benchmark/benchmark.lock.json`), plus `scripts/freeze_benchmark.py`, `scripts/run_dev_baseline.py`, `scripts/smoke_deepseek.py`, and `docs/implementation/phase-2.md`.
+
+### Phase 3 — Milvus Retrieval Verification
+
+- Verified four integration scenarios against Milvus 2.6.11 and matched all 750 chunk IDs and content hashes in an isolated `FLAT` collection.
+- Recorded the fixed-configuration dev comparison in `docs/implementation/phase-3.md`. Tuning and sign-off await Phase 1 and Phase 2 human review.
+- Added R4 (Dense + Reranker) and R5 (BM25 + Reranker), tested branch routing and ACL checks, and measured the matched R0–R5 dev baseline.
+- Revised corpus policies and benchmark labels after automated pre-review. Rebuilt the BGE-M3 index and benchmark lock, repaired split overlap, and verified the updated R0 dev baseline. Human review remains pending.
