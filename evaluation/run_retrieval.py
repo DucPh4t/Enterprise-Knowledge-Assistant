@@ -147,16 +147,23 @@ def _evaluate_mode(
     gold: dict[str, dict[str, Any]],
     principals: dict[str, Any],
     cfg: dict[str, int],
+    *,
+    include_per_query: bool = False,
 ) -> dict[str, Any]:
     before = (
         retr.counters.embed_calls,
         retr.counters.rerank_calls,
         retr.counters.reranked_candidates,
+        retr.counters.milvus_dense_calls,
+        retr.counters.milvus_bm25_calls,
     )
     chunk_rows: list[dict[str, float]] = []
     src_rows: list[dict[str, float]] = []
     cov: list[float] = []
     all_ev: list[float] = []
+    stratum_cov: dict[str, list[float]] = {}
+    stratum_ndcg5: dict[str, list[float]] = {}
+    per_query: list[dict[str, Any]] = []
     leaks = 0
     lat: list[float] = []
     for row in dev_rows:
@@ -176,9 +183,22 @@ def _evaluate_mode(
         )
         t0 = time.perf_counter()
         hits = retr.search(str(row["question"]), scope, rc)
-        lat.append((time.perf_counter() - t0) * 1000.0)
-        leaks += sum(1 for h in hits if h.version_id not in scope.allowed_version_ids)
+        q_ms = (time.perf_counter() - t0) * 1000.0
+        lat.append(q_ms)
+        q_leaks = sum(1 for h in hits if h.version_id not in scope.allowed_version_ids)
+        leaks += q_leaks
         if not row["answerable"]:
+            if include_per_query:
+                per_query.append(
+                    {
+                        "question_id": str(row["id"]),
+                        "answerable": False,
+                        "strata": list(row.get("strata", [])),
+                        "latency_ms": round(q_ms, 2),
+                        "leaks": q_leaks,
+                        "top5_chunks": [str(h.chunk_id) for h in hits[:5]],
+                    }
+                )
             continue
         g = gold[str(row["id"])]
         rel = set(g["all_relevant_chunk_ids"])
@@ -192,9 +212,9 @@ def _evaluate_mode(
         for h in hits:
             if str(h.version_id) not in ranked_v:
                 ranked_v.append(str(h.version_id))
-        chunk_rows.append(_metrics(ranked, rel))
-        source_rows_ref = src_rows
-        source_rows_ref.append(_metrics(ranked_v, rel_v))
+        cm = _metrics(ranked, rel)
+        chunk_rows.append(cm)
+        src_rows.append(_metrics(ranked_v, rel_v))
         top5 = set(ranked[:5])
         units = g["evidence_units"]
         covered = sum(
@@ -202,24 +222,57 @@ def _evaluate_mode(
             for u in units
             if any(set(s).issubset(top5) for s in u.get("sufficient_chunk_sets", [u["chunk_ids"]]))
         )
-        cov.append(covered / len(units))
+        q_cov = covered / len(units)
+        cov.append(q_cov)
         all_ev.append(1.0 if covered == len(units) else 0.0)
+        for st in row.get("strata", []):
+            stratum_cov.setdefault(str(st), []).append(q_cov)
+            stratum_ndcg5.setdefault(str(st), []).append(cm["ndcg@5"])
+        if include_per_query:
+            per_query.append(
+                {
+                    "question_id": str(row["id"]),
+                    "answerable": True,
+                    "category": str(row.get("category", "")),
+                    "strata": list(row.get("strata", [])),
+                    "hit@5": cm["hit@5"],
+                    "ndcg@5": round(cm["ndcg@5"], 4),
+                    "evidence_coverage@5": round(q_cov, 4),
+                    "all_evidence@5": 1.0 if covered == len(units) else 0.0,
+                    "latency_ms": round(q_ms, 2),
+                    "leaks": q_leaks,
+                    "top5_chunks": ranked[:5],
+                }
+            )
     lat_sorted = sorted(lat)
     p95 = lat_sorted[min(len(lat_sorted) - 1, math.ceil(0.95 * len(lat_sorted)) - 1)]
-    return {
+    out: dict[str, Any] = {
         "mode": mode,
         "n_positive": len(chunk_rows),
         "chunk": _avg(chunk_rows),
         "source": _avg(src_rows),
         "evidence_coverage@5": round(sum(cov) / len(cov), 4),
         "all_evidence@5": round(sum(all_ev) / len(all_ev), 4),
+        "per_stratum": {
+            st: {
+                "n": len(vals),
+                "evidence_coverage@5": round(sum(vals) / len(vals), 4),
+                "chunk_ndcg@5": round(sum(stratum_ndcg5[st]) / len(stratum_ndcg5[st]), 4),
+            }
+            for st, vals in sorted(stratum_cov.items())
+        },
         "unauthorized_leaks": leaks,
         "embed_calls": retr.counters.embed_calls - before[0],
         "rerank_calls": retr.counters.rerank_calls - before[1],
         "reranked_candidates": retr.counters.reranked_candidates - before[2],
+        "milvus_dense_calls": retr.counters.milvus_dense_calls - before[3],
+        "milvus_bm25_calls": retr.counters.milvus_bm25_calls - before[4],
         "latency_ms_p50": round(statistics.median(lat), 1),
         "latency_ms_p95": round(p95, 1),
     }
+    if include_per_query:
+        out["per_query"] = per_query
+    return out
 
 
 def main() -> int:
@@ -315,6 +368,45 @@ def main() -> int:
         )
 
     selected = {} if args.baseline_only else {m: _best(m) for m in VALID_MODES}
+    matched_ablation: dict[str, dict[str, Any]] = {}
+    paired_deltas: dict[str, dict[str, float]] = {}
+    selected_overall: dict[str, Any] = {}
+    if not args.baseline_only and results:
+        selected_overall = max(
+            results,
+            key=lambda r: (
+                r["evidence_coverage@5"],
+                r["chunk"]["ndcg@5"],
+                -r["latency_ms_p95"],
+                r["mode"],
+            ),
+        )
+        sel_an = str(selected_overall["analyzer"])
+        sel_cfg = dict(selected_overall["config"])
+        sel_store = stores[sel_an]
+        for mode in VALID_MODES:
+            retr = MilvusRetriever(
+                store=sel_store,
+                repository=repo,
+                embedder=_CachedEmbedder(embedder),
+                reranker=_CachedReranker(reranker),
+            )
+            m_res = _evaluate_mode(
+                mode, retr, repo, dev_rows, gold, principals, sel_cfg, include_per_query=True
+            )
+            m_res.update(analyzer=sel_an, config=sel_cfg, phase="matched_selected")
+            matched_ablation[mode] = m_res
+        for lhs, rhs in (("R4", "R0"), ("R5", "R1"), ("R3", "R2"), ("R3", "R4"), ("R3", "R5")):
+            a, b = matched_ablation[lhs], matched_ablation[rhs]
+            paired_deltas[f"{lhs}_vs_{rhs}"] = {
+                "delta_evidence_coverage@5": round(
+                    a["evidence_coverage@5"] - b["evidence_coverage@5"], 4
+                ),
+                "delta_all_evidence@5": round(a["all_evidence@5"] - b["all_evidence@5"], 4),
+                "delta_chunk_ndcg@5": round(a["chunk"]["ndcg@5"] - b["chunk"]["ndcg@5"], 4),
+                "delta_source_ndcg@5": round(a["source"]["ndcg@5"] - b["source"]["ndcg@5"], 4),
+                "delta_latency_ms_p95": round(a["latency_ms_p95"] - b["latency_ms_p95"], 1),
+            }
     payload = {
         "split": "dev",
         "baseline_only": args.baseline_only,
@@ -333,6 +425,9 @@ def main() -> int:
         },
         "selection_rule": "max EvidenceCoverage@5, then nDCG@5, then lower p95, tie by mode ID",
         "selected": selected,
+        "selected_overall": selected_overall,
+        "matched_ablation": matched_ablation,
+        "paired_deltas": paired_deltas,
         "results": results,
     }
     out = BASELINE_OUT if args.baseline_only else OUT

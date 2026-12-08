@@ -29,7 +29,11 @@ def _valid_production_kwargs(**overrides: Any) -> dict[str, Any]:
     return base
 
 
-def test_default_dev_settings_valid_and_host_storage_resolves_to_repo_root() -> None:
+def test_default_dev_settings_valid_and_host_storage_resolves_to_repo_root(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.delenv("APP_ENV", raising=False)
+    monkeypatch.delenv("STORAGE_ROOT", raising=False)
     settings = Settings(_env_file=None)  # type: ignore[call-arg]
     assert settings.app_env == "development"
     assert settings.CHAT_MAX_INFLIGHT_PER_USER == 1
