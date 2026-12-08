@@ -46,6 +46,8 @@ EKA Tech provides every eligible full-time employee with an annual reimbursement
 
 When expenses are incurred in Vietnamese Dong (VND) or another local currency, reimbursement is calculated against the $800 USD annual cap using EKA Tech Corporate Treasury's published monthly average exchange rate for the month in which the valid invoice is issued. Employees joining mid-year after completing probation receive a prorated allowance calculated by the remaining full calendar months in that year (for example, an employee completing probation on July 1 receives $400 USD for the remainder of the calendar year).
 
+HR L&D applies this policy first to certification exams, vouchers, and coursework or materials approved through its certification track. General development expenses may instead be approved through the `GEN-BEN-001` benefits budget when HR confirms the applicable program before purchase. Charge each line item to one funding source, apply that program’s cap and service-commitment rules, and reimburse the item once. Department-sponsored programs under Section 3 use their own L&D budget.
+
 ### 2.2 Covered Categories and Approved Certifications
 
 The $800 USD annual allowance covers tuition, official registration fees, accredited examination fees, and vendor-published textbooks or lab subscriptions across three pre-approved tracks:
@@ -85,7 +87,7 @@ Repayment obligations are **waived in full (0% owed)** if the employee's departu
 | Program Tier | Total Cost Range | Pre-Approval Authority | Service Commitment (Bond) | Repayment Rule on Voluntary Exit |
 |---|---|---|---|---|
 | Standard Annual Cap | Up to $800 USD / year | Direct Manager + HR L&D | None (0 months) | None |
-| Extended Departmental Course | $801 – $1,500 USD (single course) | Department Head + HR L&D | None (0 months) | None |
+| Extended Departmental Course | More than $800 and up to $1,500 USD (single course) | Department Head + HR L&D | None (0 months) | None |
 | High-Value Sponsored Training | **Exceeding $1,500 USD** (single course) | Department Head + HR Director + Finance | **12-month service commitment** post-completion | Linear monthly pro-rata for unserved whole months |
 | Mandatory Compliance / Security | Any company-mandated cost | IT Security / HR Compliance | None (company-mandated) | None (exempt from bond) |
 
@@ -97,7 +99,7 @@ Repayment obligations are **waived in full (0% owed)** if the employee's departu
 
 All external learning requests must be submitted through the **EKA Learning Portal** at least **15 business days prior to enrollment or exam booking**. Retroactive claims for courses or exams purchased without prior written pre-approval are automatically declined unless the Department Head and HR Director grant a documented exception. Approvers review requests within 5 business days based on role relevance, team coverage, and available L&D budget.
 
-Following program completion, employees upload three documents to the EKA Finance Expense Portal within **30 calendar days**: (a) the approved Learning Portal Pre-Approval ID; (b) a valid vendor tax invoice or official electronic receipt naming either EKA Tech Corporation (for direct VAT invoice reimbursement) or the employee (for international card receipts); and (c) the official certificate of completion or passing exam transcript. Approved reimbursements are disbursed alongside the next monthly payroll run without personal income tax withholding where compliant with Vietnamese corporate training expense tax guidelines.
+Following program completion, employees upload three documents to the EKA Finance Expense Portal within **30 calendar days**: (a) the approved Learning Portal Pre-Approval ID; (b) a valid vendor tax invoice or official electronic receipt naming either EKA Tech Corporation (for direct VAT invoice reimbursement) or the employee (for international card receipts); and (c) the official certificate of completion or passing exam transcript (or, for a qualifying first-attempt non-passing certification exam under Section 2.3, proof of exam attendance and a manager-endorsed study remediation plan). Approved reimbursements are disbursed alongside the next monthly payroll run without personal income tax withholding where compliant with Vietnamese corporate training expense tax guidelines.
 
 ### 5.2 Internal Knowledge Sharing and Audit Compliance
 

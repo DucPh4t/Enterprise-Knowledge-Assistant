@@ -52,7 +52,7 @@ Once the annual budget lock occurs on **November 15**, baseline budget figures i
 Departmental submissions must separate spending cleanly into four distinct control pools:
 1. **Personnel & Compensation (Headcount Pool):** Base salaries (aligned with synthetic corporate bands), statutory payroll contributions, variable KPI bonus accruals, and recruiting fees. Unspent headcount dollars resulting from delayed hiring may not be repurposed into discretionary vendor spend without CFO authorization.
 2. **Operating Expenses (OpEx Pool):** Cloud hosting, SaaS subscriptions, marketing programs, professional services, travel and hospitality, office rent, and training.
-3. **Capital Expenditures (CapEx Pool):** Capitalized laptops, server equipment, office build-outs, and furniture meeting the $1,000 unit capitalization threshold specified in `FIN-PRC-002`.
+3. **Capital Expenditures (CapEx Pool):** Capitalized laptops, server equipment, office build-outs, and furniture meeting the $1,000 unit capitalization threshold and >12-month useful life requirement in `FIN-PRC-002` (Leasehold Improvements are governed by their separate $2,500 per-project threshold in `FIN-PRC-002`).
 4. **Corporate Contingency Reserve:** A central buffer (3% to 5% of total OpEx) managed exclusively by the CFO to absorb unforeseen regulatory, macroeconomic, or emergency security costs.
 
 ## 3. Quarterly Forecast Refresh Protocol
@@ -68,14 +68,14 @@ By **Business Day 6** following quarter close, Accounting publishes final depart
 ### 4.1 Variance Analysis Thresholds and Mandatory CFO Narrative
 Within 7 business days after each month-end close, FP&A distributes the Departmental Budget-vs-Actuals Scorecard to all Budget Owners and executive leadership. Strict variance accountability applies to both monthly and quarterly actual results compared against the locked annual budget and latest quarterly forecast.
 
-Specifically, any departmental line-item or total cost center unfavorable variance exceeding 10% or $5,000 (triggered whenever either the percentage or absolute dollar threshold is breached) requires a formal written CFO narrative explanation submitted by the Budget Owner within 5 business days of scorecard publication. The escalation framework is detailed below:
+Specifically, any departmental line-item or total cost center unfavorable variance exceeding 10% or $5,000 (triggered whenever either the percentage or absolute dollar threshold is breached) requires a formal written CFO narrative explanation submitted by the Budget Owner within 5 business days of scorecard publication. Unfavorable variances are classified into a single tier in strict descending precedence (Tier 4 → Tier 3 → Tier 2 → Tier 1; Tier 3 applies when not already Tier 4). When a budget denominator is zero, do not compute or assign 0% percentage variance: mark percentage variance as `N/A`, apply the determinable absolute dollar thresholds (and cumulative YTD percentage condition when YTD percentage is validly defined) in the same Tier 4 → Tier 1 precedence, and classify absolute unfavorable variance `<= $2,500` as Tier 1 if no higher tier is triggered. Variance tier classification never grants spending authority outside approved budgets; supplemental funding rules apply independently. The escalation framework for unfavorable variances is detailed below:
 
-| Variance Severity Tier | Monthly / Quarterly Unfavorable Variance Trigger | Required Explanation & Documentation | Review & Approval Authority |
+| Variance Severity Tier | Monthly / Quarterly Unfavorable Variance Trigger (Highest-Precedence Match) | Required Explanation & Documentation | Review & Approval Authority |
 |---|---|---|---|
-| Tier 1 — Within Tolerance | <= 5% and <= $2,500 | No written memo required; routine FP&A tracking | Budget Owner |
-| Tier 2 — Advisory Watch | > 5% to 10% (and <= $5,000) | Brief 2–3 line commentary inside FP&A variance portal | FP&A Manager + Department Head |
-| Tier 3 — Material Variance (CFO Escalation) | **> 10% or > $5,000** | **Formal written CFO narrative explanation (Root Cause + Recovery Plan)** | **CFO + Department VP** |
-| Tier 4 — Critical Overrun | > 20% or > $25,000 (or cumulative YTD > 10%) | Mandatory CFO narrative + immediate freeze on discretionary POs | CFO + CEO |
+| Tier 1 — Within Tolerance | Not Tier 4/3/2, and `<= 5%` and `<= $2,500` | No written memo required; routine FP&A tracking | Budget Owner |
+| Tier 2 — Advisory Watch | Not Tier 4/3, and (`> 5%` or `> $2,500`) | Brief 2–3 line commentary inside FP&A variance portal | FP&A Manager + Department Head |
+| Tier 3 — Material Variance (CFO Escalation) | Not Tier 4, and (**`> 10%` or `> $5,000`**) | **Formal written CFO narrative explanation (Root Cause + Recovery Plan)** | **CFO + Department VP** |
+| Tier 4 — Critical Overrun | `> 20%` or `> $25,000` or cumulative YTD unfavorable variance `> 10%` | Mandatory CFO narrative + immediate freeze on discretionary POs | CFO + CEO |
 
 ### 4.2 Required Content of a CFO Narrative Explanation
 A compliant CFO narrative explanation memo must address four explicit elements:

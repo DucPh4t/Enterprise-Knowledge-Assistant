@@ -61,6 +61,8 @@ Trong vòng 3 ngày làm việc kể từ khi đơn xin nghỉ việc được x
 
 Quản lý trực tiếp có trách nhiệm nghiệm thu và ký xác nhận hoàn tất bàn giao công việc chậm nhất vào 15:00 của ngày làm việc cuối cùng.
 
+Nếu nghỉ thử việc hoặc chấm dứt gấp không còn đủ thời gian để đáp ứng các mốc chuẩn trước 5, 3 hoặc 2 ngày, HRBP kích hoạt quy trình bàn giao rút gọn ngay khi nhận thông báo hợp lệ. HRBP ghi log lý do, thời điểm nhận thông báo, thời điểm chấm dứt, người phụ trách và hạn xử lý từng đầu việc; Quản lý trực tiếp phụ trách bàn giao công việc, IT Security phụ trách thu hồi quyền, IT Support và Hành chính phụ trách tài sản, Kế toán và C&B phụ trách đối soát/quyết toán. Chứng từ và tạm ứng được chuyển Kế toán ngay khi nhận thông báo; phần chưa hoàn tất được ghi nhận để đối soát cuối. Quy trình rút gọn không làm giảm thời hạn báo trước áp dụng, không miễn kiểm soát bảo mật, không được dùng để chờ bàn giao hoặc Clearance mới thu hồi quyền, và không kéo dài hạn quyết toán 14 ngày làm việc tính từ ngày chấm dứt theo mục 5.1.
+
 ### 3.2 Phỏng vấn nghỉ việc (Exit Interview)
 
 Chậm nhất 2 ngày trước ngày nghỉ chính thức, HRBP tổ chức buổi Phỏng vấn nghỉ việc (30–45 phút) với nhân viên nghỉ tự nguyện để ghi nhận lý do rời đi và góp ý cải thiện môi trường làm việc. Dữ liệu cá nhân được bảo mật trong Phòng Nhân sự và chỉ tổng hợp ẩn danh gửi Ban Giám đốc theo quý.
@@ -71,15 +73,17 @@ Chậm nhất 2 ngày trước ngày nghỉ chính thức, HRBP tổ chức bu�
 
 ### 4.1 Thu hồi tài sản vật lý
 
-Trước 16:30 ngày làm việc cuối cùng, nhân viên hoàn trả toàn bộ tài sản cấp phát tại quầy IT Support và Hành chính gồm: laptop cùng bộ sạc gốc, màn hình phụ, khóa bảo mật YubiKey, thiết bị kiểm thử, thẻ nhân viên, thẻ từ tòa nhà và thẻ gửi xe. Bộ phận IT kiểm tra tình trạng và ký xác nhận trên Clearance Form; hư hỏng hoặc mất mát ngoài hao mòn tự nhiên được bồi hoàn theo giá trị khấu hao còn lại.
+Nhân viên hoàn trả laptop, bộ sạc gốc và khóa bảo mật FIDO2 (gồm YubiKey) cho IT Support chậm nhất 16:00 ngày làm việc cuối cùng theo `GEN-IT-001` v2.0. Trước 16:30 cùng ngày, nhân viên hoàn trả các tài sản cấp phát còn lại tại IT Support hoặc Hành chính, gồm màn hình phụ, thiết bị kiểm thử, thẻ nhân viên, thẻ từ tòa nhà và thẻ gửi xe. Bộ phận phụ trách kiểm tra tình trạng và ký xác nhận trên Clearance Form. Mất thiết bị IT thuộc `GEN-IT-001` v2.0 áp dụng mức bồi thường tối đa 30% giá trị còn lại theo khấu hao tuyến tính 36 tháng. Đối với tài sản ngoài phạm vi quy định riêng, hư hỏng hoặc mất mát ngoài hao mòn tự nhiên được bồi hoàn theo giá trị khấu hao còn lại.
 
 ### 4.2 Cam kết thời hạn thu hồi quyền truy cập hệ thống trong 2 giờ
 
-An toàn thông tin trong quá trình nghỉ việc là yêu cầu kiểm soát trọng yếu hàng đầu tại EKA Tech. Ngay khi nhận phiếu thông báo nghỉ việc từ HRBP (tối thiểu trước ngày nghỉ 3 ngày làm việc), Bộ phận IT Security lên lịch tự động hóa việc vô hiệu hóa danh tính số.
+An toàn thông tin trong quá trình nghỉ việc là yêu cầu kiểm soát trọng yếu hàng đầu tại EKA Tech. Với quy trình thông thường, HRBP gửi phiếu thông báo nghỉ việc tối thiểu trước ngày nghỉ 3 ngày làm việc để IT Security chuẩn bị việc vô hiệu hóa danh tính số. Trường hợp không đủ thời gian thực hiện các mốc chuẩn áp dụng luồng rút gọn tại mục 3.1 và luồng khẩn cấp bên dưới khi phù hợp; thời điểm gửi phiếu không thay thế mốc bắt đầu SLA.
 
-Theo quy chuẩn bắt buộc của quy trình HR-OFF-001, Bộ phận IT Security phải thu hồi toàn bộ quyền truy cập hệ thống trong vòng 2 giờ kể từ thời điểm kết thúc giờ làm việc cuối cùng của nhân viên (mặc định hoàn tất trước 19:30 cùng ngày nếu giờ làm việc kết thúc lúc 17:30). Phạm vi thu hồi bao gồm: tài khoản định danh SSO, email doanh nghiệp `@ekatech.vn`, Slack/Google Workspace, kết nối VPN, quyền truy cập kho mã nguồn Git, hạ tầng đám mây AWS/GCP, cơ sở dữ liệu nội bộ, công cụ quản trị khách hàng và thẻ từ ra vào văn phòng.
+Theo quy chuẩn bắt buộc của quy trình HR-OFF-001, Bộ phận IT Security phải thu hồi toàn bộ quyền truy cập hệ thống trong vòng 2 giờ kể từ thời điểm kết thúc giờ làm việc cuối cùng của nhân viên (chậm nhất 19:30 cùng ngày nếu giờ làm việc kết thúc lúc 17:30). Đây là SLA cho nghỉ việc tự nguyện theo quy trình thông thường, tính từ giờ kết thúc làm việc thực tế đã được HRBP xác nhận, không tính từ giờ bàn giao thiết bị hoặc giờ gửi phiếu. Phạm vi thu hồi bao gồm: tài khoản định danh SSO, email doanh nghiệp `@ekatech.vn`, Slack/Google Workspace, kết nối VPN, quyền truy cập kho mã nguồn Git, hạ tầng đám mây AWS/GCP, cơ sở dữ liệu nội bộ, công cụ quản trị khách hàng và thẻ từ ra vào văn phòng.
 
 Đối với trường hợp chấm dứt hợp đồng không tự nguyện (kỷ luật sa thải, vi phạm bảo mật hoặc chấm dứt do rủi ro xung đột lợi ích), HRBP phối hợp trực tiếp với IT Security thực hiện **thu hồi quyền truy cập khẩn cấp ngay lập tức trong vòng 30 phút** ngay trước hoặc đồng thời với thời điểm công bố quyết định chấm dứt hợp đồng. Phòng IT lưu trữ nhật ký thu hồi (revocation audit log) gắn với mã hồ sơ nhân sự để phục vụ kiểm toán bảo mật định kỳ.
+
+Mốc bắt đầu cửa sổ 30 phút là thời điểm HRBP kích hoạt yêu cầu thu hồi khẩn cấp hợp lệ tới IT Security theo quyết định chấm dứt đã được xác nhận, được ghi trong log. IT Security phải hoàn tất không muộn hơn cả hai mốc: 30 phút sau thời điểm kích hoạt và thời điểm công bố quyết định. Không được hiểu là được chờ thêm 30 phút sau công bố; yêu cầu gửi chậm không làm dời hạn thu hồi. Mốc kiểm tra audit 4 giờ tại `MGT-IP-001` không thay thế hoặc kéo dài SLA 2 giờ/30 phút. Nếu tài khoản có expiry hoặc quyết định thu hồi khác sớm hơn, thời điểm sớm hơn vẫn là hạn cứng, không được cộng thêm thời gian chờ từ SLA offboarding.
 
 ---
 
@@ -90,6 +94,8 @@ Theo quy chuẩn bắt buộc của quy trình HR-OFF-001, Bộ phận IT Securi
 Sau khi nhân viên hoàn tất Phiếu Clearance Form với đầy đủ xác nhận của Quản lý trực tiếp, Phòng IT, Phòng Hành chính và Phòng Kế toán, Bộ phận C&B thực hiện tính toán bảng quyết toán cuối cùng gửi nhân viên đối chiếu qua email cá nhân. Bảng quyết toán bao gồm: tiền lương cho số ngày công thực tế đến ngày làm việc cuối cùng, khoản tiền thanh toán phép năm chưa sử dụng trong năm hiện hành theo quy định `HR-LEAVE-007`, các khoản thưởng đã đến kỳ chốt (nếu đủ điều kiện), trừ các khoản thuế thu nhập cá nhân, bảo hiểm xã hội bắt buộc, khoản tạm ứng chưa hoàn ứng hoặc khoản hoàn trả chi phí đào tạo còn hiệu lực cam kết theo chính sách `HR-TRN-001` (nếu có).
 
 EKA Tech cam kết **hoàn tất thanh toán toàn bộ khoản quyết toán cuối cùng trong vòng 14 ngày làm việc** kể từ ngày chấm dứt hợp đồng lao động chính thức, chuyển khoản trực tiếp vào tài khoản ngân hàng đã đăng ký của nhân viên.
+
+Trong quy trình bàn giao rút gọn, HRBP theo dõi đầu việc tồn, Kế toán và C&B chịu trách nhiệm xử lý đối soát/quyết toán trong cùng hạn 14 ngày làm việc. Việc bổ sung chứng từ hoặc hoàn tất Clearance sau đó không làm bắt đầu lại hoặc gia hạn thời hạn này.
 
 ### 5.2 Trả sổ bảo hiểm xã hội, chứng từ thuế và bảo mật sau nghỉ việc
 

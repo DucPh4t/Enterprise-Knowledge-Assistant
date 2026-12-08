@@ -68,13 +68,13 @@ ALTER TABLE document_versions ADD COLUMN checksum_alg text DEFAULT 'sha256' NOT 
 | `ADD COLUMN ... DEFAULT <volatile>` | `ACCESS EXCLUSIVE` + rewrite | **Prohibited** | Add nullable column, batch backfill, `NOT VALID` check | `DB-LINT-002` |
 | `ADD CONSTRAINT ... CHECK` (direct) | `ACCESS EXCLUSIVE` + full scan | **Prohibited** | `ADD CONSTRAINT ... NOT VALID` + `VALIDATE CONSTRAINT` | `DB-LINT-003` |
 | `ALTER COLUMN ... TYPE` (incompatible) | `ACCESS EXCLUSIVE` + rewrite | **Prohibited** | Expand-contract new column + dual-write + swap | `DB-LINT-004` |
-| Lock wait exceeding `5s` | Waiting on conflicting lock | Auto-aborted | Retry with exponential jitter (`max_retries=3`) | `DB-MIG-55P03` |
+| Lock wait exceeding `5s` | Waiting on conflicting lock | Auto-aborted | Retry with randomized backoff (`max_attempts=3`; up to 2 retries) | `DB-MIG-55P03` |
 | Migration statement exceeding `15s` | Active execution timeout | Auto-aborted | Split backfill into throttled 5k-row batches | `DB-MIG-57014` |
 | `DROP COLUMN` in same PR as app code | `ACCESS EXCLUSIVE` | **Prohibited** | Separate Contract PR after 48h soak at 100% | `DB-LINT-005` |
 
 ### 3.3 Retry Strategy on Lock Contention
 
-When a migration aborts with `DB-MIG-55P03` (`lock_timeout = 5s`), the migration runner waits a randomized backoff of `10s–20s` and retries up to 3 times automatically. If all 3 attempts fail because of sustained table contention, the pre-deploy job exits non-zero (`DEP-PRD-204`), halting the canary rollout before any application pod changes. Engineers must inspect `pg_locks` and `pg_stat_activity` rather than increasing `lock_timeout` above 5 seconds.
+When a migration aborts with `DB-MIG-55P03` (`lock_timeout = 5s`), the migration runner waits a randomized backoff of `10s–20s` and retries up to 2 times automatically (3 attempts total, including the initial attempt). If all 3 attempts fail because of sustained table contention, the pre-deploy job exits non-zero (`DEP-PRD-204`), halting the canary rollout before any application pod changes. Engineers must inspect `pg_locks` and `pg_stat_activity` rather than increasing `lock_timeout` above 5 seconds.
 
 ## 4. Automated Backup, PITR Archiving, and 30-Day Retention
 

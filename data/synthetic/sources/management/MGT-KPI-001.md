@@ -59,7 +59,7 @@ Toàn bộ bộ tài liệu họp Hội đồng quản trị (Board Pack) hoàn 
 
 | Mốc tiến độ | Thời điểm (trước ngày họp — T) | Đơn vị phụ trách | Đầu ra bắt buộc |
 | :--- | :--- | :--- | :--- |
-| Khóa sổ kế toán và chốt số KPI | T − 12 ngày làm việc | Kế toán & FP&A | Bảng số liệu ARR, NRR (>= 115%), Gross Margin (72%) đã kiểm duyệt |
+| Khóa sổ kế toán và chốt số KPI | T − 12 ngày làm việc | Kế toán & FP&A | Bảng số liệu Actual KPI đã kiểm duyệt (ARR, NRR đối chiếu mục tiêu >= 115%, Gross Margin đối chiếu mục tiêu 72%, cùng Forecast/variance) |
 | Tổng hợp báo cáo khối chức năng | T − 10 ngày làm việc | CRO, CPO, CTO, CISO | Dự thảo tình hình kinh doanh, APAC, sản phẩm AI và rủi ro |
 | Rà soát nội bộ Ban Điều hành | T − 7 ngày làm việc | CEO, CFO & Chiến lược | Đối chiếu chéo số liệu, thống nhất thông điệp và câu hỏi Q&A |
 | Phê duyệt bản cuối & gắn nhãn mật | T − 6 ngày làm việc | CEO & Pháp chế | Bản PDF hoàn chỉnh gắn nhãn `Restricted` kèm watermark định danh |
@@ -67,7 +67,7 @@ Toàn bộ bộ tài liệu họp Hội đồng quản trị (Board Pack) hoàn 
 
 ### 3.2 Cấu trúc chuẩn của bộ tài liệu Board Pack
 
-Mỗi bộ Board Pack tối đa 35 trang chính (chưa tính phụ lục tài chính chi tiết), gồm năm phần cố định: (1) Thư điều hành của CEO tóm tắt thành tựu, thách thức và nội dung xin biểu quyết; (2) Bảng tổng hợp KPI điều hành, báo cáo P&L, dòng tiền, đối chiếu NRR (>= 115%) và Gross Margin (72%); (3) Tiến độ thương mại, tỷ lệ gắn kèm Nền tảng AI và mở rộng APAC; (4) Kết quả OKR sản phẩm và kiểm định chất lượng hệ thống AI; (5) Báo cáo Ủy ban Rủi ro hàng tháng, tiến độ chứng nhận ISO 27001 / SOC 2 Type II và các tờ trình phê duyệt của HĐQT.
+Mỗi bộ Board Pack tối đa 35 trang chính (chưa tính phụ lục tài chính chi tiết), gồm năm phần cố định: (1) Thư điều hành của CEO tóm tắt thành tựu, thách thức và nội dung xin biểu quyết; (2) Bảng tổng hợp KPI điều hành báo cáo trung thực Actual KPI đối chiếu với Target/Budget và Forecast tương ứng (bao gồm NRR mục tiêu >= 115% và Gross Margin mục tiêu 72%; nếu chưa đạt KPI, trình bày variance, cảnh báo và remediation plan theo §1.1 mà không trì hoãn phát hành Board Pack), báo cáo P&L, dòng tiền; (3) Tiến độ thương mại, tỷ lệ gắn kèm Nền tảng AI và mở rộng APAC; (4) Kết quả OKR sản phẩm và kiểm định chất lượng hệ thống AI; (5) Báo cáo Ủy ban Rủi ro hàng tháng, tiến độ chứng nhận ISO 27001 / SOC 2 Type II và các tờ trình phê duyệt của HĐQT.
 
 ## 4. Bảo mật tài liệu và trách nhiệm tuân thủ
 

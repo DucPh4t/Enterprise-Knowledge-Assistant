@@ -54,7 +54,7 @@ Phòng Nhân sự và Tài chính định vị thu nhập theo tỷ lệ so vớ
 ## 3. Chính sách thưởng hiệu suất KPI và lương tháng 13
 
 ### 3.1 Thưởng hiệu suất theo KPI từ 0–2 tháng lương chi trả tháng 1
-Từ năm tài chính 2026, bên cạnh lương tháng 13 cố định, EKA Tech áp dụng **thưởng hiệu suất theo KPI từ 0 đến 2 tháng lương**, được chi trả tập trung vào **tháng 1** hàng năm sau khi hoàn tất kỳ đánh giá cuối năm. Công thức tính: `Thưởng KPI = Lương gộp bình quân 12 tháng × Hệ số xếp loại KPI × Hệ số hoàn thành mục tiêu công ty × Tỷ lệ ngày làm việc thực tế / 365`.
+Từ năm tài chính 2026, bên cạnh lương tháng 13 cố định, EKA Tech áp dụng **thưởng hiệu suất theo KPI từ 0 đến 2 tháng lương**, được chi trả tập trung vào **tháng 1** hàng năm sau khi hoàn tất kỳ đánh giá cuối năm. Công thức tính: `Thưởng KPI = Lương gộp bình quân tháng × Hệ số xếp loại KPI × Hệ số hoàn thành mục tiêu công ty × Tỷ lệ thời gian làm việc đủ điều kiện`, trong đó `Lương gộp bình quân tháng` là mức lương gộp bình quân tháng (không phải tổng lương cả năm), `Hệ số xếp loại KPI` lấy theo bảng bên dưới (`0; 0,5; 1,0; 1,5; 2,0`), `Hệ số hoàn thành mục tiêu công ty` là hệ số không có đơn vị theo quy định công ty, và `Tỷ lệ thời gian làm việc đủ điều kiện` là tỷ lệ không có đơn vị từ `0` đến `1` (tính bằng số ngày làm việc đủ điều kiện trên tổng số ngày làm việc tiêu chuẩn tương ứng của năm đánh giá, không chia thêm cho 365).
 
 | Xếp loại KPI cuối năm | Tỷ lệ phân bổ mục tiêu | Hệ số thưởng hiệu suất | Ghi chú quản trị |
 |---|---|---|---|

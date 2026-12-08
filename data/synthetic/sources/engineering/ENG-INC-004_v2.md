@@ -31,7 +31,7 @@ Key revisions from Version 1 (`2025-01-01`):
 
 ## 2. Severity Matrix and Response SLAs (Version 2)
 
-Every production anomaly impacting tenant availability, retrieval correctness, or access control isolation must be classified immediately upon declaration.
+Every production anomaly impacting tenant availability, retrieval correctness, or access control isolation must be classified immediately upon declaration. A production SRE alert labeled P1 in communications is handled as SEV-1 when the production severity criteria below are met. Internal IT P1 uses the separate response SLA in `GEN-IT-001` v2.0.
 
 | Severity | Customer & System Impact | Acknowledgment SLA | Status Update Cadence | Blameless Postmortem SLA |
 | :--- | :--- | :--- | :--- | :--- |
@@ -131,7 +131,7 @@ For every `SEV-1` incident, the Incident Commander must publish a complete **bla
 | `INC-ACK-202` | SEV-1 page unacknowledged past **10 minutes** | Escalate to Engineering Manager + SRE Lead |
 | `INC-COM-204` | SEV-1 status update overdue past **30 minutes** | Automated Slack ping to IC and Comms Lead every 5 min |
 | `INC-PM-205` | SEV-1 blameless postmortem overdue past **48 hours** | Escalate to VP Engineering; block non-urgent feature releases for owning squad |
-| `INC-COMP-209` | Weekend SEV-1 mitigation logged | Auto-grant **1 comp day** in HRIS and log `1.5M VND/week` payroll ledger |
+| `INC-COMP-209` | Weekend SEV-1 mitigation logged | Auto-grant **1 comp day** in HRIS for eligible responders (§5.2); on-call stipends are processed separately by role and shift coverage (§5.1) |
 | `INC-NOISE-210` | >2 false-positive off-hours pages in one 7-day shift | Mandatory alert tuning ticket auto-filed before next Monday handover |
 
 SRE reviews alert hygiene, MTTA (< 5 min for SEV-1), MTTM (< 30 min for SEV-1), and responder sleep-interruption rates monthly to ensure on-call remains sustainable as EKA Tech scales.

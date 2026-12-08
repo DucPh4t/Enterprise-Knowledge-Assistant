@@ -41,7 +41,7 @@ Quy trình **HR-ONB-001** (Phiên bản 2.0) chuẩn hóa hoạt động tiếp 
 
 Thời gian thử việc tiêu chuẩn đối với các vị trí chuyên môn trình độ cao đẳng, đại học trở lên là **60 ngày lịch**. Kể từ ngày 01/01/2026, nhân viên thử việc 60 ngày được hưởng 90% mức lương chính thức đối với các vị trí thuộc khối Kỹ thuật (bao gồm Engineering, Data, AI/ML, Security, DevOps và QA Automation) và 85% mức lương chính thức đối với các khối khác (Kinh doanh, Vận hành, Tài chính, Nhân sự, Pháp chế và Marketing).
 
-Các khoản phụ cấp ăn trưa, gửi xe và trợ cấp thiết bị làm việc từ xa (nếu thuộc diện vị trí hybrid) được áp dụng ngay trong kỳ thử việc. Việc nâng lương thử việc khối Kỹ thuật lên 90% nhằm nâng cao tỷ lệ chấp nhận thư mời nhận việc và cạnh tranh thu hút nhân tài công nghệ.
+Phụ cấp ăn trưa và gửi xe áp dụng trong kỳ thử việc. Khi được phép làm việc hybrid trong thời gian thử việc, nhân viên có thể mượn thiết bị làm việc từ xa do công ty quản lý theo phê duyệt của Quản lý trực tiếp. Khoản hoàn chi công thái học một lần 350 USD theo `GEN-REM-001` áp dụng sau khi hoàn thành thử việc và hợp đồng chính thức có hiệu lực. Việc nâng lương thử việc khối Kỹ thuật lên 90% nhằm nâng cao tỷ lệ chấp nhận thư mời nhận việc và cạnh tranh thu hút nhân tài công nghệ.
 
 ---
 
@@ -51,7 +51,9 @@ Các khoản phụ cấp ăn trưa, gửi xe và trợ cấp thiết bị làm v
 
 Chậm nhất trước ngày nhận việc 5 ngày làm việc, HRBP kích hoạt phiếu hội nhập trên EKA Service Desk để Phòng IT cấp tài khoản `@ekatech.vn`, SSO, laptop tiêu chuẩn và phân quyền truy cập cơ bản; Phòng Hành chính chuẩn bị thẻ từ và vị trí ngồi; Bộ phận C&B hướng dẫn nộp hồ sơ nhân sự bản mềm và bản cứng.
 
-Vào Ngày 1, nhân viên ký Hợp đồng thử việc, Thỏa thuận bảo mật (NDA), nhận thiết bị và tham gia phiên định hướng tập trung 4 giờ cùng HRBP. Trong vòng **7 ngày làm việc đầu tiên**, nhân viên bắt buộc hoàn thành khóa đào tạo An toàn thông tin & Quy tắc sử dụng AI nội bộ trên hệ thống LMS trước khi IT Security mở quyền truy cập môi trường dữ liệu dự án.
+Trước ngày làm việc đầu tiên, HRBP xác nhận đã ký Thỏa thuận bảo mật và chuyển giao quyền sở hữu trí tuệ (NDA & IP Assignment) theo `MGT-IP-001`. IT có thể chuẩn bị sẵn tài khoản trước ngày nhận việc và chỉ kích hoạt quyền truy cập nội bộ sau khi HRBP xác nhận. Vào Ngày 1, nhân viên ký Hợp đồng thử việc, nhận thiết bị và tham gia phiên định hướng tập trung 4 giờ cùng HRBP. Trong vòng **7 ngày làm việc đầu tiên**, nhân viên bắt buộc hoàn thành khóa đào tạo An toàn thông tin & Quy tắc sử dụng AI nội bộ trên hệ thống LMS trước khi IT Security mở quyền truy cập môi trường dữ liệu dự án.
+
+Khóa An toàn thông tin & Quy tắc sử dụng AI nội bộ là `SEC-101`. Hạn 7 ngày làm việc áp dụng cho khóa này. Nhân viên mới hoàn thành `ETH-101` và `PRD-101` theo mốc 14 ngày làm việc của Sổ tay `GEN-HBK-001`; với `ETH-101` phải đáp ứng cả hạn tối đa 30 ngày lịch của `GEN-ETH-001`.
 
 ### 3.2 Chương trình Mentor Buddy bắt buộc trong 45 ngày đầu
 

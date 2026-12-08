@@ -39,14 +39,14 @@ Every hardware and office asset purchase must satisfy four foundational principl
 Approval and competitive quoting thresholds are determined by the total value of a single purchase requisition or related project rollout (such as outfitting a new team pod or refreshing departmental workstations), inclusive of freight, import duties, and installation fees. Deliberately dividing a hardware order into multiple smaller requisitions or sequential weekly invoices to bypass the three-quote threshold or executive sign-off is strictly prohibited and flagged automatically by ERP procurement analytics.
 
 ### 2.2 Approval Matrix and Competitive Bidding Table
-All physical hardware and office asset acquisitions must follow the tiered approval and documentation controls below:
+Select one matrix row based on the full requisition value in Section 2.1, including fractional dollars. For orders above $75,000, the scored RFQ still requires at least three quotes under Section 2.3, with the Legal and Procurement Committee reviews and the final CFO and CEO approvals listed in the highest row.
 
 | Total Requisition Value (USD) | Competitive Quote Requirement | Operational Verification | Final Financial Approval Authority | Contracting Instrument |
 |---|---|---|---|---|
 | Up to $1,000 | Standard catalog pricing | Department Manager | Department Manager | Approved Catalog Order / PO |
-| $1,001 to $5,000 | Minimum 2 vendor quotes recommended | IT Assets or Facilities Review | Department Manager + Finance Controller | Purchase Order |
-| $5,001 to $25,000 | Minimum 3 competitive vendor quotes required | IT Assets / Facilities + Procurement Review | Department VP + Finance Controller | Purchase Order + Warranty Terms |
-| Above $25,000 | Minimum 3 competitive vendor quotes (Formal RFQ) | IT / Facilities + Legal Supply Agreement Review | Finance VP + Department VP | Countersigned Supply Agreement + PO |
+| Over $1,000 through $5,000 | Minimum 2 vendor quotes recommended | IT Assets or Facilities Review | Department Manager + Finance Controller | Purchase Order |
+| Over $5,000 through $25,000 | Minimum 3 competitive vendor quotes required | IT Assets / Facilities + Procurement Review | Department VP + Finance Controller | Purchase Order + Warranty Terms |
+| Over $25,000 through $75,000 | Minimum 3 competitive vendor quotes (Formal RFQ) | IT / Facilities + Legal Supply Agreement Review | Finance VP + Department VP | Countersigned Supply Agreement + PO |
 | Above $75,000 | Formal RFQ with total-cost scoring matrix | Legal + Procurement Committee | CFO + CEO dual approval | Formal Contract + PO |
 
 ### 2.3 Mandatory Three-Quote Threshold
@@ -55,7 +55,7 @@ Any hardware or office asset purchase exceeding $5,000 per order or bundled proj
 ## 3. Capitalization Thresholds and Asset Depreciation Schedule
 
 ### 3.1 Capitalization vs. Immediate Expense Policy
-Tangible assets with a single-unit acquisition cost (including non-refundable taxes and direct setup charges) of **$1,000 USD (or 25,000,000 VND) or more** and an expected useful life exceeding 12 months are capitalized on EKA Tech's balance sheet as Fixed Assets. Peripherals, cables, keyboards, headsets, and minor office fixtures costing under $1,000 per unit are expensed immediately to departmental OpEx upon receipt, though trackable IT peripherals above $250 remain logged in the IT inventory register for theft prevention.
+Tangible assets with a single-unit acquisition cost (including non-refundable taxes and direct setup charges) of **$1,000 USD or more** and an expected useful life exceeding 12 months are capitalized on EKA Tech's balance sheet as Fixed Assets. For purchases denominated in VND or other currencies, convert to USD at the corporate Treasury rate effective on the asset recognition date using exact decimal arithmetic (avoiding binary floating-point rounding) and compare the **unrounded** converted USD amount against the $1,000 threshold (exactly $1,000.00 qualifies if useful life exceeds 12 months; 25,000,000 VND is only an illustrative equivalent at 25,000 VND/USD, not an independent threshold). Rounding to two decimal places (`ROUND_HALF_UP`) applies only for display in policies and financial reports and never changes capitalization classification. Peripherals, cables, keyboards, headsets, and minor office fixtures costing under $1,000 per unit (or with a useful life of 12 months or less) are expensed immediately to departmental OpEx upon receipt, though trackable IT peripherals above $250 remain logged in the IT inventory register for theft prevention.
 
 ### 3.2 Straight-Line Depreciation Schedule
 Capitalized hardware and office assets are depreciated using the straight-line method beginning in the month the asset is placed into service, assuming zero residual salvage value unless otherwise approved by the Finance Controller. Standard useful-life schedules are strictly enforced as follows:
@@ -68,7 +68,7 @@ Capitalized hardware and office assets are depreciated using the straight-line m
 | Audio-Visual & Office Appliances | Conference room displays, projectors, commercial printers | >= $1,000 per unit | 48 months (4 years) | 2.08% / month |
 | Leasehold Improvements | Partition build-outs, structured cabling, access doors | >= $2,500 per project | Shorter of 60 months or remaining lease term | Varies by lease term |
 
-Consistent with this table, EKA Tech enforces a standard depreciation period of 36 months for laptops and 60 months for office furniture across all corporate subsidiaries. Any deviation from these useful lives requires written authorization from the Finance Controller and disclosure in annual financial statement footnotes.
+Consistent with this table, EKA Tech enforces a standard depreciation period of 36 months for laptops and 60 months for office furniture across all corporate subsidiaries. The monthly rates shown in the table (2.78%, 2.08%, and 1.67%) are rounded two-decimal display figures only (illustrative of the default zero-residual case); actual depreciation is computed from the exact straight-line formula `(acquisition_cost - approved_residual_value) / useful_life_months` (which simplifies to `acquisition_cost / useful_life_months` when `approved_residual_value = 0`) rather than using the rounded display percentage as an authoritative multiplier. The $2,500 per-project threshold in the table applies specifically to Leasehold Improvements, not as a general capitalization threshold across other asset categories. Any deviation from these useful lives requires written authorization from the Finance Controller and disclosure in annual financial statement footnotes.
 
 ## 4. Receiving, Mandatory Asset Tagging and Custody Controls
 

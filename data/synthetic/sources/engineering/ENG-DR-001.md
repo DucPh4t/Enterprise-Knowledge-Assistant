@@ -25,7 +25,7 @@ A **Disaster Event** is distinct from a localized single-AZ pod crash or single-
 
 ## 2. Service Criticality Tiers and RPO/RTO Targets
 
-Every production microservice and data store must register an explicit DR tier in `catalog-info.yaml`. Recovery budgets are enforced strictly by tier:
+Every production microservice and data store must register an explicit DR tier in `catalog-info.yaml`. `MGT-BCP-001` governs corporate crisis declaration, coordination, and business recovery, and its Crisis Tiers are assigned independently of the technical Service DR Tiers below (Crisis Tier-1 is not automatically equivalent to Service DR Tier-1). Because the two plans have separate scopes and start events (for DR: `T_disaster` at primary region failure for realized RPO and formal `DR-ACTIVATE` / `T_declare` for RTO; for BCP: formal crisis declaration), compute each plan's absolute deadline from its own start event rather than blindly taking `min(RTO_BCP, RTO_DR)`. Where both plans measure the same service or dataset and the same recovery outcome, satisfy all commitments simultaneously by meeting the earliest applicable deadline; BCP RTO targets never relax technical DR requirements. Recovery budgets are enforced strictly by tier:
 
 | DR Service Tier | Representative EKA Tech Services | RPO Target (Max Data Loss) | RTO Target (Max Downtime) | Replication Topology | DR Verification Cadence |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -35,8 +35,10 @@ Every production microservice and data store must register an explicit DR tier i
 
 ### 2.1 Interpreting RPO and RTO Measurements
 
-- **Recovery Point Objective (RPO):** Measured as the elapsed time between the last durable committed transaction replicated safely into `ap-northeast-1` and the exact timestamp of the primary region failure (`T_disaster`). For **Tier-1 services**, asynchronous WAL shipping plus cross-region S3 replication must keep actual replication lag strictly under **15 minutes** (operational alert fires early at 3 minutes lag, code `DR-LAG-101`). For **Tier-2 services**, state checkpointing guarantees maximum loss of **4 hours**.
-- **Recovery Time Objective (RTO):** Measured from the formal `DR-ACTIVATE` declaration timestamp until the promoted `ap-northeast-1` region passes synthetic multi-tenant health verification and serves live production traffic (`5xx < 0.5%`, `p95 < 800ms`). **Tier-1 RTO is 1 hour (60 minutes)**; **Tier-2 RTO is 8 hours**.
+For Tier-1 PostgreSQL, under 60 seconds is the normal WAL-shipping lag target. Lag above 3 minutes triggers the early warning `DR-LAG-101` for WAL or S3 CRR. The 15-minute RPO is the realized RPO acceptance boundary (aligned with drill pass criteria) measured at failure (`T_disaster`); any stricter operational goal below 15 minutes is an operational target rather than the acceptance boundary.
+
+- **Recovery Point Objective (RPO):** Measured as the elapsed time between the last durable committed transaction replicated safely into `ap-northeast-1` and the exact timestamp of the primary region failure (`T_disaster`). Never use the `DR-ACTIVATE` (`T_declare`) timestamp to recalculate or relax RPO. For **Tier-1 services**, asynchronous WAL shipping plus cross-region S3 replication must keep realized RPO strictly within **15 minutes** (operational alert fires early at 3 minutes lag, code `DR-LAG-101`). For **Tier-2 services**, state checkpointing guarantees maximum loss of **4 hours**.
+- **Recovery Time Objective (RTO):** Measured from the formal `DR-ACTIVATE` (`T_declare`) declaration timestamp until the promoted `ap-northeast-1` region passes synthetic multi-tenant health verification and serves live production traffic (`5xx < 0.5%`, `p95 < 800ms`). Total incident downtime from `T_disaster` is tracked separately from the formal RTO measured from `T_DR_activate`. **Tier-1 RTO is 1 hour (60 minutes)**; **Tier-2 RTO is 8 hours** (Tier-1 RTO deadline = `T_DR_activate + 60 minutes`; Tier-2 RTO deadline = `T_DR_activate + 8 hours`).
 
 ## 3. Regional Failover Architecture (`ap-southeast-1` -> `ap-northeast-1`)
 

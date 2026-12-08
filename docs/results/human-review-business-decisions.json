@@ -1,0 +1,200 @@
+{
+  "recorded_on": "2026-12-08",
+  "record_kind": "business_decision_register",
+  "human_review_status": "pending_final_text_confirmation",
+  "review_log_modified": false,
+  "decisions": [
+    {
+      "id": "G1",
+      "business_status": "confirmed",
+      "scope": "Phương án đã thống nhất, giữ nguyên. Chờ xác nhận toàn văn/hash."
+    },
+    {
+      "id": "G2",
+      "business_status": "confirmed_with_pending_actions",
+      "scope": "ACL, WFH, đào tạo, đánh giá giữ nguyên. Bổ sung equivalent evidence 3 câu, VPN/OT chuyển G8."
+    },
+    {
+      "id": "G3.1",
+      "business_decision": "accept",
+      "basis": "User: G3.1: Accept."
+    },
+    {
+      "id": "G3.2",
+      "business_decision": "accept",
+      "scope": "Người dùng đã xác nhận tier >800 đến ≤1500 USD, giữ Department Head + HR L&D và không bond. Đã sửa một ô HR-TRN.",
+      "prior_business_decision": "revise"
+    },
+    {
+      "id": "G3.3",
+      "business_decision": "accept",
+      "scope": "10 ngày khẩn cấp nằm trong 30 ngày nghỉ không lương, VP duyệt bổ sung."
+    },
+    {
+      "id": "G3.4",
+      "business_decision": "accept",
+      "scope": "Đồng bộ đầy đủ các cấp phê duyệt giữa bảng và thân."
+    },
+    {
+      "id": "G4.1",
+      "business_decision": "accept",
+      "scope": "Chia sẻ chỉ facts lịch vào HR-PRF hr/management. Không thêm salary bands/bonus amounts/budgets. October promotion-only, HR+CFO+CEO ngoài kỳ."
+    },
+    {
+      "id": "G4.2",
+      "business_decision": "accept",
+      "scope": "Giữ ma trận tuyển dụng, kiểm đúng ngoài định biên OR Director trở lên, bổ sung APAC."
+    },
+    {
+      "id": "G5.1",
+      "business_decision": "accept",
+      "conditions_status": "expressed_in_draft_sources_pending_validation_and_human_review",
+      "scope": "16:00 inclusive, 16:30 exclusive"
+    },
+    {
+      "id": "G5.2",
+      "business_decision": "accept",
+      "conditions_status": "expressed_in_draft_sources_pending_validation_and_human_review",
+      "scope": "IT loss only, 30% remaining value, 36 months"
+    },
+    {
+      "id": "G5.3",
+      "business_decision": "accept",
+      "conditions_status": "expressed_in_draft_sources_pending_validation_and_human_review",
+      "scope": "NDA before earliest firstday/document/access, ACL unchanged"
+    },
+    {
+      "id": "G5.4",
+      "business_decision": "accept_conditional",
+      "conditions_status": "expressed_in_draft_sources_pending_validation_and_human_review",
+      "scope": "ordinary actual-end+2h, emergency logged HRBP trigger+30min capped by announcement, audit not extension"
+    },
+    {
+      "id": "G5.5",
+      "business_decision": "accept",
+      "conditions_status": "expressed_in_draft_sources_pending_validation_and_human_review",
+      "scope": "BYOD approved apps only, corporate/loaned managed endpoint for VPN/repository"
+    },
+    {
+      "id": "G5.6",
+      "business_decision": "accept_conditional",
+      "conditions_status": "expressed_in_draft_sources_pending_validation_and_human_review",
+      "scope": "HRBP logged expedited handover with owners, no security bypass or settlement extension"
+    },
+    {
+      "id": "G5.7",
+      "business_decision": "accept_conditional",
+      "conditions_status": "expressed_in_draft_sources_pending_validation_and_human_review",
+      "scope": "activation-based TTL, approved renewal <=90d and contract bound, actual expiry alerts, no auto-renew, earliest cutoff wins"
+    },
+    {
+      "id": "G6",
+      "business_status": "awaiting_user_decision",
+      "proposal_ids": [
+        "G6.1",
+        "G6.2",
+        "G6.3",
+        "G6.4",
+        "G6.5",
+        "G6.6"
+      ]
+    }
+  ],
+  "pending_consolidation": [
+    {
+      "id": "G2-EQUIV",
+      "artifact": "data/benchmark/pending/g2-equivalent-evidence.jsonl",
+      "questions": [
+        "test-019",
+        "test-065",
+        "test-138"
+      ],
+      "required_evidence_units_overridden": 4,
+      "state": "prepared_not_materialized_into_locked_gold"
+    },
+    {
+      "id": "HR-TRN-TIER-BOUNDARY",
+      "state": "source_applied_pending_consolidated_rebuild_and_human_review",
+      "detail": "Đã sửa duy nhất ô tier thành More than $800 and up to $1,500 USD.",
+      "source_path": "data/synthetic/sources/hr/HR-TRN-001.md",
+      "before_content_sha256": "52a1ffc4f759c50fbc66e14158d8bf5db9d73a340f9d8a4f5c0835a803106bf3",
+      "after_content_sha256": "9cfbb53a8eb97dd66e651843c428ab1d26722103ba2ee5be8350ddb7418e175e"
+    },
+    {
+      "id": "G8-VPN-OT",
+      "state": "deferred_to_G8",
+      "detail": "Chốt bằng chứng chấm công OT cho SaaS hợp lệ không VPN."
+    },
+    {
+      "id": "G4-EQUIV-dev-018",
+      "state": "prepared_not_materialized_into_locked_gold",
+      "detail": "G4.2 đã được người dùng Accept nghiệp vụ. Đã xác minh source/chunk, version, ACL và span của HR-REC cho E018.",
+      "artifact": "data/benchmark/pending/g4-equivalent-evidence.jsonl",
+      "required_evidence_units_overridden": 1
+    },
+    {
+      "id": "HR-PRF-CALENDAR-APPROVAL",
+      "state": "source_applied_pending_consolidated_rebuild_and_human_review",
+      "source_path": "data/synthetic/sources/hr/HR-PRF-001.md",
+      "before_content_sha256": "794c8aea30281601235eee78880321a9a73f32786084f85b558ecdd87af99529",
+      "after_content_sha256": "265b0e2bfef135bf98d7c5a876dfd35de77dc4d6ac477f1f59ee38f9877af314",
+      "detail": "Chỉ làm rõ October promotion-only và giữ HR Director + CFO + CEO cho lương ngoài kỳ, không thêm mức lương/thưởng/ngân sách."
+    },
+    {
+      "id": "G5-BOUNDARIES",
+      "state": "business_conditions_applied_pending_consolidated_validation",
+      "detail": "Các mốc bàn giao và bồi thường/NDA cùng bốn điểm truy cập/BYOD/nghỉ gấp/TTL ở hồ sơ G5.",
+      "source_updates": [
+        {
+          "source_path": "data/synthetic/sources/hr/HR-OFF-001.md",
+          "before_content_sha256": "de9865402e5c8833639c85140319952289e2117a0ffd0d31f04ccb99326f58bd",
+          "after_content_sha256": "11b8016a0850c4d58b1247dc9acddee1ac31bc2e4cde6e0d8e4078f3e6e3b3f9"
+        },
+        {
+          "source_path": "data/synthetic/sources/hr/HR-ONB-002.md",
+          "before_content_sha256": "297fa4be91afc27e1b262561b8a423d308e2693819678a5265ef9de8c3cc2ac4",
+          "after_content_sha256": "4c867dbe981abb997e430b7c4b75ec5e0587ee39d3e466df5d9c0f4f5f084d3c"
+        },
+        {
+          "source_path": "data/synthetic/sources/management/MGT-IP-001.md",
+          "before_content_sha256": "0851b887c1d994820cebac7d3addcb8c84bb1bee25c240d0e4e5f57a65d10ea6",
+          "after_content_sha256": "1eada47636b7c28c040ba634d3044874f3d3daaedf995dbf289c8792fbd2db54"
+        }
+      ],
+      "applied_report": "docs/results/human-review-g5-applied.md"
+    },
+    {
+      "id": "G5-EQUIV",
+      "artifact": "data/benchmark/pending/g5-equivalent-evidence.jsonl",
+      "state": "prepared_not_materialized_into_locked_gold",
+      "required_evidence_units_overridden": 2
+    },
+    {
+      "id": "G5-BENCH-REVISIONS",
+      "artifact": "data/benchmark/pending/g5-benchmark-revisions.jsonl",
+      "state": "business_authorized_not_materialized",
+      "items": [
+        "dev-008",
+        "dev-022",
+        "dev-mt-04"
+      ],
+      "affected_questions_or_turns": 5
+    },
+    {
+      "id": "G6-OPEN",
+      "state": "awaiting_business_confirmation",
+      "detail": "Money tiers, independent controls/waivers, wires, MGT-GOV duration gap, capitalization currency, UAR24h vs offboarding."
+    }
+  ],
+  "batch_gate": [
+    "Hoàn tất các quyết định nghiệp vụ còn mở, tổng hợp mọi source/annotation delta.",
+    "Render/rebuild phần source thực sự thay đổi trong một đợt tổng hợp, kiểm identity/hashes. Không ingest từng nhóm.",
+    "Rebase/materialize tất cả equivalent evidence trên snapshot cuối, giữ OR giữa sufficient sets, AND trong mỗi set và giữa required units. Kiểm consumer/validator/freeze không bỏ annotation. Không implement lại retrieval R0–R5.",
+    "Validation tổng hợp version, ACL, locator/span, split/family, quotas, generation subset, multi-turn, hashes. Không chạy test retrieval hoặc dùng test để tuning.",
+    "Trình toàn văn, metadata và gold cuối cùng theo ID/hash để người dùng thực sự kiểm tra và xác nhận Human Review.",
+    "Chỉ ghi review_log từ quyết định Human Review cuối cùng của người dùng. Mọi sửa đổi sau đó cần xác nhận lại mục bị ảnh hưởng.",
+    "Xác minh đủ A01-17/A02-9, hash review_log trong lock và freeze khi không còn gate thiếu.",
+    "Sau dependency gates mới rerun R0–R5 cùng frozen dev và dev-only tuning A03-12. Test retrieval giữ đến Phase 7."
+  ],
+  "artifact_snapshot_status": "HR-TRN, HR-PRF, HR-OFF, HR-ONB-002 and MGT-IP changed after last render/ingest. Old locks/canonical benchmark describe the previous generated snapshot. All pending G2/G4/G5 mappings and benchmark revisions must be consolidated, rebased and validated before official Human Review/freeze."
+}

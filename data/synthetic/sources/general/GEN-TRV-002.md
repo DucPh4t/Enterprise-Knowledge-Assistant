@@ -68,6 +68,8 @@ Mọi chuyến công tác nước ngoài không phân biệt ngân sách đều 
 
 ### 4.1 Tạm ứng và thời hạn quyết toán
 
+Hồ sơ `EXP-INT` dùng định mức khu vực tại mục 3.2 và quy định tạm ứng, quyết toán, tỷ giá và thời hạn xử lý tại mục 4.1 của văn bản này. Các hạn mức và lịch hoàn ứng chung của `FIN-EXP-003` chỉ áp dụng cho khoản ngoài phạm vi chuyên biệt hoặc khi có dẫn chiếu cụ thể.
+
 1. Nhân sự được tạm ứng tối đa **80%** dự toán chi phí tự chi trả chậm nhất 05 ngày làm việc trước khi xuất cảnh (nhận USD tiền mặt trong hạn mức mang ngoại tệ xuất cảnh theo quy định Ngân hàng Nhà nước hoặc chuyển khoản VND theo tỷ giá bán ra Vietcombank). Cấp Quản lý trở lên có thể dùng thẻ tín dụng doanh nghiệp `EKA-CorpCard` cho khách sạn và di chuyển.
 2. Lập hồ sơ hoàn ứng `EXP-INT` trên `EKA-Finance` trong vòng **10 ngày làm việc** sau khi nhập cảnh về Việt Nam, đính kèm Invoice/Receipt gốc tại nước ngoài (ghi rõ tên khách sạn, số đêm, thuế địa phương), Boarding Pass, ảnh dấu xuất nhập cảnh trên hộ chiếu và báo cáo kết quả công tác ngắn gọn.
 3. Chi phí bằng ngoại tệ khác USD (EUR, GBP, JPY, SGD) quy đổi về VND theo sao kê giao dịch thẻ thực tế hoặc **tỷ giá bán ra chuyển khoản của Ngân hàng Vietcombank** tại ngày phát sinh chi phí. Thời gian xử lý hoàn ứng của Phòng Tài chính là 07 ngày làm việc kể từ khi nhận đủ hồ sơ hợp lệ.

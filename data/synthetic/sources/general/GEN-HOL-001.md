@@ -63,7 +63,7 @@ Nhân sự làm thêm giờ vào các ngày nghỉ lễ, Tết (kể cả ngày 
 | Ngày lễ, Tết — Ban đêm (22:00–06:00) | 390% đơn giá giờ chuẩn | Tối đa 04 giờ/đêm | Thanh toán 100% tiền mặt |
 | Ngày nghỉ bù lễ do trùng cuối tuần | 300% đơn giá giờ chuẩn | Tương đương ngày lễ chính thức | Tương đương ngày lễ ban ngày |
 
-Hệ thống `EKA-HR` tự động khóa phiếu OT nếu vượt trần an toàn lao động: tối đa 04 giờ/ngày lễ thường (08 giờ nếu sự cố P1 có duyệt VP), không quá **40 giờ/tháng** và không quá **200 giờ/năm** tính gộp mọi loại OT.
+Hệ thống `EKA-HR` tự động khóa phiếu OT nếu vượt trần an toàn lao động: tối đa 04 giờ/ngày lễ thường (đúng 04 giờ hợp lệ theo trần thường; vượt quá 04 giờ đến tối đa 08 giờ/ngày chỉ áp dụng khi là sự cố P1 khẩn cấp—gồm sự cố production `SEV-1`/`P1` hoặc sự cố IT lõi `P1`—và **được VP phê duyệt**; trường hợp P1 chưa được VP phê duyệt hoặc thiếu điều kiện ngoại lệ không được vượt 04 giờ/ngày, và quá 08 giờ/ngày bị khóa cứng), không quá **40 giờ/tháng** và không quá **200 giờ/năm** tính gộp mọi loại OT.
 
 ## 4. Công thức tính và ví dụ minh họa
 
@@ -75,7 +75,7 @@ Hệ thống `EKA-HR` tự động khóa phiếu OT nếu vượt trần an toà
 
 Giả sử một kỹ sư có lương hợp đồng giả lập 22.000.000 VND/tháng trong tháng có 22 ngày làm việc tiêu chuẩn (176 giờ chuẩn). Đơn giá giờ chuẩn = `22.000.000 / 176 = 125.000 VND/giờ`.
 
-Trong ngày lễ 30/04, kỹ sư bảo trì hệ thống từ 09:00–13:00 (04 giờ ban ngày) và kiểm thử từ 22:00–24:00 (02 giờ ban đêm):
+Trong ngày lễ 30/04, một sự cố P1 được VP phê duyệt áp dụng trần 08 giờ OT trong cả ngày. Kỹ sư bảo trì hệ thống từ 09:00–13:00 (04 giờ ban ngày) và kiểm thử từ 22:00–24:00 (02 giờ ban đêm), tổng cộng 06 giờ OT trong ngày:
 - Tiền OT ban ngày lễ = `4 × 125.000 × 300% = 1.500.000 VND`.
 - Tiền OT ban đêm lễ = `2 × 125.000 × 390% = 975.000 VND`.
 - Tổng khoản chi trả bổ sung là `2.475.000 VND` (ngoài lương tháng cơ bản). Phần thu nhập vượt mức 100% đơn giá giờ chuẩn được miễn thuế TNCN theo quy định.
@@ -86,4 +86,4 @@ Trong ngày lễ 30/04, kỹ sư bảo trì hệ thống từ 09:00–13:00 (04 
 
 1. Với công việc có kế hoạch, tạo phiếu `OT-REQ` trên `EKA-HR` trước tối thiểu **48 giờ** so với thời điểm nghỉ lễ, nêu rõ phạm vi và mã ticket. Phiếu cần phê duyệt của Quản lý trực tiếp và Trưởng bộ phận (hoặc VP nếu quá 04 giờ/ngày).
 2. Với sự cố khẩn cấp P1, nhân sự On-Call xử lý trước và bổ sung phiếu trong vòng 02 ngày làm việc sau lễ kèm mã sự cố `INC-YYYY-XXXX`.
-3. Xác nhận giờ thực tế căn cứ dữ liệu quẹt thẻ tại văn phòng hoặc nhật ký VPN khi làm từ xa. Phiếu duyệt trước ngày 25 hằng tháng được thanh toán vào kỳ lương cùng tháng; phiếu sau ngày 25 chuyển sang kỳ lương tháng kế tiếp. Thời hạn dùng ngày nghỉ bù quy đổi là 60 ngày kể từ ngày kết thúc kỳ lễ.
+3. Xác nhận giờ thực tế: (a) làm tại văn phòng căn cứ dữ liệu quẹt thẻ chấm công; (b) làm từ xa trên mạng không tin cậy hoặc truy cập hệ thống nội bộ nhạy cảm bắt buộc tuân thủ VPN và căn cứ nhật ký VPN; (c) làm từ xa hợp lệ trên các ứng dụng SaaS đã được phê duyệt qua mạng gia đình tin cậy không bắt buộc VPN (theo `GEN-HBK-001` và `GEN-REM-001`) thì không bắt buộc bật VPN chỉ để tạo log chấm công, mà sử dụng nhật ký hoạt động hoặc bằng chứng công việc có thể kiểm chứng gắn với ticket/nhiệm vụ OT đã được phê duyệt, kèm xác nhận giờ làm thêm thực tế của Quản lý trực tiếp trên `EKA-HR` (không mặc định toàn bộ khoảng thời gian từ sự kiện log đầu tiên đến sự kiện log cuối cùng là thời gian làm việc thực tế; không tự động chấp nhận giờ OT nếu thiếu đủ bằng chứng xác minh theo chính sách). Phiếu duyệt trước ngày 25 hằng tháng được thanh toán vào kỳ lương cùng tháng; phiếu sau ngày 25 chuyển sang kỳ lương tháng kế tiếp. Thời hạn dùng ngày nghỉ bù quy đổi là 60 ngày kể từ ngày kết thúc kỳ lễ.

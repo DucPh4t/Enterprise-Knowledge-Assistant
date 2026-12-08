@@ -40,6 +40,8 @@ Nhân viên chính thức có việc riêng chính đáng (như chăm sóc ngư�
 
 Điều kiện tiên quyết để được xem xét đơn nghỉ không lương kéo dài trên 5 ngày làm việc liên tiếp là nhân viên phải sử dụng hết số ngày phép năm đã tích lũy tính đến thời điểm bắt đầu nghỉ. Đơn nghỉ không lương từ 1 đến 5 ngày làm việc do Quản lý trực tiếp phê duyệt; đơn nghỉ từ 6 đến 15 ngày làm việc cần thêm phê duyệt của Giám đốc Bộ phận và HRBP; đơn nghỉ từ 16 đến tối đa 30 ngày làm việc/năm phải có văn bản chấp thuận của Giám đốc Nhân sự và Giám đốc Khối.
 
+Nghỉ không lương vì việc gia đình khẩn cấp theo `GEN-BEN-001` tối đa 10 ngày làm việc mỗi năm và cần thêm phê duyệt của VP. Các ngày đó được tính trong trần chung 30 ngày làm việc mỗi năm và vẫn áp dụng bậc phê duyệt theo thời lượng tại mục 2.1. Nghỉ chăm sóc dài ngày không thuộc diện khẩn cấp dùng quy trình nghỉ không lương chung.
+
 ### 2.2 Tác động đến bảo hiểm xã hội, phụ cấp và thâm niên
 
 Trong thời gian nghỉ không lương, nhân viên không được hưởng tiền lương cơ bản, phụ cấp ăn trưa, phụ cấp đi lại và không tích lũy ngày phép năm cho các tháng nghỉ từ 14 ngày làm việc trở lên. Theo quy định của Luật Bảo hiểm xã hội, nếu tổng số ngày nghỉ không hưởng lương trong một tháng dương lịch từ **14 ngày làm việc trở lên**, cả EKA Tech và nhân viên đều không thực hiện đóng bảo hiểm xã hội, bảo hiểm thất nghiệp cho tháng đó; thẻ bảo hiểm y tế chỉ được duy trì liên tục nếu nhân viên hoàn tất thủ tục báo giảm đúng hạn trước ngày 25 hàng tháng.
@@ -83,9 +85,11 @@ Thời gian nghỉ trước khi sinh không quá 2 tháng. Lao động nữ có 
 Lao động nam đang đóng bảo hiểm xã hội tại EKA Tech khi vợ sinh con được nghỉ hưởng chế độ thai sản trong vòng 30 ngày đầu kể từ ngày vợ sinh theo các mức sau:
 
 - **5 ngày làm việc** đối với trường hợp sinh thường 1 con.
-- **7 ngày làm việc** khi vợ sinh con phải phẫu thuật hoặc sinh con dưới 32 tuần tuổi.
-- **10 ngày làm việc** khi vợ sinh đôi; từ sinh ba trở lên mỗi con thêm 3 ngày làm việc.
-- **14 ngày làm việc** khi vợ sinh đôi trở lên mà phải phẫu thuật.
+- **7 ngày làm việc** khi vợ sinh một con phải phẫu thuật hoặc sinh con dưới 32 tuần tuổi.
+- **10 ngày làm việc** khi vợ sinh đôi thông thường.
+- **Từ sinh ba trở lên (thông thường):** hưởng `10 + 3 × (số con − 2)` ngày làm việc (ví dụ: sinh ba thông thường 13 ngày, sinh tư thông thường 16 ngày).
+- **Sinh đôi trở lên phải phẫu thuật:** áp dụng mức cao hơn giữa **14 ngày làm việc** và mức tính theo số con (`10 + 3 × (số con − 2)` ngày làm việc; ví dụ: sinh đôi hoặc sinh ba phải phẫu thuật hưởng 14 ngày, sinh tư phải phẫu thuật hưởng 16 ngày).
+- Các mức quyền lợi trên không cộng dồn; nếu nhiều điều kiện cùng thỏa mãn, áp dụng mức cao nhất tương ứng. Đây là quy định nội bộ của chính sách giả lập EKA Tech.
 
 Ngoài chế độ bảo hiểm xã hội, EKA Tech tặng gói quà mừng sinh con trị giá 2.000.000 VND cho mọi nhân viên chính thức sinh con.
 
@@ -95,13 +99,13 @@ Ngoài chế độ bảo hiểm xã hội, EKA Tech tặng gói quà mừng sinh
 
 | Loại hình nghỉ | Hạn mức tối đa | Mức hưởng lương / Trợ cấp | Chứng từ bắt buộc | Thẩm quyền phê duyệt |
 |---|---|---|---|---|
-| Nghỉ không lương (Unpaid Leave) | Tối đa 30 ngày làm việc/năm | Không hưởng lương | Đơn giải trình trên HRM | Quản lý (≤5d), GĐ Bộ phận (6–15d), GĐ Nhân sự & Khối (16–30d) |
+| Nghỉ không lương (Unpaid Leave) | Tối đa 30 ngày làm việc/năm | Không hưởng lương | Đơn giải trình trên HRM | Quản lý (≤5d), Quản lý + GĐ Bộ phận + HRBP (6–15d), GĐ Nhân sự & Khối (16–30d) |
 | Bản thân kết hôn | 3 ngày làm việc | 100% lương công ty | Bản sao Giấy kết hôn | Quản lý trực tiếp |
 | Con kết hôn | 1 ngày làm việc | 100% lương công ty | Bản sao Giấy kết hôn | Quản lý trực tiếp |
 | Tang chế thân nhân bậc một | 3 ngày làm việc | 100% lương công ty | Bản sao Giấy chứng tử | Quản lý trực tiếp & HRBP |
 | Tang chế thân nhân bậc hai | 1 ngày làm việc | 100% lương công ty | Giấy chứng tử / Xác nhận | Quản lý trực tiếp & HRBP |
 | Thai sản lao động nữ | 6 tháng (+1 tháng/con sinh đôi+) | 100% bình quân lương BHXH | Giấy khai sinh / Giấy chứng sinh | HRBP & C&B |
-| Vợ sinh con (lao động nam) | 5–14 ngày làm việc | Chế độ BHXH theo luật | Giấy chứng sinh / Giấy ra viện | Quản lý trực tiếp & C&B |
+| Vợ sinh con (lao động nam) | Theo §4.2 (tối thiểu 5 ngày; mức cao hơn theo số con hoặc phẫu thuật) | Chế độ BHXH theo luật | Giấy chứng sinh / Giấy ra viện | Quản lý trực tiếp & C&B |
 
 ---
 

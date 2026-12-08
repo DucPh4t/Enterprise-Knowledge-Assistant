@@ -1,0 +1,31 @@
+{
+  "method": "Static parsing of authored Markdown money-tier cells using Decimal, no retrieval or tuning",
+  "business_acceptance": "pending",
+  "results": [
+    {
+      "source": "finance/FIN-PRC-001.md",
+      "row_count": 5,
+      "boundary_cases": 14,
+      "result": "no gap or overlap on tested nonnegative cent boundaries"
+    },
+    {
+      "source": "finance/FIN-PRC-002.md",
+      "row_count": 5,
+      "boundary_cases": 14,
+      "result": "no gap or overlap on tested nonnegative cent boundaries"
+    },
+    {
+      "source": "finance/FIN-AUD-001.md",
+      "row_count": 4,
+      "boundary_cases": 11,
+      "result": "no gap or overlap on tested nonnegative cent boundaries"
+    }
+  ],
+  "unresolved": [
+    "MGT-GOV: TCV <=200M VND with term >12 and <=24 months",
+    "FIN-PRC-002: USD1000 vs VND25000000 capitalization basis",
+    "FIN-PRC-001: exactly USD500 with data/SSO and price-independent security controls",
+    "Sole-source exception relation to mandatory quote wording",
+    "FIN-AUD: UAR 24h vs stricter G5 offboarding SLA"
+  ]
+}

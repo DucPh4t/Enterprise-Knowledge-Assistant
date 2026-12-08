@@ -54,11 +54,19 @@ Thù lao cộng tác viên được thanh toán theo sản phẩm nghiệm thu h
 
 Trước ngày bắt đầu công việc tối thiểu 3 ngày làm việc, Quản lý dự án gửi phiếu đề xuất tiếp nhận trên hệ thống EKA HRM kèm bản mô tả phạm vi công việc (Statement of Work) hoặc Đề cương thực tập. Nhân sự tiếp nhận phải hoàn tất hồ sơ gồm bản sao CCCD, giấy giới thiệu của trường (đối với thực tập sinh), mã số thuế cá nhân, số tài khoản ngân hàng và ký kết **Thỏa thuận bảo mật thông tin và sở hữu trí tuệ (NDA & IP Assignment)** trước khi nhận bất kỳ tài liệu nội bộ nào.
 
+Theo `MGT-IP-001`, NDA & IP Assignment phải hoàn tất trước ngày bắt đầu làm việc, đồng thời trước khi giao tài liệu nội bộ hoặc kích hoạt quyền truy cập nếu các bước đó diễn ra sớm hơn.
+
 ### 3.2 Quy định cấp phát thiết bị và tài khoản giới hạn 90 ngày
 
 Nhằm giảm thiểu rủi ro rò rỉ dữ liệu doanh nghiệp, mọi cộng tác viên và thực tập sinh đều được cấp tài khoản công nghệ thông tin tách biệt theo nguyên tắc đặc quyền tối thiểu (least privilege). Cụ thể, tài khoản email đối tác gắn hậu tố `@contractor.ekatech.vn` (hiển thị nhãn `[EXT]` trên hệ thống trò chuyện nội bộ), tài khoản VPN và quyền truy cập kho mã nguồn thử nghiệm được cấp với thời hạn giới hạn mặc định tối đa 90 ngày.
 
-Hệ thống quản trị định danh (IAM) sẽ tự động gửi cảnh báo cho Quản lý dự án vào ngày thứ 83 (trước khi hết hạn 7 ngày). Nếu Quản lý dự án không gửi phiếu xác nhận gia hạn kèm lý do hợp lệ trước ngày thứ 90, toàn bộ tài khoản và quyền truy cập của cộng tác viên hoặc thực tập sinh sẽ tự động bị khóa vào 18:00 ngày thứ 90. Cộng tác viên và thực tập sinh tuyệt đối không được cấp quyền truy cập cơ sở dữ liệu khách hàng thực (production) hoặc kho tài liệu phân quyền mật của công ty.
+TTL của kỳ cấp đầu tính từ thời điểm kích hoạt tài khoản. Mỗi kỳ cấp hoặc gia hạn hợp lệ không quá 90 ngày dương lịch, đồng thời không được vượt thời điểm kết thúc hợp đồng còn hiệu lực. Kỳ gia hạn tính từ thời điểm gia hạn có hiệu lực đã được phê duyệt và ghi nhận trong IAM; không được tính lại từ ngày nộp phiếu hoặc tự cộng thêm 90 ngày. Expiry thực tế là thời điểm sớm hơn giữa hạn của kỳ quyền truy cập và thời điểm kết thúc hợp đồng, kể cả khi hợp đồng được rút ngắn hoặc kết thúc sớm.
+
+Thông báo gia hạn được gửi cho Quản lý dự án trước expiry thực tế 7 ngày dương lịch; nếu thời hạn cấp còn dưới 7 ngày thì thông báo ngay khi cấp hoặc khi expiry được cập nhật. Mốc ngày 83/90 của kỳ chuẩn không phải lịch cố định cho mọi tài khoản, và 18:00 không phải giờ hết hạn chung. Quản lý dự án gửi đề nghị gia hạn, HR xác nhận hợp đồng còn hiệu lực, IT Security phê duyệt phạm vi quyền và TTL theo nguyên tắc đặc quyền tối thiểu, IT/IAM thực hiện và lưu log. Chỉ một đề nghị chưa được phê duyệt không làm gia hạn; tài khoản không được tự gia hạn khi hết kỳ. Mọi lần gia hạn chỉ có hiệu lực khi các phê duyệt và việc ghi nhận hoàn tất không muộn hơn thời điểm bắt đầu kỳ mới, không có khoảng truy cập được mặc nhiên cho phép trong lúc chờ duyệt.
+
+IT phải thu hồi hoặc vô hiệu hóa quyền không muộn hơn expiry thực tế. Nếu kết thúc hợp đồng sớm, HR thông báo thời điểm kết thúc mới và IT cập nhật expiry ngay, không giữ hạn cũ. Khi áp dụng SLA offboarding tại `HR-OFF-001`, hạn sớm hơn giữa expiry và hạn thu hồi theo trường hợp luôn được ưu tiên: 2 giờ từ kết thúc làm việc thực tế cho luồng thông thường, hoặc tối đa 30 phút từ yêu cầu khẩn cấp hợp lệ của HRBP và không muộn hơn công bố quyết định đối với luồng khẩn cấp. Không cộng thời gian SLA vào expiry, không chờ bàn giao tài sản hoặc hoàn tất quyết toán mới khóa quyền. Cộng tác viên và thực tập sinh tuyệt đối không được cấp quyền truy cập cơ sở dữ liệu khách hàng thực (production) hoặc kho tài liệu phân quyền mật của công ty.
+
+Thiết bị cá nhân (BYOD) chỉ được truy cập các ứng dụng đã được phép trong phạm vi `GEN-IT-001` v2.0. Kết nối VPN hoặc truy cập repository nội bộ, kể cả kho thử nghiệm, phải dùng thiết bị do công ty cấp hoặc cho mượn đáp ứng mã hóa, MDM, EDR và MFA tương ứng và có quyền truy cập hợp lệ. Không có ngoại lệ VPN/repository trên máy tính cá nhân cho cộng tác viên hoặc thực tập sinh.
 
 ---
 
@@ -70,8 +78,8 @@ Hệ thống quản trị định danh (IAM) sẽ tự động gửi cảnh báo
 | Thời hạn tiêu chuẩn | 3–6 tháng (gia hạn tối đa 3 tháng) | 3–6 tháng theo học kỳ | Thử việc 60 ngày, HĐ 12 tháng+ |
 | Chế độ phép năm | Không hưởng phép năm chính thức | Không hưởng phép năm chính thức | 12 ngày/năm (`HR-LEAVE-007`) |
 | Bảo hiểm xã hội bắt buộc | Không tham gia tại EKA Tech | Không tham gia tại EKA Tech | Tham gia đầy đủ sau thử việc |
-| Tài khoản & thời hạn IAM | `@contractor.ekatech.vn`, tối đa 90 ngày | `@contractor.ekatech.vn`, tối đa 90 ngày | `@ekatech.vn`, theo hiệu lực HĐLĐ |
-| Thiết bị làm việc | Thiết bị cá nhân (BYOD kiểm soát) hoặc máy mượn dự án | Laptop tiêu chuẩn cấp mượn | Laptop tiêu chuẩn cấp phát |
+| Tài khoản & thời hạn IAM | `@contractor.ekatech.vn`, mỗi kỳ tối đa 90 ngày, không vượt expiry thực tế/hạn hợp đồng | `@contractor.ekatech.vn`, mỗi kỳ tối đa 90 ngày, không vượt expiry thực tế/hạn hợp đồng | `@ekatech.vn`, theo hiệu lực HĐLĐ |
+| Thiết bị làm việc | BYOD chỉ cho ứng dụng được phép; VPN/repository dùng máy công ty cấp hoặc cho mượn | Laptop tiêu chuẩn cấp mượn; áp dụng kiểm soát GEN-IT | Laptop tiêu chuẩn cấp phát |
 
 ---
 
@@ -84,3 +92,5 @@ Người hướng dẫn (Supervisor) thực hiện đánh giá giữa kỳ sau 6
 ### 5.2 Thủ tục nghiệm thu và kết thúc hợp đồng
 
 Chậm nhất 5 ngày làm việc trước ngày kết thúc hợp đồng, Quản lý dự án lập biên bản nghiệm thu bàn giao toàn bộ mã nguồn, tài liệu thiết kế và tài sản mượn (thẻ từ, máy tính nếu có). Phòng IT thực hiện thu hồi tài khoản ngay trong ngày làm việc cuối cùng và Bộ phận Kế toán chi trả thù lao quyết toán trong vòng 10 ngày làm việc sau khi có biên bản nghiệm thu đầy đủ chữ ký.
+
+Thu hồi trong ngày cuối phải hoàn tất không muộn hơn thời điểm kết thúc hợp đồng hoặc expiry sớm hơn theo mục 3.2, kể cả khi hợp đồng kết thúc sớm. Thời gian chờ nghiệm thu hoặc thanh toán không kéo dài quyền truy cập. Mốc quyết toán 10 ngày làm việc của hợp đồng cộng tác/thực tập vẫn tính từ khi có đủ biên bản đã ký, tách biệt với mốc 14 ngày làm việc cho nhân viên thuộc `HR-OFF-001`.

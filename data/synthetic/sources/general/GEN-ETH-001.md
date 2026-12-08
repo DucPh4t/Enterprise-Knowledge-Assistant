@@ -24,6 +24,8 @@ EKA Tech is built on long-term trust with our enterprise customers, technology p
 
 This policy applies universally to every full-time employee, probationary hire, part-time worker, intern, executive officer, and third-party contractor acting on behalf of EKA Tech across all office locations, remote work environments, digital collaboration channels (including Slack, email, and video conferences), business travel, and company-sponsored off-site events. All personnel must complete the annual ethics recertification course (`ETH-101`) within 30 calendar days of hire and every January thereafter.
 
+Full-time hires also follow the earlier internal `ETH-101` onboarding milestone in `GEN-HBK-001`. They must meet both the onboarding deadline and the company-wide 30-calendar-day deadline. The separate `SEC-101` security and internal AI course follows the seven-business-day onboarding deadline in `HR-ONB-001` v2.0.
+
 ## 2. Business Gifts, Hospitality, and Anti-Bribery Standards
 
 ### 2.1 Zero Tolerance for Bribery and Facilitation Payments
@@ -36,7 +38,7 @@ Modest, customary courtesies exchanged in the ordinary course of business may st
 
 - **Standard Pre-Approval Threshold**: Employees may accept or offer nominal business gifts, promotional merchandise, or routine hospitality valued at **$50 USD or less** (or local currency equivalent) per recipient per calendar year without prior written approval, provided the exchange is transparent, infrequent, and unrelated to an active procurement tender or contract renewal.
 - **Gifts Exceeding $50 USD**: Any gift or hospitality valued above **$50 USD** must be politely declined at the point of offer. If declining would cause severe cultural offense (such as an unsolicited gift presented during a formal executive visit), the employee must report the item in writing to Legal & Compliance via `ethics.ekatech.example.com` within **5 business days** of receipt. Legal & Compliance will determine whether the item must be returned, donated to an approved charity, or raffled across the company.
-- **Strictly Prohibited Items (Regardless of Value)**: Cash, cash equivalents (including bank transfers, cryptocurrency, gift cards redeemable for cash, or prepaid debit cards), personal loans, extravagant entertainment, and any gifts offered to or received from government officials require absolute prohibition or explicit prior written clearance from the General Counsel.
+- **Strictly Prohibited Items (Regardless of Value)**: Bribes, kickbacks, facilitation payments, cash, and cash equivalents (including bank transfers, cryptocurrency, gift cards redeemable for cash, or prepaid debit cards) are strictly prohibited without exception; personal loans and extravagant entertainment are likewise prohibited. Gifts offered to or received from government officials may not be independently offered or accepted and may only be considered in lawful circumstances with explicit prior written clearance from the General Counsel (legal clearance never waives anti-bribery prohibitions).
 - **Active Procurement Freeze**: During an active vendor selection, RFP evaluation, or contract pricing negotiation, the permissible gift and hospitality limit drops to **$0 USD** for all evaluation committee members and decision-makers until 30 calendar days after contract execution.
 
 ### 2.3 Worked Example of Gift Evaluation

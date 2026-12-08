@@ -36,7 +36,7 @@ Quy trình áp dụng cho tất cả yêu cầu tuyển mới (thay thế hoặc
 
 ### 2.1 Khởi tạo yêu cầu tuyển dụng và sàng lọc hồ sơ
 
-1. **Bước 1 — Phê duyệt yêu cầu tuyển dụng (Headcount Requisition):** Quản lý tuyển dụng (Hiring Manager) tạo phiếu yêu cầu trên EKA ATS kèm mô tả công việc (JD), khung cấp bậc (L1–L6) và ngân sách lương. Yêu cầu trong định biên ngân sách năm do Giám đốc Bộ phận và Trưởng phòng Nhân sự phê duyệt trong 2 ngày làm việc; yêu cầu ngoài định biên cần phê duyệt bổ sung của Giám đốc Tài chính và Tổng Giám đốc.
+1. **Bước 1 — Phê duyệt yêu cầu tuyển dụng (Headcount Requisition):** Quản lý tuyển dụng (Hiring Manager) tạo phiếu yêu cầu trên EKA ATS kèm mô tả công việc (JD), khung cấp bậc (L1–L6) và ngân sách lương. Theo `MGT-GOV-001` v2.0, Trưởng bộ phận đề xuất và HR thẩm định yêu cầu trong định biên đối với vị trí Chuyên viên đến Quản lý cấp trung. VP phụ trách khối và Giám đốc Nhân sự đồng phê duyệt cuối; mục tiêu xử lý là 2 ngày làm việc. Yêu cầu ngoài định biên hoặc từ cấp Director trở lên do VP phụ trách khối đề xuất, HR và CFO thẩm định, Tổng Giám đốc phê duyệt cuối. Với tuyển dụng tại APAC, hồ sơ cần thêm rà soát khung lương và nghĩa vụ lao động sở tại trước khi trình phê duyệt.
 2. **Bước 2 — Đăng tuyển và tìm nguồn ứng viên:** Bộ phận TA công bố vị trí trên cổng tuyển dụng nội bộ (ưu tiên giới thiệu nhân sự nội bộ trong 5 ngày đầu), website tuyển dụng và các kênh chuyên ngành.
 3. **Bước 3 — Sàng lọc hồ sơ (Screening):** Bộ phận TA rà soát hồ sơ và phỏng vấn sàng lọc qua điện thoại (15–20 phút) về động lực, kỹ năng nền tảng và kỳ vọng thu nhập, sau đó chuyển danh sách rút gọn cho Quản lý tuyển dụng trong vòng 3 ngày làm việc.
 

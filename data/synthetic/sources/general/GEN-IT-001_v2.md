@@ -73,7 +73,7 @@ Lúc 10:15 Thứ Năm, một nhân viên báo mất ba lô chứa laptop công t
 ### 4.2 Cấu hình bảo mật đầu cuối và khấu hao mới
 
 1. Bắt buộc bật FileVault/BitLocker, MDM và EDR để kết nối VPN `EKA-WireGuard`. Tự động khóa màn hình được cưỡng chế ở mức tối đa **05 phút** không thao tác; bản vá hệ điều hành nghiêm trọng phải cài trong vòng 07 ngày (sau 07 ngày, MDM tự động khởi động lại máy ngoài khung giờ lõi 10:00–16:00).
-2. Mất thiết bị phải báo trong **02 giờ** qua `ext. 4111` hoặc `#it-emergency-p1` và nộp biên bản công an trong 24 giờ. Mức bồi thường tối đa 30% giá trị còn lại áp dụng theo chu kỳ khấu hao tuyến tính mới **36 tháng**. Khi nghỉ việc, bàn giao đủ laptop, sạc và khóa FIDO2 chậm nhất 16:00 ngày làm việc cuối cùng.
+2. Mất thiết bị phải báo trong **02 giờ** qua `ext. 4111` hoặc `#it-emergency-p1` và nộp biên bản công an trong 24 giờ. Mức bồi thường tối đa 30% giá trị còn lại áp dụng theo chu kỳ khấu hao tuyến tính mới **36 tháng**. Khi nghỉ việc, bàn giao đủ laptop, sạc và khóa FIDO2 chậm nhất 16:00 ngày làm việc cuối cùng. Hạn bàn giao ba loại thiết bị này và giới hạn bồi thường mất thiết bị IT tại mục này được áp dụng trong quy trình `HR-OFF-001`.
 
 ## 5. Quản lý bản quyền phần mềm, công cụ AI và BYOD năm 2026
 

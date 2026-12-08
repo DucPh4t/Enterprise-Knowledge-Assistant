@@ -1,0 +1,3909 @@
+{
+  "schema_version": "1.0",
+  "total_items": 279,
+  "total_pending": 0,
+  "counts_by_type": {
+    "corpus_doc": {
+      "total": 52,
+      "pending": 0,
+      "accept": 52
+    },
+    "benchmark_question_dev": {
+      "total": 50,
+      "pending": 0,
+      "accept": 50
+    },
+    "benchmark_question_test": {
+      "total": 150,
+      "pending": 0,
+      "accept": 150
+    },
+    "multi_turn_conversation_dev": {
+      "total": 5,
+      "pending": 0,
+      "accept": 5
+    },
+    "multi_turn_conversation_test": {
+      "total": 15,
+      "pending": 0,
+      "accept": 15
+    },
+    "equivalent_evidence_unit": {
+      "total": 7,
+      "pending": 0,
+      "accept": 7
+    }
+  },
+  "items": [
+    {
+      "item_id": "ENG-AI-001_v1",
+      "item_type": "corpus_doc",
+      "content_sha256": "693cf4fa46754f50a07c938c3c16d89d3274b23004b8bd27b7227385d87af93e",
+      "source_path": "data/synthetic/sources/engineering/ENG-AI-001.md",
+      "acl": [
+        "engineering"
+      ],
+      "effective_from": "2026-01-01",
+      "version": 1,
+      "language": "vi",
+      "format": "pdf",
+      "review_status": "accept"
+    },
+    {
+      "item_id": "ENG-API-001_v1",
+      "item_type": "corpus_doc",
+      "content_sha256": "c54ab4f64bdc96c119879be753881c1629e290ace92fd2b0639fe1c8f4c2bac8",
+      "source_path": "data/synthetic/sources/engineering/ENG-API-001.md",
+      "acl": [
+        "engineering"
+      ],
+      "effective_from": "2026-01-01",
+      "version": 1,
+      "language": "en",
+      "format": "md",
+      "review_status": "accept"
+    },
+    {
+      "item_id": "ENG-DB-001_v1",
+      "item_type": "corpus_doc",
+      "content_sha256": "49f8d78de58f74ff0010c57579d522b94b8c79f1d4e3ae74cede5eaa4e38e671",
+      "source_path": "data/synthetic/sources/engineering/ENG-DB-001.md",
+      "acl": [
+        "engineering"
+      ],
+      "effective_from": "2026-01-01",
+      "version": 1,
+      "language": "en",
+      "format": "pdf",
+      "review_status": "accept"
+    },
+    {
+      "item_id": "ENG-DEP-001_v1",
+      "item_type": "corpus_doc",
+      "content_sha256": "4a1644308635d235c9c3dc74e4a33592a2ec4ad0cecf309115be3f70994ab83e",
+      "source_path": "data/synthetic/sources/engineering/ENG-DEP-001.md",
+      "acl": [
+        "engineering"
+      ],
+      "effective_from": "2026-01-01",
+      "version": 1,
+      "language": "en",
+      "format": "md",
+      "review_status": "accept"
+    },
+    {
+      "item_id": "ENG-DEP-002_v1",
+      "item_type": "corpus_doc",
+      "content_sha256": "8334662933f0f97a188660843e317a8572c2223692af16ffae58e248cd026bea",
+      "source_path": "data/synthetic/sources/engineering/ENG-DEP-002_v1.md",
+      "acl": [
+        "engineering"
+      ],
+      "effective_from": "2025-01-01",
+      "version": 1,
+      "language": "en",
+      "format": "md",
+      "review_status": "accept"
+    },
+    {
+      "item_id": "ENG-DEP-002_v2",
+      "item_type": "corpus_doc",
+      "content_sha256": "031b906d4b9ba82b863e90ab13bdb5a425381731c5843d733afa229b23893436",
+      "source_path": "data/synthetic/sources/engineering/ENG-DEP-002_v2.md",
+      "acl": [
+        "engineering"
+      ],
+      "effective_from": "2026-01-01",
+      "version": 2,
+      "language": "en",
+      "format": "md",
+      "review_status": "accept"
+    },
+    {
+      "item_id": "ENG-DR-001_v1",
+      "item_type": "corpus_doc",
+      "content_sha256": "a60d71e33b6b8dc918c83f842618b07ac332edf8d8ca2db23c393c691bb0f178",
+      "source_path": "data/synthetic/sources/engineering/ENG-DR-001.md",
+      "acl": [
+        "engineering"
+      ],
+      "effective_from": "2026-01-01",
+      "version": 1,
+      "language": "en",
+      "format": "docx",
+      "review_status": "accept"
+    },
+    {
+      "item_id": "ENG-GIT-001_v1",
+      "item_type": "corpus_doc",
+      "content_sha256": "4ed3e51afd9190cda47939bd6727455dd97b5c76a9d7600f92203793a3985c22",
+      "source_path": "data/synthetic/sources/engineering/ENG-GIT-001.md",
+      "acl": [
+        "engineering"
+      ],
+      "effective_from": "2026-01-01",
+      "version": 1,
+      "language": "en",
+      "format": "md",
+      "review_status": "accept"
+    },
+    {
+      "item_id": "ENG-INC-004_v1",
+      "item_type": "corpus_doc",
+      "content_sha256": "4017d81e0cd56292f352c75de29b6d9b517bbd62017da90a584520daf5ca3ae5",
+      "source_path": "data/synthetic/sources/engineering/ENG-INC-004_v1.md",
+      "acl": [
+        "engineering"
+      ],
+      "effective_from": "2025-01-01",
+      "version": 1,
+      "language": "en",
+      "format": "md",
+      "review_status": "accept"
+    },
+    {
+      "item_id": "ENG-INC-004_v2",
+      "item_type": "corpus_doc",
+      "content_sha256": "1840cd9137c109580b8a863b17d3fc53b3fa08cf17d7eb6575be278a24f4c883",
+      "source_path": "data/synthetic/sources/engineering/ENG-INC-004_v2.md",
+      "acl": [
+        "engineering"
+      ],
+      "effective_from": "2026-01-01",
+      "version": 2,
+      "language": "en",
+      "format": "md",
+      "review_status": "accept"
+    },
+    {
+      "item_id": "ENG-OBS-001_v1",
+      "item_type": "corpus_doc",
+      "content_sha256": "9d1021490384f757cce5fb631849b535d434ae7a0403491702d3849d6c0315f1",
+      "source_path": "data/synthetic/sources/engineering/ENG-OBS-001.md",
+      "acl": [
+        "engineering"
+      ],
+      "effective_from": "2026-01-01",
+      "version": 1,
+      "language": "vi",
+      "format": "md",
+      "review_status": "accept"
+    },
+    {
+      "item_id": "ENG-SEC-001_v1",
+      "item_type": "corpus_doc",
+      "content_sha256": "23c26c0c8d46cdd7cb0a8ee00e1b42b90b2668ba9e75015cacb628db0b8b75f8",
+      "source_path": "data/synthetic/sources/engineering/ENG-SEC-001.md",
+      "acl": [
+        "engineering"
+      ],
+      "effective_from": "2026-01-01",
+      "version": 1,
+      "language": "en",
+      "format": "md",
+      "review_status": "accept"
+    },
+    {
+      "item_id": "FIN-AUD-001_v1",
+      "item_type": "corpus_doc",
+      "content_sha256": "84a262bd8efc2404e056fa555a50ba84fe13b0c69d23d9e0921b40a6bcbbf039",
+      "source_path": "data/synthetic/sources/finance/FIN-AUD-001.md",
+      "acl": [
+        "finance"
+      ],
+      "effective_from": "2026-01-01",
+      "version": 1,
+      "language": "en",
+      "format": "md",
+      "review_status": "accept"
+    },
+    {
+      "item_id": "FIN-BUD-001_v1",
+      "item_type": "corpus_doc",
+      "content_sha256": "131eee69e0968dc3b2b7b516b1aa713a93853abaa097a440647fd9d7272435f5",
+      "source_path": "data/synthetic/sources/finance/FIN-BUD-001.md",
+      "acl": [
+        "finance"
+      ],
+      "effective_from": "2026-01-01",
+      "version": 1,
+      "language": "en",
+      "format": "pdf",
+      "review_status": "accept"
+    },
+    {
+      "item_id": "FIN-EXP-003_v1",
+      "item_type": "corpus_doc",
+      "content_sha256": "0410291b33fead43b58cad01add4b4a9974b1c0314e8e4167bc6c516962d7bbc",
+      "source_path": "data/synthetic/sources/finance/FIN-EXP-003_v1.md",
+      "acl": [
+        "finance"
+      ],
+      "effective_from": "2025-01-01",
+      "version": 1,
+      "language": "vi",
+      "format": "pdf",
+      "review_status": "accept"
+    },
+    {
+      "item_id": "FIN-EXP-003_v2",
+      "item_type": "corpus_doc",
+      "content_sha256": "2ccc8a1d5ea7845c94625019546e5a2ca9280228a3a9ae0613627331e91b4bf6",
+      "source_path": "data/synthetic/sources/finance/FIN-EXP-003_v2.md",
+      "acl": [
+        "finance"
+      ],
+      "effective_from": "2026-01-01",
+      "version": 2,
+      "language": "vi",
+      "format": "pdf",
+      "review_status": "accept"
+    },
+    {
+      "item_id": "FIN-INV-001_v1",
+      "item_type": "corpus_doc",
+      "content_sha256": "af739ac1f28b0b111d6c1c1e542b032a6099d64c2b57a074f94f40fe700c2b17",
+      "source_path": "data/synthetic/sources/finance/FIN-INV-001.md",
+      "acl": [
+        "finance"
+      ],
+      "effective_from": "2026-01-01",
+      "version": 1,
+      "language": "vi",
+      "format": "pdf",
+      "review_status": "accept"
+    },
+    {
+      "item_id": "FIN-PRC-001_v1",
+      "item_type": "corpus_doc",
+      "content_sha256": "8d3eee976a6826427506cc35636575ea3ccba80cf7790b7d65acc9b3a1d07798",
+      "source_path": "data/synthetic/sources/finance/FIN-PRC-001.md",
+      "acl": [
+        "finance"
+      ],
+      "effective_from": "2026-01-01",
+      "version": 1,
+      "language": "en",
+      "format": "docx",
+      "review_status": "accept"
+    },
+    {
+      "item_id": "FIN-PRC-002_v1",
+      "item_type": "corpus_doc",
+      "content_sha256": "cd8a53c55db1a153654b3403027ae64116db7a1d81b509365fe6e80c6329104c",
+      "source_path": "data/synthetic/sources/finance/FIN-PRC-002.md",
+      "acl": [
+        "finance"
+      ],
+      "effective_from": "2026-01-01",
+      "version": 1,
+      "language": "en",
+      "format": "pdf",
+      "review_status": "accept"
+    },
+    {
+      "item_id": "FIN-SAL-001_v1",
+      "item_type": "corpus_doc",
+      "content_sha256": "113199ee93443b37262d865a21314eb807d81d2e57e45de455e0e9ded9f2634f",
+      "source_path": "data/synthetic/sources/finance/FIN-SAL-001_v1.md",
+      "acl": [
+        "finance"
+      ],
+      "effective_from": "2025-01-01",
+      "version": 1,
+      "language": "vi",
+      "format": "docx",
+      "review_status": "accept"
+    },
+    {
+      "item_id": "FIN-SAL-001_v2",
+      "item_type": "corpus_doc",
+      "content_sha256": "c684f2c045397103eca7189c08f7dd0cad61ad751c43aece0089f758b625c414",
+      "source_path": "data/synthetic/sources/finance/FIN-SAL-001_v2.md",
+      "acl": [
+        "finance"
+      ],
+      "effective_from": "2026-01-01",
+      "version": 2,
+      "language": "vi",
+      "format": "docx",
+      "review_status": "accept"
+    },
+    {
+      "item_id": "FIN-TAX-001_v1",
+      "item_type": "corpus_doc",
+      "content_sha256": "031e236fc799cff1a28c443a85599c88a5ea36d744aa3a2cd6f2774fb960666c",
+      "source_path": "data/synthetic/sources/finance/FIN-TAX-001.md",
+      "acl": [
+        "finance"
+      ],
+      "effective_from": "2026-01-01",
+      "version": 1,
+      "language": "vi",
+      "format": "docx",
+      "review_status": "accept"
+    },
+    {
+      "item_id": "GEN-BEN-001_v1",
+      "item_type": "corpus_doc",
+      "content_sha256": "f775b9eb3a4d2942f15ab3af490bd6f1a17236800cbdd4bd1c8d034fc91734f9",
+      "source_path": "data/synthetic/sources/general/GEN-BEN-001.md",
+      "acl": [
+        "all"
+      ],
+      "effective_from": "2026-01-01",
+      "version": 1,
+      "language": "vi",
+      "format": "pdf",
+      "review_status": "accept"
+    },
+    {
+      "item_id": "GEN-COM-001_v1",
+      "item_type": "corpus_doc",
+      "content_sha256": "1cf36444ddbfa59678fb926299b948dc42e870be1e279a8ee017e6b00a4e2e71",
+      "source_path": "data/synthetic/sources/general/GEN-COM-001.md",
+      "acl": [
+        "all"
+      ],
+      "effective_from": "2026-01-01",
+      "version": 1,
+      "language": "en",
+      "format": "txt",
+      "review_status": "accept"
+    },
+    {
+      "item_id": "GEN-ETH-001_v1",
+      "item_type": "corpus_doc",
+      "content_sha256": "301b06f17b76ae94afe1de4940dfc8ab3f6d57664b52a4f35eff43e0e25df538",
+      "source_path": "data/synthetic/sources/general/GEN-ETH-001.md",
+      "acl": [
+        "all"
+      ],
+      "effective_from": "2026-01-01",
+      "version": 1,
+      "language": "en",
+      "format": "pdf",
+      "review_status": "accept"
+    },
+    {
+      "item_id": "GEN-HBK-001_v1",
+      "item_type": "corpus_doc",
+      "content_sha256": "80725d1076f76b00dac1b1a1fc0e7f6926dd4d5511f0b661610f21e11efb5a00",
+      "source_path": "data/synthetic/sources/general/GEN-HBK-001_v1.md",
+      "acl": [
+        "all"
+      ],
+      "effective_from": "2025-01-01",
+      "version": 1,
+      "language": "vi",
+      "format": "pdf",
+      "review_status": "accept"
+    },
+    {
+      "item_id": "GEN-HBK-001_v2",
+      "item_type": "corpus_doc",
+      "content_sha256": "67c0353a8970c08883b3580b4d22d00e4360658014b7222f4ed91f57fcafc666",
+      "source_path": "data/synthetic/sources/general/GEN-HBK-001_v2.md",
+      "acl": [
+        "all"
+      ],
+      "effective_from": "2026-01-01",
+      "version": 2,
+      "language": "vi",
+      "format": "pdf",
+      "review_status": "accept"
+    },
+    {
+      "item_id": "GEN-HOL-001_v1",
+      "item_type": "corpus_doc",
+      "content_sha256": "b2f96e6c2cd788fb41de1be7df89df0a2b9a64b249d6537066ebd62c89b8bbdd",
+      "source_path": "data/synthetic/sources/general/GEN-HOL-001.md",
+      "acl": [
+        "all"
+      ],
+      "effective_from": "2026-01-01",
+      "version": 1,
+      "language": "vi",
+      "format": "docx",
+      "review_status": "accept"
+    },
+    {
+      "item_id": "GEN-IT-001_v1",
+      "item_type": "corpus_doc",
+      "content_sha256": "db55aaed16fa65d42232844dd41c402f50b81d154320696e9c2f4879cbb320c0",
+      "source_path": "data/synthetic/sources/general/GEN-IT-001_v1.md",
+      "acl": [
+        "all"
+      ],
+      "effective_from": "2025-01-01",
+      "version": 1,
+      "language": "vi",
+      "format": "txt",
+      "review_status": "accept"
+    },
+    {
+      "item_id": "GEN-IT-001_v2",
+      "item_type": "corpus_doc",
+      "content_sha256": "c0a85d36f9277f50b3eaab431f899436f719bae8adc34da4b07f2363187f662c",
+      "source_path": "data/synthetic/sources/general/GEN-IT-001_v2.md",
+      "acl": [
+        "all"
+      ],
+      "effective_from": "2026-01-01",
+      "version": 2,
+      "language": "vi",
+      "format": "txt",
+      "review_status": "accept"
+    },
+    {
+      "item_id": "GEN-OFC-001_v1",
+      "item_type": "corpus_doc",
+      "content_sha256": "51bcaa441ba9cdc89a56a5980d03260bd19f2938b95e85dc3f636c6cfc0c70ff",
+      "source_path": "data/synthetic/sources/general/GEN-OFC-001.md",
+      "acl": [
+        "all"
+      ],
+      "effective_from": "2026-01-01",
+      "version": 1,
+      "language": "vi",
+      "format": "txt",
+      "review_status": "accept"
+    },
+    {
+      "item_id": "GEN-REM-001_v1",
+      "item_type": "corpus_doc",
+      "content_sha256": "86c1628c937eb23201cfb3552f374a3c76ad9a45007d8138e8f1453d0d8b6a69",
+      "source_path": "data/synthetic/sources/general/GEN-REM-001.md",
+      "acl": [
+        "all"
+      ],
+      "effective_from": "2026-01-01",
+      "version": 1,
+      "language": "en",
+      "format": "md",
+      "review_status": "accept"
+    },
+    {
+      "item_id": "GEN-TRV-001_v1",
+      "item_type": "corpus_doc",
+      "content_sha256": "c3a9e6eb84d94ae88bbaab7d9f598846868e76a7386d242fbd9e7b5bc9a3e2c5",
+      "source_path": "data/synthetic/sources/general/GEN-TRV-001.md",
+      "acl": [
+        "all"
+      ],
+      "effective_from": "2026-01-01",
+      "version": 1,
+      "language": "vi",
+      "format": "pdf",
+      "review_status": "accept"
+    },
+    {
+      "item_id": "GEN-TRV-002_v1",
+      "item_type": "corpus_doc",
+      "content_sha256": "d0fa6d1bba67e7f711ab20a331fd193c661d53065e47bba7e234407938036310",
+      "source_path": "data/synthetic/sources/general/GEN-TRV-002.md",
+      "acl": [
+        "all"
+      ],
+      "effective_from": "2026-01-01",
+      "version": 1,
+      "language": "vi",
+      "format": "pdf",
+      "review_status": "accept"
+    },
+    {
+      "item_id": "HR-LEAVE-007_v1",
+      "item_type": "corpus_doc",
+      "content_sha256": "137215f08ab12f369efac3e4404d3ed4a6fc0fcfc55aca72f6b6076739fb4411",
+      "source_path": "data/synthetic/sources/hr/HR-LEAVE-007_v1.md",
+      "acl": [
+        "all"
+      ],
+      "effective_from": "2025-01-01",
+      "version": 1,
+      "language": "vi",
+      "format": "pdf",
+      "review_status": "accept"
+    },
+    {
+      "item_id": "HR-LEAVE-007_v2",
+      "item_type": "corpus_doc",
+      "content_sha256": "6ee5f1692d014f6cb1e44d197196dd178e3a16d73a7c473ff674891e0653eda6",
+      "source_path": "data/synthetic/sources/hr/HR-LEAVE-007_v2.md",
+      "acl": [
+        "all"
+      ],
+      "effective_from": "2026-01-01",
+      "version": 2,
+      "language": "vi",
+      "format": "pdf",
+      "review_status": "accept"
+    },
+    {
+      "item_id": "HR-LEAVE-008_v1",
+      "item_type": "corpus_doc",
+      "content_sha256": "4ad77793929f5e0759fcd4b17cbba8d2d40b78551af4aff274f0649085d05491",
+      "source_path": "data/synthetic/sources/hr/HR-LEAVE-008.md",
+      "acl": [
+        "hr",
+        "management"
+      ],
+      "effective_from": "2026-01-01",
+      "version": 1,
+      "language": "vi",
+      "format": "docx",
+      "review_status": "accept"
+    },
+    {
+      "item_id": "HR-OFF-001_v1",
+      "item_type": "corpus_doc",
+      "content_sha256": "11b8016a0850c4d58b1247dc9acddee1ac31bc2e4cde6e0d8e4078f3e6e3b3f9",
+      "source_path": "data/synthetic/sources/hr/HR-OFF-001.md",
+      "acl": [
+        "hr"
+      ],
+      "effective_from": "2026-01-01",
+      "version": 1,
+      "language": "vi",
+      "format": "pdf",
+      "review_status": "accept"
+    },
+    {
+      "item_id": "HR-ONB-001_v1",
+      "item_type": "corpus_doc",
+      "content_sha256": "31c294ee9da0ecdadfa0f40bfe0258ff748a4e6ba7746d5dec84d4ed7e9683d8",
+      "source_path": "data/synthetic/sources/hr/HR-ONB-001_v1.md",
+      "acl": [
+        "hr"
+      ],
+      "effective_from": "2025-01-01",
+      "version": 1,
+      "language": "vi",
+      "format": "docx",
+      "review_status": "accept"
+    },
+    {
+      "item_id": "HR-ONB-001_v2",
+      "item_type": "corpus_doc",
+      "content_sha256": "71e98cd2bc3430a252836bdcc7e28f4d2e29828129fed525b0a7354dca099c0d",
+      "source_path": "data/synthetic/sources/hr/HR-ONB-001_v2.md",
+      "acl": [
+        "hr"
+      ],
+      "effective_from": "2026-01-01",
+      "version": 2,
+      "language": "vi",
+      "format": "docx",
+      "review_status": "accept"
+    },
+    {
+      "item_id": "HR-ONB-002_v1",
+      "item_type": "corpus_doc",
+      "content_sha256": "4c867dbe981abb997e430b7c4b75ec5e0587ee39d3e466df5d9c0f4f5f084d3c",
+      "source_path": "data/synthetic/sources/hr/HR-ONB-002.md",
+      "acl": [
+        "hr"
+      ],
+      "effective_from": "2026-01-01",
+      "version": 1,
+      "language": "vi",
+      "format": "docx",
+      "review_status": "accept"
+    },
+    {
+      "item_id": "HR-PRF-001_v1",
+      "item_type": "corpus_doc",
+      "content_sha256": "4b36479c134e0ed98551bad358f29f479f85c7a0507df16ae65e574fa40f1e9f",
+      "source_path": "data/synthetic/sources/hr/HR-PRF-001.md",
+      "acl": [
+        "hr",
+        "management"
+      ],
+      "effective_from": "2026-01-01",
+      "version": 1,
+      "language": "en",
+      "format": "docx",
+      "review_status": "accept"
+    },
+    {
+      "item_id": "HR-REC-001_v1",
+      "item_type": "corpus_doc",
+      "content_sha256": "e838df5ace567032c8ac17815cdb6962f79bf50d7a6adb8d166689822a8584b6",
+      "source_path": "data/synthetic/sources/hr/HR-REC-001.md",
+      "acl": [
+        "hr",
+        "management"
+      ],
+      "effective_from": "2026-01-01",
+      "version": 1,
+      "language": "vi",
+      "format": "pdf",
+      "review_status": "accept"
+    },
+    {
+      "item_id": "HR-TRN-001_v1",
+      "item_type": "corpus_doc",
+      "content_sha256": "56e31f38d09ad6d7041047b2dbd5c406ca1b0268f0ff10fd94ccf5aa78ae8cca",
+      "source_path": "data/synthetic/sources/hr/HR-TRN-001.md",
+      "acl": [
+        "hr",
+        "management"
+      ],
+      "effective_from": "2026-01-01",
+      "version": 1,
+      "language": "en",
+      "format": "md",
+      "review_status": "accept"
+    },
+    {
+      "item_id": "MGT-BCP-001_v1",
+      "item_type": "corpus_doc",
+      "content_sha256": "62495c34c6a204124227752b4f66372fa980b15edd6b78d69065e72d6067d30a",
+      "source_path": "data/synthetic/sources/management/MGT-BCP-001.md",
+      "acl": [
+        "management"
+      ],
+      "effective_from": "2026-01-01",
+      "version": 1,
+      "language": "en",
+      "format": "pdf",
+      "review_status": "accept"
+    },
+    {
+      "item_id": "MGT-GOV-001_v1",
+      "item_type": "corpus_doc",
+      "content_sha256": "3459e21f77868f9167a81f7256a922766d3bf826baeed3feaab5832e499c3691",
+      "source_path": "data/synthetic/sources/management/MGT-GOV-001_v1.md",
+      "acl": [
+        "management"
+      ],
+      "effective_from": "2025-01-01",
+      "version": 1,
+      "language": "vi",
+      "format": "docx",
+      "review_status": "accept"
+    },
+    {
+      "item_id": "MGT-GOV-001_v2",
+      "item_type": "corpus_doc",
+      "content_sha256": "a56ca6a12eb3d72a0c5bf666e27954d4b2e943d9d1a2c674d5b5b07572e8db3d",
+      "source_path": "data/synthetic/sources/management/MGT-GOV-001_v2.md",
+      "acl": [
+        "management"
+      ],
+      "effective_from": "2026-01-01",
+      "version": 2,
+      "language": "vi",
+      "format": "docx",
+      "review_status": "accept"
+    },
+    {
+      "item_id": "MGT-IP-001_v1",
+      "item_type": "corpus_doc",
+      "content_sha256": "1eada47636b7c28c040ba634d3044874f3d3daaedf995dbf289c8792fbd2db54",
+      "source_path": "data/synthetic/sources/management/MGT-IP-001.md",
+      "acl": [
+        "management"
+      ],
+      "effective_from": "2026-01-01",
+      "version": 1,
+      "language": "vi",
+      "format": "docx",
+      "review_status": "accept"
+    },
+    {
+      "item_id": "MGT-KPI-001_v1",
+      "item_type": "corpus_doc",
+      "content_sha256": "029be677040915929f735739021ca5869239a0f2584ac3a5d1f625cfee57047a",
+      "source_path": "data/synthetic/sources/management/MGT-KPI-001.md",
+      "acl": [
+        "management"
+      ],
+      "effective_from": "2026-01-01",
+      "version": 1,
+      "language": "vi",
+      "format": "pdf",
+      "review_status": "accept"
+    },
+    {
+      "item_id": "MGT-STR-001_v1",
+      "item_type": "corpus_doc",
+      "content_sha256": "7200c7e2944503ccecec163590acfba4fcadf6ca4a117f91e8ca246299ca2be1",
+      "source_path": "data/synthetic/sources/management/MGT-STR-001_v1.md",
+      "acl": [
+        "management"
+      ],
+      "effective_from": "2025-01-01",
+      "version": 1,
+      "language": "en",
+      "format": "pdf",
+      "review_status": "accept"
+    },
+    {
+      "item_id": "MGT-STR-001_v2",
+      "item_type": "corpus_doc",
+      "content_sha256": "c43ebdfcf52c369efa1d1a4fb33b7ed85544fd51838dbe034757efffbfa3aa50",
+      "source_path": "data/synthetic/sources/management/MGT-STR-001_v2.md",
+      "acl": [
+        "management"
+      ],
+      "effective_from": "2026-01-01",
+      "version": 2,
+      "language": "en",
+      "format": "pdf",
+      "review_status": "accept"
+    },
+    {
+      "item_id": "MGT-VEN-001_v1",
+      "item_type": "corpus_doc",
+      "content_sha256": "4d326cb15a31d8823b2df213f9621b3188f5571d64b75fbce21c326fc42a7b8a",
+      "source_path": "data/synthetic/sources/management/MGT-VEN-001.md",
+      "acl": [
+        "management"
+      ],
+      "effective_from": "2026-01-01",
+      "version": 1,
+      "language": "en",
+      "format": "md",
+      "review_status": "accept"
+    },
+    {
+      "item_id": "dev-001",
+      "item_type": "benchmark_question_dev",
+      "content_sha256": "20d51ae0f8567915017697039b3b1f63cc0a6c1c0786aa4e0e4c9a9969fe29b3",
+      "split": "dev",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "eng-staging-reset",
+      "principal_fixture": "employee_eng",
+      "dependencies": [
+        "ENG-DEP-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "dev-002",
+      "item_type": "benchmark_question_dev",
+      "content_sha256": "f9b68506939d4a6da1ab5f34f419da14fed9ab8ef6a0d92d0297a26221cbfb9f",
+      "split": "dev",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "eng-git-pr-size",
+      "principal_fixture": "employee_eng",
+      "dependencies": [
+        "ENG-GIT-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "dev-003",
+      "item_type": "benchmark_question_dev",
+      "content_sha256": "bb73d9dea7aee4b90ed0e44b3a495a1fda0abeaec87677f8656e01496008a6c5",
+      "split": "dev",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "eng-api-deprecation",
+      "principal_fixture": "employee_eng",
+      "dependencies": [
+        "ENG-API-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "dev-004",
+      "item_type": "benchmark_question_dev",
+      "content_sha256": "8f9394cdb428c504fbf360869cf480166e486acfdb7511c4b4051db0d221ae01",
+      "split": "dev",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "eng-db-timeouts",
+      "principal_fixture": "employee_eng",
+      "dependencies": [
+        "ENG-DB-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "dev-005",
+      "item_type": "benchmark_question_dev",
+      "content_sha256": "d645681cffc812e29be7d6b5f9d9f18a5403fa3c2d23317a846e7dd9beda91db",
+      "split": "dev",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "holiday_overtime",
+      "principal_fixture": "employee_general",
+      "dependencies": [
+        "GEN-HOL-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "dev-006",
+      "item_type": "benchmark_question_dev",
+      "content_sha256": "cce19be51cee923280624a008f67b6e8cd56545f25e567e33aeac2b2079a0a41",
+      "split": "dev",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "meeting_room_checkin",
+      "principal_fixture": "employee_general",
+      "dependencies": [
+        "GEN-OFC-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "dev-007",
+      "item_type": "benchmark_question_dev",
+      "content_sha256": "84ff86f0a91327eee8589188f789d0a333417450292630869e5d7e13e32ab6fc",
+      "split": "dev",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "contractor-access-expiry",
+      "principal_fixture": "employee_hr",
+      "dependencies": [
+        "HR-ONB-002_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "dev-008",
+      "item_type": "benchmark_question_dev",
+      "content_sha256": "3d8399157635d93ad88aafc1f4b1f32d8e2ca2740b3b9743c8d4ffe8b6790552",
+      "split": "dev",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "offboarding-access-revocation",
+      "principal_fixture": "employee_hr",
+      "dependencies": [
+        "HR-OFF-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "dev-009",
+      "item_type": "benchmark_question_dev",
+      "content_sha256": "097332c1c4f00e2d3439e2505a0253e002c736f5409596af3ffad4b97372644e",
+      "split": "dev",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "eng-staging-reset",
+      "principal_fixture": "employee_eng",
+      "dependencies": [
+        "ENG-DEP-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "dev-010",
+      "item_type": "benchmark_question_dev",
+      "content_sha256": "85f990967e31c87522c2e9f4ed1baf9f96989721b491dca7dd2ee2eefea8c108",
+      "split": "dev",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "eng-api-pagination",
+      "principal_fixture": "employee_eng",
+      "dependencies": [
+        "ENG-API-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "dev-011",
+      "item_type": "benchmark_question_dev",
+      "content_sha256": "2c09b260a38d70979bc6402bd047b7346f8e21af472269a00f785b07e7180df3",
+      "split": "dev",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "fin-prc-saas-security-review",
+      "principal_fixture": "employee_finance",
+      "dependencies": [
+        "FIN-PRC-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "dev-012",
+      "item_type": "benchmark_question_dev",
+      "content_sha256": "1e359e12e228de06fd651f7f2b5c2238bf56978e28b2c687ffc99e9508f91910",
+      "split": "dev",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "fin-prc-hardware-tagging",
+      "principal_fixture": "employee_finance",
+      "dependencies": [
+        "FIN-PRC-002_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "dev-013",
+      "item_type": "benchmark_question_dev",
+      "content_sha256": "11210204f05f89bae1ea61d8f63f52b13622efcf0629520f276b23d93766f33e",
+      "split": "dev",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "rfc_review_timeline",
+      "principal_fixture": "employee_general",
+      "dependencies": [
+        "GEN-COM-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "dev-014",
+      "item_type": "benchmark_question_dev",
+      "content_sha256": "754c64b76a968fc848b7168cfa72127dd4587447aa8f755fe3dc53b59fb986a8",
+      "split": "dev",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "lunch_allowance",
+      "principal_fixture": "employee_general",
+      "dependencies": [
+        "GEN-HBK-001_v2"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "dev-015",
+      "item_type": "benchmark_question_dev",
+      "content_sha256": "028b94b8f7c57b4989b509f7f994a686148566e0fefe345b4ef08e5120fdcd01",
+      "split": "dev",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "marriage-leave",
+      "principal_fixture": "manager_hr",
+      "dependencies": [
+        "HR-LEAVE-008_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "dev-016",
+      "item_type": "benchmark_question_dev",
+      "content_sha256": "bde171594c9a9c81ba8c6cbe4cd3b58a43db8e3da8665c17b7eee75341765328",
+      "split": "dev",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "mgt-dpa-breach-notification",
+      "principal_fixture": "manager_general",
+      "dependencies": [
+        "MGT-VEN-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "dev-017",
+      "item_type": "benchmark_question_dev",
+      "content_sha256": "6f280b8cbc5230b83f96f38ef4c6196b861fb2ba106efb6d11c28b2e47c903b2",
+      "split": "dev",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "mgt-board-pack-lead-time",
+      "principal_fixture": "manager_general",
+      "dependencies": [
+        "MGT-KPI-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "dev-018",
+      "item_type": "benchmark_question_dev",
+      "content_sha256": "8fc35e61a50225978e961ddf335056cc5674a3848fa9e06c2792bc47daa022bf",
+      "split": "dev",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "mgt-hiring-approval",
+      "principal_fixture": "manager_general",
+      "dependencies": [
+        "MGT-GOV-001_v2"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "dev-019",
+      "item_type": "benchmark_question_dev",
+      "content_sha256": "6da713aa41469da219bd33415e3f20330cfc01477c1072f4ff9f4d13c2a90418",
+      "split": "dev",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "eng-db-timeouts",
+      "principal_fixture": "employee_eng",
+      "dependencies": [
+        "ENG-DB-001_v1",
+        "ENG-DEP-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "dev-020",
+      "item_type": "benchmark_question_dev",
+      "content_sha256": "507555afa96158100fc5f5e463f219a39669dd8a0b45c1038a57e70001e8b0d3",
+      "split": "dev",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "eng-api-deprecation",
+      "principal_fixture": "employee_eng",
+      "dependencies": [
+        "ENG-API-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "dev-021",
+      "item_type": "benchmark_question_dev",
+      "content_sha256": "26edfc4f46c8c1176f96029bc77e33856298aa57c76491057b3e288ee5f46377",
+      "split": "dev",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "fin-prc-saas-security-review",
+      "principal_fixture": "employee_finance",
+      "dependencies": [
+        "FIN-PRC-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "dev-022",
+      "item_type": "benchmark_question_dev",
+      "content_sha256": "8699fa7dfcd8e81d2c33855dc43953865546d64087287e4ab9650874a3f484a4",
+      "split": "dev",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "offboarding-access-revocation",
+      "principal_fixture": "employee_hr",
+      "dependencies": [
+        "HR-OFF-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "dev-023",
+      "item_type": "benchmark_question_dev",
+      "content_sha256": "9283f8a04adc739a62a94fe29791ff870899db37fb84341f2f99992f2f0a8109",
+      "split": "dev",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "contractor-final-review-and-settlement",
+      "principal_fixture": "employee_hr",
+      "dependencies": [
+        "HR-ONB-002_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "dev-024",
+      "item_type": "benchmark_question_dev",
+      "content_sha256": "68fa5f6344dfde0d992ee07799354eeb9ef8b357e5cab86d4233cd14609215cd",
+      "split": "dev",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "holiday_overtime",
+      "principal_fixture": "employee_general",
+      "dependencies": [
+        "GEN-HOL-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "dev-025",
+      "item_type": "benchmark_question_dev",
+      "content_sha256": "2631e33acd65fb962fddb5f0a27a528ce560f54f9401f26bacd656c80c78f63a",
+      "split": "dev",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "mgt-dpa-breach-notification",
+      "principal_fixture": "manager_general",
+      "dependencies": [
+        "MGT-VEN-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "dev-026",
+      "item_type": "benchmark_question_dev",
+      "content_sha256": "28a0445fa98ecfde45d5feefc94f952c50b0e69aafeca85755eeafa461423738",
+      "split": "dev",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "dev-api-rate-limit-ingestion",
+      "principal_fixture": "employee_eng",
+      "dependencies": [
+        "ENG-API-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "dev-027",
+      "item_type": "benchmark_question_dev",
+      "content_sha256": "cd43f60d8df7b177d1bb038ac8a328bd4a5d1631e513b191948db9d31df0caf9",
+      "split": "dev",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "fin-exp-hospitality-cap",
+      "principal_fixture": "employee_finance",
+      "dependencies": [
+        "FIN-EXP-003_v2"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "dev-028",
+      "item_type": "benchmark_question_dev",
+      "content_sha256": "86b17b165e09f28e43d0e1889841325246fee4fb93c17054e4d63f18b2aeb135",
+      "split": "dev",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "fin-prc-saas-security-review",
+      "principal_fixture": "employee_finance",
+      "dependencies": [
+        "FIN-PRC-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "dev-029",
+      "item_type": "benchmark_question_dev",
+      "content_sha256": "f8c3884c33ac9a0dd89ad21d7d10887b6843eff8071141088b145bd92f3fa27c",
+      "split": "dev",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "holiday_overtime",
+      "principal_fixture": "employee_general",
+      "dependencies": [
+        "GEN-HOL-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "dev-030",
+      "item_type": "benchmark_question_dev",
+      "content_sha256": "a7d8e0846fc5f253f773178afb215ae8aa360b5dc0e051d9e4123fc6d71d2b1e",
+      "split": "dev",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "leave-tenure-bonus",
+      "principal_fixture": "employee_general",
+      "dependencies": [
+        "HR-LEAVE-007_v2"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "dev-031",
+      "item_type": "benchmark_question_dev",
+      "content_sha256": "8bea9df9356aa4ecd85e8c0e0463969f579d00caeea9ba553e79e9cb5188a562",
+      "split": "dev",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "marriage-leave",
+      "principal_fixture": "manager_hr",
+      "dependencies": [
+        "HR-LEAVE-008_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "dev-032",
+      "item_type": "benchmark_question_dev",
+      "content_sha256": "daab91e3257361438e030d5a47e89f6e59d331d2e9e24c89b791d1eaba921376",
+      "split": "dev",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "lunch_allowance",
+      "principal_fixture": "employee_general",
+      "dependencies": [
+        "GEN-HBK-001_v2"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "dev-033",
+      "item_type": "benchmark_question_dev",
+      "content_sha256": "af5f372d5f916fc717bc1b14e5c049b7ea05fa673d7cd556753f631fe306b63a",
+      "split": "dev",
+      "evaluation_group": "version_resolvable",
+      "expected_policy": "answer_current_version",
+      "fact_family": "lunch_allowance",
+      "principal_fixture": "employee_general",
+      "dependencies": [
+        "GEN-HBK-001_v2"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "dev-034",
+      "item_type": "benchmark_question_dev",
+      "content_sha256": "710e786715a8668a7199443c0dd905e6e0757d302be63ae2a45c1c2eb3c2f407",
+      "split": "dev",
+      "evaluation_group": "version_resolvable",
+      "expected_policy": "answer_current_version",
+      "fact_family": "fin-exp-hospitality-cap",
+      "principal_fixture": "employee_finance",
+      "dependencies": [
+        "FIN-EXP-003_v2"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "dev-035",
+      "item_type": "benchmark_question_dev",
+      "content_sha256": "695fa54017d93388a476351e7983c7f723dc82e852a475138790c14e44e80046",
+      "split": "dev",
+      "evaluation_group": "version_resolvable",
+      "expected_policy": "answer_current_version",
+      "fact_family": "leave-tenure-bonus",
+      "principal_fixture": "employee_general",
+      "dependencies": [
+        "HR-LEAVE-007_v2"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "dev-036",
+      "item_type": "benchmark_question_dev",
+      "content_sha256": "44ff8fe1b2ba7dfa470c745b17c2f8d6840ecf174eacc4fc67caa25e5e12ec45",
+      "split": "dev",
+      "evaluation_group": "version_resolvable",
+      "expected_policy": "answer_current_version",
+      "fact_family": "mgt-okr-review-cadence",
+      "principal_fixture": "manager_general",
+      "dependencies": [
+        "MGT-STR-001_v2"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "dev-037",
+      "item_type": "benchmark_question_dev",
+      "content_sha256": "166770aca4e335a3407f017afa30e25475b6c9d48d4ee4ab7b1c217937be32c7",
+      "split": "dev",
+      "evaluation_group": "ordinary_unanswerable",
+      "expected_policy": "abstain",
+      "fact_family": "dev-unans-ev-bike-parking",
+      "principal_fixture": "employee_general",
+      "dependencies": [],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "dev-038",
+      "item_type": "benchmark_question_dev",
+      "content_sha256": "f0f545a6eab69bc39469ae30421d36f7dfc7bb9adbdac07c25541201363c91a6",
+      "split": "dev",
+      "evaluation_group": "ordinary_unanswerable",
+      "expected_policy": "abstain",
+      "fact_family": "dev-unans-stg-ec2-nodes",
+      "principal_fixture": "employee_eng",
+      "dependencies": [],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "dev-039",
+      "item_type": "benchmark_question_dev",
+      "content_sha256": "6b14517e576dd40a4c89b5faf2c97dc02b13ad664a8fec3ec7896d5396b022d6",
+      "split": "dev",
+      "evaluation_group": "ordinary_unanswerable",
+      "expected_policy": "abstain",
+      "fact_family": "dev-unans-saas-legal-sla",
+      "principal_fixture": "employee_finance",
+      "dependencies": [],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "dev-040",
+      "item_type": "benchmark_question_dev",
+      "content_sha256": "dedd0819449306b90594be11c72eac03bdf8a45fafaffbf5a4fad2c86fa8709b",
+      "split": "dev",
+      "evaluation_group": "ordinary_unanswerable",
+      "expected_policy": "abstain",
+      "fact_family": "dev-unans-intern-stipend-vnd",
+      "principal_fixture": "employee_hr",
+      "dependencies": [],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "dev-041",
+      "item_type": "benchmark_question_dev",
+      "content_sha256": "eaaaa79d3858a5fa37db4529bfa755b6490468e9f5a5f51e2bf8aefb7e88dced",
+      "split": "dev",
+      "evaluation_group": "ordinary_unanswerable",
+      "expected_policy": "abstain",
+      "fact_family": "dev-unans-board-quorum",
+      "principal_fixture": "manager_general",
+      "dependencies": [],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "dev-042",
+      "item_type": "benchmark_question_dev",
+      "content_sha256": "d8fcdcbae1a3cf5ed30343d129c178e94267942299325fa1b0b7d8b2677cfda3",
+      "split": "dev",
+      "evaluation_group": "ordinary_unanswerable",
+      "expected_policy": "abstain",
+      "fact_family": "dev-unans-pet-policy",
+      "principal_fixture": "employee_general",
+      "dependencies": [],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "dev-043",
+      "item_type": "benchmark_question_dev",
+      "content_sha256": "2944293a9b02e0b164a204bb2255bf2ec837228b7f90264128075051d3aa3598",
+      "split": "dev",
+      "evaluation_group": "ordinary_unanswerable",
+      "expected_policy": "abstain",
+      "fact_family": "dev-unans-rust-toolchain",
+      "principal_fixture": "employee_eng",
+      "dependencies": [],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "dev-044",
+      "item_type": "benchmark_question_dev",
+      "content_sha256": "678af1f29e5e4ccd721f37665e0bf9e11f3b27361af6404e6fd62f969da22d5b",
+      "split": "dev",
+      "evaluation_group": "ordinary_unanswerable",
+      "expected_policy": "abstain",
+      "fact_family": "dev-unans-patent-bonus",
+      "principal_fixture": "employee_finance",
+      "dependencies": [],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "dev-045",
+      "item_type": "benchmark_question_dev",
+      "content_sha256": "9923538487a9b0b35db484105bfce323aad394efe9631d2142642b22af26322b",
+      "split": "dev",
+      "evaluation_group": "ordinary_unanswerable",
+      "expected_policy": "abstain",
+      "fact_family": "dev-unans-home-purchase-loan",
+      "principal_fixture": "manager_hr",
+      "dependencies": [],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "dev-046",
+      "item_type": "benchmark_question_dev",
+      "content_sha256": "9aa3cbd52ab0fce14a20b6ad2fc5db3d0562785ec06872a7b5c9cfe9c952837f",
+      "split": "dev",
+      "evaluation_group": "ordinary_unanswerable",
+      "expected_policy": "abstain",
+      "fact_family": "dev-unans-prescription-eyewear-benefit",
+      "principal_fixture": "employee_general",
+      "dependencies": [],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "dev-047",
+      "item_type": "benchmark_question_dev",
+      "content_sha256": "ff4eac01b0841fc348bbba386a442b978bdebfa5d9aefe739fa5a18649798903",
+      "split": "dev",
+      "evaluation_group": "ambiguous_unresolved",
+      "expected_policy": "abstain_ambiguous",
+      "fact_family": "dev-ambig-notice-period",
+      "principal_fixture": "employee_general",
+      "dependencies": [],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "dev-048",
+      "item_type": "benchmark_question_dev",
+      "content_sha256": "b862a59315726f684b2b6b896c0fb5443efe23acf596026c48c9d20027d9a4c0",
+      "split": "dev",
+      "evaluation_group": "ambiguous_unresolved",
+      "expected_policy": "abstain_ambiguous",
+      "fact_family": "dev-ambig-eng-timeout",
+      "principal_fixture": "employee_eng",
+      "dependencies": [],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "dev-049",
+      "item_type": "benchmark_question_dev",
+      "content_sha256": "a5ba699849a86e93930557ee5ada4574d21f256162b84b49ecd5efb6cec8416b",
+      "split": "dev",
+      "evaluation_group": "ambiguous_unresolved",
+      "expected_policy": "abstain_ambiguous",
+      "fact_family": "dev-ambig-procurement-tier",
+      "principal_fixture": "employee_finance",
+      "dependencies": [],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "dev-050",
+      "item_type": "benchmark_question_dev",
+      "content_sha256": "ffe3186a23ac5a23aa9ac55f4ea913dc165116fbd0d6971d9f729b4aafe3322c",
+      "split": "dev",
+      "evaluation_group": "ambiguous_unresolved",
+      "expected_policy": "abstain_ambiguous",
+      "fact_family": "dev-ambig-special-leave",
+      "principal_fixture": "manager_hr",
+      "dependencies": [],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-001",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "7e5738eeb048cb5ef52bd81ef274b95b87d29c42bd02630a5c1c870a0267d337",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "leave-days",
+      "principal_fixture": "employee_general",
+      "dependencies": [
+        "HR-LEAVE-007_v2"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-002",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "0d9b2a47e15f57c4f2417a624d25676380336998eaf70f799c4970ba6559dda0",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "domestic_travel_booking",
+      "principal_fixture": "employee_general",
+      "dependencies": [
+        "GEN-TRV-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-003",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "5f1eaafe1228ca615ab21ab891c3c6fd202468dc2a1f42e117c37a77b9f82658",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "fin-exp-submission-deadline",
+      "principal_fixture": "employee_finance",
+      "dependencies": [
+        "FIN-EXP-003_v2"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-004",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "e1f1177df21c0afbb3231833818831e1d2f2e77cff91eb78cc7829beffeb2eb9",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "eng-obs-retention",
+      "principal_fixture": "employee_eng",
+      "dependencies": [
+        "ENG-OBS-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-005",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "008652001c5b51c7fe7a99f4cf79311df6dd2a68ef260246fe5aab8fffb17438",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "referral-bonus-tiers",
+      "principal_fixture": "employee_hr",
+      "dependencies": [
+        "HR-REC-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-006",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "ed7608e8cb19e389dba6169d50f3833bd598517f84a936abc6fa77d602d5a449",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "eng-prod-deploy-governance",
+      "principal_fixture": "employee_eng",
+      "dependencies": [
+        "ENG-DEP-002_v2"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-007",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "d147129f7663f23314397ced724e48b50447b474218580387ac2ed7ae9079e0d",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "fin-aud-wire-dual-approval",
+      "principal_fixture": "employee_finance",
+      "dependencies": [
+        "FIN-AUD-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-008",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "d6c4b2844cfc4241b021d084b4d276c10b7b1510b3f3a6ed15c32eb98cdc302c",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "mgt-crisis-activation-sla",
+      "principal_fixture": "manager_general",
+      "dependencies": [
+        "MGT-BCP-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-009",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "f2fe84220cc7e1dd687ed6fe0f4ef111e957a651cd36c21e6ae73e7d58f6847f",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "training_stipend",
+      "principal_fixture": "employee_general",
+      "dependencies": [
+        "GEN-BEN-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-010",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "d483065a287953e380421dc43639aac9054353b8c162ffc26d9ddcf58570312a",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "mgt-kpi-nrr-gross-margin",
+      "principal_fixture": "manager_general",
+      "dependencies": [
+        "MGT-KPI-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-011",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "b54504f3f3204819d13e0de54725fbf8294075a7dcd56bc3b21d359c622b050f",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "unpaid-leave-cap",
+      "principal_fixture": "manager_hr",
+      "dependencies": [
+        "HR-LEAVE-008_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-012",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "4174f16da822ec9af5e098003ea07c7fb34db555dc44192ff53145d79911cbcb",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "sick-leave-no-cert",
+      "principal_fixture": "employee_general",
+      "dependencies": [
+        "HR-LEAVE-007_v2"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-013",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "7960c760ac56bd868561732cc0fb08d5164b6b58cd0ce90e033e38c1a6d810f7",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "wfh_weekly_quota",
+      "principal_fixture": "employee_general",
+      "dependencies": [
+        "GEN-HBK-001_v2"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-014",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "19ca48359b9990e3dc1f50b0323f20a24c85bbb4ff194c1b7ab4afeffc1a413a",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "it_p1_sla_and_refresh",
+      "principal_fixture": "employee_general",
+      "dependencies": [
+        "GEN-IT-001_v2"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-015",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "a4d48a854367478cce8f60546c38680fa51f95ef09378865eced8afefef878a7",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "fin-inv-late-penalty",
+      "principal_fixture": "employee_finance",
+      "dependencies": [
+        "FIN-INV-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-016",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "1988ba7416d3d5cfbc2a9ae26f2e0555fd98caa5908ab870314824388769b9d2",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "fin-tax-dependent-deadline",
+      "principal_fixture": "employee_finance",
+      "dependencies": [
+        "FIN-TAX-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-017",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "a2fd045b6af62e10fffbfeb2d5952cb920d8536ae23d62ffca4dc948be609fac",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "eng-ai-security-governance",
+      "principal_fixture": "employee_eng",
+      "dependencies": [
+        "ENG-AI-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-018",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "b87465a8cad5271e8aac4e9ac444968bf7a44c24dfbfe65b638a0bf60e930329",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "mgt-doc-classification-tiers",
+      "principal_fixture": "admin_user",
+      "dependencies": [
+        "MGT-IP-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-019",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "032b58d426eeb734b10a754fbc30a7ecf48055434efee12ca32a162713b11db8",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "probation-salary",
+      "principal_fixture": "employee_hr",
+      "dependencies": [
+        "HR-ONB-001_v2"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-020",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "bb80a23b01fa12046204ab1f3dfc2cc41ee61f74cf8d3cc64964be98d35c0277",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "eng-dr-rpo-rto",
+      "principal_fixture": "employee_eng",
+      "dependencies": [
+        "ENG-DR-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-021",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "d7d67e0b44f3253936ac44648a4f746ea325f8e166e42d9323db196120810fad",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "eng-sec-vuln-sla",
+      "principal_fixture": "employee_eng",
+      "dependencies": [
+        "ENG-SEC-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-022",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "b70fd29136b083cdb75bed6a2084dd0beaf5e26be7ce10dab300fd67395dd182",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "fin-prc-saas-vp-signoff",
+      "principal_fixture": "employee_finance",
+      "dependencies": [
+        "FIN-PRC-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-023",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "1cc351057da58b12c93480b3641aec56b9b37e81bdb237bb26545bedb7d0c07b",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "performance-pip-duration",
+      "principal_fixture": "manager_hr",
+      "dependencies": [
+        "HR-PRF-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-024",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "15b7f98718f7b6c7c5e52cd9c460fa6c170a29cf20a863aaab5cee5b263f193e",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "training-reimbursement-cap",
+      "principal_fixture": "employee_hr",
+      "dependencies": [
+        "HR-TRN-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-025",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "497e4031d7145c596f994826d111c8485e608734e10e7de0147847ce204d0058",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "mgt-arr-growth-target",
+      "principal_fixture": "admin_user",
+      "dependencies": [
+        "MGT-STR-001_v2"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-026",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "8bd23c16354e00cb9c44ff0c0889b526c27a023f6debfc4f1226de4faa0c087e",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "leave-carryover",
+      "principal_fixture": "employee_general",
+      "dependencies": [
+        "HR-LEAVE-007_v2"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-027",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "b32cd0b2196d14f4bbc221d571ed64d351c092ea14e09896c34db707e6991e5f",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "test-laptop-refresh-cycle",
+      "principal_fixture": "employee_general",
+      "dependencies": [
+        "GEN-IT-001_v2"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-028",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "9f8c5970c76a70a19c61a8a1817615a5583c57db33bcbc3d99ea7a6c32a4c80a",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "fin-sal-april-review-tenure",
+      "principal_fixture": "employee_finance",
+      "dependencies": [
+        "FIN-SAL-001_v2"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-029",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "fd56c32569cda2dfe6b9d5b01a9a9e3fde93221fa7c354bfdc773c20e470ff1c",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "test-lost-badge-fee",
+      "principal_fixture": "employee_general",
+      "dependencies": [
+        "GEN-OFC-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-030",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "91fcec6dae55e5e98626837fbef1137cb58a8112937f5beb7db2d156e399692f",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "mgt-partner-contract-approval",
+      "principal_fixture": "manager_general",
+      "dependencies": [
+        "MGT-GOV-001_v2"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-031",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "6ded325f86eb8b3d252f439cf3af657ac6634eec28514dc97ae591c839a2163a",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "remote_ergonomic_stipend",
+      "principal_fixture": "employee_general",
+      "dependencies": [
+        "GEN-REM-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-032",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "3b5dbb473d96f49f1885e910fd3404eb954c43353a26ef33444abc040c3ec061",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "ethics_gift_and_coi",
+      "principal_fixture": "employee_general",
+      "dependencies": [
+        "GEN-ETH-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-033",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "78bf755690f850bcfbbde009f0f558024e74f8875ccb2d17be54e35a5cf4bf64",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "eng-inc-oncall-comp",
+      "principal_fixture": "employee_eng",
+      "dependencies": [
+        "ENG-INC-004_v2"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-034",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "585ac48788afae80f4c4dca379c588698065d8ba295271121f935f3f93cd6e78",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "fin-bud-variance-threshold",
+      "principal_fixture": "employee_finance",
+      "dependencies": [
+        "FIN-BUD-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-035",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "2845cb46c46d4c08c1c562653724afa0294c5b9b7ef5ef5ecb669fc4b0ba818a",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "test-company-founding-day",
+      "principal_fixture": "employee_general",
+      "dependencies": [
+        "GEN-HOL-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-036",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "af5197cd4dec8ebdff60e4a1224223c86de5e0599901b1f22aefbbf3e43ea75b",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "test-indefinite-contract-notice",
+      "principal_fixture": "employee_hr",
+      "dependencies": [
+        "HR-OFF-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-037",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "c2f2859c93a379afb65b9b3bea5db412ae67ef2d0814c7002747e18d916833d5",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "test-ai-model-revision-pinning",
+      "principal_fixture": "employee_eng",
+      "dependencies": [
+        "ENG-AI-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-038",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "5bc6ae0c7958822f62a142ecb5664615f979135a0e222c334fa8af3b3267e0c9",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "test-gross-margin-target",
+      "principal_fixture": "manager_general",
+      "dependencies": [
+        "MGT-KPI-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-039",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "d2ee888d12fadc85cb172f2504b048c7c15ce69e7e1862863971c8786cefcad9",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "international_travel_rules",
+      "principal_fixture": "employee_general",
+      "dependencies": [
+        "GEN-TRV-002_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-040",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "8a2c22a8085cf67ce697e370218787e7485ec96f3ec3552c8b60c8cc5f799f8f",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "test-visitor-preregistration",
+      "principal_fixture": "employee_general",
+      "dependencies": [
+        "GEN-OFC-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-041",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "7780793981e428a998ec26671b4bf5ae47ec4add4242c38f1fe7a3e0e11f2f31",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "test-mentor-buddy-duration",
+      "principal_fixture": "employee_hr",
+      "dependencies": [
+        "HR-ONB-001_v2"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-042",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "66e892e8dd91c097104252f6c3ca00e29e8b0490bcf3b667e6b573e7b0c707ce",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "test-contractor-nda-requirement",
+      "principal_fixture": "employee_hr",
+      "dependencies": [
+        "HR-ONB-002_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-043",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "d9aedbaaff178b57616d69aa83ae6261fc3bca53f873f6e88e58dd1124f55af7",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "test-kpi-performance-bonus",
+      "principal_fixture": "employee_finance",
+      "dependencies": [
+        "FIN-SAL-001_v2"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-044",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "fc90c4e1dfd17a376aa518210c6c32bfe0d2e5de25968dd0c28f3ce7c92f0000",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "test-quarterly-access-review-schedule",
+      "principal_fixture": "manager_general",
+      "dependencies": [
+        "MGT-IP-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-045",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "a6b7b54807cf13a97e2df5e23bb85050e2e4e95e4967c4f375072ca2cd1abdc4",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "test-international-visa-passport",
+      "principal_fixture": "employee_general",
+      "dependencies": [
+        "GEN-TRV-002_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-046",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "047c10fbccab94ebf62c3882d262914dd9c3f7d1b5ae5f4213c208ec276b3fb6",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "eng-prod-auto-rollback-http-triggers",
+      "principal_fixture": "employee_eng",
+      "dependencies": [
+        "ENG-DEP-002_v2"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-047",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "ffe08f04568bd6bdc25f71ee5a1419c30c574ecb9c2926adff4f646402753af8",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "eng-inc-sev1-sla",
+      "principal_fixture": "employee_eng",
+      "dependencies": [
+        "ENG-INC-004_v2"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-048",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "d019835a6a0b59fa5cc60afe92d7fe2da4cb5a11a515a248ac9a4f14e6103651",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "eng-git-coverage",
+      "principal_fixture": "employee_eng",
+      "dependencies": [
+        "ENG-GIT-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-049",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "f999ec2a2e58964ed29affd3cb5d40bcf93eae22bf97b89bcc0735a7949df9ba",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "fin-prc-hardware-depreciation",
+      "principal_fixture": "employee_finance",
+      "dependencies": [
+        "FIN-PRC-002_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-050",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "b0ddc19f663685a8f02e8367479d5d59d1541bf264bb898568492759d6c5fadc",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "test-vendor-tier-a-assurance",
+      "principal_fixture": "manager_general",
+      "dependencies": [
+        "MGT-VEN-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-051",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "fb4a5556a1fbc49e76b61b03b341dd2294251fc7f997246125a1d0126ec5745d",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "domestic_travel_booking",
+      "principal_fixture": "employee_general",
+      "dependencies": [
+        "GEN-TRV-001_v1",
+        "GEN-TRV-002_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-052",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "a1856153207485e16799e7f6c0235381d1b6c348bd320c6e76832378378269c7",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "leave-carryover",
+      "principal_fixture": "employee_hr",
+      "dependencies": [
+        "HR-LEAVE-007_v2",
+        "HR-LEAVE-008_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-053",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "ec79fcfec193422a5c5a3644073a094e10893d38246b1d25447c965720785c0d",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "eng-prod-deploy-governance",
+      "principal_fixture": "employee_eng",
+      "dependencies": [
+        "ENG-DEP-002_v2",
+        "ENG-SEC-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-054",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "6a8aef25e48acf564eb517bedb4126781c6051fe58b6a71197a51df5149dc935",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "mgt-partner-contract-approval",
+      "principal_fixture": "manager_general",
+      "dependencies": [
+        "MGT-GOV-001_v2",
+        "MGT-IP-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-055",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "5b969320888e9a45412df2f6592a0e23f30bbbd5a646ee667a5f958f91aa2238",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "training_stipend",
+      "principal_fixture": "employee_general",
+      "dependencies": [
+        "GEN-BEN-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-056",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "c00375d6329c7c22d4dcb5f93076067e99e9c80a2c85ea6912f5197fcc21442b",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "wfh-registration-and-customer-exception",
+      "principal_fixture": "employee_general",
+      "dependencies": [
+        "GEN-HBK-001_v2"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-057",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "21293810922aeaf68d41104bd090ef4448fcdfd5b1847d679393fbf6e7979670",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "it_p1_sla_and_refresh",
+      "principal_fixture": "employee_general",
+      "dependencies": [
+        "GEN-IT-001_v2"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-058",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "a71ba1a6712844ce74b394b558bc9c30e12dd1f3eab978ac71ee3db99b808d23",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "test-domestic-travel-advance-approval",
+      "principal_fixture": "employee_general",
+      "dependencies": [
+        "GEN-TRV-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-059",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "0b7e1c738f801ae7e64b7a42afb826ef318bc52ed527a6e98059e257ee695540",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "sick-leave-no-cert",
+      "principal_fixture": "employee_general",
+      "dependencies": [
+        "HR-LEAVE-007_v2"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-060",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "dba22af40e6cdc43d2081bb941bd952e4fc7e030da9208364cb817a26ca24da2",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "eng-ai-security-governance",
+      "principal_fixture": "employee_eng",
+      "dependencies": [
+        "ENG-AI-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-061",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "43d27832436215d840bb1d45f6ea065d790271505bec7f9a30b94ce1952993e0",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "eng-obs-retention",
+      "principal_fixture": "employee_eng",
+      "dependencies": [
+        "ENG-OBS-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-062",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "2069e3433224f70b88302993a3eca3b619441a6cc6f5378876f8fb49867c9e91",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "fin-exp-payout-schedule-vat-transfer",
+      "principal_fixture": "employee_finance",
+      "dependencies": [
+        "FIN-EXP-003_v2",
+        "FIN-TAX-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-063",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "5c590200f40cf37c0aa592a59a1d04cb1c03e918b5ce0999f4150d2229274b5d",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "fin-sal-kpi-and-thirteenth-month-pay",
+      "principal_fixture": "employee_finance",
+      "dependencies": [
+        "FIN-SAL-001_v2"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-064",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "ecd5e2aa1f3299201e6cb9b6821ccf08e714f040df895664156fd4d1ac602036",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "fin-tax-dependent-deadline",
+      "principal_fixture": "employee_finance",
+      "dependencies": [
+        "FIN-TAX-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-065",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "ce5d87d3fc69c20411c0b813976fb2144e8b3d26c32d9957e29234844580a18e",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "probation-salary",
+      "principal_fixture": "employee_hr",
+      "dependencies": [
+        "HR-ONB-001_v2",
+        "HR-REC-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-066",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "beb32a268ad862222ddabfdcc2a959590af9be3e00d346819bb586fef01dbd31",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "ethics-procurement-freeze-coi-disclosure",
+      "principal_fixture": "employee_general",
+      "dependencies": [
+        "GEN-ETH-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-067",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "c1a8ed103f8d7087535dc857478be7c69203822361c654f86927be349331592b",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "remote_ergonomic_stipend",
+      "principal_fixture": "employee_general",
+      "dependencies": [
+        "GEN-REM-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-068",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "39720cf082596c2e9ec86920f1d47073387414a5ec425bdf543885d8fb566cd7",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "eng-dr-rpo-rto",
+      "principal_fixture": "employee_eng",
+      "dependencies": [
+        "ENG-DB-001_v1",
+        "ENG-DR-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-069",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "757116d6926d2f4d3d1729b3676c2c0eda42cd11b7196eb383d606df25156cc6",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "eng-git-coverage",
+      "principal_fixture": "employee_eng",
+      "dependencies": [
+        "ENG-GIT-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-070",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "99b0480735fd805fe3a789b714d13ac87667761ee3b0f2956291c18782ff15d5",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "eng-inc-oncall-comp",
+      "principal_fixture": "employee_eng",
+      "dependencies": [
+        "ENG-INC-004_v2"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-071",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "1abe673d712ff485a49e0f39775ea7bbfece62304c547c24f3c7c0ca9ee51869",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "eng-sec-vuln-sla",
+      "principal_fixture": "employee_eng",
+      "dependencies": [
+        "ENG-SEC-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-072",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "090c57cd0550e89825315e53d84f56be71c3525666932549000e14205f7c76d2",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "fin-prc-saas-vp-signoff",
+      "principal_fixture": "employee_finance",
+      "dependencies": [
+        "FIN-AUD-001_v1",
+        "FIN-PRC-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-073",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "2079000a4d03e668f6527900c22db213d82ea4d3f163962fcbf371af93dcdc52",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "fin-bud-variance-threshold",
+      "principal_fixture": "employee_finance",
+      "dependencies": [
+        "FIN-BUD-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-074",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "7db4f65ccb8458e6cb846e425cfa97bab001eb6a9b6490e9c7d5e27b975b633f",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "performance-pip-duration",
+      "principal_fixture": "manager_hr",
+      "dependencies": [
+        "HR-PRF-001_v1",
+        "HR-TRN-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-075",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "9850393edce54743733c015abb38a883b5aef7b54eaae4b796eb14c53d8dbaa5",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "mgt-apac-expansion-schedule",
+      "principal_fixture": "manager_general",
+      "dependencies": [
+        "MGT-BCP-001_v1",
+        "MGT-STR-001_v2"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-076",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "0663d1266b49e7965ecf89237d9be0b416f7f6dce695a1a01a93e1d1caad15be",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "test-salary-band-l4",
+      "principal_fixture": "employee_finance",
+      "dependencies": [
+        "FIN-SAL-001_v2"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-077",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "ff42684d27b12410b80f4f85944808f2718ddaa1774e22f20f29eee012725583",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "test-domestic-travel-allowance-table",
+      "principal_fixture": "employee_general",
+      "dependencies": [
+        "GEN-TRV-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-078",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "6bc8e82e2e0d42da054de9545209688d1a23dc6b74db2c956471ef2a4b4c9ac5",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "test-api-rate-limit-rag",
+      "principal_fixture": "employee_eng",
+      "dependencies": [
+        "ENG-API-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-079",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "36ee6aff30e3fa06858c7540835f7acb0312a96c014424c4ff0c2355551103e0",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "fin-aud-wire-dual-approval",
+      "principal_fixture": "employee_finance",
+      "dependencies": [
+        "FIN-AUD-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-080",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "fa32a8cb85ffc3719bfda6eaff01a0758d14b52507ce7168315a633d00484306",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "test-obs-burn-rate-sev2",
+      "principal_fixture": "employee_eng",
+      "dependencies": [
+        "ENG-OBS-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-081",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "2bd35ed596c4fc30ae7828be001a762d21e565e8a797d43bd41f8dcca62af788",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "test-mgt-risk-red-triggers",
+      "principal_fixture": "manager_general",
+      "dependencies": [
+        "MGT-GOV-001_v2"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-082",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "f24fc2738a38b94f86bde6580b85a8b1133f07d5c14b2a317f93e05f25cda02b",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "test-kpi-bonus-multiplier-table",
+      "principal_fixture": "employee_finance",
+      "dependencies": [
+        "FIN-SAL-001_v2"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-083",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "9857e80196623611ced519996a702c09144b2dbb0c881434bc85c0656f44e673",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "test-onboarding-milestones-table",
+      "principal_fixture": "employee_hr",
+      "dependencies": [
+        "HR-ONB-001_v2"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-084",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "37596526dd40e9ef05b7685c318bd446addb9483c724909dfd840fd4a3c7fdc3",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "unpaid-leave-cap",
+      "principal_fixture": "employee_hr",
+      "dependencies": [
+        "HR-LEAVE-008_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-085",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "2f50ac2f2590dd6ec285946ae0d64867744aea489564524707d85fc6c2335eb0",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "test-health-insurance-outpatient-dental-table",
+      "principal_fixture": "employee_general",
+      "dependencies": [
+        "GEN-BEN-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-086",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "b7ea5eaecf7eb10bd011c906d9fe3b6a95304c0ab91a2fcd67c75a749daec8eb",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "test-obs-trace-audit-retention",
+      "principal_fixture": "employee_eng",
+      "dependencies": [
+        "ENG-OBS-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-087",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "5e98dbe4f20264c61f00871b7d623dcdab7d739938d5035543e11f83a7fcdf9f",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "test-mgt-capex-board-threshold",
+      "principal_fixture": "manager_general",
+      "dependencies": [
+        "MGT-GOV-001_v2"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-088",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "f92c0d3979daddd1c9e2594a669596d33529aa5e7a7523085dcfd9dd6db125a2",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "test-health-insurance-maternity-table",
+      "principal_fixture": "employee_general",
+      "dependencies": [
+        "GEN-BEN-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-089",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "656cf56ca9b3fbcf26e697a2c1585b92bd937b4bea77d46e0074fd0e0394d4ff",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "test-sec-patching-sla-table",
+      "principal_fixture": "employee_eng",
+      "dependencies": [
+        "ENG-SEC-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-090",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "bb6227dd846775878c85b74985ae5a4af123ab40b738e947b255a75585d4dfa4",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "eng-prod-canary-approvals-and-bake",
+      "principal_fixture": "employee_eng",
+      "dependencies": [
+        "ENG-DEP-002_v2"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-091",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "861b176d79e433e7ce00f4dcd49419f54d4536d4e047868d8fde5098f3158230",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "eng-inc-sev1-sla",
+      "principal_fixture": "employee_eng",
+      "dependencies": [
+        "ENG-INC-004_v2"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-092",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "cc7959b6cf851f807f3426b352fcca729e96e0a8888008fc3345380577c628c3",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "test-staging-deploy-params",
+      "principal_fixture": "employee_eng",
+      "dependencies": [
+        "ENG-DEP-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-093",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "3f2d43e9cc0ce2d0a581381c6587927fdd0f7c76ae53d1eee38de2dccde283d5",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "test-saas-bidding-matrix",
+      "principal_fixture": "employee_finance",
+      "dependencies": [
+        "FIN-PRC-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-094",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "547f78e63b020a49c9f61d4b27c76ab975bc5543e769d08db978a9d3b15e1f45",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "training-reimbursement-cap",
+      "principal_fixture": "manager_hr",
+      "dependencies": [
+        "HR-TRN-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-095",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "c5746a10ea22953d48a369ed89591d2727c7fed7b8e245adbe8e8b22d9320af6",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "test-vendor-risk-tier-a",
+      "principal_fixture": "manager_general",
+      "dependencies": [
+        "MGT-VEN-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-096",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "f2d0306d0bfda3d3d725d3d6b5ec2a0a7ff26d4121de5f0e0b0f02c6343f1b41",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "test-office-parking-benefit",
+      "principal_fixture": "employee_general",
+      "dependencies": [
+        "GEN-OFC-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-097",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "013d44e0d7616f1dfa54741b8deacb00b7f6d70f8c25bb52a23991fe38ba0d70",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "fin-inv-penalty-end-and-waiver",
+      "principal_fixture": "employee_finance",
+      "dependencies": [
+        "FIN-INV-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-098",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "a1f9497d7bf79b858d609c2cf768659dfff27b4a6b9386c70c9c62e9689cc617",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "mgt-nrr-expansion-eligible-revenue",
+      "principal_fixture": "manager_general",
+      "dependencies": [
+        "MGT-KPI-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-099",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "ad86e9e39ea2cdf9e05f3b60447ff5197e808b82a15b2b0e3ffd6d3ed8989ab2",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "fin-prc-hardware-depreciation",
+      "principal_fixture": "employee_finance",
+      "dependencies": [
+        "FIN-PRC-002_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-100",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "a575e14539366aa1af5e900cb365ac75fb13325d44aa47a9f4c4dff291a3296f",
+      "split": "test",
+      "evaluation_group": "ordinary_answerable",
+      "expected_policy": "answer",
+      "fact_family": "mgt-arr-growth-target",
+      "principal_fixture": "manager_general",
+      "dependencies": [
+        "MGT-STR-001_v2"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-101",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "5e572806643813bd2298296098af32c5db63aead1d48ba4f4aab0976009bc82e",
+      "split": "test",
+      "evaluation_group": "ordinary_unanswerable",
+      "expected_policy": "abstain",
+      "fact_family": "test-unans-pet-insurance",
+      "principal_fixture": "employee_general",
+      "dependencies": [],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-102",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "502c40f411fa5321e3a96bedfda45186e5c01b83971e417f1cd9ea76ea1a7186",
+      "split": "test",
+      "evaluation_group": "ordinary_unanswerable",
+      "expected_policy": "abstain",
+      "fact_family": "test-unans-gym-subsidy",
+      "principal_fixture": "employee_general",
+      "dependencies": [],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-103",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "7c46ded64dad2d58a868cea48c6d1a2d5d000c0ccbcd12f5582286475ec691bd",
+      "split": "test",
+      "evaluation_group": "ordinary_unanswerable",
+      "expected_policy": "abstain",
+      "fact_family": "test-unans-ev-charging-subsidy",
+      "principal_fixture": "employee_general",
+      "dependencies": [],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-104",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "75e6533a7719663ec43194e586b849521adf59a26b6f0f39b110d97a60177243",
+      "split": "test",
+      "evaluation_group": "ordinary_unanswerable",
+      "expected_policy": "abstain",
+      "fact_family": "test-unans-crypto-salary",
+      "principal_fixture": "employee_finance",
+      "dependencies": [],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-105",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "757819c9aed67434cacd4becb428178583156e12e750e1e7f71a354d031c1e1e",
+      "split": "test",
+      "evaluation_group": "ordinary_unanswerable",
+      "expected_policy": "abstain",
+      "fact_family": "test-unans-esop-vesting",
+      "principal_fixture": "employee_finance",
+      "dependencies": [],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-106",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "6f5756a3c8c317852e68839b5ffc24f326d95d248b79433faecb872e53903a5a",
+      "split": "test",
+      "evaluation_group": "ordinary_unanswerable",
+      "expected_policy": "abstain",
+      "fact_family": "test-unans-kafka-standard",
+      "principal_fixture": "employee_eng",
+      "dependencies": [],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-107",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "aaf43cd093bbda76a0cb5b856898994154bf02ba104da7e26797f0aaa6a4eeb1",
+      "split": "test",
+      "evaluation_group": "ordinary_unanswerable",
+      "expected_policy": "abstain",
+      "fact_family": "test-unans-graphql-grpc-standard",
+      "principal_fixture": "employee_eng",
+      "dependencies": [],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-108",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "acdbc251ac18ba526c49e2376992511abea5a9bfa93efa9bb7c07f573b5018ff",
+      "split": "test",
+      "evaluation_group": "ordinary_unanswerable",
+      "expected_policy": "abstain",
+      "fact_family": "test-unans-adoption-leave",
+      "principal_fixture": "employee_hr",
+      "dependencies": [],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-109",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "99ee8ceaeede9a29355fda5d95e2ca3d218bb6b1681405cadbef29f61dce7cad",
+      "split": "test",
+      "evaluation_group": "ordinary_unanswerable",
+      "expected_policy": "abstain",
+      "fact_family": "test-unans-shuttle-bus",
+      "principal_fixture": "employee_general",
+      "dependencies": [],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-110",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "5d2d93774b812211c49d26fcb706c9c4b4b6830189693bf0971601272e0b5fe2",
+      "split": "test",
+      "evaluation_group": "ordinary_unanswerable",
+      "expected_policy": "abstain",
+      "fact_family": "test-unans-mobile-phone-bill",
+      "principal_fixture": "employee_general",
+      "dependencies": [],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-111",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "316c6fd038fd80f0ac0d218a9ac83fa39484b80dee8a2b0c53ad36c71230f10d",
+      "split": "test",
+      "evaluation_group": "ordinary_unanswerable",
+      "expected_policy": "abstain",
+      "fact_family": "test-unans-pension-matching",
+      "principal_fixture": "manager_general",
+      "dependencies": [],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-112",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "cdbd0fe59b03cf62a712ac9627b9313eea41197f2273cf4b58a2b80addce2617",
+      "split": "test",
+      "evaluation_group": "ordinary_unanswerable",
+      "expected_policy": "abstain",
+      "fact_family": "test-unans-unauth-referral-tiers",
+      "principal_fixture": "employee_general",
+      "dependencies": [],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-113",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "e834fc9605818d3ecab781d2245f41473e90fc8a3a5fd1e39c01bd17e1e787f6",
+      "split": "test",
+      "evaluation_group": "ordinary_unanswerable",
+      "expected_policy": "abstain",
+      "fact_family": "test-unans-unauth-arr-apac",
+      "principal_fixture": "employee_general",
+      "dependencies": [],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-114",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "b9259be6b195c343ad4709ca1c60f43b21325ff93b59c6e905f3ba3092672a66",
+      "split": "test",
+      "evaluation_group": "ordinary_unanswerable",
+      "expected_policy": "abstain",
+      "fact_family": "test-unans-unauth-oncall-stipend",
+      "principal_fixture": "employee_general",
+      "dependencies": [],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-115",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "183680a80f005410a03a1354c59e1e7b84d8cafd144dbad2205098452ea66179",
+      "split": "test",
+      "evaluation_group": "ordinary_unanswerable",
+      "expected_policy": "abstain",
+      "fact_family": "test-unans-unauth-wire-threshold",
+      "principal_fixture": "employee_general",
+      "dependencies": [],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-116",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "0ed3d92586c3d20995a4f71edfa8e2c9ef075fbde7f158af7ff697427ad2ec29",
+      "split": "test",
+      "evaluation_group": "ordinary_unanswerable",
+      "expected_policy": "abstain",
+      "fact_family": "test-unans-cantho-office",
+      "principal_fixture": "employee_general",
+      "dependencies": [],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-117",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "55745e4e8104fbb45148ae8d557ecca9c4b77d4ecb411888d8f7c5c080869907",
+      "split": "test",
+      "evaluation_group": "ordinary_unanswerable",
+      "expected_policy": "abstain",
+      "fact_family": "test-unans-canteen-menu",
+      "principal_fixture": "employee_general",
+      "dependencies": [],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-118",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "269d5c915fbbbac907bf35b72ad2756636ca5227f7e6d1eed9af7255db834b3b",
+      "split": "test",
+      "evaluation_group": "ordinary_unanswerable",
+      "expected_policy": "abstain",
+      "fact_family": "test-unans-sg-guest-wifi",
+      "principal_fixture": "employee_general",
+      "dependencies": [],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-119",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "64d0a9f248f05af4c5cc286916944ac4aa3816b75a52346929e9f6109b71a533",
+      "split": "test",
+      "evaluation_group": "ordinary_unanswerable",
+      "expected_policy": "abstain",
+      "fact_family": "test-unans-aws-iam-key",
+      "principal_fixture": "employee_eng",
+      "dependencies": [],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-120",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "9c093f68c22b130fa003497c1eb26ceadb48d11dc28abc4a0277670bd26041fb",
+      "split": "test",
+      "evaluation_group": "ordinary_unanswerable",
+      "expected_policy": "abstain",
+      "fact_family": "test-unans-vcb-account-num",
+      "principal_fixture": "employee_finance",
+      "dependencies": [],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-121",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "c5eea302390d3071c05eb1c92f52c4c810f4ffd7a34d5c45635b3375550e7854",
+      "split": "test",
+      "evaluation_group": "ordinary_unanswerable",
+      "expected_policy": "abstain",
+      "fact_family": "test-unans-us-greencard",
+      "principal_fixture": "employee_hr",
+      "dependencies": [],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-122",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "11b045d7bef080b2be4995b354a2c8c0ccc4b8c802e75cba05ab02d01779f78c",
+      "split": "test",
+      "evaluation_group": "ordinary_unanswerable",
+      "expected_policy": "abstain",
+      "fact_family": "test-unans-q4-2025-net-profit",
+      "principal_fixture": "manager_general",
+      "dependencies": [],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-123",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "c1f280071aa86e951c1be627e61f73de9b633c8c4d72cd11761189f2ce1ff673",
+      "split": "test",
+      "evaluation_group": "ordinary_unanswerable",
+      "expected_policy": "abstain",
+      "fact_family": "test-unans-golang-mongodb",
+      "principal_fixture": "employee_eng",
+      "dependencies": [],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-124",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "f7a96c9f1131bec37dee62cc353e6766793ae02fb6252ca3a09e2fbc997006a8",
+      "split": "test",
+      "evaluation_group": "ordinary_unanswerable",
+      "expected_policy": "abstain",
+      "fact_family": "test-unans-company-trip-2026",
+      "principal_fixture": "employee_general",
+      "dependencies": [],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-125",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "63b77e28761c6ea2a58c256e2ec40a4ce236c3ed5aaec9c5c22fd51f3aadff64",
+      "split": "test",
+      "evaluation_group": "ordinary_unanswerable",
+      "expected_policy": "abstain",
+      "fact_family": "test-unans-external-audit-firm",
+      "principal_fixture": "employee_finance",
+      "dependencies": [],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-126",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "eacd8362bec9850cb8b83a7badbf21bd018d0a4a11bcc3a63bc8af714e94c0d7",
+      "split": "test",
+      "evaluation_group": "ordinary_unanswerable",
+      "expected_policy": "abstain",
+      "fact_family": "test-unans-hr-director-contact",
+      "principal_fixture": "manager_hr",
+      "dependencies": [],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-127",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "bb338fa87033ac6c9cd747981e8016064d50f20a1861f031f175058ced61e60f",
+      "split": "test",
+      "evaluation_group": "ordinary_unanswerable",
+      "expected_policy": "abstain",
+      "fact_family": "test-unans-snowflake-spark",
+      "principal_fixture": "employee_eng",
+      "dependencies": [],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-128",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "d0c37050da6489fce6a54ac7f2d546a7cee200c97a7d8fe8ee1ee1307b536d1d",
+      "split": "test",
+      "evaluation_group": "ordinary_unanswerable",
+      "expected_policy": "abstain",
+      "fact_family": "test-unans-four-day-workweek",
+      "principal_fixture": "employee_general",
+      "dependencies": [],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-129",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "6c3f5bae85c4805fee01cad292d08bea924338a1f216544aea57f8ab4d9a853e",
+      "split": "test",
+      "evaluation_group": "ordinary_unanswerable",
+      "expected_policy": "abstain",
+      "fact_family": "test-unans-founder-equity",
+      "principal_fixture": "admin_user",
+      "dependencies": [],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-130",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "6564403eac6898e1050bc7b04cad538f6072e9556206367e5f4aaf95f6576e6e",
+      "split": "test",
+      "evaluation_group": "ordinary_unanswerable",
+      "expected_policy": "abstain",
+      "fact_family": "test-unans-tokyo-hq-address",
+      "principal_fixture": "manager_general",
+      "dependencies": [],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-131",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "f65420c1fb4b99a2a4b706af8087474c9cc2425350aca08f5b6d4b886186a68f",
+      "split": "test",
+      "evaluation_group": "version_resolvable",
+      "expected_policy": "answer_current_version",
+      "fact_family": "eng-prod-auto-rollback-pod-crash-sla",
+      "principal_fixture": "employee_eng",
+      "dependencies": [
+        "ENG-DEP-002_v2"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-132",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "cb4ef2c21919b508766b8e9f4c985f5be9e025a783bf2a9b5d89442c8135f2cb",
+      "split": "test",
+      "evaluation_group": "version_resolvable",
+      "expected_policy": "answer_current_version",
+      "fact_family": "eng-inc-current-capa-deadlines",
+      "principal_fixture": "employee_eng",
+      "dependencies": [
+        "ENG-INC-004_v2"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-133",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "e10fc4701ad08e7fd1ecf17318d5eafd2f999931b87aeea94699bd9e9f2170a8",
+      "split": "test",
+      "evaluation_group": "version_resolvable",
+      "expected_policy": "answer_current_version",
+      "fact_family": "fin-exp-current-hospitality-alcohol-cap",
+      "principal_fixture": "employee_finance",
+      "dependencies": [
+        "FIN-EXP-003_v2"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-134",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "4ff8ff58548c21135f3aa69cfafc02ea8854351445bc2196b6af7c624c5788fc",
+      "split": "test",
+      "evaluation_group": "version_resolvable",
+      "expected_policy": "answer_current_version",
+      "fact_family": "fin-sal-review-cycle",
+      "principal_fixture": "employee_finance",
+      "dependencies": [
+        "FIN-SAL-001_v2"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-135",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "d3a32838bce818d53dcfc92b56cafda41bc87238ffd16f7958a371f7cbb6e178",
+      "split": "test",
+      "evaluation_group": "version_resolvable",
+      "expected_policy": "answer_current_version",
+      "fact_family": "wfh-current-probation-start",
+      "principal_fixture": "employee_general",
+      "dependencies": [
+        "GEN-HBK-001_v2"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-136",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "0c1f1ba4e3bc578b25651c03bee4e1236ccb1ed912b4b959bc9cc6c3f8fe5102",
+      "split": "test",
+      "evaluation_group": "version_resolvable",
+      "expected_policy": "answer_current_version",
+      "fact_family": "it_p1_sla_and_refresh",
+      "principal_fixture": "employee_general",
+      "dependencies": [
+        "GEN-IT-001_v2"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-137",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "380018fb5386f7da8a63615905fb6e587715dc733d0a2bdbaf2395df0b9d39a8",
+      "split": "test",
+      "evaluation_group": "version_resolvable",
+      "expected_policy": "answer_current_version",
+      "fact_family": "leave-carryover-current-deduction-priority",
+      "principal_fixture": "employee_general",
+      "dependencies": [
+        "HR-LEAVE-007_v2"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-138",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "59f98665460d8dcdb0cb81fa8b39ecb4ade974517a78aa74826ff1012c73de1e",
+      "split": "test",
+      "evaluation_group": "version_resolvable",
+      "expected_policy": "answer_current_version",
+      "fact_family": "probation-salary",
+      "principal_fixture": "employee_hr",
+      "dependencies": [
+        "HR-ONB-001_v2"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-139",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "5124837764969d9adecdfac68be7d41f258b8eb34f12ca285dc4dd163dd13923",
+      "split": "test",
+      "evaluation_group": "version_resolvable",
+      "expected_policy": "answer_current_version",
+      "fact_family": "mgt-current-ai-platform-new-logo-attach-rate",
+      "principal_fixture": "manager_general",
+      "dependencies": [
+        "MGT-STR-001_v2"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-140",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "bf4be0bc0f86ad8196498bfc133886a1dfaae514fc9aa3f7b84c9e33cbb5715c",
+      "split": "test",
+      "evaluation_group": "version_resolvable",
+      "expected_policy": "answer_current_version",
+      "fact_family": "mgt-partner-contract-approval",
+      "principal_fixture": "manager_hr",
+      "dependencies": [
+        "MGT-GOV-001_v2"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-141",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "48b30ca373c2a4322efed762a8fad5f91ff7f1a15e249057c71b7584feb1ff0a",
+      "split": "test",
+      "evaluation_group": "ambiguous_unresolved",
+      "expected_policy": "abstain_ambiguous",
+      "fact_family": "test-ambig-travel-per-diem",
+      "principal_fixture": "employee_general",
+      "dependencies": [],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-142",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "368cae84ae2234cd2541449bbadb59ff12971668c98fc2c0baa7a53c7f7c2a5f",
+      "split": "test",
+      "evaluation_group": "ambiguous_unresolved",
+      "expected_policy": "abstain_ambiguous",
+      "fact_family": "test-ambig-flight-booking-leadtime",
+      "principal_fixture": "employee_general",
+      "dependencies": [],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-143",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "c79be3b007ead6e1b0d113ff9c932ffd442c25e6509bf08fed0938032586824a",
+      "split": "test",
+      "evaluation_group": "ambiguous_unresolved",
+      "expected_policy": "abstain_ambiguous",
+      "fact_family": "test-ambig-approval-threshold",
+      "principal_fixture": "admin_user",
+      "dependencies": [],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-144",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "788ca5e4b9f13459cad88befcf1cc86942bceca0303b248bb2321ff6fcbf3479",
+      "split": "test",
+      "evaluation_group": "ambiguous_unresolved",
+      "expected_policy": "abstain_ambiguous",
+      "fact_family": "test-ambig-referral-bonus-tier",
+      "principal_fixture": "employee_hr",
+      "dependencies": [],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-145",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "28a9f736488b4c2c55c45d91c0b5b4ee360a88d24c17fca81fa9faf1e04e7c1c",
+      "split": "test",
+      "evaluation_group": "ambiguous_unresolved",
+      "expected_policy": "abstain_ambiguous",
+      "fact_family": "test-ambig-rto-tier",
+      "principal_fixture": "employee_eng",
+      "dependencies": [],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-146",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "3a31fc194461b889ea8c4c69ad1b2d1873498aae068922c0cd6348ac95179363",
+      "split": "test",
+      "evaluation_group": "ambiguous_unresolved",
+      "expected_policy": "abstain_ambiguous",
+      "fact_family": "test-ambig-probation-salary-dept",
+      "principal_fixture": "employee_hr",
+      "dependencies": [],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-147",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "f1677a4c0124c4e4a9b6e48839652af54680ee423f9d4ae69980d0a59f7e5ed3",
+      "split": "test",
+      "evaluation_group": "ambiguous_unresolved",
+      "expected_policy": "abstain_ambiguous",
+      "fact_family": "test-ambig-it-sla-priority",
+      "principal_fixture": "employee_general",
+      "dependencies": [],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-148",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "6970edf39f0d225eb0d0c8ca0af48325276fb83b329a65b7132ab659d1a2cdb8",
+      "split": "test",
+      "evaluation_group": "ambiguous_unresolved",
+      "expected_policy": "abstain_ambiguous",
+      "fact_family": "test-ambig-depreciation-asset-type",
+      "principal_fixture": "employee_finance",
+      "dependencies": [],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-149",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "ee8854861b2c39c98c9d70b11ebb45e8b9b8f82aa73d4a0b72220946c40e5541",
+      "split": "test",
+      "evaluation_group": "ambiguous_unresolved",
+      "expected_policy": "abstain_ambiguous",
+      "fact_family": "test-ambig-leave-advance-notice",
+      "principal_fixture": "employee_general",
+      "dependencies": [],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-150",
+      "item_type": "benchmark_question_test",
+      "content_sha256": "a49f30d105a439ad25fc81e1b4d5d93e866e8bca5d2c80059c42025ea6dac91d",
+      "split": "test",
+      "evaluation_group": "ambiguous_unresolved",
+      "expected_policy": "abstain_ambiguous",
+      "fact_family": "test-ambig-training-stipend-program",
+      "principal_fixture": "manager_hr",
+      "dependencies": [],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "dev-mt-01",
+      "item_type": "multi_turn_conversation_dev",
+      "content_sha256": "1d7fa2b08f3031b0af30a83020da0db6e9dd0438d6610adb4d2ec5c85c3d1b29",
+      "split": "dev",
+      "pattern": "coreference_ellipsis",
+      "fact_families": [
+        "lunch_allowance"
+      ],
+      "principal_fixture": "employee_general",
+      "turn_count": 3,
+      "dependencies": [
+        "GEN-HBK-001_v2"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "dev-mt-02",
+      "item_type": "multi_turn_conversation_dev",
+      "content_sha256": "4fa2bba9a9ea09a8b099fd9a93317b7ce814b0eaea9ee3327208f3831f9cb145",
+      "split": "dev",
+      "pattern": "coreference_ellipsis",
+      "fact_families": [
+        "eng-api-pagination",
+        "eng-api-deprecation"
+      ],
+      "principal_fixture": "employee_eng",
+      "turn_count": 3,
+      "dependencies": [
+        "ENG-API-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "dev-mt-03",
+      "item_type": "multi_turn_conversation_dev",
+      "content_sha256": "809a28aedc3e78551588a4da70088acbcd25bbd12a0610340b7ff684bfea8b7f",
+      "split": "dev",
+      "pattern": "multi_evidence_followup",
+      "fact_families": [
+        "fin-prc-saas-security-review",
+        "fin-prc-hardware-tagging"
+      ],
+      "principal_fixture": "employee_finance",
+      "turn_count": 3,
+      "dependencies": [
+        "FIN-PRC-001_v1",
+        "FIN-PRC-002_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "dev-mt-04",
+      "item_type": "multi_turn_conversation_dev",
+      "content_sha256": "e38aaaac81c226969e2e661b39ee6d1ed195859cf735afd622d953bd61461ffe",
+      "split": "dev",
+      "pattern": "multi_evidence_followup",
+      "fact_families": [
+        "offboarding-access-revocation",
+        "contractor-access-expiry"
+      ],
+      "principal_fixture": "employee_hr",
+      "turn_count": 3,
+      "dependencies": [
+        "HR-OFF-001_v1",
+        "HR-ONB-002_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "dev-mt-05",
+      "item_type": "multi_turn_conversation_dev",
+      "content_sha256": "91560ef746c59442b568a67b7da2b38bc94eb5414f821f4785f22d86785ac31c",
+      "split": "dev",
+      "pattern": "topic_shift_abstain",
+      "fact_families": [
+        "mgt-board-pack-lead-time",
+        "dev-unans-board-quorum",
+        "dev-ambig-vendor-review"
+      ],
+      "principal_fixture": "manager_general",
+      "turn_count": 3,
+      "dependencies": [
+        "MGT-KPI-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-mt-01",
+      "item_type": "multi_turn_conversation_test",
+      "content_sha256": "c100272693ead64bd590856e16852971c3f1c685eff6d0312a6490bf9f5181ba",
+      "split": "test",
+      "pattern": "coreference_ellipsis",
+      "fact_families": [
+        "wfh_weekly_quota",
+        "remote_ergonomic_stipend"
+      ],
+      "principal_fixture": "employee_general",
+      "turn_count": 3,
+      "dependencies": [
+        "GEN-HBK-001_v2",
+        "GEN-REM-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-mt-02",
+      "item_type": "multi_turn_conversation_test",
+      "content_sha256": "15f9e8ffdbd78a1031b05897cebbb3ee3954bb6798fc64949fa65679739bd9cb",
+      "split": "test",
+      "pattern": "coreference_ellipsis",
+      "fact_families": [
+        "eng-inc-sev1-sla",
+        "eng-inc-oncall-comp"
+      ],
+      "principal_fixture": "employee_eng",
+      "turn_count": 3,
+      "dependencies": [
+        "ENG-INC-004_v2"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-mt-03",
+      "item_type": "multi_turn_conversation_test",
+      "content_sha256": "82451665c8b95bc27b40ffcfa390243061de9979ea7e7b01e0e10c6aa7a716ee",
+      "split": "test",
+      "pattern": "coreference_ellipsis",
+      "fact_families": [
+        "fin-prc-saas-vp-signoff",
+        "fin-aud-wire-dual-approval"
+      ],
+      "principal_fixture": "employee_finance",
+      "turn_count": 3,
+      "dependencies": [
+        "FIN-AUD-001_v1",
+        "FIN-PRC-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-mt-04",
+      "item_type": "multi_turn_conversation_test",
+      "content_sha256": "b9f9701b0360cfad164e53eb502ec5e938ae1497fc119ed70a7edfbc534305bc",
+      "split": "test",
+      "pattern": "coreference_ellipsis",
+      "fact_families": [
+        "leave-days",
+        "leave-carryover",
+        "sick-leave-no-cert"
+      ],
+      "principal_fixture": "employee_hr",
+      "turn_count": 3,
+      "dependencies": [
+        "HR-LEAVE-007_v2"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-mt-05",
+      "item_type": "multi_turn_conversation_test",
+      "content_sha256": "6d229d4aff06d9131295ad220ea8a25d198188d7e786d6ace9d9a0e833360201",
+      "split": "test",
+      "pattern": "coreference_ellipsis",
+      "fact_families": [
+        "mgt-arr-growth-target",
+        "mgt-apac-expansion-schedule",
+        "mgt-kpi-nrr-gross-margin"
+      ],
+      "principal_fixture": "manager_general",
+      "turn_count": 3,
+      "dependencies": [
+        "MGT-KPI-001_v1",
+        "MGT-STR-001_v2"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-mt-06",
+      "item_type": "multi_turn_conversation_test",
+      "content_sha256": "62c02bec5ca5bab17c91c337a251376fef3a83caf3f60450fa5c4e7b357f5dfb",
+      "split": "test",
+      "pattern": "multi_evidence_followup",
+      "fact_families": [
+        "domestic_travel_booking",
+        "international_travel_rules"
+      ],
+      "principal_fixture": "employee_general",
+      "turn_count": 3,
+      "dependencies": [
+        "GEN-TRV-001_v1",
+        "GEN-TRV-002_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-mt-07",
+      "item_type": "multi_turn_conversation_test",
+      "content_sha256": "d10088a3fad75bead8cd84a53caa4b3617c07f3b3db863010776c56802d322a0",
+      "split": "test",
+      "pattern": "multi_evidence_followup",
+      "fact_families": [
+        "eng-prod-deploy-rollback",
+        "eng-prod-deploy-governance",
+        "eng-sec-vuln-sla"
+      ],
+      "principal_fixture": "employee_eng",
+      "turn_count": 3,
+      "dependencies": [
+        "ENG-DEP-002_v2",
+        "ENG-SEC-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-mt-08",
+      "item_type": "multi_turn_conversation_test",
+      "content_sha256": "6db013b98f81a2334619ed96fb6fd22aa0a468539bcad7214ee9a3a4cadbcee5",
+      "split": "test",
+      "pattern": "multi_evidence_followup",
+      "fact_families": [
+        "training_stipend",
+        "training-reimbursement-cap",
+        "performance-pip-duration"
+      ],
+      "principal_fixture": "manager_hr",
+      "turn_count": 3,
+      "dependencies": [
+        "GEN-BEN-001_v1",
+        "HR-PRF-001_v1",
+        "HR-TRN-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-mt-09",
+      "item_type": "multi_turn_conversation_test",
+      "content_sha256": "93ba6ab63223f28210f86f849610b9edf1ff8e465b8d72641e418ef13dfc007a",
+      "split": "test",
+      "pattern": "multi_evidence_followup",
+      "fact_families": [
+        "eng-obs-retention",
+        "eng-ai-security-governance",
+        "eng-dr-rpo-rto"
+      ],
+      "principal_fixture": "employee_eng",
+      "turn_count": 3,
+      "dependencies": [
+        "ENG-AI-001_v1",
+        "ENG-DR-001_v1",
+        "ENG-OBS-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-mt-10",
+      "item_type": "multi_turn_conversation_test",
+      "content_sha256": "42cc6130f36ca922ebb7d2922fec5e3bc315b8b2d9b815e731148a3a1a27edd8",
+      "split": "test",
+      "pattern": "multi_evidence_followup",
+      "fact_families": [
+        "fin-exp-hospitality-submission-deadline",
+        "fin-tax-dependent-deadline",
+        "fin-bud-variance-threshold"
+      ],
+      "principal_fixture": "employee_finance",
+      "turn_count": 3,
+      "dependencies": [
+        "FIN-BUD-001_v1",
+        "FIN-EXP-003_v2",
+        "FIN-TAX-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-mt-11",
+      "item_type": "multi_turn_conversation_test",
+      "content_sha256": "71d48dc030fedf4214642a207c6976ae5c63c7e6d942898ba36f46fb04605ef5",
+      "split": "test",
+      "pattern": "topic_shift_ambiguous",
+      "fact_families": [
+        "ethics_gift_and_coi",
+        "test-mt-11-ambig",
+        "test-mt-11-unans"
+      ],
+      "principal_fixture": "employee_general",
+      "turn_count": 3,
+      "dependencies": [
+        "GEN-ETH-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-mt-12",
+      "item_type": "multi_turn_conversation_test",
+      "content_sha256": "84ee552f9265f8853ce1141c6ff7b76bca0f227d926d103b56a92f1c61ffc0ba",
+      "split": "test",
+      "pattern": "topic_shift_ambiguous",
+      "fact_families": [
+        "unpaid-leave-cap",
+        "test-mt-12-ambig",
+        "test-mt-12-unans"
+      ],
+      "principal_fixture": "employee_hr",
+      "turn_count": 3,
+      "dependencies": [
+        "HR-LEAVE-008_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-mt-13",
+      "item_type": "multi_turn_conversation_test",
+      "content_sha256": "3cd19d5a3d9f0d63e2e713f11f46795537dd55a1bcab8379c8a3f8bfba55bc4f",
+      "split": "test",
+      "pattern": "topic_shift_ambiguous",
+      "fact_families": [
+        "it_p1_sla_and_refresh",
+        "test-mt-13-unans",
+        "test-mt-13-ambig"
+      ],
+      "principal_fixture": "employee_general",
+      "turn_count": 3,
+      "dependencies": [
+        "GEN-IT-001_v2"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-mt-14",
+      "item_type": "multi_turn_conversation_test",
+      "content_sha256": "1bfbe702a11757113f90fcd02def41c4ca8301ba314dfbe3f440215af80db016",
+      "split": "test",
+      "pattern": "topic_shift_ambiguous",
+      "fact_families": [
+        "mgt-partner-contract-approval",
+        "mgt-doc-classification-tiers",
+        "test-mt-14-unans"
+      ],
+      "principal_fixture": "manager_general",
+      "turn_count": 3,
+      "dependencies": [
+        "MGT-GOV-001_v2",
+        "MGT-IP-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-mt-15",
+      "item_type": "multi_turn_conversation_test",
+      "content_sha256": "03b3a393d30e9776e31df6a527289f4af7cb3178876d9f3cbc2fed3147c0c732",
+      "split": "test",
+      "pattern": "topic_shift_ambiguous",
+      "fact_families": [
+        "eng-git-coverage",
+        "test-mt-15-ambig",
+        "test-mt-15-unans"
+      ],
+      "principal_fixture": "employee_eng",
+      "turn_count": 3,
+      "dependencies": [
+        "ENG-GIT-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-019:E-T019-1",
+      "item_type": "equivalent_evidence_unit",
+      "content_sha256": "e38a0e3414bbc7c1be437dc2949804befb782c8975461cec10ce317dbd8416eb",
+      "split": "test",
+      "dependencies": [
+        "GEN-HBK-001_v2"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-065:E-T065-1",
+      "item_type": "equivalent_evidence_unit",
+      "content_sha256": "f99a65cc4ea4156da61b7bd27a56a72e49a67de9084db29fe9b585a9a8e6ece4",
+      "split": "test",
+      "dependencies": [
+        "GEN-HBK-001_v2"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-065:E-T065-2",
+      "item_type": "equivalent_evidence_unit",
+      "content_sha256": "4856928034244e3a9cfdfa3d8bfcd1d2d8df31f58cd2250f462e6cb243c4e11d",
+      "split": "test",
+      "dependencies": [
+        "GEN-HBK-001_v2"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "test-138:E-test-138-1",
+      "item_type": "equivalent_evidence_unit",
+      "content_sha256": "9bbfa989a57ac21cf8e33668899a33d7df9233e6fe73b512238ec4182cf2a008",
+      "split": "test",
+      "dependencies": [
+        "GEN-HBK-001_v2"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "dev-018:E018",
+      "item_type": "equivalent_evidence_unit",
+      "content_sha256": "c149341dc928c981a45a2344613f43b6b1577400b9b691d93ac01520a66d74ba",
+      "split": "dev",
+      "dependencies": [
+        "HR-REC-001_v1"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "dev-022:E022b",
+      "item_type": "equivalent_evidence_unit",
+      "content_sha256": "8e8798eb58243b3e31e4182d55328960e4ac7f25501d0dc78388bbf50f3cdc1c",
+      "split": "dev",
+      "dependencies": [
+        "GEN-IT-001_v2"
+      ],
+      "review_status": "accept"
+    },
+    {
+      "item_id": "dev-mt-04:2:MT-D04-2b",
+      "item_type": "equivalent_evidence_unit",
+      "content_sha256": "d239b25d47cb5819250ef1fbddf2d917c7f72d42758d7ec72474802832f56516",
+      "split": "dev",
+      "dependencies": [
+        "GEN-IT-001_v2"
+      ],
+      "review_status": "accept"
+    }
+  ]
+}
