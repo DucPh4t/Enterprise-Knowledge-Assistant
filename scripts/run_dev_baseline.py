@@ -153,7 +153,17 @@ async def _run_dev_baseline() -> int:
 
         top5_set = set(ranked_chunks[:5])
         units = gold_map["evidence_units"]
-        covered = sum(1 for u in units if set(u["chunk_ids"]) & top5_set)
+        covered = sum(
+            1
+            for u in units
+            if any(
+                bool(s) and set(s).issubset(top5_set)
+                for s in (
+                    u.get("sufficient_chunk_sets")
+                    or ([u["chunk_ids"]] if u.get("chunk_ids") else [])
+                )
+            )
+        )
         ev_cov_5.append(covered / len(units) if units else 0.0)
         all_ev_5.append(1.0 if covered == len(units) else 0.0)
 
