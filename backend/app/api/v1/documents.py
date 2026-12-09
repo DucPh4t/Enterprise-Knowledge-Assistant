@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+import base64
+import binascii
 import json
+from datetime import datetime
 from typing import Annotated
 from urllib.parse import quote
 from uuid import UUID
@@ -95,6 +98,7 @@ def _to_doc_response(
     doc: Document,
     *,
     include_non_ready_latest: bool = False,
+    principal: Principal | None = None,
 ) -> DocumentResponse:
     group_ids: list[UUID] = list(
         session.scalars(select(DocumentACL.group_id).where(DocumentACL.document_id == doc.id)).all()
@@ -110,6 +114,27 @@ def _to_doc_response(
         latest = session.get(DocumentVersion, doc.active_version_id)
     else:
         latest = None
+    can_manage = include_non_ready_latest and principal is not None
+    latest_job = (
+        session.scalar(
+            select(IngestionJob)
+            .where(IngestionJob.version_id == latest.id)
+            .order_by(IngestionJob.created_at.desc(), IngestionJob.id.desc())
+            .limit(1)
+        )
+        if can_manage and latest is not None
+        else None
+    )
+    can_retry = bool(
+        can_manage
+        and principal is not None
+        and latest is not None
+        and latest.status == "FAILED"
+        and latest_job is not None
+        and latest_job.status == "FAILED"
+        and latest_job.is_retriable
+        and (principal.role == "admin" or latest.uploaded_by == UUID(principal.user_id))
+    )
     latest_summary = (
         DocumentVersionSummary(
             id=latest.id,
@@ -133,7 +158,37 @@ def _to_doc_response(
         group_ids=group_ids,
         created_at=doc.created_at,
         latest_version=latest_summary,
+        latest_version_id=latest.id if can_manage and latest is not None else None,
+        latest_version_status=latest.status if can_manage and latest is not None else None,
+        latest_job_id=latest_job.id if latest_job is not None else None,
+        can_retry=can_retry,
     )
+
+
+def _encode_document_cursor(doc: Document) -> str:
+    data = {"kind": "documents", "created_at": doc.created_at.isoformat(), "id": str(doc.id)}
+    return base64.urlsafe_b64encode(json.dumps(data, separators=(",", ":")).encode()).decode()
+
+
+def _decode_document_cursor(cursor: str) -> tuple[datetime, UUID]:
+    try:
+        if len(cursor) > 2048:
+            raise ValueError
+        data = json.loads(base64.b64decode(cursor.encode("ascii"), altchars=b"-_", validate=True))
+        if (
+            not isinstance(data, dict)
+            or set(data) != {"kind", "created_at", "id"}
+            or data["kind"] != "documents"
+            or not isinstance(data["created_at"], str)
+            or not isinstance(data["id"], str)
+        ):
+            raise ValueError
+        created_at, document_id = datetime.fromisoformat(data["created_at"]), UUID(data["id"])
+        if created_at.tzinfo is None:
+            raise ValueError
+        return created_at, document_id
+    except (ValueError, TypeError, UnicodeError, binascii.Error) as exc:
+        raise ValidationDomainError("Cursor không hợp lệ.") from exc
 
 
 @router.get("/documents", response_model=DocumentListResponse)
@@ -143,8 +198,15 @@ def list_documents(
     authz: Annotated[AuthorizationService, Depends(get_authz_service)],
     limit: Annotated[int, Query(ge=1, le=100)] = 20,
     offset: Annotated[int, Query(ge=0)] = 0,
+    cursor: Annotated[str | None, Query(max_length=2048)] = None,
+    q: Annotated[str | None, Query(max_length=200)] = None,
 ) -> DocumentListResponse:
+    before = _decode_document_cursor(cursor) if cursor is not None else None
+    if before is not None and offset:
+        raise ValidationDomainError("Không kết hợp cursor với offset.")
     base_stmt = select(Document).where(Document.status != "deleted")
+    if q:
+        base_stmt = base_stmt.where(Document.title.icontains(q, autoescape=True))
     pid = UUID(principal.user_id)
     if principal.role != "admin":
         eff_groups = authz.effective_group_ids(session, pid)
@@ -154,19 +216,28 @@ def list_documents(
             DocumentACL.group_id.in_(eff_groups)
         )
         base_stmt = base_stmt.where(Document.id.in_(accessible_doc_ids))
+        ready_versions = select(DocumentVersion.id).where(DocumentVersion.status == "READY")
         if principal.role == "manager":
             base_stmt = base_stmt.where(
-                or_(Document.active_version_id.is_not(None), Document.owner_id == pid)
+                or_(Document.active_version_id.in_(ready_versions), Document.owner_id == pid)
             )
         else:
-            base_stmt = base_stmt.where(Document.active_version_id.is_not(None))
+            base_stmt = base_stmt.where(Document.active_version_id.in_(ready_versions))
 
     total = int(session.scalar(select(func.count()).select_from(base_stmt.subquery())) or 0)
+    if before is not None:
+        created_at, document_id = before
+        base_stmt = base_stmt.where(
+            or_(
+                Document.created_at < created_at,
+                (Document.created_at == created_at) & (Document.id < document_id),
+            )
+        )
     docs = list(
         session.scalars(
             base_stmt.order_by(Document.created_at.desc(), Document.id.desc())
             .offset(offset)
-            .limit(limit)
+            .limit(limit + 1)
         ).all()
     )
     return DocumentListResponse(
@@ -175,10 +246,12 @@ def list_documents(
                 session,
                 d,
                 include_non_ready_latest=authz.can_manage_document(session, principal, d.id),
+                principal=principal,
             )
-            for d in docs
+            for d in docs[:limit]
         ],
         total=total,
+        next_cursor=_encode_document_cursor(docs[limit - 1]) if len(docs) > limit else None,
     )
 
 
@@ -262,9 +335,15 @@ def get_document(
     if doc is None or doc.status == "deleted":
         raise NotFoundError("Không tìm thấy tài liệu.", code=DomainErrorCode.DOCUMENT_NOT_FOUND)
     can_manage = authz.can_manage_document(session, principal, document_id)
-    if not can_manage and doc.active_version_id is None:
-        raise NotFoundError("Không tìm thấy tài liệu.", code=DomainErrorCode.DOCUMENT_NOT_FOUND)
-    return _to_doc_response(session, doc, include_non_ready_latest=can_manage)
+    if not can_manage:
+        active = (
+            session.get(DocumentVersion, doc.active_version_id)
+            if doc.active_version_id is not None
+            else None
+        )
+        if active is None or active.status != "READY":
+            raise NotFoundError("Không tìm thấy tài liệu.", code=DomainErrorCode.DOCUMENT_NOT_FOUND)
+    return _to_doc_response(session, doc, include_non_ready_latest=can_manage, principal=principal)
 
 
 @router.patch("/documents/{document_id}", response_model=DocumentResponse)
@@ -285,7 +364,7 @@ def patch_document(
     )
     session.commit()
     session.refresh(doc)
-    return _to_doc_response(session, doc, include_non_ready_latest=True)
+    return _to_doc_response(session, doc, include_non_ready_latest=True, principal=principal)
 
 
 @router.post(

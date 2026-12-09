@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Annotated
 from uuid import UUID, uuid4
 
-from fastapi import Depends, Header, Request
+from fastapi import Depends, Request
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.core.config import Settings, get_settings
@@ -148,22 +148,31 @@ def get_chat_service(
 
 
 def get_current_principal(
+    request: Request,
     session: Annotated[Session, Depends(get_db_session)],
     settings: Annotated[Settings, Depends(get_settings)],
     authz: Annotated[AuthorizationService, Depends(get_authz_service)],
-    x_dev_user_id: Annotated[str | None, Header(alias="X-Dev-User-Id")] = None,
 ) -> Principal:
-    """Resolve authenticated principal.
+    """Every ordinary API request uses a live JWT-backed session; no dev header bypass."""
+    from app.services.auth import AuthService
 
-    In Phase 4, only guarded dev/test auth bypass via `X-Dev-User-Id` is active
-    when `ALLOW_DEV_AUTH_BYPASS=true` and `APP_ENV in ("development", "test")`.
-    """
-    if not (settings.allow_dev_auth_bypass and settings.app_env in {"development", "test"}):
-        raise AuthRequiredError("Yêu cầu xác thực.")
-    if not x_dev_user_id:
-        raise AuthRequiredError("Thiếu thông tin xác thực người dùng.")
-    try:
-        user_id = UUID(x_dev_user_id)
-    except ValueError as exc:
-        raise AuthRequiredError("Định dạng mã người dùng không hợp lệ.") from exc
-    return authz.resolve_dev_principal(session, settings, user_id)
+    # Authorization header is read by the injected request dependency below.
+    header = request.headers.get("authorization", "")
+    if not header.lower().startswith("bearer "):
+        raise AuthRequiredError()
+    auth = getattr(request.app.state, "auth_service", None)
+    if auth is None:
+        auth = AuthService(settings=settings, authz=authz)
+        request.app.state.auth_service = auth
+    principal = auth.authenticate(session, header[7:])
+    if request.method == "POST" and (
+        request.url.path.endswith("/messages")
+        or request.url.path == "/api/v1/documents"
+        or request.url.path.endswith("/versions")
+    ):
+        from app.api.v1.auth import get_limiter
+
+        category = "chat" if request.url.path.endswith("/messages") else "upload"
+        maximum = settings.chat_rate_per_min if category == "chat" else settings.upload_rate_per_min
+        get_limiter(request).check(category, principal.user_id, maximum)
+    return principal

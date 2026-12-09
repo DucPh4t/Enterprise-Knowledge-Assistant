@@ -16,6 +16,7 @@ from app.db.models import (
     DocumentVersion,
     Group,
     IndexGeneration,
+    RefreshSession,
     User,
     UserGroup,
 )
@@ -45,6 +46,25 @@ class AuthorizationService:
         )
         return principal, int(user.auth_version)
 
+    def validate_principal(self, session: Session, principal: Principal) -> Principal:
+        fresh, version = self.resolve_principal(session, UUID(principal.user_id))
+        if version != principal.auth_version:
+            raise AuthRequiredError()
+        if principal.session_family_id is not None:
+            from sqlalchemy import func
+
+            live = session.scalar(
+                select(RefreshSession.id).where(
+                    RefreshSession.user_id == UUID(principal.user_id),
+                    RefreshSession.family_id == UUID(principal.session_family_id),
+                    RefreshSession.revoked_at.is_(None),
+                    RefreshSession.expires_at > func.clock_timestamp(),
+                )
+            )
+            if live is None:
+                raise AuthRequiredError()
+        return fresh.model_copy(update={"session_family_id": principal.session_family_id})
+
     def resolve_dev_principal(
         self, session: Session, settings: Settings, user_id: UUID | None
     ) -> Principal:
@@ -70,6 +90,11 @@ class AuthorizationService:
 
     def can_read_document(self, session: Session, principal: Principal, doc_id: UUID) -> bool:
         pid = UUID(principal.user_id)
+        if principal.session_family_id is not None:
+            try:
+                self.validate_principal(session, principal)
+            except AuthRequiredError:
+                return False
         user = session.get(User, pid, populate_existing=True)
         doc = session.get(Document, doc_id)
         if user is None or not user.is_active or doc is None or doc.status != "active":
@@ -89,6 +114,11 @@ class AuthorizationService:
     def can_manage_document(self, session: Session, principal: Principal, doc_id: UUID) -> bool:
         """can_manage = active_user AND active_doc AND (admin OR (manager AND owner AND ACL))."""
         pid = UUID(principal.user_id)
+        if principal.session_family_id is not None:
+            try:
+                self.validate_principal(session, principal)
+            except AuthRequiredError:
+                return False
         user = session.get(User, pid, populate_existing=True)
         doc = session.get(Document, doc_id)
         if user is None or not user.is_active or doc is None or doc.status != "active":
