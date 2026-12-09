@@ -41,3 +41,11 @@ All notable changes to Enterprise Knowledge Assistant (EKA) are documented here.
 - Completed the remaining Phase 4 acceptance evidence: real parser child timeout/kill/reap and natural Linux RLIMIT_AS memory exhaustion, persisted worker failure/recovery cases, and 30 uncached real-model chat retrieval measurements during a complete 1,024-chunk ingestion (p95 6,274.2 ms). Added reproducible probes and immutable raw measurements with source/model hashes; native macOS memory-limit and sampled-RSS limitations remain explicit.
 
 - Final Phase 4 pre-merge review: fixed original HTTP mappings on failed idempotent replay, bounded one-shot generation correction, explicit Milvus RPC timeouts, and pre-spooling ASGI/multipart upload caps with finalization deadline fences. Added targeted RED/GREEN regressions; preserved earlier real-model measurement hashes.
+
+### Phase 5 — Authentication and backend administration
+
+- Replaced HTTP dev-user authority with strict HS256 JWT and live session-family/auth-version checks; added pwdlib Argon2id, strict serialized refresh rotation, committed replay revocation, absolute family expiry and idempotent credential-priority logout.
+- Added Origin-protected auth endpoints, scoped HttpOnly/Secure cookies, atomic Redis IP/account/family/user limits, live-session fences after document/chat lock waits and a unique active-family migration.
+- Added serialized admin user/group/ACL operations, last-active-admin guards, all-family revocation, safe audit records and idempotent bootstrap. Manager-owned pending/failed metadata and document cursors now follow the HTTP contract.
+- Added real PostgreSQL/Redis security races and HTTP canary/injection tests; preserved frozen evaluation data and Phase4 tests through a test-only principal adapter.
+- Final PR #3 review: applied explicit proxy trust at API launch, removed raw Uvicorn URL/exception logging, mapped configured admin password violations to422, and preserved SEC30's503 through API provider selection. Added regression tests for each issue; PR remains unmerged.

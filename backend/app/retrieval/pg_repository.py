@@ -37,6 +37,10 @@ class PgChunkRepository:
             return {}
         try:
             with self._session_factory() as session:
+                from app.services.authz import AuthorizationService
+
+                if principal.session_family_id is not None:
+                    AuthorizationService().validate_principal(session, principal)
                 user = session.get(User, principal.user_id)
                 if user is None or not user.is_active:
                     return {}

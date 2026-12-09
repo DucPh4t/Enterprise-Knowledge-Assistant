@@ -76,6 +76,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         else None,
     )
 
+    from app.security.http import AuthOriginMiddleware
+
+    app.add_middleware(AuthOriginMiddleware, settings=resolved_settings)
     app.state.settings = resolved_settings
     app.state.session_factory = create_session_factory(resolved_settings)
     app.dependency_overrides[get_settings] = lambda: resolved_settings
@@ -103,7 +106,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 extra={
                     "request_id": request_id,
                     "method": request.method,
-                    "route": request.url.path,
+                    "route": getattr(request.scope.get("route"), "path", "[unmatched]"),
                     "status_code": status_code,
                     "duration_ms": duration_ms,
                 },
@@ -162,6 +165,19 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             headers=dict(exc.headers) if exc.headers else None,
         )
 
+    from sqlalchemy.exc import DBAPIError
+
+    @app.exception_handler(DBAPIError)
+    async def handle_database_error(request: Request, exc: DBAPIError) -> JSONResponse:
+        state = getattr(exc.orig, "sqlstate", None)
+        busy = state in {"55P03", "40P01", "40001"}
+        return _build_error_response(
+            status_code=409 if busy else 503,
+            code="RESOURCE_BUSY" if busy else "SERVICE_UNAVAILABLE",
+            message="Tài nguyên đang bận." if busy else "Dịch vụ dữ liệu chưa sẵn sàng.",
+            request_id=_current_request_id(request),
+        )
+
     @app.exception_handler(Exception)
     async def handle_unhandled_exception(request: Request, exc: Exception) -> JSONResponse:
         request_id = _current_request_id(request)
@@ -173,6 +189,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             request_id=request_id,
         )
 
+    from app.api.v1.admin import router as admin_router
+    from app.api.v1.auth import router as auth_router
+
+    app.include_router(auth_router, prefix="/api/v1")
+    app.include_router(admin_router, prefix="/api/v1")
     app.include_router(health_router, prefix="/api/v1")
     app.include_router(documents_router, prefix="/api/v1")
     app.include_router(conversations_router, prefix="/api/v1")

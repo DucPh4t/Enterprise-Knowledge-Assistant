@@ -20,6 +20,7 @@ from sqlalchemy.orm import Session, sessionmaker
 
 from app.core.config import Settings, get_settings
 from app.core.errors import (
+    AuthRequiredError,
     ConflictError,
     DomainError,
     DomainErrorCode,
@@ -477,6 +478,7 @@ class ChatService:
                         "Không tìm thấy hội thoại.", code=DomainErrorCode.CONVERSATION_NOT_FOUND
                     )
 
+                self._authz.validate_principal(session, principal)
                 existing_pair = list(
                     session.scalars(
                         select(Message).where(
@@ -639,6 +641,10 @@ class ChatService:
                     message="Yêu cầu đã hết thời gian xử lý cho phép.",
                     status_code=504,
                 ) from exc
+            except AuthRequiredError as exc:
+                raise ConflictError(
+                    "Phiên người dùng đã thay đổi.", code=DomainErrorCode.INTERRUPTED
+                ) from exc
             except DBAPIError as exc:
                 _raise_db_error(exc)
 
@@ -680,7 +686,8 @@ class ChatService:
             ]:
                 with self._sf() as session:
                     self._set_transaction_timeouts(session)
-                    fresh, version = self._authz.resolve_principal(session, UUID(principal.user_id))
+                    fresh = self._authz.validate_principal(session, principal)
+                    version = fresh.auth_version
                     if version != principal.auth_version:
                         raise ConflictError(
                             "Phiên người dùng đã thay đổi.", code=DomainErrorCode.INTERRUPTED
@@ -891,7 +898,8 @@ class ChatService:
         conv = session.get(Conversation, conversation_id)
         if conv is None or conv.owner_id != UUID(principal.user_id) or conv.deleted_at is not None:
             raise ConflictError("Hội thoại đã bị xóa.", code=DomainErrorCode.INTERRUPTED)
-        fresh_p, auth_ver = self._authz.resolve_principal(session, UUID(principal.user_id))
+        fresh_p = self._authz.validate_principal(session, principal)
+        auth_ver = fresh_p.auth_version
         if auth_ver != principal.auth_version:
             raise ConflictError("Phiên người dùng đã thay đổi.", code=DomainErrorCode.INTERRUPTED)
         scope = self._authz.build_retrieval_scope(session, fresh_p, as_of=as_of)
@@ -982,7 +990,8 @@ class ChatService:
                 session.rollback()
                 raise ConflictError("Hội thoại đã bị xóa.", code=DomainErrorCode.INTERRUPTED)
             # Re-verify user active, current ACL & active generation before committing (§8.4, §6.2)
-            fresh_p, auth_ver = self._authz.resolve_principal(session, UUID(principal.user_id))
+            fresh_p = self._authz.validate_principal(session, principal)
+            auth_ver = fresh_p.auth_version
             if auth_ver != principal.auth_version:
                 raise ConflictError(
                     "Phiên người dùng đã thay đổi.", code=DomainErrorCode.INTERRUPTED

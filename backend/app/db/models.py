@@ -348,6 +348,12 @@ class RefreshSession(Base):
     __table_args__ = (
         Index("ix_refresh_sessions_user_exp", "user_id", "expires_at"),
         Index(
+            "uq_refresh_family_active",
+            "family_id",
+            unique=True,
+            postgresql_where=text("revoked_at IS NULL"),
+        ),
+        Index(
             "ix_refresh_sessions_active_family",
             "family_id",
             "user_id",

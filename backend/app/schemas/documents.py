@@ -61,6 +61,10 @@ class DocumentResponse(BaseModel):
     group_ids: list[UUID]
     created_at: datetime
     latest_version: DocumentVersionSummary | None = None
+    latest_version_id: UUID | None = None
+    latest_version_status: str | None = None
+    latest_job_id: UUID | None = None
+    can_retry: bool = False
 
 
 class DocumentListResponse(BaseModel):
@@ -68,6 +72,7 @@ class DocumentListResponse(BaseModel):
 
     items: list[DocumentResponse]
     total: int
+    next_cursor: str | None = None
 
 
 class JobStatusResponse(BaseModel):

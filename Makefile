@@ -75,4 +75,4 @@ test:
 
 api:
 	@mkdir -p -m 700 "$(ROOT_DIR)/.local/storage/documents"
-	$(UV) run --directory "$(BACKEND_DIR)" uvicorn app.main:app_factory --factory --host 127.0.0.1 --port 8000 --workers 1
+	$(UV) run --directory "$(BACKEND_DIR)" python -m app.cli.serve

@@ -27,6 +27,7 @@ class Principal(BaseModel):
     group_slugs: tuple[str, ...] = ("all",)
     is_active: bool = True
     auth_version: int = 1
+    session_family_id: str | None = None
 
 
 @dataclass(frozen=True)
