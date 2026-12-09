@@ -45,15 +45,58 @@ Measured against `uvicorn app.model_service_main:app_factory` (`127.0.0.1:8001`,
 - Interactive rerank (`lane="interactive"`, 5 passages): `p50 = 260.0 ms`, `p95 = 317.3 ms`
 - Combined interactive embed + rerank: `p50 = 462.0 ms`, `p95 = 513.1 ms`
 
-The workload above contains concurrent embedding batches, rather than a full parse-to-publish ingestion running alongside chat retrieval. It supports the reported RAM and lane measurements; the full-ingestion retrieval-latency portion of `A04-20` remains unverified. The sidecar was not running during the follow-up checks, so no real-model measurement was rerun.
+The initial workload above contains concurrent embedding batches. It is retained as separate historical RAM/lane evidence; the full-ingestion acceptance measurement follows.
+
+### 2.3 Real chat retrieval during complete ingestion (`A04-20`)
+
+On 2026-12-09, a dedicated loopback sidecar ran cached BGE-M3 revision `5617a9f61b028005a4858fdac845db406aefb181` and BGE-Reranker-v2-m3 revision `953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e` offline. Hardware: Apple M4, 10 logical CPUs, 16 GiB host RAM, Docker VM 8,217,448,448 bytes. The sidecar used CPU float32, two OMP/MKL threads, one inference slot and batches of eight. Runtime flags, package versions and cached weight SHA-256 values are recorded in the verification supplement.
+
+- Actual `ChatService.post_message` R3 path, with five warm-ups followed by 30 distinct uncached requests at chat concurrency one. Independent conversations keep history length constant. Fixed settings: dense/sparse top-k 30, fusion 20, RRF k 60, context top-k 5; no configuration selection or benchmark questions.
+- A real worker parsed and chunked a disposable 1,024-section Markdown upload, embedded every chunk through the same HTTP sidecar, persisted immutable PG chunks, wrote all fenced Milvus batches and published the generation. Final state: job `SUCCEEDED`, version `READY`, generation `PUBLISHED`; 1,024 background + 24 initial fixture vectors.
+- Every measured chat started and completed while the job was `RUNNING`. Independent timestamp validation also confirms **30/30 whole turns inside the actual background embedding window**, rather than just a pending job or publication period.
+- Local retrieval duration is measured from chat admission through the completed pre-LLM context/authorization checkpoint. **p50 4,605.6 ms; p95 6,274.2 ms; max 6,327.1 ms**. Conversation creation and external generation are excluded. The actual existing chat path performs both retriever and context reranking; the probe preserves that behavior.
+- Maximum sidecar RSS sampled after each chat: **2,509.0 MiB**. This is sampled resident memory, not a continuous process peak or an estimate of model weight size. The 30-query p95 is descriptive for this machine/workload; `A04-20` requires measurement/reporting and defines no numerical latency SLO.
+- Fake LLM completes the local persistence path without any external LLM call. Corpus/benchmark splits are not read. Isolation uses fresh generated schema/collection names and a pytest temporary storage directory. Fixture teardown attempts to drop only its own schema/collection; the dedicated sidecar was stopped after completion. The measurement artifact does not certify removal of every temporary file.
+
+Raw artifact: [phase4-model-latency.json](../results/phase4-model-latency.json), SHA-256 `95fb665ff3c2a0d5ef41954bfb2a28609522ee77c08ed6d3b041370ca005253d`. Independent verification: [phase4-model-verification.json](../results/phase4-model-verification.json). The artifact records base commit `5cebdd7`, `git_dirty=true`, all 68 app source hashes and the unchanged measurement harness hash; all hashes were checked against the final files. App source remained unchanged during this acceptance work.
+
+Repeat with a dedicated offline sidecar started using the recorded launch/flags, then from `backend`:
+
+```sh
+ALLOW_EXTERNAL_LLM=false HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
+  EKA_ACCEPTANCE_MODEL_PID=<dedicated-sidecar-pid> \
+  .venv/bin/python -m pytest -s -m real_models -p no:cacheprovider \
+  tests/acceptance/test_phase4_model_latency.py
+```
+
+This opt-in real-model test is outside the regular integration directory and is not added to model-free CI.
+
+### 2.4 Real parser timeout and memory containment (`A04-10`)
+
+[phase4-parser-acceptance.json](../results/phase4-parser-acceptance.json) records actual OS-level child behavior and production source hashes:
+
+- Timeout: a test-only observer stops the real parser at function entry with `SIGSTOP`. The unmodified production runner reaches its two-second timeout, kills/reaps the child and returns nonretriable `PARSE_TIMEOUT` (422). PID absence and a subsequent successful parse are asserted on macOS and Linux.
+- Linux memory: a natural 2.4 MB valid UTF-8 file with 200,000 blocks exceeds the configured **128 MiB `RLIMIT_AS`** in the unmodified parser. The child exits with actual `MemoryError`, the parent safely returns nonretriable `PARSE_FAILED` (422), the child is absent and the next parse succeeds. An independent real-child repeat captures the diagnostic even when memory exhaustion prevents error-envelope serialization.
+- The disposable Linux container used a pinned Python image, pinned parser dependencies, one CPU, a 512 MiB container cap, no host mounts and no cgroup OOM kill; it was removed. Native macOS intentionally skips address-space enforcement. The production default remains 512 MiB; the lower probe limit demonstrates the configurable OS boundary without changing defaults.
+- Separate real PG/Milvus worker cases inject a hang and a crash on macOS, establishing both persisted error paths: `FAILED` job/version, `ABANDONED` generation, no published chunks/active version, manual retry 409 and next healthy upload `READY`. These crash cases are not presented as a Linux worker OOM end-to-end test.
+
+Reproduce Linux isolation from the repository root:
+
+```sh
+python3 scripts/verify_parser_isolation_linux.py --output /tmp/parser-linux.json
+```
+
+Linux isolation run: **2 passed**. Native unit suite: **73 passed, 1 Linux-only skip**. The two worker error-path integration cases also passed on the live isolated PG/Milvus fixtures.
 
 ## 3. Verification & Acceptance Matrix (`A04-1`–`A04-24`)
 
-Validated implementation: `1c5be79`; the files used for these local checks match that commit.
+App implementation remains byte-for-byte equal to `5cebdd7` (which contains the validated `1c5be79` implementation); only acceptance probes, evidence, pytest marker and documentation were added in this follow-up.
 
-- `make lint`: `PASS` (`ruff check`, `ruff format --check` on 84 files, `mypy app` strict on 68 source files).
-- `make test` (`ALLOW_EXTERNAL_LLM=false`): `PASS` (`72 passed in 2.29s`).
-- `make test-integration` (`ALLOW_EXTERNAL_LLM=false`, `-m "integration_core or milvus"`, isolated per-test PG schema + isolated Milvus collection): `PASS` (`48 passed in 510.20s`: 4 Milvus + 44 Phase 4 cases, including 23 explicit race cases).
+The final local commands used `UV_NO_SYNC=1` to reuse the installed locked environment; no dependency changes were made.
+
+- `make lint`: `PASS` (`ruff check`, `ruff format --check` on 88 files, `mypy app` strict on 68 source files).
+- `make test` (`ALLOW_EXTERNAL_LLM=false`): `PASS` (`73 passed, 1 Linux-only skip in 4.29s`).
+- `make test-integration` (`ALLOW_EXTERNAL_LLM=false`, `-m "integration_core or milvus"`, isolated per-test PG schema + isolated Milvus collection): `PASS` (`50 passed in 526.81s`: 4 Milvus + 46 Phase 4 cases, including 23 explicit race cases and two real parser worker failures).
 
 | Gate | SPEC Requirement | Evidence | Status |
 |---|---|---|---|
@@ -66,7 +109,7 @@ Validated implementation: `1c5be79`; the files used for these local checks match
 | `A04-7` | Stale lease reclaim & late-worker fencing (`SEC26`, `SEC56`) | `test_stale_lease_reclaim_fencing_and_reconciler_cleanup` | PASS |
 | `A04-8` | Dev auth bypass blocked outside `development`/`test` | `test_dev_auth_bypass_blocked_in_production_and_when_disabled`, `test_http_routes_reject_missing_dev_auth_outside_dev_mode` | PASS |
 | `A04-9` | Schema invariants, messages.seq/turn_index order & full provenance | ORM/migration invariants; `test_h0_followup_topic_shift_transitive_uncited_provenance_and_redaction` asserts database sequence order and complete three-turn provenance | PASS |
-| `A04-10` | Subprocess parser timeout/OOM isolation | Existing isolated parser success and mocked timeout/error mapping are covered; actual timeout kill and OOM containment are not established by those tests | PARTIAL |
+| `A04-10` | Subprocess parser timeout/OOM isolation | Real child timeout/kill/reap on macOS/Linux; natural Linux RLIMIT_AS memory exhaustion, safe error mapping/recovery; persisted worker timeout/crash cases; §2.4 and raw evidence | PASS |
 | `A04-11` | Concurrent uploads/retries & older/nonretriable rejection (SEC44–SEC46) | `test_simultaneous_version_finalization_has_one_pending_version`, `test_simultaneous_manual_retries_share_one_successor`, `test_manual_retry_rejects_obsolete_or_permanent_failure` | PASS |
 | `A04-12` | Chat deadline expiry & fenced completion (SEC47, SEC58) | `test_blocking_models_do_not_block_event_loop_or_exceed_turn_deadline` covers retrieval, reranking and completion contention; `test_chat_pending_expiry_and_completion_fencing` covers stale pending expiry | PASS |
 | `A04-13` | `upload_leases` & orphan cleanup safe (`SEC57`) | `test_stale_lease_reclaim_fencing_and_reconciler_cleanup` | PASS |
@@ -76,17 +119,14 @@ Validated implementation: `1c5be79`; the files used for these local checks match
 | `A04-17` | Lock-order concurrency | Real `pg_blocking_pids` evidence in four foreground mutation cases, background `SKIP LOCKED`, storage finalize/cleanup races and chat admission contention | PASS |
 | `A04-18` | Expired heartbeat and generation fencing (PG + Milvus) | Real between-batch expired-lease regression rejects heartbeat and stale publication, then a fresh generation publishes successfully | PASS |
 | `A04-19` | Finalize/cleanup race & auth recheck | Both storage-lock orderings and live/expired leases; six revocation cases cover inactive user, group removal and role downgrade for new document/replacement | PASS |
-| `A04-20` | Model-service bounds/physical concurrency, priority and p95 during full ingestion | Physical cancellation/queue tests and historical RAM/embedding-batch measurements pass; real chat retrieval p95 during a full ingestion remains outstanding | PARTIAL |
+| `A04-20` | Model-service bounds/physical concurrency, priority and p95 during full ingestion | Physical cancellation/queue tests; real shared-model full-ingestion 30-query measurement and overlap/hash verification (§2.3); p95 6,274.2 ms | PASS |
 | `A04-21` | Separate request deadline & provenance union | Slow-stage deadline regressions and successful three-turn uncited/transitive provenance assertions | PASS |
 | `A04-22` | H0 backend, active-generation scope, current ACL, topic shift, SEC78 | `test_h0_followup_topic_shift_transitive_uncited_provenance_and_redaction`, pre-LLM revocation and real staging/superseded scope assertions | PASS |
 | `A04-23` | Public `turn_index` ordering; raw `seq` never exposed | `test_end_to_end_upload_worker_download_chat_and_acl` | PASS |
 | `A04-24` | Bounded final generation sweep & write fencing before each Milvus batch | 130-chunk lease-loss/delete interleavings stop after the first 64 vectors; late write is removed by final sweep, configured margin is honored and tombstone/history/published vectors persist | PASS |
 
-## 4. Remaining acceptance work
+## 4. Acceptance status
 
-Phase 4 remains in progress and PR #2 remains Draft. The original six review blockers have regression coverage; this does not constitute complete Phase 4 acceptance.
+All `A04-1`–`A04-24` have recorded acceptance evidence. The two previously partial portions are covered by the real parser and full-ingestion measurements above. Final regression verification passed. Acceptance probes and raw evidence are committed in `f3822aa`; PR #2 remains Draft for final review. No merge or Phase 5 work is performed here.
 
-- `A04-10`: demonstrate an actual parser-child timeout/termination and memory-exhaustion containment, including the platform limitation that `RLIMIT_AS` is applied only on Linux.
-- `A04-20`: measure chat retrieval p95 with the real shared model sidecar while a complete ingestion job runs. Preserve the existing RAM/batch-lane measurements as separate evidence.
-
-Do not merge or advance to Phase 5 until those acceptance portions are verified. No change to SPEC is required.
+Corpora, benchmark locks/labels, review_log and SPEC are unchanged. The acceptance artifacts contain disposable synthetic fixtures and runtime measurements only.
