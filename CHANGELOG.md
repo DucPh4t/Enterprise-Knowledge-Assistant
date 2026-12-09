@@ -28,3 +28,9 @@ All notable changes to Enterprise Knowledge Assistant (EKA) are documented here.
 - Recorded the fixed-configuration dev comparison in `docs/implementation/phase-3.md`. Tuning and sign-off await Phase 1 and Phase 2 human review.
 - Added R4 (Dense + Reranker) and R5 (BM25 + Reranker), tested branch routing and ACL checks, and measured the matched R0–R5 dev baseline.
 - Revised corpus policies and benchmark labels after automated pre-review. Rebuilt the BGE-M3 index and benchmark lock, repaired split overlap, and verified the updated R0 dev baseline. Human review remains pending.
+
+### Phase 4 — Persistence, Shared Model Sidecar, Real `AuthorizationService` & PG Job Queue
+- Added PostgreSQL 16 + Redis 7 Compose (`infra/compose/core.compose.yaml`), SQLAlchemy 2.0 ORM (`app/db/models.py`), deterministic advisory locks (`app/db/locks.py`), and Alembic initial schema (`0001_initial_schema`).
+- Added shared local `model-service` sidecar (`app/model_service_main.py`, `ADR-0005`) with `interactive` > `ingest` priority scheduler and HTTP embedding/reranker clients (`app/providers/model_client.py`).
+- Implemented UUID-keyed private storage (`app/storage/local.py`), PostgreSQL-backed `AuthorizationService` (`app/services/authz.py`), `PgChunkRepository` (`app/retrieval/pg_repository.py`), `DocumentService` (`app/services/documents.py`), `SKIP LOCKED` `IngestionWorker` with write fencing (`app/workers/worker.py`), bounded `Reconciler` (`app/workers/reconciler.py`, `ADR-0006`), and `cli/seed.py`, `cli/rebuild.py`, `cli/reconcile.py`.
+- Implemented persistent `ChatService` with admission locking, deadline/completion fencing, `H0` multi-turn retrieval, `message_sources` provenance, and §10 HTTP routes (`app/api/v1/documents.py`, `app/api/v1/conversations.py`, `app/api/v1/health.py`).
