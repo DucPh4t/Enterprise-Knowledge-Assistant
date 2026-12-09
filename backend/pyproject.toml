@@ -18,6 +18,11 @@ dependencies = [
     "pyyaml>=6.0.2,<7.0.0",
     "numpy>=2.0.0,<3.0.0",
     "pymilvus>=2.5.6,<3.0.0",
+    "sqlalchemy>=2.0.36,<3.0.0",
+    "psycopg[binary]>=3.2.0,<4.0.0",
+    "alembic>=1.14.0,<2.0.0",
+    "redis>=5.2.0,<6.0.0",
+    "python-multipart>=0.0.20,<1.0.0",
 ]
 
 [dependency-groups]
@@ -66,4 +71,7 @@ ignore_missing_imports = true
 [tool.pytest.ini_options]
 testpaths = ["tests/unit"]
 addopts = "-ra -q"
-markers = ["milvus: requires a running local Milvus (make infra-up)"]
+markers = [
+    "milvus: requires a running local Milvus (make infra-up)",
+    "integration_core: requires PostgreSQL and Redis (make infra-up)",
+]
