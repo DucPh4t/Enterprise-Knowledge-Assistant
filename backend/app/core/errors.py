@@ -13,6 +13,9 @@ class DomainErrorCode(StrEnum):
     FORBIDDEN = "FORBIDDEN"
     NOT_FOUND = "NOT_FOUND"
     DOCUMENT_NOT_FOUND = "DOCUMENT_NOT_FOUND"
+    DOCUMENT_DELETED = "DOCUMENT_DELETED"
+    JOB_NOT_FOUND = "JOB_NOT_FOUND"
+    CONVERSATION_NOT_FOUND = "CONVERSATION_NOT_FOUND"
     VERSION_IN_PROGRESS = "VERSION_IN_PROGRESS"
     VERSION_NOT_LATEST = "VERSION_NOT_LATEST"
     JOB_NOT_RETRIABLE = "JOB_NOT_RETRIABLE"
@@ -31,7 +34,14 @@ class DomainErrorCode(StrEnum):
     GENERATION_INVALID = "GENERATION_INVALID"
     RETRIEVAL_UNAVAILABLE = "RETRIEVAL_UNAVAILABLE"
     RETRIEVAL_SCOPE_TOO_LARGE = "RETRIEVAL_SCOPE_TOO_LARGE"
+    MILVUS_UNAVAILABLE = "MILVUS_UNAVAILABLE"
     MODEL_SERVICE_BUSY = "MODEL_SERVICE_BUSY"
+    MODEL_SERVICE_UNAVAILABLE = "MODEL_SERVICE_UNAVAILABLE"
+    EMBEDDING_TIMEOUT = "EMBEDDING_TIMEOUT"
+    REVISION_MISMATCH = "REVISION_MISMATCH"
+    LEASE_EXHAUSTED = "LEASE_EXHAUSTED"
+    STORAGE_MISSING = "STORAGE_MISSING"
+    STORAGE_HASH_MISMATCH = "STORAGE_HASH_MISMATCH"
     EXTERNAL_LLM_DISABLED = "EXTERNAL_LLM_DISABLED"
     SERVICE_UNAVAILABLE = "SERVICE_UNAVAILABLE"
     LLM_TIMEOUT = "LLM_TIMEOUT"
@@ -85,12 +95,23 @@ class NotFoundError(DomainError):
 class ConflictError(DomainError):
     def __init__(
         self,
-        *,
-        code: DomainErrorCode,
         message: str,
+        *,
+        code: DomainErrorCode = DomainErrorCode.RESOURCE_BUSY,
         details: dict[str, Any] | None = None,
     ) -> None:
         super().__init__(code=code, message=message, status_code=409, details=details)
+
+
+class PayloadTooLargeError(DomainError):
+    def __init__(
+        self,
+        message: str = "Tệp vượt quá dung lượng tối đa.",
+        *,
+        code: DomainErrorCode = DomainErrorCode.UPLOAD_TOO_LARGE,
+        details: dict[str, Any] | None = None,
+    ) -> None:
+        super().__init__(code=code, message=message, status_code=413, details=details)
 
 
 class ValidationDomainError(DomainError):
@@ -104,6 +125,9 @@ class ValidationDomainError(DomainError):
         super().__init__(code=code, message=message, status_code=422, details=details)
 
 
+ValidationError = ValidationDomainError
+
+
 class ServiceUnavailableError(DomainError):
     def __init__(
         self,
@@ -113,3 +137,14 @@ class ServiceUnavailableError(DomainError):
         details: dict[str, Any] | None = None,
     ) -> None:
         super().__init__(code=code, message=message, status_code=503, details=details)
+
+
+class RateLimitError(DomainError):
+    def __init__(
+        self,
+        message: str = "Quá giới hạn yêu cầu.",
+        *,
+        code: DomainErrorCode = DomainErrorCode.RATE_LIMITED,
+        details: dict[str, Any] | None = None,
+    ) -> None:
+        super().__init__(code=code, message=message, status_code=429, details=details)

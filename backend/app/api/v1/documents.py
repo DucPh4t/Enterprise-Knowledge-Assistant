@@ -1,0 +1,427 @@
+"""Document and ingestion job HTTP endpoints (§10)."""
+
+from __future__ import annotations
+
+import json
+from typing import Annotated
+from urllib.parse import quote
+from uuid import UUID
+
+from fastapi import APIRouter, Depends, File, Form, Query, Response, UploadFile
+from pydantic import ValidationError as PydanticValidationError
+from sqlalchemy import func, select
+from sqlalchemy.orm import Session
+
+from app.api.deps import (
+    get_authz_service,
+    get_current_principal,
+    get_db_session,
+    get_document_service,
+    get_request_uuid,
+    get_storage_provider,
+)
+from app.core.config import Settings, get_settings
+from app.core.errors import (
+    ConflictError,
+    DomainError,
+    DomainErrorCode,
+    NotFoundError,
+    ValidationDomainError,
+)
+from app.db.models import (
+    Document,
+    DocumentACL,
+    DocumentVersion,
+    IngestionJob,
+)
+from app.domain.rag import Principal
+from app.ingestion.models import IngestionError
+from app.ingestion.validation import validate_file_for_ingestion
+from app.schemas.documents import (
+    DocumentAcceptResponse,
+    DocumentListResponse,
+    DocumentPatchRequest,
+    DocumentResponse,
+    DocumentUploadMetadata,
+    DocumentVersionSummary,
+    JobRetryResponse,
+    JobStatusResponse,
+    VersionUploadMetadata,
+)
+from app.services.authz import AuthorizationService
+from app.services.documents import DocumentService
+from app.storage.local import LocalPrivateStorageProvider
+
+router = APIRouter(tags=["documents"])
+
+
+async def _read_bounded_upload(file: UploadFile, max_bytes: int) -> bytes:
+    chunks: list[bytes] = []
+    total = 0
+    chunk_size = 65536
+    while True:
+        part = await file.read(chunk_size)
+        if not part:
+            break
+        total += len(part)
+        if total > max_bytes:
+            raise DomainError(
+                code=DomainErrorCode.UPLOAD_TOO_LARGE,
+                message=f"Kích thước tệp vượt quá giới hạn {max_bytes} bytes.",
+                status_code=413,
+            )
+        chunks.append(part)
+    data = b"".join(chunks)
+    if not data:
+        raise ValidationDomainError("Tệp tải lên không được rỗng.")
+    return data
+
+
+def _map_ingestion_error(exc: IngestionError) -> DomainError:
+    code_map = {
+        "UPLOAD_TOO_LARGE": DomainErrorCode.UPLOAD_TOO_LARGE,
+        "UNSUPPORTED_MEDIA_TYPE": DomainErrorCode.UNSUPPORTED_MEDIA_TYPE,
+    }
+    return DomainError(
+        code=code_map.get(exc.ingestion_code.value, DomainErrorCode.VALIDATION_ERROR),
+        message=exc.message,
+        status_code=exc.status_code,
+    )
+
+
+def _to_doc_response(session: Session, doc: Document) -> DocumentResponse:
+    group_ids: list[UUID] = list(
+        session.scalars(select(DocumentACL.group_id).where(DocumentACL.document_id == doc.id)).all()
+    )
+    latest = session.scalar(
+        select(DocumentVersion)
+        .where(DocumentVersion.document_id == doc.id)
+        .order_by(DocumentVersion.version_number.desc())
+        .limit(1)
+    )
+    latest_summary = (
+        DocumentVersionSummary(
+            id=latest.id,
+            version_number=latest.version_number,
+            status=latest.status,
+            original_filename=latest.filename,
+            mime=latest.mime,
+            size_bytes=latest.size_bytes,
+            effective_from=latest.effective_from,
+            created_at=latest.created_at,
+        )
+        if latest is not None
+        else None
+    )
+    return DocumentResponse(
+        id=doc.id,
+        title=doc.title,
+        status=doc.status,
+        owner_id=doc.owner_id,
+        active_version_id=doc.active_version_id,
+        group_ids=group_ids,
+        created_at=doc.created_at,
+        latest_version=latest_summary,
+    )
+
+
+@router.get("/documents", response_model=DocumentListResponse)
+def list_documents(
+    principal: Annotated[Principal, Depends(get_current_principal)],
+    session: Annotated[Session, Depends(get_db_session)],
+    authz: Annotated[AuthorizationService, Depends(get_authz_service)],
+    limit: Annotated[int, Query(ge=1, le=100)] = 20,
+    offset: Annotated[int, Query(ge=0)] = 0,
+) -> DocumentListResponse:
+    base_stmt = select(Document).where(Document.status != "deleted")
+    if principal.role != "admin":
+        eff_groups = authz.effective_group_ids(session, UUID(principal.user_id))
+        if not eff_groups:
+            return DocumentListResponse(items=[], total=0)
+        accessible_doc_ids = select(DocumentACL.document_id).where(
+            DocumentACL.group_id.in_(eff_groups)
+        )
+        base_stmt = base_stmt.where(Document.id.in_(accessible_doc_ids))
+
+    total = int(session.scalar(select(func.count()).select_from(base_stmt.subquery())) or 0)
+    docs = list(
+        session.scalars(
+            base_stmt.order_by(Document.created_at.desc(), Document.id.desc())
+            .offset(offset)
+            .limit(limit)
+        ).all()
+    )
+    return DocumentListResponse(
+        items=[_to_doc_response(session, d) for d in docs],
+        total=total,
+    )
+
+
+@router.post("/documents", response_model=DocumentAcceptResponse, status_code=202)
+async def upload_document(
+    file: Annotated[UploadFile, File(...)],
+    metadata: Annotated[str, Form(...)],
+    principal: Annotated[Principal, Depends(get_current_principal)],
+    session: Annotated[Session, Depends(get_db_session)],
+    settings: Annotated[Settings, Depends(get_settings)],
+    doc_service: Annotated[DocumentService, Depends(get_document_service)],
+    storage: Annotated[LocalPrivateStorageProvider, Depends(get_storage_provider)],
+    request_id: Annotated[UUID, Depends(get_request_uuid)],
+) -> DocumentAcceptResponse:
+    try:
+        parsed_meta = DocumentUploadMetadata.model_validate(json.loads(metadata))
+    except (json.JSONDecodeError, PydanticValidationError) as exc:
+        raise ValidationDomainError("Metadata tài liệu không hợp lệ.") from exc
+
+    filename = file.filename or "upload.bin"
+    raw_bytes = await _read_bounded_upload(file, settings.max_upload_bytes)
+    storage_key = doc_service.create_upload_lease(session, UUID(principal.user_id))
+    tmp_path, sha256, size_bytes = storage.write_temp_bytes(
+        storage_key, raw_bytes, max_bytes=settings.max_upload_bytes
+    )
+    try:
+        validated = validate_file_for_ingestion(
+            tmp_path,
+            original_filename=filename,
+            max_upload_bytes=settings.max_upload_bytes,
+            max_docx_uncompressed_bytes=settings.max_docx_uncompressed_bytes,
+            max_docx_zip_entries=settings.max_docx_zip_entries,
+        )
+        result = doc_service.finalize_new_document(
+            session,
+            principal=principal,
+            storage_key=storage_key,
+            filename=filename,
+            mime=validated.mime_type,
+            size_bytes=size_bytes,
+            sha256=sha256,
+            title=parsed_meta.title,
+            group_ids=parsed_meta.group_ids,
+            effective_from=parsed_meta.effective_from,
+            request_id=request_id,
+        )
+        session.commit()
+    except IngestionError as exc:
+        session.rollback()
+        storage.delete_if_exists(storage_key, temp_only=True)
+        raise _map_ingestion_error(exc) from exc
+    except Exception:
+        session.rollback()
+        storage.delete_if_exists(storage_key, temp_only=True)
+        raise
+
+    return DocumentAcceptResponse(
+        document_id=result["document_id"],
+        version_id=result["version_id"],
+        job_id=result["job_id"],
+        status=result["status"],
+    )
+
+
+@router.get("/documents/{document_id}", response_model=DocumentResponse)
+def get_document(
+    document_id: UUID,
+    principal: Annotated[Principal, Depends(get_current_principal)],
+    session: Annotated[Session, Depends(get_db_session)],
+    authz: Annotated[AuthorizationService, Depends(get_authz_service)],
+) -> DocumentResponse:
+    if not authz.can_read_document(session, principal, document_id):
+        raise NotFoundError("Không tìm thấy tài liệu.", code=DomainErrorCode.DOCUMENT_NOT_FOUND)
+    doc = session.get(Document, document_id)
+    if doc is None or doc.status == "deleted":
+        raise NotFoundError("Không tìm thấy tài liệu.", code=DomainErrorCode.DOCUMENT_NOT_FOUND)
+    return _to_doc_response(session, doc)
+
+
+@router.patch("/documents/{document_id}", response_model=DocumentResponse)
+def patch_document(
+    document_id: UUID,
+    body: DocumentPatchRequest,
+    principal: Annotated[Principal, Depends(get_current_principal)],
+    session: Annotated[Session, Depends(get_db_session)],
+    doc_service: Annotated[DocumentService, Depends(get_document_service)],
+    request_id: Annotated[UUID, Depends(get_request_uuid)],
+) -> DocumentResponse:
+    doc = doc_service.update_title(
+        session,
+        principal=principal,
+        document_id=document_id,
+        title=body.title,
+        request_id=request_id,
+    )
+    session.commit()
+    session.refresh(doc)
+    return _to_doc_response(session, doc)
+
+
+@router.post(
+    "/documents/{document_id}/versions",
+    response_model=DocumentAcceptResponse,
+    status_code=202,
+)
+async def upload_document_version(
+    document_id: UUID,
+    file: Annotated[UploadFile, File(...)],
+    principal: Annotated[Principal, Depends(get_current_principal)],
+    session: Annotated[Session, Depends(get_db_session)],
+    settings: Annotated[Settings, Depends(get_settings)],
+    doc_service: Annotated[DocumentService, Depends(get_document_service)],
+    storage: Annotated[LocalPrivateStorageProvider, Depends(get_storage_provider)],
+    request_id: Annotated[UUID, Depends(get_request_uuid)],
+    metadata: Annotated[str | None, Form()] = None,
+) -> DocumentAcceptResponse:
+    parsed_meta = VersionUploadMetadata()
+    if metadata is not None:
+        try:
+            parsed_meta = VersionUploadMetadata.model_validate(json.loads(metadata))
+        except (json.JSONDecodeError, PydanticValidationError) as exc:
+            raise ValidationDomainError("Metadata phiên bản không hợp lệ.") from exc
+
+    filename = file.filename or "upload.bin"
+    raw_bytes = await _read_bounded_upload(file, settings.max_upload_bytes)
+    storage_key = doc_service.create_upload_lease(session, UUID(principal.user_id))
+    tmp_path, sha256, size_bytes = storage.write_temp_bytes(
+        storage_key, raw_bytes, max_bytes=settings.max_upload_bytes
+    )
+    try:
+        validated = validate_file_for_ingestion(
+            tmp_path,
+            original_filename=filename,
+            max_upload_bytes=settings.max_upload_bytes,
+            max_docx_uncompressed_bytes=settings.max_docx_uncompressed_bytes,
+            max_docx_zip_entries=settings.max_docx_zip_entries,
+        )
+        result = doc_service.finalize_new_version(
+            session,
+            principal=principal,
+            document_id=document_id,
+            storage_key=storage_key,
+            filename=filename,
+            mime=validated.mime_type,
+            size_bytes=size_bytes,
+            sha256=sha256,
+            effective_from=parsed_meta.effective_from,
+            request_id=request_id,
+        )
+        session.commit()
+    except IngestionError as exc:
+        session.rollback()
+        storage.delete_if_exists(storage_key, temp_only=True)
+        raise _map_ingestion_error(exc) from exc
+    except Exception:
+        session.rollback()
+        storage.delete_if_exists(storage_key, temp_only=True)
+        raise
+
+    return DocumentAcceptResponse(
+        document_id=result["document_id"],
+        version_id=result["version_id"],
+        job_id=result["job_id"],
+        status=result["status"],
+    )
+
+
+@router.get("/documents/{document_id}/download")
+def download_document(
+    document_id: UUID,
+    principal: Annotated[Principal, Depends(get_current_principal)],
+    session: Annotated[Session, Depends(get_db_session)],
+    authz: Annotated[AuthorizationService, Depends(get_authz_service)],
+    storage: Annotated[LocalPrivateStorageProvider, Depends(get_storage_provider)],
+    version_id: Annotated[UUID | None, Query()] = None,
+) -> Response:
+    if not authz.can_read_document(session, principal, document_id):
+        raise NotFoundError("Không tìm thấy tài liệu.", code=DomainErrorCode.DOCUMENT_NOT_FOUND)
+    doc = session.get(Document, document_id)
+    if doc is None or doc.status == "deleted" or doc.active_version_id is None:
+        raise NotFoundError("Không tìm thấy tài liệu.", code=DomainErrorCode.DOCUMENT_NOT_FOUND)
+    if version_id is not None and version_id != doc.active_version_id:
+        raise ConflictError(
+            code=DomainErrorCode.SOURCE_VERSION_CHANGED,
+            message="Phiên bản tài liệu nguồn đã thay đổi.",
+        )
+    ver = session.get(DocumentVersion, doc.active_version_id)
+    if ver is None or ver.status != "READY":
+        raise NotFoundError("Không tìm thấy phiên bản tài liệu.", code=DomainErrorCode.NOT_FOUND)
+
+    content = storage.read_final_bytes(ver.storage_key, expected_sha256=ver.sha256)
+    ascii_fallback = ver.filename.encode("ascii", "ignore").decode("ascii") or "document"
+    ascii_fallback = ascii_fallback.replace('"', "")
+    encoded_name = quote(ver.filename)
+    headers = {
+        "Cache-Control": "no-store",
+        "X-Content-Type-Options": "nosniff",
+        "Content-Disposition": (
+            f"attachment; filename=\"{ascii_fallback}\"; filename*=UTF-8''{encoded_name}"
+        ),
+    }
+    return Response(content=content, media_type=ver.mime, headers=headers)
+
+
+@router.delete("/documents/{document_id}", status_code=204)
+def delete_document(
+    document_id: UUID,
+    principal: Annotated[Principal, Depends(get_current_principal)],
+    session: Annotated[Session, Depends(get_db_session)],
+    doc_service: Annotated[DocumentService, Depends(get_document_service)],
+    request_id: Annotated[UUID, Depends(get_request_uuid)],
+) -> Response:
+    doc_service.soft_delete_document(
+        session,
+        principal=principal,
+        document_id=document_id,
+        request_id=request_id,
+    )
+    session.commit()
+    return Response(status_code=204)
+
+
+@router.get("/jobs/{job_id}", response_model=JobStatusResponse)
+def get_job_status(
+    job_id: UUID,
+    principal: Annotated[Principal, Depends(get_current_principal)],
+    session: Annotated[Session, Depends(get_db_session)],
+    authz: Annotated[AuthorizationService, Depends(get_authz_service)],
+) -> JobStatusResponse:
+    job = session.get(IngestionJob, job_id)
+    if job is None:
+        raise NotFoundError("Không tìm thấy tác vụ.", code=DomainErrorCode.JOB_NOT_FOUND)
+    ver = session.get(DocumentVersion, job.version_id)
+    if ver is None or not authz.can_read_document(session, principal, ver.document_id):
+        raise NotFoundError("Không tìm thấy tác vụ.", code=DomainErrorCode.JOB_NOT_FOUND)
+    return JobStatusResponse(
+        id=job.id,
+        version_id=job.version_id,
+        document_id=ver.document_id,
+        status=job.status,
+        attempt=job.attempt,
+        max_attempts=3,
+        is_retriable=job.is_retriable,
+        error_code=job.error_code,
+        error_detail_safe=job.error_detail_safe,
+        created_at=job.created_at,
+        started_at=job.started_at,
+        finished_at=job.finished_at,
+    )
+
+
+@router.post("/jobs/{job_id}/retry", response_model=JobRetryResponse, status_code=202)
+def retry_job(
+    job_id: UUID,
+    principal: Annotated[Principal, Depends(get_current_principal)],
+    session: Annotated[Session, Depends(get_db_session)],
+    doc_service: Annotated[DocumentService, Depends(get_document_service)],
+    request_id: Annotated[UUID, Depends(get_request_uuid)],
+) -> JobRetryResponse:
+    result = doc_service.retry_job(
+        session,
+        principal=principal,
+        job_id=job_id,
+        request_id=request_id,
+    )
+    session.commit()
+    return JobRetryResponse(
+        job_id=result["job_id"],
+        version_id=result["version_id"],
+        status=result["status"],
+    )

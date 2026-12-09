@@ -12,6 +12,8 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from app.api.v1.conversations import router as conversations_router
+from app.api.v1.documents import router as documents_router
 from app.api.v1.health import router as health_router
 from app.core.config import Settings, get_settings
 from app.core.errors import DomainError, DomainErrorCode
@@ -23,6 +25,7 @@ from app.core.ids import (
     validate_or_generate_request_id,
 )
 from app.core.logging import configure_logging
+from app.db.session import create_session_factory
 from app.schemas.common import ErrorDetail, ErrorResponse
 
 logger = logging.getLogger("eka.http")
@@ -73,6 +76,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
 
     app.state.settings = resolved_settings
+    app.state.session_factory = create_session_factory(resolved_settings)
     app.dependency_overrides[get_settings] = lambda: resolved_settings
 
     @app.middleware("http")
@@ -168,6 +172,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         )
 
     app.include_router(health_router, prefix="/api/v1")
+    app.include_router(documents_router, prefix="/api/v1")
+    app.include_router(conversations_router, prefix="/api/v1")
     return app
 
 
