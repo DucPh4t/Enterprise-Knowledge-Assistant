@@ -123,3 +123,54 @@ def test_jwt_acl_excludes_private_canary_from_context_and_all_source_routes(
     assert "SECRET_CANARY_PHASE5_59261" not in str(actual_messages)
     assert "SECRET_CANARY_PHASE5_59261" not in adversarial.text
     assert all(set(message.model_dump()) == {"role", "content"} for message in actual_messages)
+
+
+def test_jwt_chat_disabled_external_provider_returns_503_without_network(phase4_env, monkeypatch):
+    from uuid import uuid4
+
+    import httpx
+    from pydantic import SecretStr
+
+    env = phase4_env
+    _upload_md(
+        env["client"],
+        env["ids"]["mgr_hr"],
+        "HR policy",
+        [env["ids"]["g_hr"]],
+        "# HR policy\n\nThe HR allowance is fifteen days for an eligible employee.",
+    )
+    assert env["worker"].run_once()
+    app = env["client"].app
+    settings = env["settings"].model_copy(
+        update={
+            "jwt_secret": SecretStr("phase5-disabled-secret-" + "x" * 64),
+            "llm_provider": "deepseek",
+            "allow_external_llm": False,
+        }
+    )
+    app.state.settings = settings
+    app.dependency_overrides[get_settings] = lambda: settings
+    del app.dependency_overrides[get_current_principal]
+    del app.state.chat_service  # Exercise the ordinary API's provider factory.
+    app.state.rate_limiter = AllowLimits()
+    app.state.auth_service = AuthService(settings=settings)
+    with env["sf"]() as session:
+        user = session.get(User, env["ids"]["emp_hr"])
+        user.password_hash = PasswordHasher(settings).hash("correct password 123")
+        session.commit()
+        pair = app.state.auth_service.login(session, user.email, "correct password 123")
+    bearer = {"Authorization": "Bearer " + pair.access_token}
+
+    async def forbid_network(*args, **kwargs):
+        pytest.fail("Disabled external provider attempted HTTP")
+
+    monkeypatch.setattr(httpx.AsyncClient, "send", forbid_network)
+    client = env["client"]
+    conversation = client.post("/api/v1/conversations", headers=bearer, json={}).json()["id"]
+    response = client.post(
+        f"/api/v1/conversations/{conversation}/messages",
+        headers=bearer,
+        json={"question": "What is the HR allowance?", "client_request_id": str(uuid4())},
+    )
+    assert response.status_code == 503, response.text
+    assert response.json()["error"]["code"] == "EXTERNAL_LLM_DISABLED"

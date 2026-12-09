@@ -39,3 +39,44 @@ def test_rate_limit_is_atomic_hashed_and_returns_retry_after():
     client.fail = True
     with pytest.raises(ServiceUnavailableError):
         limiter.check("login-ip", "127.0.0.1", 5)
+
+
+def test_api_provider_factory_preserves_external_kill_switch(monkeypatch):
+    import asyncio
+
+    import httpx
+
+    from app.api.deps import _build_llm_provider
+    from app.core.errors import DomainErrorCode, ServiceUnavailableError
+    from app.domain.rag import GenerationConfig, LLMMessage
+
+    async def forbid_network(*args, **kwargs):
+        pytest.fail("Disabled provider attempted an outbound request")
+
+    monkeypatch.setattr(httpx.AsyncClient, "send", forbid_network)
+    provider = _build_llm_provider(Settings(llm_provider="deepseek", allow_external_llm=False))
+    with pytest.raises(ServiceUnavailableError) as exc:
+        asyncio.run(
+            provider.generate([LLMMessage(role="user", content="hello")], GenerationConfig())
+        )
+    assert exc.value.status_code == 503
+    assert exc.value.code == DomainErrorCode.EXTERNAL_LLM_DISABLED
+
+
+def test_explicit_fake_api_provider_remains_available_offline():
+    import asyncio
+    import json
+
+    from app.api.deps import _build_llm_provider
+    from app.domain.rag import GenerationConfig, LLMMessage
+
+    provider = _build_llm_provider(Settings(llm_provider="fake", allow_external_llm=False))
+    result = asyncio.run(
+        provider.generate([LLMMessage(role="user", content="hello")], GenerationConfig())
+    )
+    assert result.provider == "fake"
+    assert json.loads(result.content) == {
+        "status": "insufficient_evidence",
+        "answer": "",
+        "citation_ids": [],
+    }

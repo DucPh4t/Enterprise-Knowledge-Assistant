@@ -152,3 +152,37 @@ def test_cookie_secure_outside_local_http_and_sqli_login_is_generic(admin_env: d
     )
     assert response.status_code == 401
     assert "password" not in response.text.lower()
+
+
+@pytest.mark.parametrize(
+    ("policy", "password"),
+    [({"password_min_length": 16}, "a" * 12), ({"password_max_length": 16}, "a" * 17)],
+)
+def test_admin_password_policy_returns_422_without_creating_user(admin_env, policy, password):
+    from sqlalchemy import func, select
+
+    from app.api.deps import get_current_principal
+
+    env = admin_env
+    settings = env["settings"].model_copy(update=policy)
+    app = create_app(settings)
+    app.state.session_factory = env["sf"]
+    with env["sf"]() as session:
+        principal = env["authz"].resolve_principal(session, env["ids"]["admin"])[0]
+    # Isolate configured password validation with the real admin route and PG
+    # transaction. JWT authentication itself is covered by the other HTTP cases.
+    app.dependency_overrides[get_current_principal] = lambda: principal
+    response = TestClient(app, raise_server_exceptions=False).post(
+        "/api/v1/admin/users",
+        json={
+            "email": "new@example.local",
+            "display_name": "New employee",
+            "password": password,
+            "role": "employee",
+        },
+    )
+    assert response.status_code == 422, response.text
+    assert response.json()["error"]["code"] == "VALIDATION_ERROR"
+    assert password not in response.text
+    with env["sf"]() as session:
+        assert session.scalar(select(func.count()).select_from(User)) == 4

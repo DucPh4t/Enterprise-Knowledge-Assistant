@@ -161,11 +161,15 @@ class AdminService:
         ids = self._groups(session, body.group_ids)
         if session.scalar(select(User.id).where(User.email == body.email)) is not None:
             raise ConflictError("Email đã được sử dụng.")
+        try:
+            password_hash = self._passwords.hash(body.password)
+        except ValueError:
+            raise ValidationDomainError("Mật khẩu không đáp ứng chính sách độ dài.") from None
         user = User(
             id=uuid4(),
             email=body.email,
             display_name=body.display_name,
-            password_hash=self._passwords.hash(body.password),
+            password_hash=password_hash,
             role=body.role,
             is_active=True,
             auth_version=1,

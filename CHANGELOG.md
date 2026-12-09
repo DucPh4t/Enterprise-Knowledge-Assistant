@@ -48,3 +48,4 @@ All notable changes to Enterprise Knowledge Assistant (EKA) are documented here.
 - Added Origin-protected auth endpoints, scoped HttpOnly/Secure cookies, atomic Redis IP/account/family/user limits, live-session fences after document/chat lock waits and a unique active-family migration.
 - Added serialized admin user/group/ACL operations, last-active-admin guards, all-family revocation, safe audit records and idempotent bootstrap. Manager-owned pending/failed metadata and document cursors now follow the HTTP contract.
 - Added real PostgreSQL/Redis security races and HTTP canary/injection tests; preserved frozen evaluation data and Phase4 tests through a test-only principal adapter.
+- Final PR #3 review: applied explicit proxy trust at API launch, removed raw Uvicorn URL/exception logging, mapped configured admin password violations to422, and preserved SEC30's503 through API provider selection. Added regression tests for each issue; PR remains unmerged.

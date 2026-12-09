@@ -86,7 +86,7 @@ def get_document_service(
 
 
 def _build_llm_provider(settings: Settings) -> LLMProvider:
-    if settings.llm_provider == "fake" or not settings.allow_external_llm:
+    if settings.llm_provider == "fake":
         return FakeLLMProvider()
     return DeepSeekLLMProvider.from_settings(settings)
 

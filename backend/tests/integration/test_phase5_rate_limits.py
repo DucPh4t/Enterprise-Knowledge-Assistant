@@ -92,6 +92,33 @@ def test_login_account_and_ip_limits_are_independent(rate_env: dict[str, Any], i
         assert session.scalar(select(func.count()).select_from(RefreshSession)) == 2
 
 
+@pytest.mark.parametrize("trusted", ["", "10.0.0.1"])
+def test_spoofed_forwarded_ip_cannot_bypass_login_limit(rate_env: dict[str, Any], trusted: str):
+    from app.cli.serve import create_server
+
+    env = rate_env
+    settings = env["settings"].model_copy(update={"trusted_proxies": trusted})
+    server = create_server(settings)
+    app = server.config.app
+    app.state.session_factory = env["sf"]
+    app.state.auth_service = env["app"].state.auth_service
+    app.state.rate_limiter = env["app"].state.rate_limiter
+    server.config.load()
+    client = TestClient(server.config.loaded_app, client=("127.0.0.1", 50000))
+    for index, name in enumerate(("employee", "manager", "admin")):
+        response = client.post(
+            "/api/v1/auth/login",
+            headers={**ORIGIN, "X-Forwarded-For": f"198.51.100.{index + 1}"},
+            json={"email": f"{name}@example.local", "password": PASSWORD},
+        )
+        if index < 2:
+            assert response.status_code == 200, response.text
+        else:
+            _limited(response)
+    with env["sf"]() as session:
+        assert session.scalar(select(func.count()).select_from(RefreshSession)) == 2
+
+
 def test_refresh_family_limit_survives_successor_cookie_and_ip_change(rate_env: dict[str, Any]):
     env = rate_env
     client = _client(env, 1)
