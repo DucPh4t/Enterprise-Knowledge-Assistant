@@ -273,6 +273,6 @@ def test_delete_rechecks_current_admin_after_principal_resolution(
             env["doc_service"].soft_delete_document(
                 session, principal=stale_admin, document_id=doc_id
             )
-        assert exc.value.status_code == 403
+        assert exc.value.status_code == (401 if revocation == "inactive" else 403)
         session.rollback()
         assert session.get(Document, doc_id).status == "active"

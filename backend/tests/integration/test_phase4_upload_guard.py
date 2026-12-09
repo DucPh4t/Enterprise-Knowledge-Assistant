@@ -83,6 +83,11 @@ def test_expired_upload_cannot_publish_metadata_or_promote_after_wait(
     monkeypatch.setattr(owner, method, delayed)
     settings = cast(Settings, env["settings"]).model_copy(update={"upload_timeout_seconds": 1})
     app = create_app(settings)
+    from app.api.deps import get_current_principal
+
+    app.dependency_overrides[get_current_principal] = cast(
+        TestClient, env["client"]
+    ).app.dependency_overrides[get_current_principal]
     app.state.session_factory = sf
     app.state.storage_provider = storage
     app.state.authz_service = authz

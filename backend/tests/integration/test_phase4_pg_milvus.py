@@ -10,15 +10,17 @@ import time
 from collections.abc import Generator
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
-from typing import Any
+from typing import Annotated, Any
 from uuid import UUID, uuid4
 
 import numpy as np
 import pytest
+from fastapi import Depends, Request
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, event, select, text, update
 from sqlalchemy.orm import Session, sessionmaker
 
+from app.api.deps import get_current_principal, get_db_session
 from app.core.config import Settings
 from app.core.errors import ConflictError, DomainError
 from app.db.models import (
@@ -154,6 +156,16 @@ def phase4_env(tmp_path: Path) -> Generator[dict[str, object], None, None]:
     app.state.retriever = retriever
     app.state.chat_service = chat_service
 
+    # Phase 4 regression fixtures use a test-only dependency adapter. Ordinary
+    # application routes no longer accept X-Dev-User-Id in Phase 5.
+    def fixture_principal(
+        request: Request, session: Annotated[Session, Depends(get_db_session)]
+    ) -> Principal:
+        return authz.resolve_dev_principal(
+            session, settings, UUID(request.headers["X-Dev-User-Id"])
+        )
+
+    app.dependency_overrides[get_current_principal] = fixture_principal
     client = TestClient(app)
 
     # Seed isolated users and groups inside the isolated schema
