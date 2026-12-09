@@ -25,7 +25,7 @@ from app.ingestion.chunker import (
     TokenizerProvider,
     chunk_document,
 )
-from app.ingestion.models import IngestionError
+from app.ingestion.models import IngestionError, ParsedBlock, ParsedDocument
 from app.ingestion.parsers.base import ParseLimits
 from app.ingestion.subprocess_runner import parse_file_isolated
 from app.providers.embedding import EmbeddingProvider
@@ -301,6 +301,30 @@ class IngestionWorker:
                 self._abandon_generation_best_effort(claimed.generation_id)
                 return False
 
+            # Canonical NUL sanitization before chunking, hashing, embedding, PG & Milvus
+            sanitized_blocks: list[ParsedBlock] = []
+            for blk in parsed.blocks:
+                clean_txt = blk.text.replace("\x00", "")
+                if not clean_txt.strip():
+                    continue
+                clean_heading = blk.heading.replace("\x00", "") if blk.heading is not None else None
+                clean_loc = (
+                    blk.locator.model_copy(
+                        update={"section": blk.locator.section.replace("\x00", "")}
+                    )
+                    if blk.locator.section is not None
+                    else blk.locator
+                )
+                sanitized_blocks.append(
+                    ParsedBlock(text=clean_txt, heading=clean_heading, locator=clean_loc)
+                )
+            parsed = ParsedDocument(
+                blocks=sanitized_blocks,
+                warnings=parsed.warnings,
+                parser_version=parsed.parser_version,
+                page_count=parsed.page_count,
+            )
+
             chunk_records, _ = chunk_document(
                 parsed,
                 document_id=claimed.document_id,
@@ -369,21 +393,15 @@ class IngestionWorker:
                         return False
                 else:
                     for nc in chunk_records:
-                        clean_text = nc.text.replace("\x00", "")
-                        clean_sec = (
-                            nc.locator.section.replace("\x00", "")
-                            if nc.locator.section is not None
-                            else None
-                        )
                         session.add(
                             Chunk(
                                 id=nc.chunk_id,
                                 version_id=ver.id,
                                 ordinal=nc.ordinal,
-                                text=clean_text,
+                                text=nc.text,
                                 text_hash=nc.text_hash,
                                 page=nc.locator.page,
-                                section=clean_sec,
+                                section=nc.locator.section,
                                 line_start=nc.locator.line_start,
                                 line_end=nc.locator.line_end,
                                 paragraph_start=nc.locator.paragraph_start,

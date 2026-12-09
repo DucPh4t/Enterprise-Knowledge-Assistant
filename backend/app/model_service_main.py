@@ -10,8 +10,9 @@ import asyncio
 import math
 import time
 from collections import deque
+from collections.abc import Callable
 from dataclasses import dataclass, field
-from typing import Any, Literal
+from typing import Any, Literal, TypeVar
 
 from fastapi import FastAPI, HTTPException, Request, status
 from fastapi.responses import JSONResponse
@@ -58,6 +59,9 @@ class _QueuedItem:
     cancelled: bool = False
 
 
+T = TypeVar("T")
+
+
 class PriorityInferenceScheduler:
     """Bounded two-lane scheduler: interactive always precedes ingest (§8.1)."""
 
@@ -100,14 +104,39 @@ class PriorityInferenceScheduler:
             await asyncio.wait_for(item.event.wait(), timeout=self._max_wait_seconds)
         except TimeoutError as exc:
             async with self._lock:
-                item.cancelled = True
-                q = self._interactive if lane == "interactive" else self._ingest
-                if item in q:
-                    q.remove(item)
+                if item.event.is_set():
+                    pass
+                else:
+                    item.cancelled = True
+                    q = self._interactive if lane == "interactive" else self._ingest
+                    if item in q:
+                        q.remove(item)
+                    raise HTTPException(
+                        status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                        detail="MODEL_SERVICE_BUSY",
+                    ) from exc
+            # Race: event was set just as wait_for timed out; hand back the slot
+            await self.release()
             raise HTTPException(
                 status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
                 detail="MODEL_SERVICE_BUSY",
             ) from exc
+        except BaseException:
+            # Cancelled while waiting; use shield so cleanup completes under CancelledError
+            async def _cleanup() -> bool:
+                async with self._lock:
+                    if item.event.is_set():
+                        return True
+                    item.cancelled = True
+                    q = self._interactive if lane == "interactive" else self._ingest
+                    if item in q:
+                        q.remove(item)
+                    return False
+
+            granted = await asyncio.shield(_cleanup())
+            if granted:
+                await asyncio.shield(self.release())
+            raise
 
     async def release(self) -> None:
         async with self._lock:
@@ -117,6 +146,19 @@ class PriorityInferenceScheduler:
                     nxt.event.set()
                     return
             self._active = max(self._active - 1, 0)
+
+    async def run(self, lane: Literal["interactive", "ingest"], fn: Callable[[], T]) -> T:
+        """Acquire slot, run sync inference in threadpool, and retain slot until thread exits."""
+        await self.acquire(lane)
+
+        async def _exec_and_release() -> T:
+            try:
+                return await asyncio.to_thread(fn)
+            finally:
+                await self.release()
+
+        task = asyncio.create_task(_exec_and_release())
+        return await asyncio.shield(task)
 
 
 class _LazyModels:
@@ -208,32 +250,32 @@ def app_factory(
                 status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
                 detail=f"Batch exceeds MODEL_BATCH_SIZE={cfg.model_batch_size}",
             )
-        await scheduler.acquire(req.lane)
-        try:
+
+        def _do_embed() -> tuple[list[list[float]], str, str]:
             emb = models.get_embedder()
-            vectors = await asyncio.to_thread(emb.embed_documents, req.texts)
-            for vec in vectors:
-                if len(vec) != 1024 or any(not math.isfinite(x) for x in vec):
-                    raise HTTPException(status_code=500, detail="Invalid embedding output")
-            return EmbedResponse(
-                vectors=vectors,
-                dimension=1024,
-                model=emb.model_name,
-                revision=emb.model_revision,
-            )
-        finally:
-            await scheduler.release()
+            vecs = emb.embed_documents(req.texts)
+            return vecs, emb.model_name, emb.model_revision
+
+        vectors, model_name, model_revision = await scheduler.run(req.lane, _do_embed)
+        for vec in vectors:
+            if len(vec) != 1024 or any(not math.isfinite(x) for x in vec):
+                raise HTTPException(status_code=500, detail="Invalid embedding output")
+        return EmbedResponse(
+            vectors=vectors,
+            dimension=1024,
+            model=model_name,
+            revision=model_revision,
+        )
 
     @app.post("/internal/v1/rerank", response_model=RerankResponse)
     async def rerank(req: RerankRequest) -> RerankResponse:
-        await scheduler.acquire(req.lane)
-        try:
+        from datetime import date
+        from uuid import uuid4
+
+        from app.ingestion.models import Locator
+
+        def _do_rerank() -> tuple[list[float], str, str, int]:
             rer = models.get_reranker()
-            from datetime import date
-            from uuid import uuid4
-
-            from app.ingestion.models import Locator
-
             dummy_chunks = [
                 AuthoritativeChunk(
                     chunk_id=uuid4(),
@@ -253,16 +295,19 @@ def app_factory(
                 )
                 for idx, t in enumerate(req.texts)
             ]
-            scores = await asyncio.to_thread(rer.score, req.query, dummy_chunks)
-            if len(scores) != len(req.texts) or any(not math.isfinite(s) for s in scores):
-                raise HTTPException(status_code=500, detail="Invalid reranker output")
-            return RerankResponse(
-                scores=scores,
-                model=rer.model_name,
-                revision=rer.model_revision,
-                truncation_count=rer.truncation_count,
-            )
-        finally:
-            await scheduler.release()
+            scores = rer.score(req.query, dummy_chunks)
+            return scores, rer.model_name, rer.model_revision, rer.truncation_count
+
+        scores, model_name, model_revision, truncation_count = await scheduler.run(
+            req.lane, _do_rerank
+        )
+        if len(scores) != len(req.texts) or any(not math.isfinite(s) for s in scores):
+            raise HTTPException(status_code=500, detail="Invalid reranker output")
+        return RerankResponse(
+            scores=scores,
+            model=model_name,
+            revision=model_revision,
+            truncation_count=truncation_count,
+        )
 
     return app

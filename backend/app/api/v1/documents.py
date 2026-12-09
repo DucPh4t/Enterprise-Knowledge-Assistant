@@ -9,7 +9,7 @@ from uuid import UUID
 
 from fastapi import APIRouter, Depends, File, Form, Query, Response, UploadFile
 from pydantic import ValidationError as PydanticValidationError
-from sqlalchemy import func, select
+from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
 from app.api.deps import (
@@ -89,16 +89,26 @@ def _map_ingestion_error(exc: IngestionError) -> DomainError:
     )
 
 
-def _to_doc_response(session: Session, doc: Document) -> DocumentResponse:
+def _to_doc_response(
+    session: Session,
+    doc: Document,
+    *,
+    include_non_ready_latest: bool = False,
+) -> DocumentResponse:
     group_ids: list[UUID] = list(
         session.scalars(select(DocumentACL.group_id).where(DocumentACL.document_id == doc.id)).all()
     )
-    latest = session.scalar(
-        select(DocumentVersion)
-        .where(DocumentVersion.document_id == doc.id)
-        .order_by(DocumentVersion.version_number.desc())
-        .limit(1)
-    )
+    if include_non_ready_latest:
+        latest = session.scalar(
+            select(DocumentVersion)
+            .where(DocumentVersion.document_id == doc.id)
+            .order_by(DocumentVersion.version_number.desc())
+            .limit(1)
+        )
+    elif doc.active_version_id is not None:
+        latest = session.get(DocumentVersion, doc.active_version_id)
+    else:
+        latest = None
     latest_summary = (
         DocumentVersionSummary(
             id=latest.id,
@@ -134,14 +144,21 @@ def list_documents(
     offset: Annotated[int, Query(ge=0)] = 0,
 ) -> DocumentListResponse:
     base_stmt = select(Document).where(Document.status != "deleted")
+    pid = UUID(principal.user_id)
     if principal.role != "admin":
-        eff_groups = authz.effective_group_ids(session, UUID(principal.user_id))
+        eff_groups = authz.effective_group_ids(session, pid)
         if not eff_groups:
             return DocumentListResponse(items=[], total=0)
         accessible_doc_ids = select(DocumentACL.document_id).where(
             DocumentACL.group_id.in_(eff_groups)
         )
         base_stmt = base_stmt.where(Document.id.in_(accessible_doc_ids))
+        if principal.role == "manager":
+            base_stmt = base_stmt.where(
+                or_(Document.active_version_id.is_not(None), Document.owner_id == pid)
+            )
+        else:
+            base_stmt = base_stmt.where(Document.active_version_id.is_not(None))
 
     total = int(session.scalar(select(func.count()).select_from(base_stmt.subquery())) or 0)
     docs = list(
@@ -152,7 +169,14 @@ def list_documents(
         ).all()
     )
     return DocumentListResponse(
-        items=[_to_doc_response(session, d) for d in docs],
+        items=[
+            _to_doc_response(
+                session,
+                d,
+                include_non_ready_latest=authz.can_manage_document(session, principal, d.id),
+            )
+            for d in docs
+        ],
         total=total,
     )
 
@@ -230,7 +254,10 @@ def get_document(
     doc = session.get(Document, document_id)
     if doc is None or doc.status == "deleted":
         raise NotFoundError("Không tìm thấy tài liệu.", code=DomainErrorCode.DOCUMENT_NOT_FOUND)
-    return _to_doc_response(session, doc)
+    can_manage = authz.can_manage_document(session, principal, document_id)
+    if not can_manage and doc.active_version_id is None:
+        raise NotFoundError("Không tìm thấy tài liệu.", code=DomainErrorCode.DOCUMENT_NOT_FOUND)
+    return _to_doc_response(session, doc, include_non_ready_latest=can_manage)
 
 
 @router.patch("/documents/{document_id}", response_model=DocumentResponse)
@@ -251,7 +278,7 @@ def patch_document(
     )
     session.commit()
     session.refresh(doc)
-    return _to_doc_response(session, doc)
+    return _to_doc_response(session, doc, include_non_ready_latest=True)
 
 
 @router.post(
@@ -387,7 +414,7 @@ def get_job_status(
     if job is None:
         raise NotFoundError("Không tìm thấy tác vụ.", code=DomainErrorCode.JOB_NOT_FOUND)
     ver = session.get(DocumentVersion, job.version_id)
-    if ver is None or not authz.can_read_document(session, principal, ver.document_id):
+    if ver is None or not authz.can_manage_document(session, principal, ver.document_id):
         raise NotFoundError("Không tìm thấy tác vụ.", code=DomainErrorCode.JOB_NOT_FOUND)
     return JobStatusResponse(
         id=job.id,

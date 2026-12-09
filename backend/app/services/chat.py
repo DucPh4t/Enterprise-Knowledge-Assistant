@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import asyncio
 import base64
 import json
+import time
 from datetime import UTC, datetime, timedelta
 from typing import Any
 from uuid import UUID, uuid4
@@ -14,6 +16,7 @@ from sqlalchemy.orm import Session, sessionmaker
 from app.core.config import Settings, get_settings
 from app.core.errors import (
     ConflictError,
+    DomainError,
     DomainErrorCode,
     NotFoundError,
     RateLimitError,
@@ -415,7 +418,7 @@ class ChatService:
         # 1. Reserve user + pending assistant message under admission lock (§6.2)
         user_msg_seq = 0
         assistant_msg_id: UUID | None = None
-        deadline_at: datetime | None = None
+        mono_deadline = 0.0
 
         with self._sf() as session:
             acquire_chat_admission_lock(session)
@@ -560,12 +563,24 @@ class ChatService:
             session.commit()
             user_msg_seq = u_msg.seq
             assistant_msg_id = a_id
-            deadline_at = req_deadline
+            remaining_init = max((req_deadline - now).total_seconds(), 0.0)
+            mono_deadline = time.monotonic() + remaining_init
+
+        def _require_remaining() -> float:
+            rem = mono_deadline - time.monotonic()
+            if rem <= 0.0:
+                raise DomainError(
+                    code=DomainErrorCode.LLM_TIMEOUT,
+                    message="Yêu cầu đã hết thời gian xử lý cho phép.",
+                    status_code=504,
+                )
+            return rem
 
         # 2. Outside DB locks: H0 contextual retrieval + generation
-        assert assistant_msg_id is not None and deadline_at is not None
+        assert assistant_msg_id is not None
         today = datetime.now(UTC).date()
         try:
+            _ = _require_remaining()
             with self._sf() as session:
                 fresh_principal, _ = self._authz.resolve_principal(session, UUID(principal.user_id))
                 scope = self._authz.build_retrieval_scope(session, fresh_principal, as_of=today)
@@ -576,6 +591,7 @@ class ChatService:
                 )
 
             if scope.is_empty:
+                _ = _require_remaining()
                 lang = detect_question_language(cleaned_q)
                 final_answer = SAFE_ABSTENTION_VI if lang == "vi" else SAFE_ABSTENTION_EN
                 return self._commit_completion(
@@ -590,6 +606,7 @@ class ChatService:
                     inherited_cids=inherited_all_cids,
                 )
 
+            _ = _require_remaining()
             prev_user_turns = [t.question for t in history_turns]
             h0_query = f"{prev_user_turns[-1]}\n{cleaned_q}" if prev_user_turns else cleaned_q
             rc = RetrievalConfig(
@@ -615,6 +632,7 @@ class ChatService:
                 and self._reranker is not None
                 and ordered_chunks
             ):
+                _ = _require_remaining()
                 scores = self._reranker.score(cleaned_q, ordered_chunks)
                 order = sorted(
                     range(len(ordered_chunks)),
@@ -624,6 +642,7 @@ class ChatService:
 
             direct_chunks = ordered_chunks[: self._settings.context_top_k]
             if not direct_chunks:
+                _ = _require_remaining()
                 lang = detect_question_language(cleaned_q)
                 final_answer = SAFE_ABSTENTION_VI if lang == "vi" else SAFE_ABSTENTION_EN
                 return self._commit_completion(
@@ -652,19 +671,46 @@ class ChatService:
             )
             label_map = built.label_map
             supplied_chunks = list(label_map.values())
+
+            # Pre-LLM authorization & active-generation checkpoint (no DB locks held across LLM)
+            with self._sf() as session:
+                self._verify_pre_llm_checkpoint(
+                    session,
+                    principal=fresh_principal,
+                    conversation_id=conversation_id,
+                    direct_chunks=supplied_chunks,
+                    history_turns=history_turns,
+                    as_of=today,
+                )
+
+            rem = _require_remaining()
+            llm_timeout = min(float(self._settings.llm_timeout_seconds), rem)
             gen_cfg = GenerationConfig(
                 model=self._settings.llm_model,
                 temperature=self._settings.llm_temperature,
                 max_tokens=self._settings.max_output_tokens,
                 seed=self._settings.llm_seed,
-                timeout_seconds=int(self._settings.llm_timeout_seconds),
+                timeout_seconds=max(1, int(llm_timeout)),
             )
-            llm_res = await self._llm.generate(built.messages, gen_cfg)
+            try:
+                llm_res = await asyncio.wait_for(
+                    self._llm.generate(built.messages, gen_cfg),
+                    timeout=llm_timeout,
+                )
+            except TimeoutError as exc:
+                raise DomainError(
+                    code=DomainErrorCode.LLM_TIMEOUT,
+                    message="Mô hình trả lời vượt quá thời gian cho phép.",
+                    status_code=504,
+                ) from exc
+
+            _ = _require_remaining()
             validated = validate_and_normalize_generation(
                 raw_content=llm_res.content,
                 question=cleaned_q,
                 label_map=label_map,
             )
+            _ = _require_remaining()
             return self._commit_completion(
                 principal=principal,
                 conversation_id=conversation_id,
@@ -692,6 +738,67 @@ class ChatService:
                 error_code=code_str,
             )
             raise
+
+    def _verify_pre_llm_checkpoint(
+        self,
+        session: Session,
+        *,
+        principal: Principal,
+        conversation_id: UUID,
+        direct_chunks: list[AuthoritativeChunk],
+        history_turns: list[ChatHistoryTurn],
+        as_of: Any,
+    ) -> None:
+        """Fail-closed checkpoint verifying principal, active gen, direct & history ACLs."""
+        conv = session.get(Conversation, conversation_id)
+        if conv is None or conv.owner_id != UUID(principal.user_id) or conv.deleted_at is not None:
+            raise ConflictError("Hội thoại đã bị xóa.", code=DomainErrorCode.INTERRUPTED)
+        fresh_p, auth_ver = self._authz.resolve_principal(session, UUID(principal.user_id))
+        if auth_ver != principal.auth_version:
+            raise ConflictError("Phiên người dùng đã thay đổi.", code=DomainErrorCode.INTERRUPTED)
+        scope = self._authz.build_retrieval_scope(session, fresh_p, as_of=as_of)
+
+        for ch in direct_chunks:
+            if (
+                not self._authz.can_read_document(session, fresh_p, ch.document_id)
+                or scope.version_to_generation.get(ch.version_id) != ch.generation_id
+            ):
+                raise ConflictError(
+                    "Quyền truy cập hoặc phiên bản tài liệu đã thay đổi.",
+                    code=DomainErrorCode.INTERRUPTED,
+                )
+
+        hist_cids = [cid for t in history_turns for cid in t.source_chunk_ids]
+        if hist_cids:
+            rows = session.execute(
+                select(
+                    Chunk.id,
+                    DocumentVersion.id,
+                    DocumentVersion.status,
+                    DocumentVersion.active_index_generation_id,
+                    Document.id,
+                    Document.status,
+                )
+                .join(DocumentVersion, Chunk.version_id == DocumentVersion.id)
+                .join(Document, Document.id == DocumentVersion.document_id)
+                .where(Chunk.id.in_(hist_cids))
+            ).all()
+            if len(rows) != len(set(hist_cids)):
+                raise ConflictError(
+                    "Ngữ cảnh lịch sử không còn hợp lệ.", code=DomainErrorCode.INTERRUPTED
+                )
+            for _, ver_id, v_status, gen_id, doc_id, d_status in rows:
+                if (
+                    d_status != "active"
+                    or v_status != "READY"
+                    or gen_id is None
+                    or scope.version_to_generation.get(ver_id) != gen_id
+                    or not self._authz.can_read_document(session, fresh_p, doc_id)
+                ):
+                    raise ConflictError(
+                        "Quyền truy cập ngữ cảnh lịch sử đã thay đổi.",
+                        code=DomainErrorCode.INTERRUPTED,
+                    )
 
     def _commit_failure(
         self, *, conversation_id: UUID, assistant_msg_id: UUID, error_code: str
@@ -734,15 +841,36 @@ class ChatService:
             ):
                 session.rollback()
                 raise ConflictError("Hội thoại đã bị xóa.", code=DomainErrorCode.INTERRUPTED)
-            # Re-verify user active & current ACL before committing (§8.4, §6.2)
-            _ = self._authz.resolve_principal(session, UUID(principal.user_id))
+            # Re-verify user active, current ACL & active generation before committing (§8.4, §6.2)
+            fresh_p, _ = self._authz.resolve_principal(session, UUID(principal.user_id))
+            scope = self._authz.build_retrieval_scope(
+                session, fresh_p, as_of=datetime.now(UTC).date()
+            )
             for ch in direct_chunks:
-                if not self._authz.can_read_document(session, principal, ch.document_id):
+                if (
+                    not self._authz.can_read_document(session, fresh_p, ch.document_id)
+                    or scope.version_to_generation.get(ch.version_id) != ch.generation_id
+                ):
                     session.rollback()
                     raise ConflictError(
                         "Quyền truy cập tài liệu đã thay đổi.",
                         code=DomainErrorCode.INTERRUPTED,
                     )
+            if inherited_cids:
+                inh_docs = list(
+                    session.scalars(
+                        select(DocumentVersion.document_id)
+                        .join(Chunk, Chunk.version_id == DocumentVersion.id)
+                        .where(Chunk.id.in_(inherited_cids))
+                    ).all()
+                )
+                for inh_doc_id in set(inh_docs):
+                    if not self._authz.can_read_document(session, fresh_p, inh_doc_id):
+                        session.rollback()
+                        raise ConflictError(
+                            "Quyền truy cập ngữ cảnh lịch sử đã thay đổi.",
+                            code=DomainErrorCode.INTERRUPTED,
+                        )
 
             res = session.execute(
                 update(Message)

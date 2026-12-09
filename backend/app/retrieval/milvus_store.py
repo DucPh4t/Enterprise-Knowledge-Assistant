@@ -7,7 +7,7 @@ import json
 import logging
 from dataclasses import dataclass
 from typing import Any
-from uuid import UUID
+from uuid import UUID, uuid5
 
 import numpy as np
 from pymilvus import DataType, Function, FunctionType, MilvusClient
@@ -50,6 +50,11 @@ class MilvusConfig:
     analyzer_params: dict[str, Any] | None = None
     consistency_level: str = "Strong"
     timeout_seconds: float = 30.0
+
+
+def generation_vector_id(generation_id: UUID, chunk_id: UUID) -> str:
+    """Compute generation-scoped Milvus primary key: UUID5(generation_id, str(chunk_id))."""
+    return str(uuid5(generation_id, str(chunk_id)))
 
 
 def _quote_uuid_list(ids: list[UUID]) -> str:
@@ -141,7 +146,7 @@ class MilvusStore:
                 raise ValueError(f"chunk {chunk.chunk_id} exceeds {TEXT_MAX_BYTES} UTF-8 bytes")
             rows.append(
                 {
-                    "vector_id": str(chunk.chunk_id),
+                    "vector_id": generation_vector_id(chunk.generation_id, chunk.chunk_id),
                     "chunk_id": str(chunk.chunk_id),
                     "index_generation_id": str(chunk.generation_id),
                     "document_id": str(chunk.document_id),
