@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import asyncio
+import threading
+import time
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import MagicMock
@@ -17,6 +19,7 @@ from app.core.config import Settings
 from app.core.errors import AuthRequiredError, PayloadTooLargeError
 from app.main import create_app
 from app.model_service_main import PriorityInferenceScheduler
+from app.retrieval.milvus_store import generation_vector_id
 from app.services.authz import AuthorizationService
 from app.storage.local import LocalPrivateStorageProvider
 
@@ -126,3 +129,64 @@ def test_model_service_priority_queue_rejects_when_full() -> None:
         await sched.release()
 
     asyncio.run(_run())
+
+
+def test_model_service_physical_slot_retained_on_caller_cancellation() -> None:
+    async def _run() -> None:
+        sched = PriorityInferenceScheduler(
+            max_concurrency=1, max_queue_size=4, max_wait_seconds=5.0
+        )
+        started = threading.Event()
+        allow_finish = threading.Event()
+        lock = threading.Lock()
+        active_now = 0
+        max_observed = 0
+
+        def slow_inference() -> str:
+            nonlocal active_now, max_observed
+            with lock:
+                active_now += 1
+                max_observed = max(max_observed, active_now)
+            started.set()
+            allow_finish.wait(timeout=2.0)
+            with lock:
+                active_now -= 1
+            return "ok"
+
+        def second_inference() -> str:
+            nonlocal active_now, max_observed
+            with lock:
+                active_now += 1
+                max_observed = max(max_observed, active_now)
+            time.sleep(0.02)
+            with lock:
+                active_now -= 1
+            return "second"
+
+        t1 = asyncio.create_task(sched.run("ingest", slow_inference))
+        while not started.is_set():
+            await asyncio.sleep(0.005)
+
+        # Cancel HTTP caller while slow_inference is still running in threadpool
+        t1.cancel()
+        with pytest.raises(asyncio.CancelledError):
+            await t1
+
+        # Start second task; it MUST wait until slow_inference finishes and releases slot
+        t2 = asyncio.create_task(sched.run("interactive", second_inference))
+        await asyncio.sleep(0.05)
+        assert not t2.done()
+        allow_finish.set()
+        assert await t2 == "second"
+        assert max_observed == 1
+
+    asyncio.run(_run())
+
+
+def test_milvus_generation_vector_id_isolation() -> None:
+    gen1 = uuid4()
+    gen2 = uuid4()
+    cid = uuid4()
+    assert generation_vector_id(gen1, cid) == generation_vector_id(gen1, cid)
+    assert generation_vector_id(gen1, cid) != generation_vector_id(gen2, cid)
+    assert generation_vector_id(gen1, cid) != str(cid)

@@ -4,27 +4,22 @@
 
 Phase 4 replaces the in-memory/file-backed MVP persistence with PostgreSQL 16 (`eka`), Redis 7, UUID-keyed private local storage, a shared loopback `model-service` sidecar (`ADR-0005`), PostgreSQL-backed `AuthorizationService`, `SKIP LOCKED` ingestion workers with conditional heartbeats and generation fencing (`ADR-0006`), bounded final-sweep reconciliation, `H0` multi-turn contextual retrieval, and §10 HTTP API routes.
 
-## 2. Implemented Components
+### Review Blocker Remediations
+- **Milvus generation isolation:** Primary key `vector_id` now uses `UUID5(generation_id, str(chunk_id))` (`generation_vector_id` in [milvus_store.py](../../backend/app/retrieval/milvus_store.py)) so upserts within a generation are idempotent and distinct generations never overwrite each other.
+- **Physical inference slot retention:** [model_service_main.py](../../backend/app/model_service_main.py) (`PriorityInferenceScheduler.run`) wraps `asyncio.to_thread(...)` in an uncancelled task via `asyncio.shield`, retaining the physical concurrency slot until the worker thread exits even if the HTTP caller disconnects/cancels; `acquire` also cleans up cancelled waiters via `asyncio.shield`.
+- **Chat pre-LLM authz checkpoint & full-turn deadline:** [chat.py](../../backend/app/services/chat.py) enforces the DB-anchored `req_deadline` across retrieval, reranking, pre-LLM checkpoint, `asyncio.wait_for(..., min(LLM_TIMEOUT_SECONDS, remaining))`, validation, and completion, and runs `_verify_pre_llm_checkpoint` (principal, `auth_version`, active generation, direct + history chunks) outside DB locks before LLM dispatch.
+- **Job & document metadata isolation:** `GET /jobs/{job_id}` in [documents.py](../../backend/app/api/v1/documents.py) requires `can_manage_document` (returning `404 JOB_NOT_FOUND` otherwise); `GET /documents` and `GET /documents/{id}` hide pending initial uploads and non-ready replacement versions from non-managers.
+- **Unified NUL sanitization:** [worker.py](../../backend/app/workers/worker.py) sanitizes `\x00` on `ParsedDocument` blocks/sections immediately after `parse_file_isolated(...)` before `chunk_document`, `text_hash`, embedding, PG `Chunk` persistence, and Milvus upsert, without mutating original binaries.
 
-| Area | Key Artifacts |
-|---|---|
-| Infrastructure & Dependencies | [infra/compose/core.compose.yaml](../../infra/compose/core.compose.yaml), [backend/pyproject.toml](../../backend/pyproject.toml), [Makefile](../../Makefile) |
-| PostgreSQL ORM, Locks & Migrations | [backend/app/db/models.py](../../backend/app/db/models.py), [backend/app/db/locks.py](../../backend/app/db/locks.py), [backend/app/db/session.py](../../backend/app/db/session.py), [backend/alembic/versions/0001_initial_schema.py](../../backend/alembic/versions/0001_initial_schema.py) |
-| Shared Model Sidecar (`ADR-0005`) | [backend/app/model_service_main.py](../../backend/app/model_service_main.py), [backend/app/providers/model_client.py](../../backend/app/providers/model_client.py), [docs/adr/0005-shared-model-inference-sidecar.md](../adr/0005-shared-model-inference-sidecar.md) |
-| Storage & Real Authz | [backend/app/storage/local.py](../../backend/app/storage/local.py), [backend/app/services/authz.py](../../backend/app/services/authz.py), [backend/app/retrieval/pg_repository.py](../../backend/app/retrieval/pg_repository.py) |
-| Document, Worker & Reconciler (`ADR-0006`) | [backend/app/services/documents.py](../../backend/app/services/documents.py), [backend/app/workers/worker.py](../../backend/app/workers/worker.py), [backend/app/workers/reconciler.py](../../backend/app/workers/reconciler.py), [backend/app/cli/seed.py](../../backend/app/cli/seed.py), [backend/app/cli/rebuild.py](../../backend/app/cli/rebuild.py), [backend/app/cli/reconcile.py](../../backend/app/cli/reconcile.py), [docs/adr/0006-postgresql-job-queue-and-generation-fencing.md](../adr/0006-postgresql-job-queue-and-generation-fencing.md) |
-| Persistent Chat & §10 HTTP API | [backend/app/services/chat.py](../../backend/app/services/chat.py), [backend/app/api/deps.py](../../backend/app/api/deps.py), [backend/app/api/v1/health.py](../../backend/app/api/v1/health.py), [backend/app/api/v1/documents.py](../../backend/app/api/v1/documents.py), [backend/app/api/v1/conversations.py](../../backend/app/api/v1/conversations.py), [backend/app/main.py](../../backend/app/main.py) |
-| Verification Suites | [backend/tests/unit/test_phase4_unit.py](../../backend/tests/unit/test_phase4_unit.py), [backend/tests/integration/test_phase4_pg_milvus.py](../../backend/tests/integration/test_phase4_pg_milvus.py) |
+## 2. Measured Live Results
 
-## 3. Measured Live Results
-
-### 3.1 Migration & Idempotent Seed (`A04-1`)
+### 2.1 Migration & Idempotent Seed (`A04-1`)
 - `alembic upgrade head && alembic downgrade base && alembic upgrade head` against PostgreSQL 16 (`127.0.0.1:5432/eka`): `PASS` (exit code 0).
 - `make seed` against live `model-service` + PostgreSQL + Milvus:
-  - Seeded all `52` synthetic corpus versions (`42 READY`, `10 SUPERSEDED`, `893` chunks; 4 PDF versions initially hit `psycopg.DataError` on extracted `0x00` bytes, fixed in `worker.py` with NUL-byte sanitization and re-processed to `READY`).
+  - Seeded all `52` synthetic corpus versions (`42 READY`, `10 SUPERSEDED`, `893` chunks).
   - Second `make seed` run confirmed idempotency: `Seeded 0 new document versions.`
 
-### 3.2 Shared `model-service` Single-Copy RAM & Priority Lanes (`A04-20`)
+### 2.2 Shared `model-service` Single-Copy RAM & Priority Lanes (`A04-20`)
 Measured against `uvicorn app.model_service_main:app_factory` (`127.0.0.1:8001`, `cpu`, `float32`, `batch_size=8`) under `26` concurrent `lane="ingest"` batches (`208` chunk embeddings) and `10` `lane="interactive"` embed + rerank requests:
 - Single-copy RSS (`BAAI/bge-m3` only): `1548.4 MB`
 - Single-copy RSS (`BAAI/bge-m3` + `BAAI/bge-reranker-v2-m3`): `2692.3 MB`
@@ -32,25 +27,35 @@ Measured against `uvicorn app.model_service_main:app_factory` (`127.0.0.1:8001`,
 - Interactive rerank (`lane="interactive"`, 5 passages): `p50 = 260.0 ms`, `p95 = 317.3 ms`
 - Combined interactive embed + rerank: `p50 = 462.0 ms`, `p95 = 513.1 ms`
 
-## 4. Verification Summary & Acceptance Matrix (`A04-1`–`A04-24`)
+## 3. Verification & Acceptance Matrix (`A04-1`–`A04-24`)
 
-- `make lint`: `PASS` (`ruff check`, `ruff format --check`, `mypy app` strict across 68 source files).
-- `make test` (`ALLOW_EXTERNAL_LLM=false`): `PASS` (`69 passed`).
-- `make test-integration-core` (`ALLOW_EXTERNAL_LLM=false`): `PASS` (`5 passed` against live PostgreSQL, Redis, and Milvus).
+- `make lint`: `PASS` (`ruff check`, `ruff format --check` on 81 files, `mypy app` strict on 68 source files).
+- `make test` (`ALLOW_EXTERNAL_LLM=false`): `PASS` (`71 passed`).
+- `make test-integration` (`ALLOW_EXTERNAL_LLM=false`, `-m "integration_core or milvus"`, isolated per-test PG schema + isolated Milvus collection): `PASS` (`12 passed`).
 
-| Gate | Requirement Summary | Verification | Status |
+| Gate | SPEC Requirement | Evidence | Status |
 |---|---|---|---|
-| `A04-1` | Migrations (`upgrade`/`downgrade`/`upgrade`) & idempotent `make seed` | `alembic` round-trip + `make seed` x2 | PASS |
-| `A04-2`–`A04-7` | Upload (`202`) -> worker -> `READY`, Milvus sync, download headers, persisted chat & `turn_index` | `test_end_to_end_upload_worker_download_chat_and_acl` | PASS |
-| `A04-8` | Dev auth bypass blocked outside `development`/`test` or when disabled | `test_dev_auth_bypass_blocked_in_production_and_when_disabled`, `test_http_routes_reject_missing_dev_auth_outside_dev_mode` | PASS |
-| `A04-9` | RBAC, document ACL, and `404` anti-enumeration (`SEC11`, `SEC18`) | `test_end_to_end_upload_worker_download_chat_and_acl` | PASS |
-| `A04-10`–`A04-11` | `H0` multi-turn reuse, active-gen/ACL filter, and `SEC78` read-time redaction | `test_end_to_end_upload_worker_download_chat_and_acl` | PASS |
-| `A04-12`–`A04-13` | `uq_doc_pending_version`, `uq_version_live_job`, and retriable job retry flow | `test_failed_replacement_keeps_old_ready_and_retry_flow` | PASS |
-| `A04-14` | `/api/v1/health/ready` checks PG/Milvus/Redis offline (`ALLOW_EXTERNAL_LLM=false`) | `test_health_ready_offline_and_liveness`, `test_health_ready_returns_503_normalized_error_when_infra_unavailable` | PASS |
-| `A04-15`–`A04-16` | Stale lease reclaim (`RETRY_WAIT`) & late-worker fencing | `test_stale_lease_reclaim_fencing_and_reconciler_cleanup` | PASS |
-| `A04-17` | Failed replacement preserves old `READY` active version | `test_failed_replacement_keeps_old_ready_and_retry_flow` | PASS |
-| `A04-18`–`A04-19` | Soft-delete transitions generations to `ABANDONED` & bounded Milvus cleanup | `test_stale_lease_reclaim_fencing_and_reconciler_cleanup` | PASS |
-| `A04-20` | Single-copy `model-service` RAM & interactive p95 under concurrent ingestion | Live measurement (`2692.3 MB` RSS; interactive embed+rerank `p95 = 513.1 ms`) | PASS |
-| `A04-21` | Expired `upload_leases` & orphan temp file cleanup | `test_stale_lease_reclaim_fencing_and_reconciler_cleanup` | PASS |
-| `A04-22`–`A04-23` | Chat pending deadline expiry & completion fencing (`409 INTERRUPTED`) | `test_chat_pending_expiry_and_completion_fencing` | PASS |
-| `A04-24` | Priority queue (`interactive` > `ingest`) & bounded `503 MODEL_SERVICE_BUSY` | `test_model_service_priority_queue_dequeues_interactive_before_ingest`, `test_model_service_priority_queue_rejects_when_full` | PASS |
+| `A04-1` | Migrations + seed + worker + model-service run | `alembic` round-trip + `make seed` x2 (`52` versions, `893` chunks) | PASS |
+| `A04-2` | End-to-end ingestion & persisted chat | `test_end_to_end_upload_worker_download_chat_and_acl` | PASS |
+| `A04-3` | Staging/failed/superseded excluded from retrieval/download | `test_end_to_end_upload_worker_download_chat_and_acl`, `test_failed_replacement_keeps_old_ready_and_retry_flow` | PASS |
+| `A04-4` | Retry idempotent, no duplicate chunks | `test_failed_replacement_keeps_old_ready_and_retry_flow` | PASS |
+| `A04-5` | Failed replacement keeps old `READY` active | `test_failed_replacement_keeps_old_ready_and_retry_flow` | PASS |
+| `A04-6` | Delete during job cannot republish & nulls `active_version_id` | `test_stale_lease_reclaim_fencing_and_reconciler_cleanup` | PASS |
+| `A04-7` | Stale lease reclaim & late-worker fencing (`SEC26`, `SEC56`) | `test_stale_lease_reclaim_fencing_and_reconciler_cleanup` | PASS |
+| `A04-8` | Dev auth bypass blocked outside `development`/`test` | `test_dev_auth_bypass_blocked_in_production_and_when_disabled`, `test_http_routes_reject_missing_dev_auth_outside_dev_mode` | PASS |
+| `A04-9` | Schema invariants, `messages.seq`/`turn_index` order & provenance | `test_end_to_end_upload_worker_download_chat_and_acl` | PASS |
+| `A04-10` | Subprocess parser timeout/OOM isolation | Phase 1 `test_subprocess_runner` + `worker.py` `parse_file_isolated` | PASS |
+| `A04-11` | Concurrent uploads/retries & older/nonretriable rejection (`SEC44`–`SEC46`) | Sequential `VERSION_IN_PROGRESS` / `JOB_NOT_RETRIABLE` verified in `test_failed_replacement_keeps_old_ready_and_retry_flow`; parallel multi-request race stress test not yet run | PARTIAL |
+| `A04-12` | Chat deadline expiry & fenced completion (`SEC47`, `SEC58`) | `test_chat_pending_expiry_and_completion_fencing`, `test_chat_revoke_between_history_load_and_llm_dispatch_and_deadline_expiry` | PASS |
+| `A04-13` | `upload_leases` & orphan cleanup safe (`SEC57`) | `test_stale_lease_reclaim_fencing_and_reconciler_cleanup` | PASS |
+| `A04-14` | Readiness independent of DeepSeek API/external network | `test_health_ready_offline_and_liveness`, `test_health_ready_returns_503_normalized_error_when_infra_unavailable` | PASS |
+| `A04-15` | User/global DB admission & soft-delete fencing (`SEC48`, `SEC52`) | `test_chat_pending_expiry_and_completion_fencing` | PASS |
+| `A04-16` | Generation cleanup incl. failed/abandoned, late-write isolation, PG chunks intact | `test_milvus_two_generations_and_late_write_isolation`, `test_stale_lease_reclaim_fencing_and_reconciler_cleanup` | PASS |
+| `A04-17` | Lock-order concurrency | Lock order enforced in `locks.py`/`documents.py`/`worker.py`/`chat.py`; parallel lock-contention stress test not yet run | PARTIAL |
+| `A04-18` | Expired heartbeat & generation fencing (PG + Milvus) | `test_stale_lease_reclaim_fencing_and_reconciler_cleanup`, `test_milvus_two_generations_and_late_write_isolation` | PASS |
+| `A04-19` | Finalize/cleanup race & auth recheck | `acquire_storage_key_lock` + `test_chat_revoke_between_history_load_and_llm_dispatch_and_deadline_expiry` | PASS |
+| `A04-20` | Model-service bounds/physical concurrency & interactive priority | `test_model_service_physical_slot_retained_on_caller_cancellation`, `test_model_service_priority_queue_dequeues_interactive_before_ingest`, live RSS `2692.3 MB` & interactive `p95=513.1 ms` | PASS |
+| `A04-21` | Separate request deadline & provenance union | `test_chat_revoke_between_history_load_and_llm_dispatch_and_deadline_expiry`, `test_end_to_end_upload_worker_download_chat_and_acl` | PASS |
+| `A04-22` | H0 backend (active-gen scope, current-ACL recheck, topic-shift, `SEC78`) | `test_end_to_end_upload_worker_download_chat_and_acl`, `test_chat_revoke_between_history_load_and_llm_dispatch_and_deadline_expiry` | PASS |
+| `A04-23` | Public `turn_index` ordering; raw `seq` never exposed | `test_end_to_end_upload_worker_download_chat_and_acl` | PASS |
+| `A04-24` | Bounded final generation sweep & write fencing before each Milvus batch | `test_stale_lease_reclaim_fencing_and_reconciler_cleanup`, `test_nul_sanitization_hash_and_retry_consistency` | PASS |

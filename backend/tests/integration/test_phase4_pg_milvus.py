@@ -3,22 +3,27 @@
 from __future__ import annotations
 
 import contextlib
+import hashlib
 import json
 import os
 import time
 from collections.abc import Generator
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
+from typing import Any
 from uuid import UUID, uuid4
 
+import numpy as np
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import select, text, update
+from sqlalchemy import create_engine, event, select, text, update
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.core.config import Settings
-from app.core.errors import ConflictError
+from app.core.errors import ConflictError, DomainError
 from app.db.models import (
+    Base,
+    Chunk,
     Document,
     DocumentVersion,
     Group,
@@ -29,15 +34,15 @@ from app.db.models import (
     User,
     UserGroup,
 )
-from app.db.session import get_session_factory
-from app.domain.rag import Principal
+from app.domain.rag import AuthoritativeChunk, Principal
 from app.ingestion.chunker import WhitespaceTokenizer
+from app.ingestion.models import Locator, ParsedBlock, ParsedDocument
 from app.main import create_app
 from app.providers.embedding import FakeEmbeddingProvider
 from app.providers.llm import FakeLLMProvider
 from app.providers.reranker import FakeReranker
 from app.retrieval.hybrid import MilvusRetriever
-from app.retrieval.milvus_store import MilvusConfig, MilvusStore
+from app.retrieval.milvus_store import MilvusConfig, MilvusStore, generation_vector_id
 from app.retrieval.pg_repository import PgChunkRepository
 from app.services.authz import AuthorizationService
 from app.services.chat import ChatService
@@ -60,6 +65,7 @@ def _db_url() -> str:
 
 @pytest.fixture()
 def phase4_env(tmp_path: Path) -> Generator[dict[str, object], None, None]:
+    schema_name = f"eka_it_{uuid4().hex[:12]}"
     collection_name = f"eka_it_{uuid4().hex[:12]}"
     settings = Settings(
         app_env="test",
@@ -73,7 +79,19 @@ def phase4_env(tmp_path: Path) -> Generator[dict[str, object], None, None]:
         storage_root=str(tmp_path / "storage"),
         min_chunk_tokens=4,
     )
-    sf = get_session_factory(settings.database_url.get_secret_value())
+    admin_engine = create_engine(settings.database_url.get_secret_value(), pool_pre_ping=True)
+    with admin_engine.begin() as conn:
+        conn.execute(text(f'CREATE SCHEMA "{schema_name}"'))
+
+    test_engine = create_engine(settings.database_url.get_secret_value(), pool_pre_ping=True)
+
+    @event.listens_for(test_engine, "connect")
+    def _set_search_path(dbapi_conn: Any, _conn_record: Any) -> None:
+        with dbapi_conn.cursor() as cur:
+            cur.execute(f'SET search_path TO "{schema_name}"')
+
+    Base.metadata.create_all(test_engine)
+    sf = sessionmaker(bind=test_engine, autoflush=False, expire_on_commit=False)
     storage = LocalPrivateStorageProvider(Path(settings.storage_root))
     milvus = MilvusStore(
         MilvusConfig(
@@ -131,28 +149,13 @@ def phase4_env(tmp_path: Path) -> Generator[dict[str, object], None, None]:
 
     client = TestClient(app)
 
-    # Clean test database tables before each integration test to ensure isolation
-    with sf() as s:
-        s.execute(
-            text(
-                "TRUNCATE TABLE message_sources, feedback, messages, conversations, "
-                "chunks, ingestion_jobs, index_generations, document_versions, "
-                "document_acl, documents, upload_leases, audit_events, "
-                "refresh_sessions, user_groups, users, groups RESTART IDENTITY CASCADE"
-            )
-        )
-        s.commit()
-
-    # Seed isolated users and groups for this test
+    # Seed isolated users and groups inside the isolated schema
     suffix = uuid4().hex[:8]
     with sf() as s:
-        g_all = s.scalar(select(Group).where(Group.slug == "all"))
-        if g_all is None:
-            g_all = Group(id=uuid4(), slug="all", name="All Employees")
-            s.add(g_all)
+        g_all = Group(id=uuid4(), slug="all", name="All Employees", is_system=True)
         g_hr = Group(id=uuid4(), slug=f"hr-{suffix}", name=f"HR {suffix}")
         g_fin = Group(id=uuid4(), slug=f"fin-{suffix}", name=f"Finance {suffix}")
-        s.add_all([g_hr, g_fin])
+        s.add_all([g_all, g_hr, g_fin])
 
         u_admin = User(
             id=uuid4(),
@@ -222,7 +225,13 @@ def phase4_env(tmp_path: Path) -> Generator[dict[str, object], None, None]:
         }
     finally:
         with contextlib.suppress(Exception):
-            milvus.client().drop_collection(collection_name)
+            test_engine.dispose()
+        with contextlib.suppress(Exception):
+            with admin_engine.begin() as conn:
+                conn.execute(text(f'DROP SCHEMA IF EXISTS "{schema_name}" CASCADE'))
+            admin_engine.dispose()
+        with contextlib.suppress(Exception):
+            milvus.client.drop_collection(collection_name)
 
 
 def _upload_md(
@@ -298,11 +307,41 @@ def test_end_to_end_upload_worker_download_chat_and_acl(
     ver_id = UUID(up["version_id"])
     job_id = UUID(up["job_id"])
 
+    # Pending initial upload is hidden from employee listing/detail & job status (404)
+    assert (
+        client.get(
+            f"/api/v1/documents/{doc_id}",
+            headers={"X-Dev-User-Id": str(ids["emp_hr"])},
+        ).status_code
+        == 404
+    )
+    assert (
+        client.get(
+            f"/api/v1/jobs/{job_id}",
+            headers={"X-Dev-User-Id": str(ids["emp_hr"])},
+        ).status_code
+        == 404
+    )
+    assert (
+        client.get("/api/v1/documents", headers={"X-Dev-User-Id": str(ids["emp_hr"])}).json()[
+            "total"
+        ]
+        == 0
+    )
+
     assert worker.run_once() is True
 
+    # GET /jobs/{id} requires can_manage_document -> 404 for employee, 200 for owning manager
+    assert (
+        client.get(
+            f"/api/v1/jobs/{job_id}",
+            headers={"X-Dev-User-Id": str(ids["emp_hr"])},
+        ).status_code
+        == 404
+    )
     r_job = client.get(
         f"/api/v1/jobs/{job_id}",
-        headers={"X-Dev-User-Id": str(ids["emp_hr"])},
+        headers={"X-Dev-User-Id": str(ids["mgr_hr"])},
     )
     assert r_job.status_code == 200
     assert r_job.json()["status"] == "SUCCEEDED"
@@ -668,3 +707,227 @@ def test_chat_pending_expiry_and_completion_fencing(
             inherited_cids=[],
         )
     assert exc_info.value.code.value == "INTERRUPTED"
+
+
+def test_milvus_two_generations_and_late_write_isolation(
+    phase4_env: dict[str, object],
+) -> None:
+    milvus: MilvusStore = phase4_env["milvus"]  # type: ignore[assignment]
+    embedder = FakeEmbeddingProvider()
+    doc_id = uuid4()
+    ver_id = uuid4()
+    chunk_id = uuid4()
+    gen1 = uuid4()
+    gen2 = uuid4()
+
+    def _mk_chunk(gid: UUID) -> AuthoritativeChunk:
+        return AuthoritativeChunk(
+            chunk_id=chunk_id,
+            document_id=doc_id,
+            version_id=ver_id,
+            generation_id=gid,
+            title="Isolation Doc",
+            fixture_id=str(doc_id),
+            version_number=1,
+            ordinal=0,
+            effective_from=date(2026, 1, 1),
+            language="vi",
+            text="Nội dung chính sách cô lập generation trong Milvus.",
+            text_hash="a" * 64,
+            locator=Locator(page=1),
+            group_slugs=["all"],
+        )
+
+    c1 = _mk_chunk(gen1)
+    c2 = _mk_chunk(gen2)
+    vec = np.asarray(embedder.embed_documents([c1.text]), dtype=np.float32)
+
+    assert generation_vector_id(gen1, chunk_id) != generation_vector_id(gen2, chunk_id)
+    milvus.insert_chunks([c1], vec)
+    milvus.insert_chunks([c2], vec)
+    # Idempotent upsert within same generation -> 2 distinct live entities (gen1, gen2)
+    milvus.insert_chunks([c2], vec)
+    live_rows = milvus.client.query(
+        collection_name=milvus.collection,
+        filter='vector_id != ""',
+        output_fields=["vector_id", "index_generation_id"],
+        consistency_level="Strong",
+    )
+    assert len(live_rows) == 2
+    assert {r["index_generation_id"] for r in live_rows} == {str(gen1), str(gen2)}
+
+    # Deleting gen1 leaves gen2 intact
+    milvus.delete_by_generation([gen1])
+    milvus.client.flush(milvus.collection)
+    after_rows = milvus.client.query(
+        collection_name=milvus.collection,
+        filter='vector_id != ""',
+        output_fields=["vector_id", "index_generation_id"],
+        consistency_level="Strong",
+    )
+    assert len(after_rows) == 1
+    assert after_rows[0]["index_generation_id"] == str(gen2)
+
+
+def test_chat_revoke_between_history_load_and_llm_dispatch_and_deadline_expiry(
+    phase4_env: dict[str, object],
+) -> None:
+    import asyncio
+
+    client: TestClient = phase4_env["client"]  # type: ignore[assignment]
+    worker: IngestionWorker = phase4_env["worker"]  # type: ignore[assignment]
+    sf: sessionmaker[Session] = phase4_env["sf"]  # type: ignore[assignment]
+    authz: AuthorizationService = AuthorizationService()
+    chunk_repo = PgChunkRepository(sf)
+    milvus: MilvusStore = phase4_env["milvus"]  # type: ignore[assignment]
+    settings: Settings = phase4_env["settings"]  # type: ignore[assignment]
+    ids: dict[str, UUID] = phase4_env["ids"]  # type: ignore[assignment]
+
+    _ = _upload_md(
+        client,
+        ids["mgr_hr"],
+        "Tài liệu H0 bảo mật",
+        [ids["g_hr"]],
+        "# H0 Security\n\nQuy định phụ cấp công tác nội bộ dành riêng cho nhóm HR.",
+    )
+    assert worker.run_once() is True
+
+    r_conv = client.post(
+        "/api/v1/conversations",
+        headers={"X-Dev-User-Id": str(ids["emp_hr"])},
+        json={"title": "H0 Revoke Test"},
+    )
+    conv_id = UUID(r_conv.json()["id"])
+
+    # Turn 1 succeeds
+    r_t1 = client.post(
+        f"/api/v1/conversations/{conv_id}/messages",
+        headers={"X-Dev-User-Id": str(ids["emp_hr"])},
+        json={
+            "question": "Phụ cấp công tác nội bộ HR quy định thế nào?",
+            "client_request_id": str(uuid4()),
+            "retrieval_mode": "R3",
+        },
+    )
+    assert r_t1.status_code == 200
+
+    # Turn 2: revoke emp_hr's group AFTER retrieval and BEFORE LLM dispatch
+    llm_calls = 0
+
+    class _CountingLLM(FakeLLMProvider):
+        async def generate(self, messages: Any, config: Any) -> Any:
+            nonlocal llm_calls
+            llm_calls += 1
+            return await super().generate(messages, config)
+
+    base_retriever = MilvusRetriever(
+        store=milvus,
+        repository=chunk_repo,
+        embedder=FakeEmbeddingProvider(),  # type: ignore[arg-type]
+        reranker=FakeReranker(),
+    )
+
+    class _RevokeAfterSearchRetriever:
+        def search(self, query: str, scope: Any, config: Any) -> Any:
+            hits = base_retriever.search(query, scope, config)
+            with sf() as s:
+                s.execute(
+                    text("DELETE FROM user_groups WHERE user_id = :uid AND group_id = :gid"),
+                    {"uid": ids["emp_hr"], "gid": ids["g_hr"]},
+                )
+                s.commit()
+            return hits
+
+    chat_rev = ChatService(
+        session_factory=sf,
+        authz=authz,
+        chunk_repo=chunk_repo,
+        retriever=_RevokeAfterSearchRetriever(),  # type: ignore[arg-type]
+        llm_provider=_CountingLLM(),
+        reranker=FakeReranker(),
+        settings=settings,
+    )
+    principal = Principal(user_id=str(ids["emp_hr"]), role="employee", group_slugs=("all", "hr"))
+    with pytest.raises(ConflictError) as exc_rev:
+        asyncio.run(
+            chat_rev.post_message(
+                principal,
+                conversation_id=conv_id,
+                question="Chi tiết thêm về phụ cấp đó?",
+                client_request_id=uuid4(),
+                retrieval_mode="R3",
+            )
+        )
+    assert exc_rev.value.code.value == "INTERRUPTED"
+    assert llm_calls == 0
+
+    # Full-turn deadline expiry blocks external LLM call
+    expired_settings = settings.model_copy(update={"chat_request_timeout_seconds": 0})
+    chat_exp = ChatService(
+        session_factory=sf,
+        authz=authz,
+        chunk_repo=chunk_repo,
+        retriever=base_retriever,
+        llm_provider=_CountingLLM(),
+        reranker=FakeReranker(),
+        settings=expired_settings,
+    )
+    with pytest.raises(DomainError) as exc_exp:
+        asyncio.run(
+            chat_exp.post_message(
+                principal,
+                conversation_id=conv_id,
+                question="Câu hỏi khi đã hết deadline?",
+                client_request_id=uuid4(),
+                retrieval_mode="R3",
+            )
+        )
+    assert exc_exp.value.code.value == "LLM_TIMEOUT"
+    assert llm_calls == 0
+
+
+def test_nul_sanitization_hash_and_retry_consistency(
+    phase4_env: dict[str, object],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    client: TestClient = phase4_env["client"]  # type: ignore[assignment]
+    worker: IngestionWorker = phase4_env["worker"]  # type: ignore[assignment]
+    sf: sessionmaker[Session] = phase4_env["sf"]  # type: ignore[assignment]
+    ids: dict[str, UUID] = phase4_env["ids"]  # type: ignore[assignment]
+
+    up = _upload_md(
+        client,
+        ids["admin"],
+        "NUL Sanitization Doc",
+        [ids["g_all"]],
+        "# NUL Test\n\nNoi dung goc truoc khi parse.",
+        filename="nul_test.md",
+    )
+    ver_id = UUID(up["version_id"])
+
+    def _fake_parse_with_nul(*_args: Any, **_kwargs: Any) -> ParsedDocument:
+        return ParsedDocument(
+            blocks=[
+                ParsedBlock(
+                    text="Doan van co ky tu\x00 NUL trong noi dung tai lieu.",
+                    heading="Muc\x00 1",
+                    locator=Locator(page=1, section="Muc\x00 1"),
+                )
+            ],
+            parser_version="test-nul-v1",
+            page_count=1,
+        )
+
+    import app.workers.worker as worker_mod
+
+    monkeypatch.setattr(worker_mod, "parse_file_isolated", _fake_parse_with_nul)
+    assert worker.run_once() is True
+
+    with sf() as s:
+        chunks = list(s.scalars(select(Chunk).where(Chunk.version_id == ver_id)).all())
+        assert len(chunks) == 1
+        ch = chunks[0]
+        assert "\x00" not in ch.text
+        assert ch.section is None or "\x00" not in ch.section
+        expected_hash = hashlib.sha256(ch.text.encode("utf-8")).hexdigest()
+        assert ch.text_hash == expected_hash
