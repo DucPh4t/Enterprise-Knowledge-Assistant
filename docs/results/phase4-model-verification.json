@@ -1,0 +1,70 @@
+{
+  "verified_at_utc": "2026-12-09T04:13:18.317947+00:00",
+  "artifact_sha256": "95fb665ff3c2a0d5ef41954bfb2a28609522ee77c08ed6d3b041370ca005253d",
+  "artifact": "docs/results/phase4-model-latency.json",
+  "sample_count": 30,
+  "warmup_count": 5,
+  "all_samples_inside_background_embedding_window": true,
+  "all_samples_job_before_and_after_running": true,
+  "recomputed_p95_ms": 6274.204031549743,
+  "all_68_app_source_hashes_match": true,
+  "harness_hash_matches": true,
+  "full_ingestion_published_chunks": 1024,
+  "sampled_model_rss_max_mb": 2509.015625,
+  "runtime": {
+    "pid": 12020,
+    "whitelisted_sidecar_environment": {
+      "OMP_NUM_THREADS": "2",
+      "MKL_NUM_THREADS": "2",
+      "HF_HUB_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1",
+      "MODEL_DEVICE": "cpu",
+      "MODEL_DTYPE": "float32",
+      "MODEL_BATCH_SIZE": "8",
+      "MODEL_INFERENCE_CONCURRENCY": "1",
+      "ALLOW_EXTERNAL_LLM": "false"
+    },
+    "launch": "uvicorn app.model_service_main:app_factory --app-dir backend --factory --host 127.0.0.1 --port 18041 --log-level warning",
+    "hardware": {
+      "cpu": "Apple M4",
+      "logical_cpus": 10,
+      "physical_memory_bytes": 17179869184,
+      "docker_memory_bytes": 8217448448,
+      "docker_cpus": 10,
+      "docker_architecture": "aarch64"
+    },
+    "packages": {
+      "torch": "2.15.0",
+      "sentence-transformers": "5.7.0",
+      "transformers": "5.27.0",
+      "pymilvus": "2.6.18",
+      "sqlalchemy": "2.1.10",
+      "numpy": "2.5.5",
+      "uvicorn": "0.56.0",
+      "httpx": "0.29.0"
+    }
+  },
+  "cached_weights": [
+    {
+      "model": "BAAI/bge-m3",
+      "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+      "file": "pytorch_model.bin",
+      "bytes": 2271145830,
+      "sha256": "b5e0ce3470abf5ef3831aa1bd5553b486803e83251590ab7ff35a117cf6aad38"
+    },
+    {
+      "model": "BAAI/bge-reranker-v2-m3",
+      "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+      "file": "model.safetensors",
+      "bytes": 2271071852,
+      "sha256": "d9e3e081faff1eefb84019509b2f5558fd74c1a05a2c7db22f74174fcedb5286"
+    }
+  ],
+  "limitations": [
+    "30 samples provide a descriptive p95 estimate on one local machine.",
+    "RSS is sampled after each chat, not a continuously measured process peak.",
+    "No external LLM latency is included. Existing chat does both retriever and context reranking.",
+    "A04-20 has no numerical latency SLO; this is measured evidence, not a production throughput claim.",
+    "No benchmark/dev/test questions or tuning were used."
+  ]
+}

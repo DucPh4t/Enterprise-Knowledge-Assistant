@@ -1,0 +1,257 @@
+{
+  "gate": "A04-10",
+  "status": "PASS",
+  "recorded_at_utc": "2026-12-09T04:11:49.115083+00:00",
+  "base_commit": "5cebdd7f827c2371d85a121144b930cf63c6ee68",
+  "production_runner_parser_validation_unchanged_from_base": true,
+  "summary": {
+    "real_timeout_os_kill_and_reap": "PASS on macOS and Linux",
+    "actual_linux_address_space_exhaustion": "PASS: natural 2400000-byte text fixture, RLIMIT_AS 128 MiB, independent child MemoryError stderr",
+    "parent_and_next_parse_recovery": "PASS after timeout and memory failure",
+    "worker_persistence": "PASS: real timeout/crash map PARSE_TIMEOUT/PARSE_FAILED to FAILED nonretriable jobs, abandoned generation, zero PG chunks and no active version; retry 409; next upload READY"
+  },
+  "commands": [
+    {
+      "cwd": "backend",
+      "command": ".venv/bin/python -m pytest",
+      "result": "73 passed, 1 skipped in 4.11s",
+      "skip": "Linux RLIMIT_AS memory probe on native macOS"
+    },
+    {
+      "cwd": "backend",
+      "command": ".venv/bin/python -m tests.parser_acceptance --output /tmp/phase4-parser-host.json",
+      "exit_code": 0
+    },
+    {
+      "cwd": ".",
+      "command": "python3 scripts/verify_parser_isolation_linux.py --output /tmp/phase4-parser-linux-final.json",
+      "exit_code": 0,
+      "container_pytest_result": "2 passed in 3.13s"
+    },
+    {
+      "cwd": "backend",
+      "command": "EKA_PARSER_WORKER_EVIDENCE_PATH=/tmp/phase4-parser-worker-final.json .venv/bin/python -m pytest tests/integration/test_phase4_parser_isolation.py -vv",
+      "result": "2 passed in 18.28s"
+    },
+    {
+      "cwd": "backend",
+      "command": ".venv/bin/ruff check tests/parser_acceptance.py tests/unit/test_parser_isolation_acceptance.py tests/integration/test_phase4_parser_isolation.py ../scripts/verify_parser_isolation_linux.py",
+      "result": "All checks passed"
+    },
+    {
+      "cwd": "backend",
+      "command": ".venv/bin/ruff format --check tests/parser_acceptance.py tests/unit/test_parser_isolation_acceptance.py tests/integration/test_phase4_parser_isolation.py ../scripts/verify_parser_isolation_linux.py",
+      "result": "4 files already formatted"
+    },
+    {
+      "cwd": ".",
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "native_macos": {
+    "measured_at_utc": "2026-12-09T04:08:11.892411+00:00",
+    "platform": "macOS-26.3-arm64-arm-64bit",
+    "sys_platform": "darwin",
+    "python": "3.12.12 (main, Oct  9 2025, 11:07:00) [Clang 17.0.0 (clang-1700.0.13.3)]",
+    "dependencies": {
+      "pydantic": "2.14.4",
+      "python-docx": "1.2.0",
+      "pypdf": "6.21.4",
+      "lxml": "6.2.1"
+    },
+    "production_sha256": {
+      "app/ingestion/subprocess_runner.py": "31508e083572cc03055e83941f00ffbc7d2157b281498ea5dcbc0e7c164be939",
+      "app/ingestion/parsers/text.py": "d3f6f61a9356787e8f4a33a0408e5d9c0753efbe42b62cb9b418a59bf7cacad0",
+      "app/ingestion/validation.py": "ffaf2310c0bb6f1657990fce2c82204e2e9baa99a95da7efc3748954a156e17d"
+    },
+    "probes": {
+      "timeout": {
+        "status": "PASS",
+        "error_code": "PARSE_TIMEOUT",
+        "http_status": 422,
+        "is_retriable": false,
+        "elapsed_seconds": 2.005,
+        "timeout_seconds": 2,
+        "child": {
+          "pid": 13270,
+          "platform": "darwin",
+          "parser_file": "/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/backend/app/ingestion/parsers/text.py",
+          "rlimit_as": [
+            9223372036854775807,
+            9223372036854775807
+          ],
+          "rlimit_cpu": [
+            5,
+            5
+          ],
+          "absent_after_runner_return": true
+        },
+        "mechanism": "test-only SIGSTOP at real parser entry; real OS kill and reap",
+        "recovery_parse": "PASS"
+      },
+      "memory": {
+        "status": "SKIP",
+        "reason": "Production RLIMIT_AS is Linux-only"
+      }
+    }
+  },
+  "linux": {
+    "measured_at_utc": "2026-12-09T04:10:20.133108+00:00",
+    "platform": "Linux-6.12.54-linuxkit-aarch64-with-glibc2.36",
+    "sys_platform": "linux",
+    "python": "3.12.12 (main, Feb 24 2026, 20:41:46) [GCC 12.2.0]",
+    "dependencies": {
+      "pydantic": "2.14.4",
+      "python-docx": "1.2.0",
+      "pypdf": "6.21.4",
+      "lxml": "6.2.1"
+    },
+    "production_sha256": {
+      "app/ingestion/subprocess_runner.py": "31508e083572cc03055e83941f00ffbc7d2157b281498ea5dcbc0e7c164be939",
+      "app/ingestion/parsers/text.py": "d3f6f61a9356787e8f4a33a0408e5d9c0753efbe42b62cb9b418a59bf7cacad0",
+      "app/ingestion/validation.py": "ffaf2310c0bb6f1657990fce2c82204e2e9baa99a95da7efc3748954a156e17d"
+    },
+    "probes": {
+      "timeout": {
+        "status": "PASS",
+        "error_code": "PARSE_TIMEOUT",
+        "http_status": 422,
+        "is_retriable": false,
+        "elapsed_seconds": 2.011,
+        "timeout_seconds": 2,
+        "child": {
+          "pid": 44,
+          "platform": "linux",
+          "parser_file": "/work/app/ingestion/parsers/text.py",
+          "rlimit_as": [
+            134217728,
+            134217728
+          ],
+          "rlimit_cpu": [
+            5,
+            5
+          ],
+          "absent_after_runner_return": true
+        },
+        "mechanism": "test-only SIGSTOP at real parser entry; real OS kill and reap",
+        "recovery_parse": "PASS"
+      },
+      "memory": {
+        "status": "PASS",
+        "error_code": "PARSE_FAILED",
+        "http_status": 422,
+        "is_retriable": false,
+        "error_message": "Tiến trình phân tích tệp kết thúc bất thường.",
+        "elapsed_seconds": 0.358,
+        "child": {
+          "pid": 46,
+          "platform": "linux",
+          "parser_file": "/work/app/ingestion/parsers/text.py",
+          "rlimit_as": [
+            134217728,
+            134217728
+          ],
+          "rlimit_cpu": [
+            30,
+            30
+          ],
+          "absent_after_runner_return": true
+        },
+        "independent_child_diagnostic": {
+          "returncode": 1,
+          "stdout_bytes": 0,
+          "stderr": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/work/app/ingestion/subprocess_runner.py\", line 212, in <module>\n    raise SystemExit(_child_main())\n                     ^^^^^^^^^^^^^\n  File \"/work/app/ingestion/subprocess_runner.py\", line 207, in _child_main\n    sys.stdout.write(json.dumps(out, ensure_ascii=False))\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/__init__.py\", line 234, in dumps\n    return cls(\n           ^^^^\nMemoryError\n",
+          "child": {
+            "pid": 47,
+            "platform": "linux",
+            "parser_file": "/work/app/ingestion/parsers/text.py",
+            "rlimit_as": [
+              134217728,
+              134217728
+            ],
+            "rlimit_cpu": [
+              30,
+              30
+            ],
+            "absent_after_runner_return": true
+          }
+        },
+        "fixture_bytes": 2400000,
+        "fixture_sha256": "51a95482fd89932c8578148360bc9b133c1c7e68084425c40008eef3bf21d1df",
+        "mechanism": "unmodified text parser; natural block allocation; Linux RLIMIT_AS",
+        "allocation_fault_injection": false,
+        "recovery_parse": "PASS"
+      }
+    },
+    "container": {
+      "image": "python:3.12.12-slim-bookworm@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c",
+      "mounts": [],
+      "memory_bytes": 536870912,
+      "nano_cpus": 1000000000,
+      "cgroup_oom_killed": false,
+      "removed": true
+    }
+  },
+  "worker_persistence_on_macos": {
+    "PARSE_TIMEOUT": {
+      "status": "PASS",
+      "job_status": "FAILED",
+      "error_code": "PARSE_TIMEOUT",
+      "is_retriable": false,
+      "version_status": "FAILED",
+      "generation_status": "ABANDONED",
+      "published_chunks": 0,
+      "retry_http_status": 409,
+      "worker_recovery": "READY",
+      "child": {
+        "pid": 13667,
+        "platform": "darwin",
+        "parser_file": "/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/backend/app/ingestion/parsers/text.py",
+        "rlimit_as": [
+          9223372036854775807,
+          9223372036854775807
+        ],
+        "rlimit_cpu": [
+          5,
+          5
+        ],
+        "absent_after_runner_return": true
+      }
+    },
+    "PARSE_FAILED": {
+      "status": "PASS",
+      "job_status": "FAILED",
+      "error_code": "PARSE_FAILED",
+      "is_retriable": false,
+      "version_status": "FAILED",
+      "generation_status": "ABANDONED",
+      "published_chunks": 0,
+      "retry_http_status": 409,
+      "worker_recovery": "READY",
+      "child": {
+        "pid": 13705,
+        "platform": "darwin",
+        "parser_file": "/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/backend/app/ingestion/parsers/text.py",
+        "rlimit_as": [
+          9223372036854775807,
+          9223372036854775807
+        ],
+        "rlimit_cpu": [
+          5,
+          5
+        ],
+        "absent_after_runner_return": true
+      }
+    }
+  },
+  "scope_and_limits": [
+    "Native macOS RLIMIT_AS was intentionally not applied or simulated; its memory probe is SKIP. Actual address-space enforcement was measured in Linux Docker.",
+    "Linux memory limit was configured to 128 MiB for a bounded acceptance probe; production default remains 512 MiB. Container cap was 512 MiB with no mounts and no cgroup OOM kill.",
+    "Timeout uses test-only SIGSTOP at entry to the real text parser; worker crash case uses SIGKILL there. These are fault-injected hangs/crashes, not claims of a naturally malformed document hanging.",
+    "Memory pressure uses a valid UTF-8 many-block TXT file under upload/extracted-text caps, with no allocation injection or parser replacement. Frozen corpus and benchmark were not changed.",
+    "The production wrapper safely returns PARSE_FAILED even when the child lacks memory to serialize its error envelope. MemoryError stderr comes from an independent repeat of the same production child entry point; both children are absent/reaped.",
+    "Actual Linux memory exhaustion proves parser containment. Separate real macOS worker timeout/crash cases prove both error-code persistence paths; a Linux worker-to-database memory-failure end-to-end run is not claimed.",
+    "No subprocess.run, resource.setrlimit, sys.platform, production parser, or production resource-limit callable was mocked or replaced."
+  ]
+}

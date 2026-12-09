@@ -72,6 +72,7 @@ ignore_missing_imports = true
 testpaths = ["tests/unit"]
 addopts = "-ra -q"
 markers = [
+    "real_models: opt-in local acceptance measurement with real cached models",
     "milvus: requires a running local Milvus (make infra-up)",
     "integration_core: requires PostgreSQL and Redis (make infra-up)",
 ]
