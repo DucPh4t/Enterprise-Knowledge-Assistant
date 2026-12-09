@@ -7,7 +7,7 @@ from typing import Annotated
 from urllib.parse import quote
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, File, Form, Query, Response, UploadFile
+from fastapi import APIRouter, Depends, File, Form, Query, Request, Response, UploadFile
 from pydantic import ValidationError as PydanticValidationError
 from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
@@ -20,6 +20,7 @@ from app.api.deps import (
     get_request_uuid,
     get_storage_provider,
 )
+from app.api.upload_guard import BoundedUploadRoute, check_upload_deadline
 from app.core.config import Settings, get_settings
 from app.core.errors import (
     ConflictError,
@@ -52,7 +53,7 @@ from app.services.authz import AuthorizationService
 from app.services.documents import DocumentService
 from app.storage.local import LocalPrivateStorageProvider
 
-router = APIRouter(tags=["documents"])
+router = APIRouter(tags=["documents"], route_class=BoundedUploadRoute)
 
 
 async def _read_bounded_upload(file: UploadFile, max_bytes: int) -> bytes:
@@ -183,6 +184,7 @@ def list_documents(
 
 @router.post("/documents", response_model=DocumentAcceptResponse, status_code=202)
 async def upload_document(
+    request: Request,
     file: Annotated[UploadFile, File(...)],
     metadata: Annotated[str, Form(...)],
     principal: Annotated[Principal, Depends(get_current_principal)],
@@ -199,6 +201,8 @@ async def upload_document(
 
     filename = file.filename or "upload.bin"
     raw_bytes = await _read_bounded_upload(file, settings.max_upload_bytes)
+    deadline = request.state.upload_deadline_monotonic
+    check_upload_deadline(deadline)
     storage_key = doc_service.create_upload_lease(session, UUID(principal.user_id))
     tmp_path, sha256, size_bytes = storage.write_temp_bytes(
         storage_key, raw_bytes, max_bytes=settings.max_upload_bytes
@@ -211,6 +215,7 @@ async def upload_document(
             max_docx_uncompressed_bytes=settings.max_docx_uncompressed_bytes,
             max_docx_zip_entries=settings.max_docx_zip_entries,
         )
+        check_upload_deadline(deadline)
         result = doc_service.finalize_new_document(
             session,
             principal=principal,
@@ -223,7 +228,9 @@ async def upload_document(
             group_ids=parsed_meta.group_ids,
             effective_from=parsed_meta.effective_from,
             request_id=request_id,
+            deadline_monotonic=deadline,
         )
+        check_upload_deadline(deadline)
         session.commit()
     except IngestionError as exc:
         session.rollback()
@@ -287,6 +294,7 @@ def patch_document(
     status_code=202,
 )
 async def upload_document_version(
+    request: Request,
     document_id: UUID,
     file: Annotated[UploadFile, File(...)],
     principal: Annotated[Principal, Depends(get_current_principal)],
@@ -306,6 +314,8 @@ async def upload_document_version(
 
     filename = file.filename or "upload.bin"
     raw_bytes = await _read_bounded_upload(file, settings.max_upload_bytes)
+    deadline = request.state.upload_deadline_monotonic
+    check_upload_deadline(deadline)
     storage_key = doc_service.create_upload_lease(session, UUID(principal.user_id))
     tmp_path, sha256, size_bytes = storage.write_temp_bytes(
         storage_key, raw_bytes, max_bytes=settings.max_upload_bytes
@@ -318,6 +328,7 @@ async def upload_document_version(
             max_docx_uncompressed_bytes=settings.max_docx_uncompressed_bytes,
             max_docx_zip_entries=settings.max_docx_zip_entries,
         )
+        check_upload_deadline(deadline)
         result = doc_service.finalize_new_version(
             session,
             principal=principal,
@@ -329,7 +340,9 @@ async def upload_document_version(
             sha256=sha256,
             effective_from=parsed_meta.effective_from,
             request_id=request_id,
+            deadline_monotonic=deadline,
         )
+        check_upload_deadline(deadline)
         session.commit()
     except IngestionError as exc:
         session.rollback()

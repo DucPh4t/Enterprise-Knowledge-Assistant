@@ -27,6 +27,7 @@ from app.core.errors import (
     RateLimitError,
     ServiceUnavailableError,
     ValidationError,
+    mapped_http_status,
 )
 from app.db.locks import acquire_chat_admission_lock
 from app.db.models import (
@@ -42,6 +43,7 @@ from app.domain.rag import (
     AuthoritativeChunk,
     ChatHistoryTurn,
     CitationItem,
+    LLMMessage,
     Principal,
     RetrievalConfig,
     RetrievalScope,
@@ -52,6 +54,7 @@ from app.generation.prompts import (
     PROMPT_VERSION,
     SAFE_ABSTENTION_EN,
     SAFE_ABSTENTION_VI,
+    build_retry_correction_prompt,
     detect_question_language,
 )
 from app.ingestion.models import Locator
@@ -500,11 +503,13 @@ class ChatService:
                             return self._serialize_assistant_message(
                                 session, principal, ex_a, client_request_id
                             )
-                        raise ConflictError(
-                            "Lượt hỏi trước đó đã thất bại.",
-                            code=DomainErrorCode(
-                                ex_a.error_code or DomainErrorCode.INTERRUPTED.value
-                            ),
+                        stored_code = DomainErrorCode(
+                            ex_a.error_code or DomainErrorCode.INTERRUPTED
+                        )
+                        raise DomainError(
+                            message="Lượt hỏi trước đó đã thất bại.",
+                            code=stored_code,
+                            status_code=mapped_http_status(stored_code),
                             details={"message_id": str(ex_a.id)},
                         )
 
@@ -798,37 +803,53 @@ class ChatService:
                         as_of=today,
                     )
 
-            await _run_sync(verify_checkpoint)
-
-            rem = _require_remaining()
-            llm_timeout = min(float(self._settings.llm_timeout_seconds), rem)
-            gen_cfg = GenerationConfig(
-                model=self._settings.llm_model,
-                temperature=self._settings.llm_temperature,
-                max_tokens=self._settings.max_output_tokens,
-                seed=self._settings.llm_seed,
-                timeout_seconds=max(1, int(llm_timeout)),
-            )
-            try:
-                llm_res = await asyncio.wait_for(
-                    self._llm.generate(built.messages, gen_cfg),
-                    timeout=llm_timeout,
+            messages = built.messages
+            validated = None
+            for attempt in range(2):
+                await _run_sync(verify_checkpoint)
+                rem = _require_remaining()
+                llm_timeout = min(float(self._settings.llm_timeout_seconds), rem)
+                gen_cfg = GenerationConfig(
+                    model=self._settings.llm_model,
+                    temperature=self._settings.llm_temperature,
+                    max_tokens=self._settings.max_output_tokens,
+                    seed=self._settings.llm_seed,
+                    timeout_seconds=max(1, int(llm_timeout)),
                 )
-            except TimeoutError as exc:
-                raise DomainError(
-                    code=DomainErrorCode.LLM_TIMEOUT,
-                    message="Mô hình trả lời vượt quá thời gian cho phép.",
-                    status_code=504,
-                ) from exc
-
-            _ = _require_remaining()
-            validated = await _run_sync(
-                lambda: validate_and_normalize_generation(
-                    raw_content=llm_res.content,
-                    question=cleaned_q,
-                    label_map=label_map,
-                )
-            )
+                try:
+                    llm_res = await asyncio.wait_for(
+                        self._llm.generate(messages, gen_cfg),
+                        timeout=llm_timeout,
+                    )
+                except TimeoutError as exc:
+                    raise DomainError(
+                        code=DomainErrorCode.LLM_TIMEOUT,
+                        message="Mô hình trả lời vượt quá thời gian cho phép.",
+                        status_code=504,
+                    ) from exc
+                try:
+                    validated = await _run_sync(
+                        partial(
+                            validate_and_normalize_generation,
+                            raw_content=llm_res.content,
+                            question=cleaned_q,
+                            label_map=label_map,
+                        )
+                    )
+                    break
+                except OutputValidationError:
+                    if attempt == 1:
+                        raise
+                    messages = [
+                        *built.messages,
+                        LLMMessage(
+                            role="user",
+                            content=build_retry_correction_prompt(
+                                "Invalid output format or citation labels.", list(label_map)
+                            ),
+                        ),
+                    ]
+            assert validated is not None
             _ = _require_remaining()
             return await _run_sync(
                 lambda: self._commit_completion(
@@ -845,7 +866,11 @@ class ChatService:
             )
         except OutputValidationError as exc:
             await record_failure(DomainErrorCode.GENERATION_INVALID.value)
-            raise ConflictError(str(exc), code=DomainErrorCode.GENERATION_INVALID) from exc
+            raise DomainError(
+                message="Mô hình trả về định dạng hoặc trích dẫn không hợp lệ.",
+                code=DomainErrorCode.GENERATION_INVALID,
+                status_code=502,
+            ) from exc
         except Exception as exc:
             err_code = getattr(exc, "code", DomainErrorCode.RETRIEVAL_UNAVAILABLE)
             code_str = err_code.value if isinstance(err_code, DomainErrorCode) else str(err_code)

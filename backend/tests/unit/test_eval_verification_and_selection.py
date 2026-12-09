@@ -65,13 +65,15 @@ class _FakeMilvusClient:
         }
         return mapping[index_name]
 
-    def flush(self, collection_name: str) -> None:
+    def flush(self, collection_name: str, *, timeout: float | None = None) -> None:
         return None
 
-    def get_collection_stats(self, collection_name: str) -> dict[str, Any]:
+    def get_collection_stats(
+        self, collection_name: str, *, timeout: float | None = None
+    ) -> dict[str, Any]:
         return {"row_count": len(self._rows)}
 
-    def load_collection(self, collection_name: str) -> None:
+    def load_collection(self, collection_name: str, *, timeout: float | None = None) -> None:
         return None
 
     def query(

@@ -10,6 +10,7 @@ from sqlalchemy import func, select, text
 from sqlalchemy.exc import DBAPIError, IntegrityError
 from sqlalchemy.orm import Session
 
+from app.api.upload_guard import check_upload_deadline
 from app.core.errors import (
     ConflictError,
     DomainErrorCode,
@@ -107,6 +108,7 @@ class DocumentService:
         fixture_id: str | None = None,
         deterministic_doc_id: UUID | None = None,
         deterministic_version_id: UUID | None = None,
+        deadline_monotonic: float | None = None,
     ) -> dict[str, Any]:
         clean_title = title.strip()
         if not clean_title or len(clean_title) > 200:
@@ -134,6 +136,7 @@ class DocumentService:
                 raise ForbiddenError("Tài khoản không hoạt động.")
             valid_gids = self._authz.validate_upload_groups(session, principal, group_ids)
 
+            check_upload_deadline(deadline_monotonic)
             self._storage.promote_temp_to_final(storage_key)
 
             doc_id = deterministic_doc_id or uuid4()
@@ -216,6 +219,7 @@ class DocumentService:
         effective_from: date | None = None,
         request_id: UUID | None = None,
         deterministic_version_id: UUID | None = None,
+        deadline_monotonic: float | None = None,
     ) -> dict[str, Any]:
         eff_date = self._validate_effective_from(effective_from)
         validate_upload_metadata(
@@ -266,6 +270,7 @@ class DocumentService:
                     )
             next_num = max((v.version_number for v in existing_versions), default=0) + 1
 
+            check_upload_deadline(deadline_monotonic)
             self._storage.promote_temp_to_final(storage_key)
 
             ver_id = deterministic_version_id or uuid4()

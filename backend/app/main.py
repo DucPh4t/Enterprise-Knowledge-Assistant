@@ -12,6 +12,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from app.api.upload_guard import UploadGuardMiddleware
 from app.api.v1.conversations import router as conversations_router
 from app.api.v1.documents import router as documents_router
 from app.api.v1.health import router as health_router
@@ -78,6 +79,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.settings = resolved_settings
     app.state.session_factory = create_session_factory(resolved_settings)
     app.dependency_overrides[get_settings] = lambda: resolved_settings
+    app.add_middleware(UploadGuardMiddleware, settings=resolved_settings)
 
     @app.middleware("http")
     async def request_id_and_access_log_middleware(

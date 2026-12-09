@@ -72,6 +72,52 @@ class ConfigurationError(ValueError):
     """Raised when startup configuration violates normative safety or invariant checks."""
 
 
+def mapped_http_status(code: DomainErrorCode) -> int:
+    """SPEC §10 public mapping, including persisted failed-chat replay."""
+    if code == DomainErrorCode.AUTH_REQUIRED:
+        return 401
+    if code == DomainErrorCode.FORBIDDEN:
+        return 403
+    if code in {
+        DomainErrorCode.NOT_FOUND,
+        DomainErrorCode.DOCUMENT_NOT_FOUND,
+        DomainErrorCode.JOB_NOT_FOUND,
+        DomainErrorCode.CONVERSATION_NOT_FOUND,
+    }:
+        return 404
+    if code in {
+        DomainErrorCode.VERSION_IN_PROGRESS,
+        DomainErrorCode.VERSION_NOT_LATEST,
+        DomainErrorCode.JOB_NOT_RETRIABLE,
+        DomainErrorCode.CHAT_IN_PROGRESS,
+        DomainErrorCode.IDEMPOTENCY_CONFLICT,
+        DomainErrorCode.SOURCE_VERSION_CHANGED,
+        DomainErrorCode.INTERRUPTED,
+        DomainErrorCode.RESOURCE_BUSY,
+        DomainErrorCode.LAST_ACTIVE_ADMIN,
+        DomainErrorCode.DOCUMENT_DELETED,
+    }:
+        return 409
+    if code == DomainErrorCode.UPLOAD_TOO_LARGE:
+        return 413
+    if code == DomainErrorCode.UNSUPPORTED_MEDIA_TYPE:
+        return 415
+    if code in {
+        DomainErrorCode.VALIDATION_ERROR,
+        DomainErrorCode.FUTURE_EFFECTIVE_DATE_UNSUPPORTED,
+    }:
+        return 422
+    if code in {DomainErrorCode.RATE_LIMITED, DomainErrorCode.CHAT_CAPACITY_EXCEEDED}:
+        return 429
+    if code == DomainErrorCode.GENERATION_INVALID:
+        return 502
+    if code == DomainErrorCode.LLM_TIMEOUT:
+        return 504
+    if code == DomainErrorCode.INTERNAL_SERVER_ERROR:
+        return 500
+    return 503
+
+
 class AuthRequiredError(DomainError):
     def __init__(self, message: str = "Yêu cầu xác thực.") -> None:
         super().__init__(code=DomainErrorCode.AUTH_REQUIRED, message=message, status_code=401)

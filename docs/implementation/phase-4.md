@@ -58,7 +58,7 @@ On 2026-12-09, a dedicated loopback sidecar ran cached BGE-M3 revision `5617a9f6
 - Maximum sidecar RSS sampled after each chat: **2,509.0 MiB**. This is sampled resident memory, not a continuous process peak or an estimate of model weight size. The 30-query p95 is descriptive for this machine/workload; `A04-20` requires measurement/reporting and defines no numerical latency SLO.
 - Fake LLM completes the local persistence path without any external LLM call. Corpus/benchmark splits are not read. Isolation uses fresh generated schema/collection names and a pytest temporary storage directory. Fixture teardown attempts to drop only its own schema/collection; the dedicated sidecar was stopped after completion. The measurement artifact does not certify removal of every temporary file.
 
-Raw artifact: [phase4-model-latency.json](../results/phase4-model-latency.json), SHA-256 `95fb665ff3c2a0d5ef41954bfb2a28609522ee77c08ed6d3b041370ca005253d`. Independent verification: [phase4-model-verification.json](../results/phase4-model-verification.json). The artifact records base commit `5cebdd7`, `git_dirty=true`, all 68 app source hashes and the unchanged measurement harness hash; all hashes were checked against the final files. App source remained unchanged during this acceptance work.
+Raw artifact: [phase4-model-latency.json](../results/phase4-model-latency.json), SHA-256 `95fb665ff3c2a0d5ef41954bfb2a28609522ee77c08ed6d3b041370ca005253d`. Independent verification: [phase4-model-verification.json](../results/phase4-model-verification.json). The artifact records base commit `5cebdd7`, `git_dirty=true`, all 68 app source hashes and the unchanged measurement harness hash; all hashes were checked against the measurement version `315a1df`. Later pre-merge HTTP and RPC boundary fixes are recorded below; the measured artifact and its hashes remain unchanged.
 
 Repeat with a dedicated offline sidecar started using the recorded launch/flags, then from `backend`:
 
@@ -90,13 +90,13 @@ Linux isolation run: **2 passed**. Native unit suite: **73 passed, 1 Linux-only 
 
 ## 3. Verification & Acceptance Matrix (`A04-1`–`A04-24`)
 
-App implementation remains byte-for-byte equal to `5cebdd7` (which contains the validated `1c5be79` implementation); only acceptance probes, evidence, pytest marker and documentation were added in this follow-up.
+The model/parser measurement snapshot is `315a1df`, with app implementation from `5cebdd7`. Final pre-merge review additionally corrected public error replay/retry, bounded Milvus RPCs and the upload boundary. Their focused RED/GREEN regressions and final validation supplement the preserved measurement artifacts.
 
 The final local commands used `UV_NO_SYNC=1` to reuse the installed locked environment; no dependency changes were made.
 
-- `make lint`: `PASS` (`ruff check`, `ruff format --check` on 88 files, `mypy app` strict on 68 source files).
-- `make test` (`ALLOW_EXTERNAL_LLM=false`): `PASS` (`73 passed, 1 Linux-only skip in 4.29s`).
-- `make test-integration` (`ALLOW_EXTERNAL_LLM=false`, `-m "integration_core or milvus"`, isolated per-test PG schema + isolated Milvus collection): `PASS` (`50 passed in 526.81s`: 4 Milvus + 46 Phase 4 cases, including 23 explicit race cases and two real parser worker failures).
+- `make lint`: `PASS` (`ruff check`, `ruff format --check` on 93 files, `mypy app` strict on 69 source files).
+- `make test` (`ALLOW_EXTERNAL_LLM=false`): `PASS` (`88 passed, 1 Linux-only skip in 5.44s`).
+- `make test-integration` (`ALLOW_EXTERNAL_LLM=false`, `-m "integration_core or milvus"`, isolated per-test PG schema + isolated Milvus collection): `PASS` (`56 passed`, including six HTTP failure/retry regressions); four additional final upload deadline PG/filesystem cases passed separately. Earlier full 50-case run is retained in history.
 
 | Gate | SPEC Requirement | Evidence | Status |
 |---|---|---|---|
@@ -127,6 +127,6 @@ The final local commands used `UV_NO_SYNC=1` to reuse the installed locked envir
 
 ## 4. Acceptance status
 
-All `A04-1`–`A04-24` have recorded acceptance evidence. The two previously partial portions are covered by the real parser and full-ingestion measurements above. Final regression verification passed. Acceptance probes and raw evidence are committed in `f3822aa`; PR #2 remains Draft for final review. No merge or Phase 5 work is performed here.
+All `A04-1`–`A04-24` have recorded acceptance evidence. The two previously partial portions are covered by the real parser and full-ingestion measurements above. Final regression verification passed. Pre-merge review fixes: failed replay uses the original public HTTP mapping and message ID; malformed generation gets one bounded correction retry and final 502; Milvus upsert/flush/delete explicitly receive the configured RPC timeout; upload ASGI byte caps and multipart limits run before spooling, with deadline checks before promotion and commit. Ten real-ASGI cases, four real-PG upload deadline fences, six HTTP replay/retry cases and five RPC-forwarding cases passed. Whole SDK flush duration is finite but may exceed one per-RPC timeout. Upload timeout maps to existing `409 RESOURCE_BUSY`; synchronous calls cannot be preempted mid-call, so finalization uses explicit deadline fences. Rollback after file promotion can leave an unreferenced orphan for the existing reconciler. Acceptance probes and raw evidence are committed in `f3822aa`; PR #2 remains Draft for final review. No merge or Phase 5 work is performed here.
 
 Corpora, benchmark locks/labels, review_log and SPEC are unchanged. The acceptance artifacts contain disposable synthetic fixtures and runtime measurements only.
