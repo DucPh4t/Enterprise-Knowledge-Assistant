@@ -4,13 +4,18 @@ from __future__ import annotations
 
 import asyncio
 import base64
+import contextlib
 import json
+import logging
 import time
+from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
-from typing import Any
+from functools import partial
+from typing import Any, NoReturn
 from uuid import UUID, uuid4
 
 from sqlalchemy import func, select, update
+from sqlalchemy.exc import DBAPIError
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.core.config import Settings, get_settings
@@ -20,6 +25,7 @@ from app.core.errors import (
     DomainErrorCode,
     NotFoundError,
     RateLimitError,
+    ServiceUnavailableError,
     ValidationError,
 )
 from app.db.locks import acquire_chat_admission_lock
@@ -62,6 +68,18 @@ def _db_now(session: Session) -> datetime:
     return val
 
 
+def _raise_db_error(exc: DBAPIError) -> NoReturn:
+    state = getattr(exc.orig, "sqlstate", None)
+    if state in ("55P03", "40P01"):
+        raise ConflictError(
+            "Tài nguyên đang được xử lý bởi yêu cầu khác, vui lòng thử lại.",
+            code=DomainErrorCode.RESOURCE_BUSY,
+        ) from exc
+    if state == "57014":
+        raise ServiceUnavailableError("Truy vấn vượt quá thời gian xử lý cho phép.") from exc
+    raise exc
+
+
 def _encode_seq_cursor(seq: int) -> str:
     raw = json.dumps({"before_seq": seq}).encode("utf-8")
     return base64.urlsafe_b64encode(raw).decode("ascii")
@@ -99,6 +117,16 @@ class ChatService:
         self._llm = llm_provider
         self._reranker = reranker
         self._settings = settings or get_settings()
+        self._failure_writes: set[asyncio.Future[None]] = set()
+
+    def _set_transaction_timeouts(self, session: Session) -> None:
+        # Response cancellation cannot stop a DB driver thread. Bound the physical
+        # transaction too, including deferred failure writes after the deadline.
+        for name, seconds in (
+            ("lock_timeout", self._settings.db_lock_timeout_seconds),
+            ("statement_timeout", self._settings.db_statement_timeout_seconds),
+        ):
+            session.execute(select(func.set_config(name, f"{seconds * 1000}ms", True)))
 
     def create_conversation(
         self, session: Session, principal: Principal, title: str | None = None
@@ -416,155 +444,169 @@ class ChatService:
             raise ValidationError("Câu hỏi phải từ 1 đến 2.000 ký tự.")
 
         # 1. Reserve user + pending assistant message under admission lock (§6.2)
-        user_msg_seq = 0
-        assistant_msg_id: UUID | None = None
-        mono_deadline = 0.0
-
-        with self._sf() as session:
-            acquire_chat_admission_lock(session)
-            # Expire stale pending assistant messages
-            now = _db_now(session)
-            session.execute(
-                update(Message)
-                .where(
-                    Message.role == "assistant",
-                    Message.status == "pending",
-                    Message.pending_expires_at <= now,
-                )
-                .values(
-                    status="failed",
-                    error_code=DomainErrorCode.INTERRUPTED.value,
-                    request_deadline_at=None,
-                    pending_expires_at=None,
-                )
-            )
-            conv = session.get(Conversation, conversation_id, with_for_update=True)
-            if (
-                conv is None
-                or conv.owner_id != UUID(principal.user_id)
-                or conv.deleted_at is not None
-            ):
-                raise NotFoundError(
-                    "Không tìm thấy hội thoại.", code=DomainErrorCode.CONVERSATION_NOT_FOUND
-                )
-
-            existing_pair = list(
-                session.scalars(
-                    select(Message).where(
-                        Message.conversation_id == conversation_id,
-                        Message.client_request_id == client_request_id,
+        def reserve() -> tuple[int, UUID, float] | dict[str, Any]:
+            with self._sf() as session:
+                self._set_transaction_timeouts(session)
+                acquire_chat_admission_lock(session)
+                # Expire stale pending assistant messages
+                now = _db_now(session)
+                session.execute(
+                    update(Message)
+                    .where(
+                        Message.role == "assistant",
+                        Message.status == "pending",
+                        Message.pending_expires_at <= now,
                     )
-                ).all()
-            )
-            if existing_pair:
-                ex_u = next((m for m in existing_pair if m.role == "user"), None)
-                ex_a = next((m for m in existing_pair if m.role == "assistant"), None)
-                if ex_u is not None and ex_u.content.strip() != cleaned_q:
-                    raise ConflictError(
-                        "client_request_id đã được sử dụng cho câu hỏi khác.",
-                        code=DomainErrorCode.IDEMPOTENCY_CONFLICT,
+                    .values(
+                        status="failed",
+                        error_code=DomainErrorCode.INTERRUPTED.value,
+                        request_deadline_at=None,
+                        pending_expires_at=None,
                     )
-                if ex_a is not None:
-                    if ex_a.status == "pending":
+                )
+                conv = session.get(Conversation, conversation_id, with_for_update=True)
+                if (
+                    conv is None
+                    or conv.owner_id != UUID(principal.user_id)
+                    or conv.deleted_at is not None
+                ):
+                    raise NotFoundError(
+                        "Không tìm thấy hội thoại.", code=DomainErrorCode.CONVERSATION_NOT_FOUND
+                    )
+
+                existing_pair = list(
+                    session.scalars(
+                        select(Message).where(
+                            Message.conversation_id == conversation_id,
+                            Message.client_request_id == client_request_id,
+                        )
+                    ).all()
+                )
+                if existing_pair:
+                    ex_u = next((m for m in existing_pair if m.role == "user"), None)
+                    ex_a = next((m for m in existing_pair if m.role == "assistant"), None)
+                    if ex_u is not None and ex_u.content.strip() != cleaned_q:
                         raise ConflictError(
-                            "Hội thoại đang xử lý một câu hỏi khác.",
-                            code=DomainErrorCode.CHAT_IN_PROGRESS,
+                            "client_request_id đã được sử dụng cho câu hỏi khác.",
+                            code=DomainErrorCode.IDEMPOTENCY_CONFLICT,
                         )
-                    if ex_a.status == "completed":
-                        return self._serialize_assistant_message(
-                            session, principal, ex_a, client_request_id
+                    if ex_a is not None:
+                        if ex_a.status == "pending":
+                            raise ConflictError(
+                                "Hội thoại đang xử lý một câu hỏi khác.",
+                                code=DomainErrorCode.CHAT_IN_PROGRESS,
+                            )
+                        if ex_a.status == "completed":
+                            return self._serialize_assistant_message(
+                                session, principal, ex_a, client_request_id
+                            )
+                        raise ConflictError(
+                            "Lượt hỏi trước đó đã thất bại.",
+                            code=DomainErrorCode(
+                                ex_a.error_code or DomainErrorCode.INTERRUPTED.value
+                            ),
+                            details={"message_id": str(ex_a.id)},
                         )
+
+                # Check per-user & global inflight pending counts (§6.2)
+                conv_pending = session.scalar(
+                    select(func.count(Message.id)).where(
+                        Message.conversation_id == conversation_id,
+                        Message.role == "assistant",
+                        Message.status == "pending",
+                        Message.pending_expires_at > now,
+                    )
+                )
+                if int(conv_pending or 0) >= 1:
                     raise ConflictError(
-                        "Lượt hỏi trước đó đã thất bại.",
-                        code=DomainErrorCode(ex_a.error_code or DomainErrorCode.INTERRUPTED.value),
-                        details={"message_id": str(ex_a.id)},
+                        "Hội thoại đang xử lý một câu hỏi khác.",
+                        code=DomainErrorCode.CHAT_IN_PROGRESS,
                     )
 
-            # Check per-user & global inflight pending counts (§6.2)
-            conv_pending = session.scalar(
-                select(func.count(Message.id)).where(
-                    Message.conversation_id == conversation_id,
-                    Message.role == "assistant",
-                    Message.status == "pending",
-                    Message.pending_expires_at > now,
+                user_pending = session.scalar(
+                    select(func.count(Message.id))
+                    .join(Conversation, Message.conversation_id == Conversation.id)
+                    .where(
+                        Conversation.owner_id == UUID(principal.user_id),
+                        Message.role == "assistant",
+                        Message.status == "pending",
+                        Message.pending_expires_at > now,
+                    )
                 )
-            )
-            if int(conv_pending or 0) >= 1:
-                raise ConflictError(
-                    "Hội thoại đang xử lý một câu hỏi khác.",
-                    code=DomainErrorCode.CHAT_IN_PROGRESS,
+                if int(user_pending or 0) >= self._settings.CHAT_MAX_INFLIGHT_PER_USER:
+                    raise ConflictError(
+                        "Bạn đang có một yêu cầu hỏi đáp đang chạy.",
+                        code=DomainErrorCode.CHAT_IN_PROGRESS,
+                    )
+
+                global_pending = session.scalar(
+                    select(func.count(Message.id)).where(
+                        Message.role == "assistant",
+                        Message.status == "pending",
+                        Message.pending_expires_at > now,
+                    )
+                )
+                if int(global_pending or 0) >= self._settings.effective_chat_max_inflight_global:
+                    raise RateLimitError(
+                        "Hệ thống đang quá tải, vui lòng thử lại sau.",
+                        code=DomainErrorCode.CHAT_CAPACITY_EXCEEDED,
+                    )
+
+                max_turn = session.scalar(
+                    select(func.coalesce(func.max(Message.turn_index), 0)).where(
+                        Message.conversation_id == conversation_id
+                    )
+                )
+                base_turn = int(max_turn or 0)
+                req_deadline = now + timedelta(seconds=self._settings.chat_request_timeout_seconds)
+                pend_exp = req_deadline + timedelta(
+                    seconds=self._settings.chat_pending_grace_seconds
                 )
 
-            user_pending = session.scalar(
-                select(func.count(Message.id))
-                .join(Conversation, Message.conversation_id == Conversation.id)
-                .where(
-                    Conversation.owner_id == UUID(principal.user_id),
-                    Message.role == "assistant",
-                    Message.status == "pending",
-                    Message.pending_expires_at > now,
+                u_id = uuid4()
+                a_id = uuid4()
+                u_msg = Message(
+                    id=u_id,
+                    turn_index=base_turn + 1,
+                    conversation_id=conversation_id,
+                    role="user",
+                    content=cleaned_q,
+                    status="completed",
+                    client_request_id=client_request_id,
+                    trace_request_id=trace_request_id,
                 )
-            )
-            if int(user_pending or 0) >= self._settings.CHAT_MAX_INFLIGHT_PER_USER:
-                raise ConflictError(
-                    "Bạn đang có một yêu cầu hỏi đáp đang chạy.",
-                    code=DomainErrorCode.CHAT_IN_PROGRESS,
+                a_msg = Message(
+                    id=a_id,
+                    turn_index=base_turn + 2,
+                    conversation_id=conversation_id,
+                    role="assistant",
+                    content="",
+                    status="pending",
+                    client_request_id=client_request_id,
+                    trace_request_id=trace_request_id,
+                    request_deadline_at=req_deadline,
+                    pending_expires_at=pend_exp,
                 )
+                session.add(u_msg)
+                session.flush()
+                session.add(a_msg)
+                session.commit()
+                user_msg_seq = u_msg.seq
+                assistant_msg_id = a_id
+                # Anchor to the DB clock again after reservation; transaction/commit time
+                # must consume the original budget, rather than extending the deadline.
+                anchored_at = time.monotonic()
+                remaining_init = max((req_deadline - _db_now(session)).total_seconds(), 0.0)
+                mono_deadline = anchored_at + remaining_init
+            return user_msg_seq, assistant_msg_id, mono_deadline
 
-            global_pending = session.scalar(
-                select(func.count(Message.id)).where(
-                    Message.role == "assistant",
-                    Message.status == "pending",
-                    Message.pending_expires_at > now,
-                )
-            )
-            if int(global_pending or 0) >= int(self._settings.chat_max_inflight_global or 8):
-                raise RateLimitError(
-                    "Hệ thống đang quá tải, vui lòng thử lại sau.",
-                    code=DomainErrorCode.CHAT_CAPACITY_EXCEEDED,
-                )
-
-            max_turn = session.scalar(
-                select(func.coalesce(func.max(Message.turn_index), 0)).where(
-                    Message.conversation_id == conversation_id
-                )
-            )
-            base_turn = int(max_turn or 0)
-            req_deadline = now + timedelta(seconds=self._settings.chat_request_timeout_seconds)
-            pend_exp = req_deadline + timedelta(seconds=self._settings.chat_pending_grace_seconds)
-
-            u_id = uuid4()
-            a_id = uuid4()
-            u_msg = Message(
-                id=u_id,
-                turn_index=base_turn + 1,
-                conversation_id=conversation_id,
-                role="user",
-                content=cleaned_q,
-                status="completed",
-                client_request_id=client_request_id,
-                trace_request_id=trace_request_id,
-            )
-            a_msg = Message(
-                id=a_id,
-                turn_index=base_turn + 2,
-                conversation_id=conversation_id,
-                role="assistant",
-                content="",
-                status="pending",
-                client_request_id=client_request_id,
-                trace_request_id=trace_request_id,
-                request_deadline_at=req_deadline,
-                pending_expires_at=pend_exp,
-            )
-            session.add(u_msg)
-            session.flush()
-            session.add(a_msg)
-            session.commit()
-            user_msg_seq = u_msg.seq
-            assistant_msg_id = a_id
-            remaining_init = max((req_deadline - now).total_seconds(), 0.0)
-            mono_deadline = time.monotonic() + remaining_init
+        try:
+            reservation = await asyncio.to_thread(reserve)
+        except DBAPIError as exc:
+            _raise_db_error(exc)
+        if isinstance(reservation, dict):
+            return reservation
+        user_msg_seq, assistant_msg_id, mono_deadline = reservation
 
         def _require_remaining() -> float:
             rem = mono_deadline - time.monotonic()
@@ -576,34 +618,98 @@ class ChatService:
                 )
             return rem
 
+        async def _run_sync[T](operation: Callable[[], T]) -> T:
+            """Bound blocking work without blocking the API event loop.
+
+            Cancellation only stops waiting: a physical sidecar operation retains
+            its own bounded slot until it exits. A late result cannot reach the LLM
+            or bypass the database completion fence.
+            """
+            try:
+                remaining = _require_remaining()
+                return await asyncio.wait_for(asyncio.to_thread(operation), timeout=remaining)
+            except TimeoutError as exc:
+                raise DomainError(
+                    code=DomainErrorCode.LLM_TIMEOUT,
+                    message="Yêu cầu đã hết thời gian xử lý cho phép.",
+                    status_code=504,
+                ) from exc
+            except DBAPIError as exc:
+                _raise_db_error(exc)
+
+        async def record_failure(error_code: str) -> None:
+            # Start persistence immediately, even when no response budget remains.
+            # Completion may still own the admission lock: waiting for it after
+            # timeout would turn failure bookkeeping into a new unbounded stage.
+            pending = asyncio.get_running_loop().run_in_executor(
+                None,
+                partial(
+                    self._commit_failure,
+                    conversation_id=conversation_id,
+                    assistant_msg_id=assistant_msg_id,
+                    error_code=error_code,
+                ),
+            )
+            self._failure_writes.add(pending)
+
+            def finished(future: asyncio.Future[None]) -> None:
+                self._failure_writes.discard(future)
+                if not future.cancelled() and future.exception() is not None:
+                    logging.getLogger(__name__).error(
+                        "chat_failure_persistence_failed", exc_info=future.exception()
+                    )
+
+            pending.add_done_callback(finished)
+            remaining = mono_deadline - time.monotonic()
+            if remaining > 0:
+                with contextlib.suppress(Exception):
+                    await asyncio.wait_for(asyncio.shield(pending), timeout=remaining)
+
         # 2. Outside DB locks: H0 contextual retrieval + generation
         assert assistant_msg_id is not None
         today = datetime.now(UTC).date()
         try:
-            _ = _require_remaining()
-            with self._sf() as session:
-                fresh_principal, _ = self._authz.resolve_principal(session, UUID(principal.user_id))
-                scope = self._authz.build_retrieval_scope(session, fresh_principal, as_of=today)
-                history_turns, reusable_hist_cids, inherited_all_cids = (
-                    self._load_authorized_h0_history(
-                        session, fresh_principal, conversation_id, user_msg_seq, scope
+
+            def load_history() -> tuple[
+                Principal, RetrievalScope, list[ChatHistoryTurn], list[UUID], list[UUID]
+            ]:
+                with self._sf() as session:
+                    self._set_transaction_timeouts(session)
+                    fresh, version = self._authz.resolve_principal(session, UUID(principal.user_id))
+                    if version != principal.auth_version:
+                        raise ConflictError(
+                            "Phiên người dùng đã thay đổi.", code=DomainErrorCode.INTERRUPTED
+                        )
+                    current_scope = self._authz.build_retrieval_scope(session, fresh, as_of=today)
+                    turns, reusable, inherited = self._load_authorized_h0_history(
+                        session, fresh, conversation_id, user_msg_seq, current_scope
                     )
-                )
+                    return fresh, current_scope, turns, reusable, inherited
+
+            (
+                fresh_principal,
+                scope,
+                history_turns,
+                reusable_hist_cids,
+                inherited_all_cids,
+            ) = await _run_sync(load_history)
 
             if scope.is_empty:
                 _ = _require_remaining()
                 lang = detect_question_language(cleaned_q)
                 final_answer = SAFE_ABSTENTION_VI if lang == "vi" else SAFE_ABSTENTION_EN
-                return self._commit_completion(
-                    principal=principal,
-                    conversation_id=conversation_id,
-                    assistant_msg_id=assistant_msg_id,
-                    client_request_id=client_request_id,
-                    answer=final_answer,
-                    answer_status="insufficient_evidence",
-                    direct_chunks=[],
-                    cited_labels=set(),
-                    inherited_cids=inherited_all_cids,
+                return await _run_sync(
+                    lambda: self._commit_completion(
+                        principal=principal,
+                        conversation_id=conversation_id,
+                        assistant_msg_id=assistant_msg_id,
+                        client_request_id=client_request_id,
+                        answer=final_answer,
+                        answer_status="insufficient_evidence",
+                        direct_chunks=[],
+                        cited_labels=set(),
+                        inherited_cids=inherited_all_cids,
+                    )
                 )
 
             _ = _require_remaining()
@@ -617,13 +723,15 @@ class ChatService:
                 context_top_k=self._settings.context_top_k,
                 principal=fresh_principal,
             )
-            hits = self._retriever.search(h0_query, scope, rc)
+            hits = await _run_sync(lambda: self._retriever.search(h0_query, scope, rc))
             candidate_cids = [h.chunk_id for h in hits]
             for hcid in reusable_hist_cids:
                 if hcid not in candidate_cids:
                     candidate_cids.append(hcid)
 
-            verified = self._repo.get_authorized_chunks(candidate_cids, fresh_principal, scope)
+            verified = await _run_sync(
+                lambda: self._repo.get_authorized_chunks(candidate_cids, fresh_principal, scope)
+            )
             ordered_chunks: list[AuthoritativeChunk] = [
                 verified[cid] for cid in candidate_cids if cid in verified
             ]
@@ -633,7 +741,8 @@ class ChatService:
                 and ordered_chunks
             ):
                 _ = _require_remaining()
-                scores = self._reranker.score(cleaned_q, ordered_chunks)
+                reranker = self._reranker
+                scores = await _run_sync(lambda: reranker.score(cleaned_q, ordered_chunks))
                 order = sorted(
                     range(len(ordered_chunks)),
                     key=lambda i: (-scores[i], i, str(ordered_chunks[i].chunk_id)),
@@ -645,43 +754,51 @@ class ChatService:
                 _ = _require_remaining()
                 lang = detect_question_language(cleaned_q)
                 final_answer = SAFE_ABSTENTION_VI if lang == "vi" else SAFE_ABSTENTION_EN
-                return self._commit_completion(
-                    principal=principal,
-                    conversation_id=conversation_id,
-                    assistant_msg_id=assistant_msg_id,
-                    client_request_id=client_request_id,
-                    answer=final_answer,
-                    answer_status="insufficient_evidence",
-                    direct_chunks=[],
-                    cited_labels=set(),
-                    inherited_cids=inherited_all_cids,
+                return await _run_sync(
+                    lambda: self._commit_completion(
+                        principal=principal,
+                        conversation_id=conversation_id,
+                        assistant_msg_id=assistant_msg_id,
+                        client_request_id=client_request_id,
+                        answer=final_answer,
+                        answer_status="insufficient_evidence",
+                        direct_chunks=[],
+                        cited_labels=set(),
+                        inherited_cids=inherited_all_cids,
+                    )
                 )
 
             from app.domain.rag import GenerationConfig
 
-            built = build_context_and_messages(
-                question=cleaned_q,
-                chunks=direct_chunks,
-                reference_date=today,
-                llm_context_window=self._settings.llm_context_window,
-                context_token_budget=self._settings.context_token_budget,
-                max_output_tokens=self._settings.max_output_tokens,
-                history_turns=history_turns,
-                max_chat_history_turns=self._settings.max_chat_history_turns,
+            built = await _run_sync(
+                lambda: build_context_and_messages(
+                    question=cleaned_q,
+                    chunks=direct_chunks,
+                    reference_date=today,
+                    llm_context_window=self._settings.llm_context_window,
+                    context_token_budget=self._settings.context_token_budget,
+                    max_output_tokens=self._settings.max_output_tokens,
+                    history_turns=history_turns,
+                    max_chat_history_turns=self._settings.max_chat_history_turns,
+                )
             )
             label_map = built.label_map
             supplied_chunks = list(label_map.values())
 
             # Pre-LLM authorization & active-generation checkpoint (no DB locks held across LLM)
-            with self._sf() as session:
-                self._verify_pre_llm_checkpoint(
-                    session,
-                    principal=fresh_principal,
-                    conversation_id=conversation_id,
-                    direct_chunks=supplied_chunks,
-                    history_turns=history_turns,
-                    as_of=today,
-                )
+            def verify_checkpoint() -> None:
+                with self._sf() as session:
+                    self._set_transaction_timeouts(session)
+                    self._verify_pre_llm_checkpoint(
+                        session,
+                        principal=fresh_principal,
+                        conversation_id=conversation_id,
+                        direct_chunks=supplied_chunks,
+                        history_turns=history_turns,
+                        as_of=today,
+                    )
+
+            await _run_sync(verify_checkpoint)
 
             rem = _require_remaining()
             llm_timeout = min(float(self._settings.llm_timeout_seconds), rem)
@@ -705,38 +822,34 @@ class ChatService:
                 ) from exc
 
             _ = _require_remaining()
-            validated = validate_and_normalize_generation(
-                raw_content=llm_res.content,
-                question=cleaned_q,
-                label_map=label_map,
+            validated = await _run_sync(
+                lambda: validate_and_normalize_generation(
+                    raw_content=llm_res.content,
+                    question=cleaned_q,
+                    label_map=label_map,
+                )
             )
             _ = _require_remaining()
-            return self._commit_completion(
-                principal=principal,
-                conversation_id=conversation_id,
-                assistant_msg_id=assistant_msg_id,
-                client_request_id=client_request_id,
-                answer=validated.answer,
-                answer_status=validated.answer_status.value,
-                direct_chunks=supplied_chunks,
-                cited_labels={c.label for c in validated.citations},
-                inherited_cids=inherited_all_cids,
+            return await _run_sync(
+                lambda: self._commit_completion(
+                    principal=principal,
+                    conversation_id=conversation_id,
+                    assistant_msg_id=assistant_msg_id,
+                    client_request_id=client_request_id,
+                    answer=validated.answer,
+                    answer_status=validated.answer_status.value,
+                    direct_chunks=supplied_chunks,
+                    cited_labels={c.label for c in validated.citations},
+                    inherited_cids=inherited_all_cids,
+                )
             )
         except OutputValidationError as exc:
-            self._commit_failure(
-                conversation_id=conversation_id,
-                assistant_msg_id=assistant_msg_id,
-                error_code=DomainErrorCode.GENERATION_INVALID.value,
-            )
+            await record_failure(DomainErrorCode.GENERATION_INVALID.value)
             raise ConflictError(str(exc), code=DomainErrorCode.GENERATION_INVALID) from exc
         except Exception as exc:
             err_code = getattr(exc, "code", DomainErrorCode.RETRIEVAL_UNAVAILABLE)
             code_str = err_code.value if isinstance(err_code, DomainErrorCode) else str(err_code)
-            self._commit_failure(
-                conversation_id=conversation_id,
-                assistant_msg_id=assistant_msg_id,
-                error_code=code_str,
-            )
+            await record_failure(code_str)
             raise
 
     def _verify_pre_llm_checkpoint(
@@ -804,6 +917,7 @@ class ChatService:
         self, *, conversation_id: UUID, assistant_msg_id: UUID, error_code: str
     ) -> None:
         with self._sf() as session:
+            self._set_transaction_timeouts(session)
             acquire_chat_admission_lock(session)
             _ = session.get(Conversation, conversation_id, with_for_update=True)
             session.execute(
@@ -832,6 +946,7 @@ class ChatService:
         inherited_cids: list[UUID],
     ) -> dict[str, Any]:
         with self._sf() as session:
+            self._set_transaction_timeouts(session)
             acquire_chat_admission_lock(session)
             conv = session.get(Conversation, conversation_id, with_for_update=True)
             if (
@@ -842,7 +957,11 @@ class ChatService:
                 session.rollback()
                 raise ConflictError("Hội thoại đã bị xóa.", code=DomainErrorCode.INTERRUPTED)
             # Re-verify user active, current ACL & active generation before committing (§8.4, §6.2)
-            fresh_p, _ = self._authz.resolve_principal(session, UUID(principal.user_id))
+            fresh_p, auth_ver = self._authz.resolve_principal(session, UUID(principal.user_id))
+            if auth_ver != principal.auth_version:
+                raise ConflictError(
+                    "Phiên người dùng đã thay đổi.", code=DomainErrorCode.INTERRUPTED
+                )
             scope = self._authz.build_retrieval_scope(
                 session, fresh_p, as_of=datetime.now(UTC).date()
             )

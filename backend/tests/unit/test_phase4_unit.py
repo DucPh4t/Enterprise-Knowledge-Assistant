@@ -17,11 +17,25 @@ from pydantic import ValidationError
 
 from app.core.config import Settings
 from app.core.errors import AuthRequiredError, PayloadTooLargeError
+from app.db.models import User
 from app.main import create_app
 from app.model_service_main import PriorityInferenceScheduler
 from app.retrieval.milvus_store import generation_vector_id
 from app.services.authz import AuthorizationService
 from app.storage.local import LocalPrivateStorageProvider
+
+
+def test_resolved_dev_principal_preserves_current_database_auth_version() -> None:
+    session = MagicMock()
+    user = User(id=uuid4(), role="employee", is_active=True, auth_version=7)
+    session.get.return_value = user
+    session.scalars.return_value.all.return_value = ["hr"]
+    settings = Settings(app_env="test", allow_dev_auth_bypass=True, allow_external_llm=False)
+
+    principal = AuthorizationService().resolve_dev_principal(session, settings, user.id)
+
+    assert principal.auth_version == 7
+    assert principal.group_slugs == ("all", "hr")
 
 
 def test_dev_auth_bypass_blocked_in_production_and_when_disabled() -> None:

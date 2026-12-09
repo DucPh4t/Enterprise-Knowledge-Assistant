@@ -78,7 +78,7 @@ class PgChunkRepository:
 
                 all_groups = {g.id: g.slug for g in session.scalars(select(Group)).all()}
                 user_gids: set[UUID] = set()
-                if principal.role != "admin":
+                if user.role != "admin":
                     user_gids = set(
                         session.scalars(
                             select(UserGroup.group_id).where(UserGroup.user_id == principal.user_id)
@@ -91,7 +91,7 @@ class PgChunkRepository:
                 out: dict[UUID, AuthoritativeChunk] = {}
                 for ch, ver, doc in rows:
                     gids = doc_acl_gids.get(doc.id, set())
-                    if principal.role != "admin" and not (user_gids & gids):
+                    if user.role != "admin" and not (user_gids & gids):
                         continue
                     expected_gen = scope.version_to_generation.get(ver.id)
                     if expected_gen is None or ver.active_index_generation_id != expected_gen:

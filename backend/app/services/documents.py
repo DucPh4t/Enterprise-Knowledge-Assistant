@@ -129,7 +129,7 @@ class DocumentService:
                     "Phiên tải lên không hợp lệ hoặc đã hết hạn.",
                     code=DomainErrorCode.RESOURCE_BUSY,
                 )
-            user = session.get(User, pid, with_for_update=True)
+            user = session.get(User, pid, with_for_update=True, populate_existing=True)
             if user is None or not user.is_active:
                 raise ForbiddenError("Tài khoản không hoạt động.")
             valid_gids = self._authz.validate_upload_groups(session, principal, group_ids)
@@ -234,7 +234,7 @@ class DocumentService:
                     "Phiên tải lên không hợp lệ hoặc đã hết hạn.",
                     code=DomainErrorCode.RESOURCE_BUSY,
                 )
-            user = session.get(User, pid, with_for_update=True)
+            user = session.get(User, pid, with_for_update=True, populate_existing=True)
             if user is None or not user.is_active:
                 raise ForbiddenError("Tài khoản không hoạt động.")
 
@@ -339,7 +339,9 @@ class DocumentService:
             raise ValidationError("Tiêu đề tài liệu phải từ 1 đến 200 ký tự.")
         session.execute(text(f"SET LOCAL lock_timeout = '{self._lock_timeout_ms}ms'"))
         try:
-            _ = session.get(User, UUID(principal.user_id), with_for_update=True)
+            _ = session.get(
+                User, UUID(principal.user_id), with_for_update=True, populate_existing=True
+            )
             doc = session.get(Document, document_id, with_for_update=True)
             if doc is None or not self._authz.can_manage_document(session, principal, document_id):
                 raise NotFoundError(
@@ -372,10 +374,13 @@ class DocumentService:
         document_id: UUID,
         request_id: UUID | None = None,
     ) -> None:
-        if principal.role != "admin":
-            raise ForbiddenError("Chỉ quản trị viên mới có quyền xóa tài liệu.")
         session.execute(text(f"SET LOCAL lock_timeout = '{self._lock_timeout_ms}ms'"))
         try:
+            user = session.get(
+                User, UUID(principal.user_id), with_for_update=True, populate_existing=True
+            )
+            if user is None or not user.is_active or user.role != "admin":
+                raise ForbiddenError("Chỉ quản trị viên đang hoạt động mới có quyền xóa tài liệu.")
             doc = session.get(Document, document_id, with_for_update=True)
             if doc is None or doc.status == "deleted":
                 raise NotFoundError(
@@ -463,14 +468,14 @@ class DocumentService:
                 raise NotFoundError("Không tìm thấy tác vụ.", code=DomainErrorCode.JOB_NOT_FOUND)
 
             pid = UUID(principal.user_id)
-            user = session.get(User, pid, with_for_update=True)
+            user = session.get(User, pid, with_for_update=True, populate_existing=True)
             if user is None or not user.is_active:
                 raise ForbiddenError("Tài khoản không hoạt động.")
 
             doc = session.get(Document, ver_lookup.document_id, with_for_update=True)
             if doc is None or not self._authz.can_manage_document(session, principal, doc.id):
                 raise NotFoundError("Không tìm thấy tác vụ.", code=DomainErrorCode.JOB_NOT_FOUND)
-            if principal.role != "admin" and ver_lookup.uploaded_by != pid:
+            if user.role != "admin" and ver_lookup.uploaded_by != pid:
                 raise NotFoundError("Không tìm thấy tác vụ.", code=DomainErrorCode.JOB_NOT_FOUND)
 
             versions = list(

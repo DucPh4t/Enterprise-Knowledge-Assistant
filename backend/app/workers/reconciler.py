@@ -127,7 +127,7 @@ class Reconciler:
                 self._settings.model_service_timeout_seconds,
                 self._settings.milvus_write_timeout_seconds,
             )
-            + 60
+            + self._settings.generation_final_sweep_margin_seconds
         )
         cleaned = 0
         with self._sf() as session:

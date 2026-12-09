@@ -26,7 +26,7 @@ class AuthorizationService:
     """Real RBAC + document-ACL authorization backed by PostgreSQL (§9.1)."""
 
     def resolve_principal(self, session: Session, user_id: UUID) -> tuple[Principal, int]:
-        user = session.get(User, user_id)
+        user = session.get(User, user_id, populate_existing=True)
         if user is None or not user.is_active:
             raise AuthRequiredError("Tài khoản không tồn tại hoặc đã bị vô hiệu hóa.")
         slugs = list(
@@ -41,6 +41,7 @@ class AuthorizationService:
             user_id=str(user.id),
             role=user.role,
             group_slugs=effective_slugs,
+            auth_version=int(user.auth_version),
         )
         return principal, int(user.auth_version)
 
@@ -56,7 +57,7 @@ class AuthorizationService:
         return principal
 
     def effective_group_ids(self, session: Session, user_id: UUID) -> set[UUID]:
-        user = session.get(User, user_id)
+        user = session.get(User, user_id, populate_existing=True)
         if user is None or not user.is_active:
             return set()
         user_gids = set(
@@ -69,11 +70,11 @@ class AuthorizationService:
 
     def can_read_document(self, session: Session, principal: Principal, doc_id: UUID) -> bool:
         pid = UUID(principal.user_id)
-        user = session.get(User, pid)
+        user = session.get(User, pid, populate_existing=True)
         doc = session.get(Document, doc_id)
         if user is None or not user.is_active or doc is None or doc.status != "active":
             return False
-        if principal.role == "admin":
+        if user.role == "admin":
             return True
         user_gids = self.effective_group_ids(session, pid)
         if not user_gids:
@@ -88,27 +89,28 @@ class AuthorizationService:
     def can_manage_document(self, session: Session, principal: Principal, doc_id: UUID) -> bool:
         """can_manage = active_user AND active_doc AND (admin OR (manager AND owner AND ACL))."""
         pid = UUID(principal.user_id)
-        user = session.get(User, pid)
+        user = session.get(User, pid, populate_existing=True)
         doc = session.get(Document, doc_id)
         if user is None or not user.is_active or doc is None or doc.status != "active":
             return False
-        if principal.role == "admin":
+        if user.role == "admin":
             return True
-        if principal.role != "manager" or doc.owner_id != pid:
+        if user.role != "manager" or doc.owner_id != pid:
             return False
         return self.can_read_document(session, principal, doc_id)
 
     def validate_upload_groups(
         self, session: Session, principal: Principal, group_ids: list[UUID]
     ) -> list[UUID]:
-        if principal.role == "employee":
+        user = session.get(User, UUID(principal.user_id), populate_existing=True)
+        if user is None or not user.is_active or user.role not in ("admin", "manager"):
             raise ForbiddenError("Nhân viên không có quyền tải tài liệu lên.")
         if not group_ids or len(set(group_ids)) != len(group_ids):
             raise ValueError("Danh sách nhóm quyền không hợp lệ hoặc bị trùng.")
         rows = session.scalars(select(Group).where(Group.id.in_(group_ids))).all()
         if len(rows) != len(group_ids):
             raise ValueError("Tồn tại nhóm quyền không tồn tại.")
-        if principal.role == "manager":
+        if user.role == "manager":
             allowed_gids = self.effective_group_ids(session, UUID(principal.user_id))
             if not set(group_ids).issubset(allowed_gids):
                 raise ForbiddenError("Manager chỉ được gán tài liệu vào các nhóm của mình.")
@@ -132,7 +134,7 @@ class AuthorizationService:
     ) -> RetrievalScope:
         """Build RetrievalScope from PostgreSQL active READY versions & PUBLISHED generations."""
         pid = UUID(principal.user_id)
-        user = session.get(User, pid)
+        user = session.get(User, pid, populate_existing=True)
         if user is None or not user.is_active:
             return RetrievalScope(
                 allowed_version_ids=frozenset(),
@@ -158,7 +160,7 @@ class AuthorizationService:
         if as_of is not None:
             stmt = stmt.where(DocumentVersion.effective_from <= as_of)
 
-        if principal.role != "admin":
+        if user.role != "admin":
             eff_gids = self.effective_group_ids(session, pid)
             if not eff_gids:
                 return RetrievalScope(

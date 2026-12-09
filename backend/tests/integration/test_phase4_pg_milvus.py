@@ -87,8 +87,15 @@ def phase4_env(tmp_path: Path) -> Generator[dict[str, object], None, None]:
 
     @event.listens_for(test_engine, "connect")
     def _set_search_path(dbapi_conn: Any, _conn_record: Any) -> None:
-        with dbapi_conn.cursor() as cur:
-            cur.execute(f'SET search_path TO "{schema_name}"')
+        # Session rollback must never undo the schema boundary on a newly opened
+        # concurrent connection and silently return later operations to public.
+        previous_autocommit = dbapi_conn.autocommit
+        dbapi_conn.autocommit = True
+        try:
+            with dbapi_conn.cursor() as cur:
+                cur.execute(f'SET search_path TO "{schema_name}"')
+        finally:
+            dbapi_conn.autocommit = previous_autocommit
 
     Base.metadata.create_all(test_engine)
     sf = sessionmaker(bind=test_engine, autoflush=False, expire_on_commit=False)
@@ -497,6 +504,24 @@ def test_failed_replacement_keeps_old_ready_and_retry_flow(
     v2_id = UUID(r_v2_ok.json()["version_id"])
     j2_id = UUID(r_v2_ok.json()["job_id"])
 
+    def assert_current_only(current_id: UUID, excluded_id: UUID) -> None:
+        with sf() as session:
+            authz = AuthorizationService()
+            principal, _ = authz.resolve_principal(session, ids["admin"])
+            scope = authz.build_retrieval_scope(session, principal)
+            assert scope.allowed_version_ids == {current_id}
+            assert excluded_id not in scope.version_to_generation
+        for version_id, expected in ((current_id, 200), (excluded_id, 409)):
+            response = client.get(
+                f"/api/v1/documents/{doc_id}/download?version_id={version_id}",
+                headers={"X-Dev-User-Id": str(ids["admin"])},
+            )
+            assert response.status_code == expected
+            if expected == 409:
+                assert response.json()["error"]["code"] == "SOURCE_VERSION_CHANGED"
+
+    assert_current_only(v1_id, v2_id)  # Pending replacement cannot be retrieved/downloaded.
+
     # Concurrent v3 while v2 is pending -> 409 VERSION_IN_PROGRESS
     r_v3 = client.post(
         f"/api/v1/documents/{doc_id}/versions",
@@ -533,6 +558,8 @@ def test_failed_replacement_keeps_old_ready_and_retry_flow(
         doc = s.get(Document, UUID(doc_id))
         assert doc is not None and doc.active_version_id == v1_id
 
+    assert_current_only(v1_id, v2_id)  # Failed replacement still cannot displace v1.
+
     r_retry = client.post(
         f"/api/v1/jobs/{j2_id}/retry",
         headers={"X-Dev-User-Id": str(ids["admin"])},
@@ -543,6 +570,8 @@ def test_failed_replacement_keeps_old_ready_and_retry_flow(
     with sf() as s:
         doc = s.get(Document, UUID(doc_id))
         assert doc is not None and doc.active_version_id == v2_id
+
+    assert_current_only(v2_id, v1_id)  # Superseded v1 no longer serves current reads.
 
 
 def test_stale_lease_reclaim_fencing_and_reconciler_cleanup(
