@@ -42,8 +42,18 @@ def test_health_live_echoes_valid_uuid_request_id_and_replaces_invalid_one() -> 
     UUID(resp_invalid.headers[REQUEST_ID_HEADER])
 
 
-def test_health_ready_stub_returns_503_normalized_error() -> None:
-    client = _make_client()
+def test_health_ready_returns_503_normalized_error_when_infra_unavailable() -> None:
+    app = create_app(
+        Settings(
+            app_env="test",
+            allow_external_llm=False,
+            database_url="postgresql+psycopg://invalid:invalid@127.0.0.1:59999/invalid",
+            milvus_uri="http://127.0.0.1:59998",
+            redis_url="redis://127.0.0.1:59997/0",
+            readiness_timeout_seconds=1,
+        )
+    )
+    client = TestClient(app)
     response = client.get("/api/v1/health/ready")
 
     assert response.status_code == 503
@@ -51,17 +61,17 @@ def test_health_ready_stub_returns_503_normalized_error() -> None:
     assert payload["error"]["code"] == "SERVICE_UNAVAILABLE"
     assert payload["error"]["request_id"] == response.headers[REQUEST_ID_HEADER]
     assert payload["error"]["details"]["checks"] == {
-        "postgres": "not_configured",
-        "milvus": "not_configured",
-        "redis": "not_configured",
+        "postgres": "unavailable",
+        "milvus": "unavailable",
+        "redis": "unavailable",
     }
 
 
-def test_no_authless_document_routes_exposed_in_phase_0() -> None:
+def test_documents_route_requires_auth() -> None:
     client = _make_client()
     response = client.get("/api/v1/documents")
 
-    assert response.status_code == 404
+    assert response.status_code == 401
     payload = response.json()
-    assert payload["error"]["code"] == "NOT_FOUND"
+    assert payload["error"]["code"] == "AUTH_REQUIRED"
     UUID(payload["error"]["request_id"])

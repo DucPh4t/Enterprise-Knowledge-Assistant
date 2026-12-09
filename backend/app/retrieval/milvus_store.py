@@ -7,7 +7,7 @@ import json
 import logging
 from dataclasses import dataclass
 from typing import Any
-from uuid import UUID
+from uuid import UUID, uuid5
 
 import numpy as np
 from pymilvus import DataType, Function, FunctionType, MilvusClient
@@ -52,6 +52,11 @@ class MilvusConfig:
     timeout_seconds: float = 30.0
 
 
+def generation_vector_id(generation_id: UUID, chunk_id: UUID) -> str:
+    """Compute generation-scoped Milvus primary key: UUID5(generation_id, str(chunk_id))."""
+    return str(uuid5(generation_id, str(chunk_id)))
+
+
 def _quote_uuid_list(ids: list[UUID]) -> str:
     # Filter strings are built ONLY from server-validated UUID objects (never client strings).
     return "[" + ", ".join(f'"{UUID(str(i))}"' for i in sorted(ids, key=str)) + "]"
@@ -79,7 +84,7 @@ class MilvusStore:
 
     def ensure_collection(self) -> bool:
         """Idempotent create (A03-8: never drops). Returns True if newly created."""
-        if self._client.has_collection(self._cfg.collection):
+        if self._client.has_collection(self._cfg.collection, timeout=self._cfg.timeout_seconds):
             return False
         analyzer = self._cfg.analyzer_params or ANALYZER_STANDARD
         schema = self._client.create_schema(auto_id=False, enable_dynamic_field=False)
@@ -117,12 +122,15 @@ class MilvusStore:
             schema=schema,
             index_params=index_params,
             consistency_level=self._cfg.consistency_level,
+            timeout=self._cfg.timeout_seconds,
         )
         return True
 
     def count(self) -> int:
-        self._client.flush(self._cfg.collection)
-        stats = self._client.get_collection_stats(self._cfg.collection)
+        self._client.flush(self._cfg.collection, timeout=self._cfg.timeout_seconds)
+        stats = self._client.get_collection_stats(
+            self._cfg.collection, timeout=self._cfg.timeout_seconds
+        )
         return int(stats.get("row_count", 0))
 
     def insert_chunks(
@@ -141,7 +149,7 @@ class MilvusStore:
                 raise ValueError(f"chunk {chunk.chunk_id} exceeds {TEXT_MAX_BYTES} UTF-8 bytes")
             rows.append(
                 {
-                    "vector_id": str(chunk.chunk_id),
+                    "vector_id": generation_vector_id(chunk.generation_id, chunk.chunk_id),
                     "chunk_id": str(chunk.chunk_id),
                     "index_generation_id": str(chunk.generation_id),
                     "document_id": str(chunk.document_id),
@@ -153,9 +161,14 @@ class MilvusStore:
         total = 0
         for start in range(0, len(rows), batch_size):
             batch = rows[start : start + batch_size]
-            res = self._client.upsert(collection_name=self._cfg.collection, data=batch)
+            # The constructor timeout bounds connection setup, not these RPCs.
+            res = self._client.upsert(
+                collection_name=self._cfg.collection,
+                data=batch,
+                timeout=self._cfg.timeout_seconds,
+            )
             total += int(res.get("upsert_count", len(batch)))
-        self._client.flush(self._cfg.collection)
+        self._client.flush(self._cfg.collection, timeout=self._cfg.timeout_seconds)
         return total
 
     def delete_by_generation(self, generation_ids: list[UUID]) -> None:
@@ -164,10 +177,11 @@ class MilvusStore:
         self._client.delete(
             collection_name=self._cfg.collection,
             filter=f"index_generation_id in {_quote_uuid_list(generation_ids)}",
+            timeout=self._cfg.timeout_seconds,
         )
 
     def load(self) -> None:
-        self._client.load_collection(self._cfg.collection)
+        self._client.load_collection(self._cfg.collection, timeout=self._cfg.timeout_seconds)
 
     def verify_collection_chunks(self, expected: list[AuthoritativeChunk]) -> dict[str, Any]:
         """Verify schema, analyzer, index types/metrics, chunk IDs, metadata, and hashes."""

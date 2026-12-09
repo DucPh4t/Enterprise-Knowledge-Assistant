@@ -1,10 +1,36 @@
-.PHONY: doctor setup setup-models lint test api generate-corpus audit-corpus freeze-benchmark dev-baseline infra-up infra-down test-milvus eval-retrieval
+.PHONY: doctor setup setup-models lint test api generate-corpus audit-corpus freeze-benchmark dev-baseline infra-up infra-down test-milvus eval-retrieval migrate seed model-service worker reconciler reconcile-apply test-integration-core test-integration
 
 infra-up:
+	docker compose -f "$(CURDIR)/infra/compose/core.compose.yaml" up -d
 	docker compose -f "$(CURDIR)/infra/compose/milvus.compose.yaml" up -d
 
 infra-down:
 	docker compose -f "$(CURDIR)/infra/compose/milvus.compose.yaml" down
+	docker compose -f "$(CURDIR)/infra/compose/core.compose.yaml" down
+
+migrate:
+	$(UV) run --directory "$(BACKEND_DIR)" alembic upgrade head
+
+seed:
+	$(UV) run --directory "$(BACKEND_DIR)" python -m app.cli.seed
+
+model-service:
+	$(UV) run --directory "$(BACKEND_DIR)" uvicorn app.model_service_main:app_factory --factory --host 127.0.0.1 --port 8001 --workers 1
+
+worker:
+	$(UV) run --directory "$(BACKEND_DIR)" python -m app.workers.worker
+
+reconciler:
+	$(UV) run --directory "$(BACKEND_DIR)" python -m app.workers.reconciler
+
+reconcile-apply:
+	$(UV) run --directory "$(BACKEND_DIR)" python -m app.cli.reconcile --apply
+
+test-integration-core:
+	ALLOW_EXTERNAL_LLM=false $(UV) run --directory "$(BACKEND_DIR)" pytest -m integration_core -p no:cacheprovider tests/integration
+
+test-integration:
+	ALLOW_EXTERNAL_LLM=false $(UV) run --directory "$(BACKEND_DIR)" pytest -m "integration_core or milvus" -p no:cacheprovider tests/integration
 
 test-milvus:
 	ALLOW_EXTERNAL_LLM=false $(UV) run --directory "$(CURDIR)/backend" pytest -m milvus -p no:cacheprovider tests/integration

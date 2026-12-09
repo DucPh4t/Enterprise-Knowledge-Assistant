@@ -45,6 +45,36 @@ def validate_filename_safe(filename: str) -> str:
     return filename
 
 
+def validate_upload_metadata(
+    *,
+    filename: str,
+    size_bytes: int,
+    max_upload_bytes: int = 20_971_520,
+) -> str:
+    """Validate upload filename extension and byte size before queuing ingestion."""
+    safe_name = validate_filename_safe(filename)
+    ext = Path(safe_name).suffix.lower()
+    if ext not in ALLOWED_EXTENSIONS:
+        raise IngestionError(
+            ingestion_code=IngestionErrorCode.UNSUPPORTED_MEDIA_TYPE,
+            message=f"Định dạng tệp '{ext or 'unknown'}' không được hỗ trợ.",
+            status_code=415,
+        )
+    if size_bytes <= 0:
+        raise IngestionError(
+            ingestion_code=IngestionErrorCode.PARSE_FAILED,
+            message="Tệp rỗng không có nội dung.",
+            status_code=422,
+        )
+    if size_bytes > max_upload_bytes:
+        raise IngestionError(
+            ingestion_code=IngestionErrorCode.UPLOAD_TOO_LARGE,
+            message="Tệp vượt quá dung lượng tải lên tối đa.",
+            status_code=413,
+        )
+    return ALLOWED_EXTENSIONS[ext]
+
+
 def _validate_pdf_bytes(path: Path) -> None:
     with path.open("rb") as fh:
         header = fh.read(16)
