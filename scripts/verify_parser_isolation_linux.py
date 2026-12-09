@@ -97,6 +97,8 @@ def main() -> int:
             run(
                 "docker",
                 "exec",
+                "--env",
+                "EKA_PARSER_MEMORY_PROBE=1",
                 "--workdir",
                 "/work",
                 container,
@@ -109,6 +111,8 @@ def main() -> int:
             run(
                 "docker",
                 "exec",
+                "--env",
+                "EKA_PARSER_MEMORY_PROBE=1",
                 "--workdir",
                 "/work",
                 container,
