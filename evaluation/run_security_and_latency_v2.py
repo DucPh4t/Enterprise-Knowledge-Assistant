@@ -62,6 +62,7 @@ from app.db.models import (  # noqa: E402
     DocumentVersion,
     Group,
     IndexGeneration,
+    IngestionJob,
     User,
     UserGroup,
 )
@@ -168,6 +169,7 @@ async def _run_async(args: argparse.Namespace) -> int:
     def _set_search_path(dbapi_conn: Any, _conn_record: Any) -> None:
         with dbapi_conn.cursor() as cur:
             cur.execute(f'SET search_path TO "{schema_name}"')
+        dbapi_conn.commit()
 
     Base.metadata.create_all(eval_engine)
     sf = sessionmaker(bind=eval_engine, autoflush=False, expire_on_commit=False)
@@ -317,8 +319,19 @@ async def _run_async(args: argparse.Namespace) -> int:
                             size_bytes=1024,
                             sha256="0" * 64,
                             effective_from=ch.effective_from,
-                            status="READY",
+                            status="UPLOADED",
                             uploaded_by=admin_uid,
+                        )
+                    )
+                    s.flush()
+                    job_id = uuid4()
+                    s.add(
+                        IngestionJob(
+                            id=job_id,
+                            version_id=ch.version_id,
+                            status="SUCCEEDED",
+                            stage="done",
+                            finished_at=datetime.now(UTC),
                         )
                     )
                     s.flush()
@@ -326,16 +339,17 @@ async def _run_async(args: argparse.Namespace) -> int:
                         IndexGeneration(
                             id=ch.generation_id,
                             version_id=ch.version_id,
+                            job_id=job_id,
+                            lease_token=uuid4(),
                             status="PUBLISHED",
-                            embedding_model=repo.embedding_model,
                             embedding_revision=repo.embedding_revision,
-                            published_at=datetime.now(UTC),
                         )
                     )
                     s.flush()
                     s.execute(
                         text(
-                            "UPDATE document_versions SET active_index_generation_id = :g "
+                            "UPDATE document_versions "
+                            "SET status = 'READY', active_index_generation_id = :g "
                             "WHERE id = :v"
                         ),
                         {"g": ch.generation_id, "v": ch.version_id},
@@ -349,10 +363,12 @@ async def _run_async(args: argparse.Namespace) -> int:
                         id=ch.chunk_id,
                         version_id=ch.version_id,
                         ordinal=ch.ordinal,
-                        text=ch.text,
+                        text=ch.text.replace("\x00", ""),
                         text_hash=ch.text_hash,
                         page=ch.locator.page,
-                        section=ch.locator.section,
+                        section=(
+                            ch.locator.section.replace("\x00", "") if ch.locator.section else None
+                        ),
                         line_start=ch.locator.line_start,
                         line_end=ch.locator.line_end,
                         paragraph_start=ch.locator.paragraph_start,
