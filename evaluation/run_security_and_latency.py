@@ -101,12 +101,14 @@ async def _run_async(args: argparse.Namespace) -> int:
     retriever = MilvusRetriever(store=store, repository=repo, embedder=embedder, reranker=reranker)
 
     settings = get_settings()
+    if not settings.allow_external_llm:
+        raise SystemExit("ALLOW_EXTERNAL_LLM=false blocks outbound DeepSeek calls (SEC30).")
     tracker = CostTracker(max_cost_usd=float(args.max_cost_usd))
     llm = DeepSeekLLMProvider(
         api_key=settings.deepseek_api_key.get_secret_value(),
         base_url=settings.llm_base_url,
         model_name=settings.llm_model,
-        allow_external_llm=True,
+        allow_external_llm=settings.allow_external_llm,
         cost_tracker=tracker,
     )
     rag = RAGService(

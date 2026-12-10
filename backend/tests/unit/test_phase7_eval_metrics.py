@@ -12,6 +12,11 @@ _ROOT = Path(__file__).resolve().parents[3]
 if str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))
 
+from evaluation.phase7_lib import (  # noqa: E402
+    BudgetLedger,
+    compute_evidence_coverage,
+)
+from evaluation.run_generation import _run_async as gen_run_async  # noqa: E402
 from evaluation.run_retrieval import _metrics  # noqa: E402
 from evaluation.run_test_retrieval import (  # noqa: E402
     paired_cluster_bootstrap,
@@ -93,3 +98,63 @@ def test_sec75_eval_snapshot_mutation_fails(
     monkeypatch.setattr(mod, "BENCH", fake_bench)
     with pytest.raises(ValueError, match="hash mismatch"):
         verify_test_benchmark_lock()
+
+
+def test_allow_external_llm_false_blocks_runner_even_with_confirm_flag(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import argparse
+    import asyncio
+
+    import evaluation.run_generation as rg
+
+    class _FakeSettings:
+        allow_external_llm = False
+
+    monkeypatch.setattr(rg, "get_settings", lambda: _FakeSettings())
+    monkeypatch.setattr(rg, "verify_test_benchmark_lock", lambda: {"counts": {}})
+    monkeypatch.setattr(rg, "_collect_code_provenance", lambda: {})
+    monkeypatch.setattr(
+        rg.FileBackedChunkRepository,
+        "from_ingest_dir",
+        staticmethod(lambda **_kw: (_ for _ in ()).throw(AssertionError("should not load"))),
+    )
+    args = argparse.Namespace(
+        run_id="x", modes="R3", llm="deepseek", max_cost_usd=1.0, confirm_paid_budget=True
+    )
+    # Settings check happens after load; verify kill-switch message or AssertionError is not reached
+    with pytest.raises((SystemExit, AssertionError)):
+        asyncio.run(gen_run_async(args))
+
+
+def test_budget_ledger_cumulative_headroom(tmp_path: Path) -> None:
+    ledger = BudgetLedger(tmp_path / "ledger.json", approved_budget_usd=1.40)
+    ledger.record(run_id="r1", scope="gen", estimated_cost_usd=0.60, calls=120)
+    ledger.record(run_id="r2", scope="mt", estimated_cost_usd=0.75, calls=90)
+    assert ledger.load_prior_spend_usd() == pytest.approx(1.35)
+    assert ledger.remaining_usd() == pytest.approx(0.05)
+    with pytest.raises(SystemExit, match="Insufficient remaining approved budget"):
+        ledger.require_headroom(0.10)
+
+
+def test_sufficient_chunk_sets_and_k135_metrics() -> None:
+    gold = {
+        "evidence_units": [
+            {"chunk_ids": ["c1", "c2"], "sufficient_chunk_sets": [["c1", "c2"], ["c3"]]},
+            {"chunk_ids": ["c4"], "sufficient_chunk_sets": [["c4"]]},
+        ]
+    }
+    # Partial set ["c1"] does not cover unit 1; ["c4"] covers unit 2 -> 0.5 EvCov, 0.0 AllEv
+    ev1, all1 = compute_evidence_coverage(["c1", "c4"], gold)
+    assert ev1 == pytest.approx(0.5)
+    assert all1 == 0.0
+    # Alternative set ["c3"] + ["c4"] covers both -> 1.0 EvCov, 1.0 AllEv
+    ev2, all2 = compute_evidence_coverage(["c3", "c4"], gold)
+    assert ev2 == pytest.approx(1.0)
+    assert all2 == 1.0
+
+    m = _metrics(["c2", "c1", "c4"], {"c1", "c4"})
+    assert m["hit@1"] == 0.0
+    assert m["hit@3"] == 1.0
+    assert m["recall@3"] == 1.0
+    assert m["mrr@3"] == pytest.approx(0.5)

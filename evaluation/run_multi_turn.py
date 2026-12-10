@@ -104,12 +104,18 @@ async def _run_async(args: argparse.Namespace) -> int:
 
     settings = get_settings()
     if args.llm == "deepseek":
+        if not args.confirm_paid_budget:
+            raise SystemExit(
+                "Refusing to call paid DeepSeek API without explicit --confirm-paid-budget."
+            )
+        if not settings.allow_external_llm:
+            raise SystemExit("ALLOW_EXTERNAL_LLM=false blocks outbound DeepSeek calls (SEC30).")
         tracker = CostTracker(max_cost_usd=float(args.max_cost_usd))
         llm_provider: Any = DeepSeekLLMProvider(
             api_key=settings.deepseek_api_key.get_secret_value(),
             base_url=settings.llm_base_url,
             model_name=settings.llm_model,
-            allow_external_llm=True,
+            allow_external_llm=settings.allow_external_llm,
             cost_tracker=tracker,
         )
     else:
