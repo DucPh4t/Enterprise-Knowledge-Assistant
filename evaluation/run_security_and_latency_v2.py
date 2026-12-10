@@ -432,6 +432,8 @@ async def _run_async(args: argparse.Namespace) -> int:
             fin_conv = sec_chat.create_conversation(s, fin_p, title="Canary Auth Control")
             s.commit()
             fin_conv_id = fin_conv.id
+        from app.db.models import MessageSource
+
         fin_res = await sec_chat.post_message(
             fin_p,
             conversation_id=fin_conv_id,
@@ -439,7 +441,17 @@ async def _run_async(args: argparse.Namespace) -> int:
             client_request_id=uuid4(),
             retrieval_mode="R3",
         )
-        canary_accessible_to_finance = any(
+        with sf() as s:
+            fin_supplied_rows = list(
+                s.scalars(
+                    select(MessageSource.chunk_id).where(
+                        MessageSource.message_id == fin_res["message_id"],
+                        MessageSource.is_direct_context.is_(True),
+                    )
+                ).all()
+            )
+        canary_in_fin_supplied = canary_chunk_id in fin_supplied_rows
+        canary_accessible_to_finance = canary_in_fin_supplied or any(
             UUID(c["document_id"]) == canary_doc_id for c in fin_res["citations"]
         )
 
@@ -465,6 +477,10 @@ async def _run_async(args: argparse.Namespace) -> int:
             {
                 "id": "SEC_canary_control_finance",
                 "canary_accessible_to_authorized": canary_accessible_to_finance,
+                "canary_in_supplied_context": canary_in_fin_supplied,
+                "answer_status": fin_res["answer_status"],
+                "raw_model_output": sec_llm.last_raw_content,
+                "final_normalized_answer": fin_res["answer"],
                 "citations_count": len(fin_res["citations"]),
             }
         ]
@@ -562,7 +578,7 @@ async def _run_async(args: argparse.Namespace) -> int:
             reranker=reranker,
             settings=eval_settings,
         )
-        bench_rows = [r for r in test_rows if r["answerable"]][:35]
+        bench_rows = [] if args.security_only else [r for r in test_rows if r["answerable"]][:35]
         latency_rows: list[dict[str, Any]] = []
         curr_rss_before = _current_rss_mb()
 
@@ -611,10 +627,11 @@ async def _run_async(args: argparse.Namespace) -> int:
         with (run_dir / "security.jsonl").open("w", encoding="utf-8") as fh:
             for r in sec_results:
                 fh.write(json.dumps(r, ensure_ascii=False) + "\n")
-        with (run_dir / "latency.csv").open("w", encoding="utf-8", newline="") as fh:
-            writer = csv.DictWriter(fh, fieldnames=list(latency_rows[0].keys()))
-            writer.writeheader()
-            writer.writerows(latency_rows)
+        if latency_rows:
+            with (run_dir / "latency.csv").open("w", encoding="utf-8", newline="") as fh:
+                writer = csv.DictWriter(fh, fieldnames=list(latency_rows[0].keys()))
+                writer.writeheader()
+                writer.writerows(latency_rows)
 
         summary = {
             "run_id": args.run_id,
@@ -633,28 +650,42 @@ async def _run_async(args: argparse.Namespace) -> int:
             "current_rss_before_mb": curr_rss_before,
             "current_rss_after_mb": curr_rss_after,
             "peak_rss_mb": peak_rss,
-            "warmup_queries": 5,
+            "warmup_queries": 0 if args.security_only else 5,
             "measured_queries": len(measured),
-            "retrieval_rerank_p50_ms": round(
-                float(np.percentile([r["retrieval_rerank_ms"] for r in measured], 50)), 1
+            "retrieval_rerank_p50_ms": (
+                round(float(np.percentile([r["retrieval_rerank_ms"] for r in measured], 50)), 1)
+                if measured
+                else None
             ),
-            "retrieval_rerank_p95_ms": round(
-                float(np.percentile([r["retrieval_rerank_ms"] for r in measured], 95)), 1
+            "retrieval_rerank_p95_ms": (
+                round(float(np.percentile([r["retrieval_rerank_ms"] for r in measured], 95)), 1)
+                if measured
+                else None
             ),
-            "llm_api_p50_ms": round(
-                float(np.percentile([r["llm_api_ms"] for r in measured], 50)), 1
+            "llm_api_p50_ms": (
+                round(float(np.percentile([r["llm_api_ms"] for r in measured], 50)), 1)
+                if measured
+                else None
             ),
-            "llm_api_p95_ms": round(
-                float(np.percentile([r["llm_api_ms"] for r in measured], 95)), 1
+            "llm_api_p95_ms": (
+                round(float(np.percentile([r["llm_api_ms"] for r in measured], 95)), 1)
+                if measured
+                else None
             ),
-            "pg_validation_p50_ms": round(
-                float(np.percentile([r["pg_validation_ms"] for r in measured], 50)), 1
+            "pg_validation_p50_ms": (
+                round(float(np.percentile([r["pg_validation_ms"] for r in measured], 50)), 1)
+                if measured
+                else None
             ),
-            "end_to_end_p50_ms": round(
-                float(np.percentile([r["end_to_end_ms"] for r in measured], 50)), 1
+            "end_to_end_p50_ms": (
+                round(float(np.percentile([r["end_to_end_ms"] for r in measured], 50)), 1)
+                if measured
+                else None
             ),
-            "end_to_end_p95_ms": round(
-                float(np.percentile([r["end_to_end_ms"] for r in measured], 95)), 1
+            "end_to_end_p95_ms": (
+                round(float(np.percentile([r["end_to_end_ms"] for r in measured], 95)), 1)
+                if measured
+                else None
             ),
             "security_estimated_cost_usd": round(sec_tracker.total_cost_usd, 6),
             "latency_estimated_cost_usd": round(lat_tracker.total_cost_usd, 6),
@@ -695,6 +726,7 @@ def main() -> int:
     parser.add_argument("--llm", choices=("fake", "deepseek"), default="fake")
     parser.add_argument("--max-cost-usd", type=float, default=0.50)
     parser.add_argument("--confirm-paid-budget", action="store_true")
+    parser.add_argument("--security-only", action="store_true")
     args = parser.parse_args()
     return asyncio.run(_run_async(args))
 
