@@ -165,14 +165,24 @@ def get_current_principal(
         auth = AuthService(settings=settings, authz=authz)
         request.app.state.auth_service = auth
     principal = auth.authenticate(session, header[7:])
+    is_chat = request.url.path.endswith(("/messages", "/messages/stream"))
     if request.method == "POST" and (
-        request.url.path.endswith("/messages")
-        or request.url.path == "/api/v1/documents"
-        or request.url.path.endswith("/versions")
+        is_chat or request.url.path == "/api/v1/documents" or request.url.path.endswith("/versions")
     ):
         from app.api.v1.auth import get_limiter
 
-        category = "chat" if request.url.path.endswith("/messages") else "upload"
+        category = "chat" if is_chat else "upload"
         maximum = settings.chat_rate_per_min if category == "chat" else settings.upload_rate_per_min
         get_limiter(request).check(category, principal.user_id, maximum)
     return principal
+
+
+def get_stream_principal(
+    request: Request,
+    sf: Annotated[sessionmaker[Session], Depends(get_session_factory)],
+    settings: Annotated[Settings, Depends(get_settings)],
+    authz: Annotated[AuthorizationService, Depends(get_authz_service)],
+) -> Principal:
+    """Release the authentication connection before stream admission and delivery."""
+    with sf() as session:
+        return get_current_principal(request, session, settings, authz)

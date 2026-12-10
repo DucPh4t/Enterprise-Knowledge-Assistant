@@ -2,18 +2,24 @@
 
 from __future__ import annotations
 
+from datetime import datetime
 from typing import Annotated
 from uuid import UUID
 
+import anyio
 from fastapi import APIRouter, Depends, Query, Response
 from sqlalchemy.orm import Session
+from starlette.responses import StreamingResponse
+from starlette.types import Receive, Scope, Send
 
 from app.api.deps import (
     get_chat_service,
     get_current_principal,
     get_db_session,
     get_request_uuid,
+    get_stream_principal,
 )
+from app.core.errors import ValidationError
 from app.domain.rag import Principal
 from app.schemas.conversations import (
     ConversationCreateRequest,
@@ -27,7 +33,9 @@ from app.schemas.conversations import (
     MessageSourceResponse,
     PostMessageResponse,
 )
+from app.services.admin import _decode_cursor, _encode_cursor
 from app.services.chat import ChatService
+from app.services.chat_stream import ChatStream, open_chat_stream
 
 router = APIRouter(tags=["conversations"])
 
@@ -58,8 +66,27 @@ def list_conversations(
     session: Annotated[Session, Depends(get_db_session)],
     chat_service: Annotated[ChatService, Depends(get_chat_service)],
     limit: Annotated[int, Query(ge=1, le=100)] = 20,
+    cursor: Annotated[str | None, Query(max_length=2048)] = None,
 ) -> ConversationListResponse:
-    convs = chat_service.list_conversations(session, principal, limit=limit)
+    before = None
+    if cursor is not None:
+        fields = _decode_cursor(cursor, "conversations", {"created_at", "id"})
+        try:
+            created = datetime.fromisoformat(fields["created_at"])
+            if created.tzinfo is None:
+                raise ValueError
+            before = (created, UUID(fields["id"]))
+        except ValueError as exc:
+            raise ValidationError("Con trỏ phân trang không hợp lệ.") from exc
+    rows = chat_service.list_conversations(session, principal, limit=limit + 1, before=before)
+    convs = rows[:limit]
+    next_cursor = (
+        _encode_cursor(
+            "conversations", created_at=convs[-1].created_at.isoformat(), id=str(convs[-1].id)
+        )
+        if len(rows) > limit
+        else None
+    )
     return ConversationListResponse(
         items=[
             ConversationResponse(
@@ -69,7 +96,8 @@ def list_conversations(
                 updated_at=c.updated_at,
             )
             for c in convs
-        ]
+        ],
+        next_cursor=next_cursor,
     )
 
 
@@ -136,6 +164,64 @@ async def post_message(
         retrieval_mode=body.retrieval_mode,
     )
     return PostMessageResponse.model_validate(result)
+
+
+class ValidatedChatResponse(StreamingResponse):
+    """Observe peer disconnect even while a blocked model has no bytes to send."""
+
+    def __init__(self, stream: ChatStream) -> None:
+        self.stream = stream
+        self.frames = stream.events()
+        super().__init__(
+            self.frames,
+            media_type="text/event-stream",
+            headers={"Cache-Control": "no-store", "X-Accel-Buffering": "no"},
+        )
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        try:
+            async with anyio.create_task_group() as group:
+
+                async def disconnect() -> None:
+                    await self.listen_for_disconnect(receive)
+                    group.cancel_scope.cancel()
+
+                group.start_soon(disconnect)
+                try:
+                    await self.stream_response(send)
+                except OSError:
+                    # ASGI servers can report a closed client before http.disconnect arrives.
+                    pass
+                finally:
+                    group.cancel_scope.cancel()
+        finally:
+            with anyio.CancelScope(shield=True):
+                await self.frames.aclose()
+                await self.stream.close()
+
+
+@router.post(
+    "/conversations/{conversation_id}/messages/stream",
+    response_class=StreamingResponse,
+    responses={200: {"content": {"text/event-stream": {}}}},
+)
+async def stream_message(
+    conversation_id: UUID,
+    body: MessageCreateRequest,
+    principal: Annotated[Principal, Depends(get_stream_principal)],
+    chat_service: Annotated[ChatService, Depends(get_chat_service)],
+    request_id: Annotated[UUID, Depends(get_request_uuid)],
+) -> StreamingResponse:
+    stream = await open_chat_stream(
+        chat_service,
+        principal,
+        conversation_id=conversation_id,
+        question=body.question,
+        client_request_id=body.client_request_id,
+        trace_request_id=request_id,
+        retrieval_mode=body.retrieval_mode,
+    )
+    return ValidatedChatResponse(stream)
 
 
 @router.post("/messages/{message_id}/feedback", response_model=FeedbackResponse)

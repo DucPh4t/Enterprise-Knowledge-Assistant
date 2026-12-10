@@ -207,7 +207,12 @@ class AuthService:
         )
         if family is None:
             raise AuthRequiredError()
-        return principal.model_copy(update={"session_family_id": str(claims.family_id)})
+        return principal.model_copy(
+            update={
+                "session_family_id": str(claims.family_id),
+                "access_expires_at": claims.expires_at,
+            }
+        )
 
     def authenticate(self, session: Session, access_token: str) -> Principal:
         self._set_transaction_timeouts(session)

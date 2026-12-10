@@ -9,8 +9,10 @@ import json
 import logging
 import time
 from collections.abc import Callable
+from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
 from functools import partial
+from threading import Event
 from typing import Any, NoReturn
 from uuid import UUID, uuid4
 
@@ -100,6 +102,22 @@ def _decode_seq_cursor(cursor: str) -> int:
         raise ValidationError("Con trỏ phân trang không hợp lệ.") from exc
 
 
+@dataclass
+class PendingTurn:
+    user_seq: int
+    message_id: UUID
+    turn_index: int
+    deadline: float
+    cancelled: Event = field(default_factory=Event)
+
+
+@dataclass
+class DeliveryView:
+    payload: dict[str, Any]
+    # Track every superseded source version, including uncited and inherited dependencies.
+    stale_versions: dict[UUID, UUID | None]
+
+
 class ChatService:
     """Transactional conversation, chat admission/fencing, H0 retrieval, and source provenance."""
 
@@ -144,18 +162,26 @@ class ChatService:
         return conv
 
     def list_conversations(
-        self, session: Session, principal: Principal, *, limit: int = 20
+        self,
+        session: Session,
+        principal: Principal,
+        *,
+        limit: int = 20,
+        before: tuple[datetime, UUID] | None = None,
     ) -> list[Conversation]:
+        stmt = select(Conversation).where(
+            Conversation.owner_id == UUID(principal.user_id), Conversation.deleted_at.is_(None)
+        )
+        if before is not None:
+            created, cid = before
+            stmt = stmt.where(
+                (Conversation.created_at < created)
+                | ((Conversation.created_at == created) & (Conversation.id < cid))
+            )
         return list(
             session.scalars(
-                select(Conversation)
-                .where(
-                    Conversation.owner_id == UUID(principal.user_id),
-                    Conversation.deleted_at.is_(None),
-                )
-                .order_by(Conversation.created_at.desc(), Conversation.id.desc())
-                .limit(limit)
-            ).all()
+                stmt.order_by(Conversation.created_at.desc(), Conversation.id.desc()).limit(limit)
+            )
         )
 
     def get_conversation(
@@ -198,12 +224,14 @@ class ChatService:
         session.flush()
 
     def _compute_message_visibility(
-        self, session: Session, principal: Principal, message: Message
+        self,
+        session: Session,
+        principal: Principal,
+        message: Message,
+        stale_versions: dict[UUID, UUID | None] | None = None,
     ) -> tuple[str, list[CitationItem]]:
         """Evaluate read-time visibility (visible/stale/redacted) & citations (§9.1/§10)."""
         if message.role == "user" or message.status != "completed":
-            return ("visible", [])
-        if message.answer_status == "insufficient_evidence":
             return ("visible", [])
 
         srcs = list(
@@ -237,6 +265,8 @@ class ChatService:
                 return ("redacted", [])
             if ver.status == "SUPERSEDED" or doc.active_version_id != ver.id:
                 any_superseded = True
+                if stale_versions is not None:
+                    stale_versions[ver.id] = doc.active_version_id
 
         vis = "stale" if any_superseded else "visible"
         citations: list[CitationItem] = []
@@ -247,6 +277,7 @@ class ChatService:
             citations.append(
                 CitationItem(
                     label=s.citation_label,
+                    source_path=f"/api/v1/messages/{message.id}/sources/{s.citation_label}",
                     chunk_id=ch.id,
                     document_id=doc.id,
                     version_id=ver.id,
@@ -268,11 +299,18 @@ class ChatService:
         return (vis, citations)
 
     def _serialize_assistant_message(
-        self, session: Session, principal: Principal, msg: Message, client_request_id: UUID
+        self,
+        session: Session,
+        principal: Principal,
+        msg: Message,
+        client_request_id: UUID,
+        stale_versions: dict[UUID, UUID | None] | None = None,
     ) -> dict[str, Any]:
-        vis, citations = self._compute_message_visibility(session, principal, msg)
+        vis, citations = self._compute_message_visibility(session, principal, msg, stale_versions)
         content = msg.content
         answer_status = msg.answer_status
+        if answer_status == "insufficient_evidence" and content == SAFE_ABSTENTION_VI:
+            content = "Tôi chưa tìm thấy đủ thông tin trong các tài liệu bạn có thể truy cập."
         if vis == "redacted":
             content = "Nội dung không còn khả dụng."
             answer_status = None
@@ -289,6 +327,27 @@ class ChatService:
             "answer": content,
             "citations": [c.model_dump(mode="json") for c in citations],
         }
+
+    def read_delivery_view(
+        self, principal: Principal, conversation_id: UUID, message_id: UUID
+    ) -> DeliveryView:
+        with self._sf() as session:
+            self._set_transaction_timeouts(session)
+            fresh = self._authz.validate_principal(session, principal)
+            self.get_conversation(session, fresh, conversation_id)
+            msg = session.get(Message, message_id)
+            if msg is None or msg.conversation_id != conversation_id or msg.status != "completed":
+                raise ConflictError(
+                    "Lượt hỏi không còn khả dụng.", code=DomainErrorCode.INTERRUPTED
+                )
+            return self._delivery_view(session, fresh, msg)
+
+    def _delivery_view(self, session: Session, principal: Principal, msg: Message) -> DeliveryView:
+        stale: dict[UUID, UUID | None] = {}
+        payload = self._serialize_assistant_message(
+            session, principal, msg, msg.client_request_id, stale
+        )
+        return DeliveryView(payload, stale)
 
     def list_messages(
         self,
@@ -443,12 +502,39 @@ class ChatService:
         trace_request_id: UUID | None = None,
         retrieval_mode: str = "R3",
     ) -> dict[str, Any]:
+        reservation = await self.reserve_message(
+            principal,
+            conversation_id=conversation_id,
+            question=question,
+            client_request_id=client_request_id,
+            trace_request_id=trace_request_id,
+        )
+        if isinstance(reservation, DeliveryView):
+            return reservation.payload
+        return await self.generate_reserved(
+            principal,
+            reservation,
+            conversation_id=conversation_id,
+            question=question,
+            client_request_id=client_request_id,
+            retrieval_mode=retrieval_mode,
+        )
+
+    async def reserve_message(
+        self,
+        principal: Principal,
+        *,
+        conversation_id: UUID,
+        question: str,
+        client_request_id: UUID,
+        trace_request_id: UUID | None,
+    ) -> PendingTurn | DeliveryView:
         cleaned_q = question.strip()
         if not cleaned_q or len(cleaned_q) > 2000:
             raise ValidationError("Câu hỏi phải từ 1 đến 2.000 ký tự.")
 
         # 1. Reserve user + pending assistant message under admission lock (§6.2)
-        def reserve() -> tuple[int, UUID, float] | dict[str, Any]:
+        def reserve() -> PendingTurn | DeliveryView:
             with self._sf() as session:
                 self._set_transaction_timeouts(session)
                 acquire_chat_admission_lock(session)
@@ -502,9 +588,7 @@ class ChatService:
                                 code=DomainErrorCode.CHAT_IN_PROGRESS,
                             )
                         if ex_a.status == "completed":
-                            return self._serialize_assistant_message(
-                                session, principal, ex_a, client_request_id
-                            )
+                            return self._delivery_view(session, principal, ex_a)
                         stored_code = DomainErrorCode(
                             ex_a.error_code or DomainErrorCode.INTERRUPTED
                         )
@@ -554,10 +638,12 @@ class ChatService:
                     )
                 )
                 if int(global_pending or 0) >= self._settings.effective_chat_max_inflight_global:
-                    raise RateLimitError(
+                    busy = RateLimitError(
                         "Hệ thống đang quá tải, vui lòng thử lại sau.",
                         code=DomainErrorCode.CHAT_CAPACITY_EXCEEDED,
                     )
+                    busy.headers = {"Retry-After": "1"}
+                    raise busy
 
                 max_turn = session.scalar(
                     select(func.coalesce(func.max(Message.turn_index), 0)).where(
@@ -605,15 +691,28 @@ class ChatService:
                 anchored_at = time.monotonic()
                 remaining_init = max((req_deadline - _db_now(session)).total_seconds(), 0.0)
                 mono_deadline = anchored_at + remaining_init
-            return user_msg_seq, assistant_msg_id, mono_deadline
+            return PendingTurn(user_msg_seq, assistant_msg_id, base_turn + 2, mono_deadline)
 
         try:
-            reservation = await asyncio.to_thread(reserve)
+            return await asyncio.to_thread(reserve)
         except DBAPIError as exc:
             _raise_db_error(exc)
-        if isinstance(reservation, dict):
-            return reservation
-        user_msg_seq, assistant_msg_id, mono_deadline = reservation
+
+    async def generate_reserved(
+        self,
+        principal: Principal,
+        reservation: PendingTurn,
+        *,
+        conversation_id: UUID,
+        question: str,
+        client_request_id: UUID,
+        retrieval_mode: str,
+        on_generating: Callable[[], None] | None = None,
+    ) -> dict[str, Any]:
+        cleaned_q = question.strip()
+        user_msg_seq = reservation.user_seq
+        assistant_msg_id = reservation.message_id
+        mono_deadline = reservation.deadline
 
         def _require_remaining() -> float:
             rem = mono_deadline - time.monotonic()
@@ -721,6 +820,7 @@ class ChatService:
                         direct_chunks=[],
                         cited_labels=set(),
                         inherited_cids=inherited_all_cids,
+                        cancelled=reservation.cancelled,
                     )
                 )
 
@@ -777,6 +877,7 @@ class ChatService:
                         direct_chunks=[],
                         cited_labels=set(),
                         inherited_cids=inherited_all_cids,
+                        cancelled=reservation.cancelled,
                     )
                 )
 
@@ -824,6 +925,8 @@ class ChatService:
                     timeout_seconds=max(1, int(llm_timeout)),
                 )
                 try:
+                    if attempt == 0 and on_generating is not None:
+                        on_generating()
                     llm_res = await asyncio.wait_for(
                         self._llm.generate(messages, gen_cfg),
                         timeout=llm_timeout,
@@ -869,6 +972,7 @@ class ChatService:
                     direct_chunks=supplied_chunks,
                     cited_labels={c.label for c in validated.citations},
                     inherited_cids=inherited_all_cids,
+                    cancelled=reservation.cancelled,
                 )
             )
         except OutputValidationError as exc:
@@ -946,6 +1050,13 @@ class ChatService:
                         code=DomainErrorCode.INTERRUPTED,
                     )
 
+    def interrupt_turn(self, conversation_id: UUID, turn: PendingTurn) -> None:
+        self._commit_failure(
+            conversation_id=conversation_id,
+            assistant_msg_id=turn.message_id,
+            error_code=DomainErrorCode.INTERRUPTED.value,
+        )
+
     def _commit_failure(
         self, *, conversation_id: UUID, assistant_msg_id: UUID, error_code: str
     ) -> None:
@@ -977,6 +1088,7 @@ class ChatService:
         direct_chunks: list[AuthoritativeChunk],
         cited_labels: set[str],
         inherited_cids: list[UUID],
+        cancelled: Event | None = None,
     ) -> dict[str, Any]:
         with self._sf() as session:
             self._set_transaction_timeouts(session)
@@ -1010,43 +1122,16 @@ class ChatService:
                         code=DomainErrorCode.INTERRUPTED,
                     )
             if inherited_cids:
-                inh_docs = list(
-                    session.scalars(
-                        select(DocumentVersion.document_id)
-                        .join(Chunk, Chunk.version_id == DocumentVersion.id)
-                        .where(Chunk.id.in_(inherited_cids))
-                    ).all()
-                )
-                for inh_doc_id in set(inh_docs):
-                    if not self._authz.can_read_document(session, fresh_p, inh_doc_id):
-                        session.rollback()
-                        raise ConflictError(
-                            "Quyền truy cập ngữ cảnh lịch sử đã thay đổi.",
-                            code=DomainErrorCode.INTERRUPTED,
-                        )
-
-            res = session.execute(
-                update(Message)
-                .where(
-                    Message.id == assistant_msg_id,
-                    Message.status == "pending",
-                    Message.request_deadline_at > func.clock_timestamp(),
-                )
-                .values(
-                    content=answer,
-                    status="completed",
-                    answer_status=answer_status,
-                    error_code=None,
-                    request_deadline_at=None,
-                    pending_expires_at=None,
-                )
-            )
-            if int(getattr(res, "rowcount", 0) or 0) != 1:
-                session.rollback()
-                raise ConflictError(
-                    "Yêu cầu đã hết hạn hoặc bị hủy.",
-                    code=DomainErrorCode.INTERRUPTED,
-                )
+                versions = session.scalars(
+                    select(Chunk.version_id).where(Chunk.id.in_(inherited_cids))
+                ).all()
+                if len(versions) != len(set(inherited_cids)) or not set(versions).issubset(
+                    scope.allowed_version_ids
+                ):
+                    raise ConflictError(
+                        "Quyền truy cập hoặc phiên bản ngữ cảnh lịch sử đã thay đổi.",
+                        code=DomainErrorCode.INTERRUPTED,
+                    )
 
             direct_ids = {ch.chunk_id for ch in direct_chunks}
             ordinal = 1
@@ -1075,6 +1160,33 @@ class ChatService:
                     )
                 )
                 ordinal += 1
+            # A source INSERT can wait on a lock. Fence completion after all writes have flushed.
+            session.flush()
+            res = session.execute(
+                update(Message)
+                .where(
+                    Message.id == assistant_msg_id,
+                    Message.status == "pending",
+                    Message.request_deadline_at > func.clock_timestamp(),
+                )
+                .values(
+                    content=answer,
+                    status="completed",
+                    answer_status=answer_status,
+                    error_code=None,
+                    request_deadline_at=None,
+                    pending_expires_at=None,
+                )
+            )
+            if int(getattr(res, "rowcount", 0) or 0) != 1:
+                session.rollback()
+                raise ConflictError(
+                    "Yêu cầu đã hết hạn hoặc bị hủy.",
+                    code=DomainErrorCode.INTERRUPTED,
+                )
+
+            if cancelled is not None and cancelled.is_set():
+                raise ConflictError("Lượt hỏi đã bị hủy.", code=DomainErrorCode.INTERRUPTED)
             session.commit()
             msg = session.get(Message, assistant_msg_id)
             assert msg is not None
