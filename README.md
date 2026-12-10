@@ -4,7 +4,7 @@ Bilingual (Vietnamese/English) Enterprise RAG assistant for the synthetic organi
 
 ## Current Status
 
-Phases 1–5 are merged. Phase 6 adds the Vietnamese web client and validated-answer SSE on `codex/phase6-frontend`; see [docs/STATUS.md](docs/STATUS.md) and the [Phase 6 report](docs/implementation/phase-6.md) for verification and review status.
+Phases 1–6 are merged (`a7906e7`). Phase 7 evaluation (`R0–R5` on 150 frozen TEST queries, 60-query generation, 45-turn `H0` multi-turn, `SEC19`/`SEC20` real-model probes, and latency/RAM) is running on `codex/phase7-evaluation`; see [docs/STATUS.md](docs/STATUS.md) and [docs/results/evaluation.md](docs/results/evaluation.md) (awaiting Human Rubric scoring).
 
 ## Quickstart (Local Host)
 
