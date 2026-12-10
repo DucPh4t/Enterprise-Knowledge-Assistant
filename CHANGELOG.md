@@ -4,6 +4,14 @@ All notable changes to Enterprise Knowledge Assistant (EKA) are documented here.
 
 ## [Unreleased]
 
+### Phase 6 — Vietnamese frontend and validated-answer SSE
+
+- Added Vite/React/TypeScript, React Router and TanStack Query with same-origin API proxy, Vietnamese chat/document/admin routes, source drawer, feedback and authenticated RFC5987 downloads.
+- Added in-memory Web Locks/BroadcastChannel authentication, per-tab mutation ordering, cache/stream cleanup on session changes and owner-scoped draft/idempotency recovery across navigation, reload and forced re-login.
+- Added validated-answer SSE on the existing chat pipeline, early metadata/progress/independent heartbeats, per-frame live authorization, historical stale/redacted replay and disconnect/deadline completion fences. Shared CitationItem and conversation cursor contracts span transports.
+- Added actual-infrastructure Playwright and PG/Redis/Milvus SSE regressions, controlled browser security cases, mobile/keyboard/axe checks, CI browser infrastructure and separately recorded real shared BGE sidecar smoke flows with fake generation.
+- Final independent review fixed pending-turn draft overwrite, Unicode title/question boundaries, auth DB connection retention, provenance-flush completion races and the CI integration glob. Phase6 remains on a review branch and is not merged.
+
 ### Phase 0 — Bootstrap, Environment & Compatibility Audit
 - Initialized repository layout, `.gitignore`, `.env.example`, `README.md`, `Makefile`, and PR CI workflow (`.github/workflows/ci.yml`).
 - Added Python 3.12 backend package (`backend/pyproject.toml`, `backend/uv.lock`) with Ruff, mypy (strict), and pytest.

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import UTC, date, datetime
 from uuid import UUID
 
 from sqlalchemy import select
@@ -47,6 +47,10 @@ class AuthorizationService:
         return principal, int(user.auth_version)
 
     def validate_principal(self, session: Session, principal: Principal) -> Principal:
+        if principal.access_expires_at is not None and principal.access_expires_at <= datetime.now(
+            UTC
+        ):
+            raise AuthRequiredError()
         fresh, version = self.resolve_principal(session, UUID(principal.user_id))
         if version != principal.auth_version:
             raise AuthRequiredError()
@@ -63,7 +67,12 @@ class AuthorizationService:
             )
             if live is None:
                 raise AuthRequiredError()
-        return fresh.model_copy(update={"session_family_id": principal.session_family_id})
+        return fresh.model_copy(
+            update={
+                "session_family_id": principal.session_family_id,
+                "access_expires_at": principal.access_expires_at,
+            }
+        )
 
     def resolve_dev_principal(
         self, session: Session, settings: Settings, user_id: UUID | None

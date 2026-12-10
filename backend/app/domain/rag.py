@@ -3,11 +3,12 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from datetime import date
+from datetime import date, datetime
 from enum import StrEnum
+from typing import Any
 from uuid import UUID
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 from app.ingestion.models import Locator
 
@@ -28,6 +29,7 @@ class Principal(BaseModel):
     is_active: bool = True
     auth_version: int = 1
     session_family_id: str | None = None
+    access_expires_at: datetime | None = None
 
 
 @dataclass(frozen=True)
@@ -93,7 +95,7 @@ class AuthoritativeChunk(BaseModel):
     locator: Locator
 
 
-class CitationItem(BaseModel):
+class CitationItem(Locator):
     """Public citation payload shared across JSON, SSE, and CLI transports (§8.3, §10)."""
 
     label: str
@@ -106,6 +108,20 @@ class CitationItem(BaseModel):
     locator: Locator
     snippet: str
     is_stale: bool = False
+
+    # A CLI citation is not attached to a persisted message.
+    source_path: str | None = None
+
+    @model_validator(mode="before")
+    @classmethod
+    def include_public_locator_fields(cls, value: Any) -> Any:
+        if isinstance(value, dict):
+            locator = value.get("locator")
+            if isinstance(locator, Locator):
+                locator = locator.model_dump()
+            if isinstance(locator, dict):
+                return {**value, **locator}
+        return value
 
 
 class LLMMessage(BaseModel):

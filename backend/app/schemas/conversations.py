@@ -8,6 +8,8 @@ from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from app.domain.rag import CitationItem
+
 
 class ConversationCreateRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -28,6 +30,7 @@ class ConversationListResponse(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     items: list[ConversationResponse]
+    next_cursor: str | None = None
 
 
 class MessageCreateRequest(BaseModel):
@@ -52,7 +55,7 @@ class MessageItem(BaseModel):
     answer_status: str | None = None
     error_code: str | None = None
     visibility_status: str | None = None
-    citations: list[dict[str, Any]] = Field(default_factory=list)
+    citations: list[CitationItem] = Field(default_factory=list)
 
 
 class MessageListResponse(BaseModel):
@@ -74,7 +77,7 @@ class PostMessageResponse(BaseModel):
     error_code: str | None = None
     visibility_status: str
     answer: str
-    citations: list[dict[str, Any]]
+    citations: list[CitationItem]
     meta: dict[str, Any] = Field(default_factory=dict)
 
 
@@ -97,6 +100,6 @@ class FeedbackResponse(BaseModel):
 class MessageSourceResponse(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    citation: dict[str, Any]
+    citation: CitationItem
     snippet: str
     can_download: bool

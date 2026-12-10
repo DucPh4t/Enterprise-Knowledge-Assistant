@@ -1,0 +1,160 @@
+import { useQuery } from '@tanstack/react-query'
+import { useEffect, useState } from 'react'
+import { auth } from '../lib/auth'
+import { ApiError, type CitationItem, type MessageItem } from '../lib/types'
+import { Dialog } from './Dialog'
+import { DownloadButton } from './DownloadButton'
+import { json, useSession } from './requests'
+import { Failure, Loading, Notice } from './Status'
+
+type Source = { citation: CitationItem; snippet: string; can_download: boolean }
+
+function sourceLocation(citation: CitationItem) {
+  const location = citation.locator
+  const page = citation.page ?? location?.page
+  const section = citation.section ?? location?.section
+  const line = citation.line_start ?? location?.line_start
+  const lineEnd = citation.line_end ?? location?.line_end
+  const paragraph = citation.paragraph_start ?? location?.paragraph_start
+  const paragraphEnd = citation.paragraph_end ?? location?.paragraph_end
+  return [
+    page != null ? `Trang ${page}` : '',
+    section,
+    line != null ? `Dòng ${line}${lineEnd != null && lineEnd !== line ? `–${lineEnd}` : ''}` : '',
+    paragraph != null ? `Đoạn ${paragraph}${paragraphEnd != null && paragraphEnd !== paragraph ? `–${paragraphEnd}` : ''}` : '',
+  ].filter(Boolean).join(' · ')
+}
+
+function SourceDrawer({
+  path, onClose, onUnavailable,
+}: {
+  path: string
+  onClose: () => void
+  onUnavailable: () => void
+}) {
+  const { epoch } = useSession()
+  const query = useQuery({
+    queryKey: ['source', path, epoch],
+    queryFn: ({ signal }) => auth.request<Source>(path, { signal }),
+    refetchOnMount: 'always',
+    gcTime: 0,
+  })
+  const [downloadError, setDownloadError] = useState<ApiError | null>(null)
+  useEffect(() => {
+    if (query.error instanceof ApiError && [403, 404].includes(query.error.status)) onUnavailable()
+  }, [query.error, onUnavailable])
+
+  return (
+    <Dialog title="Nguồn trích dẫn" drawer onClose={onClose}>
+      {query.isFetching && <Loading>Đang kiểm tra quyền truy cập nguồn…</Loading>}
+      {query.isError && <Failure error={query.error} retry={() => void query.refetch()} />}
+      {downloadError != null && <Failure error={downloadError} />}
+      {query.isSuccess && !query.isFetching && (
+        <div className="source-details">
+          <p className="source-label">{query.data.citation.label}</p>
+          <h3>{query.data.citation.title}</h3>
+          <p className="muted">
+            Phiên bản {query.data.citation.version_number}
+            {sourceLocation(query.data.citation) && ` · ${sourceLocation(query.data.citation)}`}
+          </p>
+          {query.data.citation.is_stale && <Notice tone="warning">Nguồn sử dụng phiên bản tài liệu cũ.</Notice>}
+          <blockquote className="plain-text">{query.data.snippet}</blockquote>
+          {query.data.can_download && !downloadError && (
+            <DownloadButton
+              documentId={query.data.citation.document_id}
+              versionId={query.data.citation.version_id}
+              onUnavailable={(failure) => {
+                setDownloadError(failure)
+                onUnavailable()
+                void query.refetch()
+              }}
+            />
+          )}
+        </div>
+      )}
+    </Dialog>
+  )
+}
+
+function Feedback({ messageId, onUnavailable }: { messageId: string; onUnavailable: () => void }) {
+  const [rating, setRating] = useState<1 | -1 | null>(null)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<unknown>(null)
+  async function submit(value: 1 | -1) {
+    setBusy(true)
+    setError(null)
+    try {
+      await auth.request(`/api/v1/messages/${encodeURIComponent(messageId)}/feedback`, json('POST', { rating: value }))
+      setRating(value)
+    } catch (failure) {
+      setError(failure)
+      if (failure instanceof ApiError && [403, 404].includes(failure.status)) onUnavailable()
+    } finally {
+      setBusy(false)
+    }
+  }
+  return (
+    <div className="feedback">
+      <div className="button-row" aria-label="Phản hồi về câu trả lời" role="group">
+        <button type="button" className="button small" aria-pressed={rating === 1} disabled={busy} onClick={() => void submit(1)}>Hữu ích</button>
+        <button type="button" className="button small" aria-pressed={rating === -1} disabled={busy} onClick={() => void submit(-1)}>Chưa hữu ích</button>
+      </div>
+      {rating != null && <small className="muted" role="status">Đã gửi phản hồi.</small>}
+      {error != null && <Failure error={error} />}
+    </div>
+  )
+}
+
+export function ChatMessage({
+  message, onUnavailable, retry, checkStatus,
+}: {
+  message: MessageItem
+  onUnavailable: () => void
+  retry?: () => void
+  checkStatus?: () => void
+}) {
+  const [sourcePath, setSourcePath] = useState<string | null>(null)
+  if (message.role === 'user') {
+    return <article className="chat-message user-message"><p className="plain-text">{message.content}</p></article>
+  }
+  const redacted = message.visibility_status === 'redacted'
+  const complete = message.storage_status === 'completed'
+  const failed = message.storage_status === 'failed'
+  return (
+    <article className="chat-message assistant-message">
+      <div className="assistant-author"><span className="message-mark" aria-hidden="true">E</span> Trợ lý tri thức</div>
+      {redacted ? <Notice tone="warning">Nội dung không còn khả dụng.</Notice> :
+        complete ? (
+          <>
+            {message.visibility_status === 'stale' && <Notice tone="warning">Câu trả lời sử dụng phiên bản tài liệu cũ</Notice>}
+            <p className="plain-text">{message.answer}</p>
+            {message.citations.length > 0 && (
+              <ul className="citation-list" aria-label="Nguồn trích dẫn">
+                {message.citations.map((citation) => (
+                  <li key={citation.label}>
+                    <button className="citation-button" type="button" aria-label={`Mở nguồn ${citation.label} ${citation.title}`}
+                      onClick={() => setSourcePath(`/api/v1/messages/${encodeURIComponent(message.message_id)}/sources/${encodeURIComponent(citation.label)}`)}>
+                      <strong>{citation.label}</strong>
+                      <span>{citation.title}{citation.is_stale && <small> Phiên bản cũ</small>}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <Feedback messageId={message.message_id} onUnavailable={onUnavailable} />
+            {sourcePath && <SourceDrawer path={sourcePath} onClose={() => setSourcePath(null)} onUnavailable={onUnavailable} />}
+          </>
+        ) : failed ? (
+          <>
+            <Notice tone="warning">{message.error_code === 'INTERRUPTED' ? 'Yêu cầu đã bị gián đoạn.' : 'Yêu cầu này chưa tạo được câu trả lời.'}</Notice>
+            {retry && <button className="button small" type="button" onClick={retry}>Thử lại câu hỏi</button>}
+          </>
+        ) : (
+          <>
+            <Loading>Đang chờ phản hồi…</Loading>
+            {checkStatus && <button className="button small" type="button" onClick={checkStatus}>Kiểm tra trạng thái</button>}
+          </>
+        )}
+    </article>
+  )
+}

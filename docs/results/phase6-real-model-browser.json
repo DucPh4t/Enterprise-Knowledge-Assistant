@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "flow": "manager upload, job reload, retry, ingest, ask, cited source",
+  "models": {
+    "embedding": "BAAI/bge-m3",
+    "embedding_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "reranker": "BAAI/bge-reranker-v2-m3",
+    "reranker_revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+    "generator": "fake-deterministic-llm",
+    "shared_sidecar": true
+  },
+  "external_llm_calls": 0
+}

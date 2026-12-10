@@ -69,10 +69,26 @@ lint:
 	$(UV) run --directory "$(BACKEND_DIR)" ruff check app tests
 	$(UV) run --directory "$(BACKEND_DIR)" ruff format --check app tests
 	$(UV) run --directory "$(BACKEND_DIR)" mypy app
+	npm --prefix "$(ROOT_DIR)/frontend" run typecheck
 
 test:
 	ALLOW_EXTERNAL_LLM=false $(UV) run --directory "$(BACKEND_DIR)" pytest
+	npm --prefix "$(ROOT_DIR)/frontend" test
 
 api:
 	@mkdir -p -m 700 "$(ROOT_DIR)/.local/storage/documents"
 	$(UV) run --directory "$(BACKEND_DIR)" python -m app.cli.serve
+
+.PHONY: frontend setup-frontend test-e2e build-frontend
+
+setup-frontend:
+	npm --prefix "$(ROOT_DIR)/frontend" ci
+
+frontend:
+	npm --prefix "$(ROOT_DIR)/frontend" run dev
+
+build-frontend:
+	npm --prefix "$(ROOT_DIR)/frontend" run build
+
+test-e2e:
+	ALLOW_EXTERNAL_LLM=false npm --prefix "$(ROOT_DIR)/frontend" run e2e
