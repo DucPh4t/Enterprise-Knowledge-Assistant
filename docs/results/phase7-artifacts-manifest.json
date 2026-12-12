@@ -7,15 +7,27 @@
   },
   "caveats": [
     "phase7_test_retrieval and phase7_test_generation were executed prior to commit bd96697 with git_dirty=true; retrieval.jsonl retained top5_chunks only (candidate ranking beyond K=5 not stored).",
-    "phase7_v3_latency_instrumented measured in-process CPU BGE via non-stream ChatService.post_message (not HTTP model-service or SSE)."
+    "phase7_v3_latency_instrumented measured in-process CPU BGE via non-stream ChatService.post_message (not HTTP model-service or browser SSE). Its pg_hydration_p50_ms (30.1 ms) overlapped inclusively with retriever_search_p50_ms (5528.4 ms); end_to_end (11454.8/14581.4 ms), rerank, and llm_api metrics remain valid."
   ],
   "corpus_freeze_hash": "04d446a510fe3e2b066eace2d90e3c42b0f67001319d04fc0cee65a82b22fadd",
   "chunks_sha256": "734dd2a26c4d53a795a3d6acd7279c961b2e8e1722f4a37b070f1dfa5d34575e",
   "artifacts": {
     "docs/results/phase7-review-bundle.tar.gz": {
       "exists": true,
-      "size_bytes": 674693,
-      "sha256": "bc7d8313c9f1beb062e130bef44f375d5aba0c47dbbdcf493ad987ceca0287e4",
+      "size_bytes": 707762,
+      "sha256": "cd733ad86bc2836e0a8009df685d416808f88254538ba745a5f0c4a5c27c2393",
+      "status": "valid"
+    },
+    "runs/phase7_test_retrieval/manifest.json": {
+      "exists": true,
+      "size_bytes": 3205,
+      "sha256": "59ea1e42863a659a0e941d7e22df934826af841a982a3693ca75b1dab65bc4dd",
+      "status": "valid"
+    },
+    "runs/phase7_test_retrieval/config.yaml": {
+      "exists": true,
+      "size_bytes": 430,
+      "sha256": "d576e1dc644abb9a69a037081f0361ffe0582e0fca92f52a59ef83d4e8e35097",
       "status": "valid"
     },
     "runs/phase7_test_retrieval/summary.json": {
@@ -44,8 +56,8 @@
     },
     "runs/phase7_offline_analysis/offline_slices_and_context_cov.json": {
       "exists": true,
-      "size_bytes": 81673,
-      "sha256": "cba440cc66b18c7830ac6c95c0a62a25c7428ac4a02a6ff6881577d5a7d5c7e4",
+      "size_bytes": 81679,
+      "sha256": "fdeb4ae01ae4be85b7f0a48c9d0ac7dd59ce900eedfe4e042aba69b3bf27c965",
       "status": "valid"
     },
     "runs/phase7_offline_analysis/multi_turn_prod_metrics_v2.json": {
@@ -60,17 +72,23 @@
       "sha256": "7a00c86332442cbee252cac1bf06a21db40eda7b1252e4f7a6651e9e56cad608",
       "status": "valid"
     },
-    "runs/phase7_offline_analysis/blind_single_turn_rubric_v2.jsonl": {
+    "runs/phase7_offline_analysis/blind_single_turn_rubric_v3.jsonl": {
       "exists": true,
-      "size_bytes": 1114944,
-      "sha256": "92bac4b515f5f453cdf6bffbbf54093ad2853ffbdfa9b2c1385aa300559de0f4",
+      "size_bytes": 1241971,
+      "sha256": "13ee49e2b68ad5112214ce1a51ed67f09260964d1387d8db8cfead950c641454",
       "status": "valid"
     },
-    "runs/phase7_offline_analysis/blind_single_turn_key_v2.json": {
+    "runs/phase7_offline_analysis/blind_single_turn_key_v3.json": {
       "exists": true,
       "size_bytes": 10682,
       "sha256": "2ca959de3b9890912468008903326db379a62c56a9e431faae087867434f64b2",
       "status": "valid"
+    },
+    "runs/phase7_offline_analysis/blind_single_turn_rubric_v2.jsonl": {
+      "exists": true,
+      "size_bytes": 1114944,
+      "sha256": "92bac4b515f5f453cdf6bffbbf54093ad2853ffbdfa9b2c1385aa300559de0f4",
+      "status": "superseded_by_v3_with_manifest_metadata"
     },
     "runs/phase7_v2_multi_turn_prod/multi_turn_summary.json": {
       "exists": true,
@@ -84,17 +102,23 @@
       "sha256": "4374d9b49c9d34c6e8ef3977e953ffc517bf5da59b38b8a9541f1eb475d2375b",
       "status": "valid"
     },
-    "runs/phase7_v2_multi_turn_prod/blind_multi_turn_rubric_v2.jsonl": {
+    "runs/phase7_v2_multi_turn_prod/blind_multi_turn_rubric_v3.jsonl": {
       "exists": true,
-      "size_bytes": 1291808,
-      "sha256": "bbb8144a35b97efe9a2f0625e15d46c2e5144373d8352012e41dcf2a7dc4eba2",
+      "size_bytes": 1492482,
+      "sha256": "ffc47c8b923a9e04b0d66408cf560d07e16f51de80b322b3ae0ac05898b6b480",
       "status": "valid"
     },
-    "runs/phase7_v2_multi_turn_prod/blind_multi_turn_key_v2.json": {
+    "runs/phase7_v2_multi_turn_prod/blind_multi_turn_key_v3.json": {
       "exists": true,
       "size_bytes": 4062,
       "sha256": "bcdeed926525f0198cf1058ab69e421208e330d2fa3faa7c5233eadc12073775",
       "status": "valid"
+    },
+    "runs/phase7_v2_multi_turn_prod/blind_multi_turn_rubric_v2.jsonl": {
+      "exists": true,
+      "size_bytes": 1291808,
+      "sha256": "bbb8144a35b97efe9a2f0625e15d46c2e5144373d8352012e41dcf2a7dc4eba2",
+      "status": "superseded_by_v3_separated_context"
     },
     "runs/phase7_v2_security_control/security.jsonl": {
       "exists": true,

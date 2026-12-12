@@ -40,7 +40,6 @@ from evaluation.run_test_retrieval import (  # noqa: E402
     verify_test_benchmark_lock,
 )
 
-from app.core.config import get_settings  # noqa: E402
 from app.domain.rag import GenerationConfig, Principal, RetrievalConfig  # noqa: E402
 from app.providers.embedding import BgeM3EmbeddingProvider  # noqa: E402
 from app.providers.llm import CostTracker, DeepSeekLLMProvider  # noqa: E402
@@ -100,9 +99,13 @@ async def _run_async(args: argparse.Namespace) -> int:
     )
     retriever = MilvusRetriever(store=store, repository=repo, embedder=embedder, reranker=reranker)
 
+    from app.core.config import get_settings
+
     settings = get_settings()
-    if not settings.allow_external_llm:
-        raise SystemExit("ALLOW_EXTERNAL_LLM=false blocks outbound DeepSeek calls (SEC30).")
+    if True:
+        raise SystemExit(
+            "Deprecated historical runner (no BudgetLedger). Use run_security_and_latency_v2.py."
+        )
     tracker = CostTracker(max_cost_usd=float(args.max_cost_usd))
     llm = DeepSeekLLMProvider(
         api_key=settings.deepseek_api_key.get_secret_value(),

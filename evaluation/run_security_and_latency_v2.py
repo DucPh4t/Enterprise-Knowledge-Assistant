@@ -113,7 +113,7 @@ def _host_ram_gb() -> float | None:
 
 
 class _RecordingLLM:
-    """Wraps LLMProvider to record raw_output and all direct provider call attempts."""
+    """Wraps LLMProvider to record raw_output, call durations (incl. cancel), and summed usage."""
 
     def __init__(self, inner: Any) -> None:
         self._inner = inner
@@ -122,27 +122,44 @@ class _RecordingLLM:
         self.last_call_ms: float = 0.0
         self.attempt_durations_ms: list[float] = []
         self.last_usage: dict[str, Any] = {}
+        self.total_usage: dict[str, Any] = {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "prompt_cache_hit_tokens": 0,
+            "estimated_cost_usd": 0.0,
+        }
 
     def reset_request(self) -> None:
         self.last_call_ms = 0.0
         self.attempt_durations_ms = []
         self.last_usage = {}
+        self.total_usage = {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "prompt_cache_hit_tokens": 0,
+            "estimated_cost_usd": 0.0,
+        }
 
     async def generate(self, messages: list[LLMMessage], config: GenerationConfig) -> LLMResult:
         t0 = time.perf_counter()
+        res: LLMResult | None = None
         try:
             res = await self._inner.generate(messages, config)
-        except Exception:
+            return res
+        finally:
             dt = (time.perf_counter() - t0) * 1000.0
             self.attempt_durations_ms.append(dt)
             self.last_call_ms += dt
-            raise
-        dt = (time.perf_counter() - t0) * 1000.0
-        self.attempt_durations_ms.append(dt)
-        self.last_call_ms += dt
-        self.last_raw_content = res.content
-        self.last_usage = res.usage.model_dump()
-        return res
+            if res is not None:
+                self.last_raw_content = res.content
+                u = res.usage.model_dump()
+                self.last_usage = u
+                self.total_usage["prompt_tokens"] += int(u.get("prompt_tokens", 0))
+                self.total_usage["completion_tokens"] += int(u.get("completion_tokens", 0))
+                self.total_usage["prompt_cache_hit_tokens"] += int(
+                    u.get("prompt_cache_hit_tokens", 0)
+                )
+                self.total_usage["estimated_cost_usd"] += float(u.get("estimated_cost_usd", 0.0))
 
 
 class _TimedReranker:
@@ -509,11 +526,13 @@ async def _run_async(args: argparse.Namespace) -> int:
         milvus.insert_chunks(all_chunks, all_vecs)
         milvus.load()
 
+        base_repo = PgChunkRepository(sf)
         timed_authz = _TimedAuthz(AuthorizationService())
-        timed_repo = _TimedChunkRepo(PgChunkRepository(sf))
+        timed_repo = _TimedChunkRepo(base_repo)
         timed_reranker = _TimedReranker(reranker)
+        # Pass unwrapped base_repo to MilvusRetriever so timed_repo times ChatService exclusively
         base_retriever = MilvusRetriever(
-            store=milvus, repository=timed_repo, embedder=embedder, reranker=timed_reranker
+            store=milvus, repository=base_repo, embedder=embedder, reranker=timed_reranker
         )
         timed_retriever = _TimedRetriever(base_retriever)
 
@@ -522,7 +541,27 @@ async def _run_async(args: argparse.Namespace) -> int:
             if args.llm == "deepseek"
             else float(args.max_cost_usd)
         )
-        sec_tracker = CostTracker(max_cost_usd=effective_cap)
+        aid_cap = attempt_id or ""
+        sec_tracker_box: list[CostTracker] = []
+        lat_tracker_box: list[CostTracker] = []
+
+        def _flush_cost(_tr: CostTracker, _u: Any) -> None:
+            if aid_cap:
+                total_est = sum(t.total_cost_usd for t in (*sec_tracker_box, *lat_tracker_box))
+                total_calls = sum(t.call_count for t in (*sec_tracker_box, *lat_tracker_box))
+                ledger.update_attempt(
+                    attempt_id=aid_cap,
+                    estimated_cost_usd=total_est,
+                    calls=total_calls,
+                    status="in_progress",
+                )
+
+        sec_tracker = CostTracker(
+            max_cost_usd=effective_cap,
+            min_call_headroom_usd=0.002 if args.llm == "deepseek" else 0.0,
+            on_record=_flush_cost,
+        )
+        sec_tracker_box.append(sec_tracker)
 
         def _make_llm(tracker: CostTracker) -> _RecordingLLM:
             if args.llm == "deepseek":
@@ -706,7 +745,13 @@ async def _run_async(args: argparse.Namespace) -> int:
 
         # 3. Single-request instrumented ChatService latency (5 warmup + 30 measured R3)
         lat_cap = max(effective_cap - sec_tracker.total_cost_usd, 0.0)
-        lat_tracker = CostTracker(max_cost_usd=lat_cap)
+        lat_tracker = CostTracker(
+            max_cost_usd=lat_cap,
+            min_call_headroom_usd=0.002 if args.llm == "deepseek" else 0.0,
+            on_record=_flush_cost,
+        )
+        lat_tracker_box.append(lat_tracker)
+        run_completed = False
         lat_llm = _make_llm(lat_tracker)
         lat_chat = ChatService(
             session_factory=sf,
@@ -736,7 +781,9 @@ async def _run_async(args: argparse.Namespace) -> int:
 
         try:
             for idx, row in enumerate(bench_rows):
-                phase_tag = "cold" if idx == 0 else ("warmup" if idx < 5 else "measured")
+                phase_tag = (
+                    "first_after_setup" if idx == 0 else ("warmup" if idx < 5 else "measured")
+                )
                 p = user_map[str(row["principal_fixture"])]
                 with sf() as s:
                     conv = lat_chat.create_conversation(s, p, title=f"Lat-{idx}")
@@ -750,6 +797,7 @@ async def _run_async(args: argparse.Namespace) -> int:
                 ctx_build_ms_box[0] = 0.0
 
                 t0 = time.perf_counter()
+                failure_reason: str | None = None
                 try:
                     await lat_chat.post_message(
                         p,
@@ -759,9 +807,12 @@ async def _run_async(args: argparse.Namespace) -> int:
                         retrieval_mode="R3",
                     )
                     status_ok = True
-                except Exception:
+                except BaseException as exc:
                     status_ok = False
                     failure_count += 1
+                    failure_reason = f"{type(exc).__name__}: {exc}"
+                    if isinstance(exc, (KeyboardInterrupt, asyncio.CancelledError)):
+                        raise
                 e2e_ms = (time.perf_counter() - t0) * 1000.0
                 ret_search_ms = timed_retriever.last_search_ms
                 rerank_calls = list(timed_reranker.call_durations_ms)
@@ -774,19 +825,20 @@ async def _run_async(args: argparse.Namespace) -> int:
                 db_orch_ms = max(
                     e2e_ms - ret_search_ms - chat_rerank2_ms - pg_hyd_ms - ctx_ms - llm_ms, 0.0
                 )
-                usage = lat_llm.last_usage
+                usage = lat_llm.total_usage
                 latency_rows.append(
                     {
                         "seq": idx + 1,
                         "phase": phase_tag,
                         "question_id": str(row["id"]),
                         "status_ok": status_ok,
+                        "failure_reason": failure_reason,
                         "retriever_search_ms": round(ret_search_ms, 2),
                         "retriever_rerank_ms": round(ret_rerank_ms, 2),
                         "chat_second_rerank_ms": round(chat_rerank2_ms, 2),
                         "rerank_call_count": len(rerank_calls),
-                        "pg_hydration_ms": round(pg_hyd_ms, 2),
-                        "authz_ms": round(authz_ms, 2),
+                        "chat_pg_hydration_ms": round(pg_hyd_ms, 2),
+                        "authz_inclusive_ms": round(authz_ms, 2),
                         "context_build_ms": round(ctx_ms, 2),
                         "llm_api_ms": round(llm_ms, 2),
                         "llm_attempts": len(lat_llm.attempt_durations_ms),
@@ -798,20 +850,13 @@ async def _run_async(args: argparse.Namespace) -> int:
                         "estimated_cost_usd": round(float(usage.get("estimated_cost_usd", 0.0)), 6),
                     }
                 )
-                if attempt_id is not None and (idx + 1) % 5 == 0:
-                    ledger.update_attempt(
-                        attempt_id=attempt_id,
-                        estimated_cost_usd=sec_tracker.total_cost_usd + lat_tracker.total_cost_usd,
-                        calls=len(sec_results) + len(latency_rows),
-                        status="in_progress",
-                    )
         finally:
             chat_mod.build_context_and_messages = orig_build_ctx
 
         curr_rss_after = _current_rss_mb()
         peak_rss = _peak_rss_mb()
         measured = [r for r in latency_rows if r["phase"] == "measured"]
-        cold_rows = [r for r in latency_rows if r["phase"] == "cold"]
+        cold_rows = [r for r in latency_rows if r["phase"] == "first_after_setup"]
 
         def _pct(col: str, pct: int) -> float | None:
             return (
@@ -837,8 +882,8 @@ async def _run_async(args: argparse.Namespace) -> int:
             "pipeline": "production_ChatService_R3",
             "bge_execution_mode": "in_process_cpu (not HTTP model-service)",
             "route_scope": (
-                "non_stream ChatService.post_message "
-                "(first_visible_answer_ms == total_ms; SSE progress tested in integration/E2E)"
+                "non_stream ChatService.post_message service-return proxy "
+                "(not browser/SSE first_visible_answer_ms; SSE tested in integration/E2E)"
             ),
             "ram_scope": (
                 "single evaluation Python process only "
@@ -864,7 +909,10 @@ async def _run_async(args: argparse.Namespace) -> int:
             "current_rss_before_mb": curr_rss_before,
             "current_rss_after_mb": curr_rss_after,
             "peak_rss_mb": peak_rss,
-            "cold_first_query_ms": cold_rows[0]["end_to_end_ms"] if cold_rows else None,
+            "first_query_after_setup_ms": cold_rows[0]["end_to_end_ms"] if cold_rows else None,
+            "cold_scope_note": (
+                "Models already loaded in-process during setup; not cold model load."
+            ),
             "warmup_queries": 0 if args.security_only else 5,
             "measured_queries": len(measured),
             "failure_count": failure_count,
@@ -875,8 +923,8 @@ async def _run_async(args: argparse.Namespace) -> int:
             "retriever_rerank_p95_ms": _pct("retriever_rerank_ms", 95),
             "chat_second_rerank_p50_ms": _pct("chat_second_rerank_ms", 50),
             "chat_second_rerank_p95_ms": _pct("chat_second_rerank_ms", 95),
-            "pg_hydration_p50_ms": _pct("pg_hydration_ms", 50),
-            "authz_p50_ms": _pct("authz_ms", 50),
+            "chat_pg_hydration_p50_ms": _pct("chat_pg_hydration_ms", 50),
+            "authz_inclusive_p50_ms": _pct("authz_inclusive_ms", 50),
             "context_build_p50_ms": _pct("context_build_ms", 50),
             "llm_api_p50_ms": _pct("llm_api_ms", 50),
             "llm_api_p95_ms": _pct("llm_api_ms", 95),
@@ -894,18 +942,35 @@ async def _run_async(args: argparse.Namespace) -> int:
         (run_dir / "security_latency_summary.json").write_text(
             json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8"
         )
+        run_completed = True
         if attempt_id is not None:
             ledger.record(
                 run_id=args.run_id,
                 scope=summary["pipeline"],
                 estimated_cost_usd=sec_tracker.total_cost_usd + lat_tracker.total_cost_usd,
-                calls=len(sec_results) + len(latency_rows),
+                calls=sec_tracker.call_count + lat_tracker.call_count,
                 attempt_id=attempt_id,
                 status="completed",
             )
         print(f"Saved v2 security & latency artifacts to {run_dir}")
         return 0
     finally:
+        if attempt_id is not None and not locals().get("run_completed", False):
+            tot_calls = sum(t.call_count for t in locals().get("sec_tracker_box", [])) + sum(
+                t.call_count for t in locals().get("lat_tracker_box", [])
+            )
+            tot_cost = sum(t.total_cost_usd for t in locals().get("sec_tracker_box", [])) + sum(
+                t.total_cost_usd for t in locals().get("lat_tracker_box", [])
+            )
+            ledger.record(
+                run_id=args.run_id,
+                scope="production_ChatService_R3",
+                estimated_cost_usd=tot_cost if tot_calls > 0 else None,
+                calls=tot_calls,
+                attempt_id=attempt_id,
+                status="unknown_usage",
+                error="Interrupted or failed before completion",
+            )
         with contextlib.suppress(Exception):
             eval_engine.dispose()
         with contextlib.suppress(Exception):

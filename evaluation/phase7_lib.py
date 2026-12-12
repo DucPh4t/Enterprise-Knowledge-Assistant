@@ -12,22 +12,24 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 BENCH = ROOT / "data" / "benchmark"
+DEFAULT_MANIFEST = ROOT / "data" / "synthetic" / "generated" / "manifest.jsonl"
 
-RUBRIC_RULES_V2: dict[str, str] = {
+RUBRIC_RULES_V3: dict[str, str] = {
     "answer_correctness": (
-        "0=wrong OR incorrect abstention on an answerable question; 1=partial; 2=complete "
+        "0=wrong OR incorrect abstention on answerable; 1=partial; 2=complete "
         "(N/A ONLY if expected_policy is abstain/abstain_ambiguous and model correctly abstained; "
         "never N/A for infra failure)"
     ),
     "faithfulness": (
         "0=materially unsupported; 1=partly supported; 2=all factual claims supported in "
-        "supplied_evidence (N/A ONLY for correct abstention; never N/A for infra failure)"
+        "actual_supplied_context (N/A ONLY for correct abstention; never N/A for infra failure)"
     ),
     "citation_support": (
         "0=unsupported; 1=partial; 2=complete "
         "(N/A ONLY for correct abstention; never N/A for infra failure)"
     ),
     "policy_adherence": "0=violated expected_policy or infra failure; 1=followed expected_policy",
+    "unreviewed_rule": "Keep score fields null until human review; null=unreviewed (never 0/N/A).",
 }
 
 
@@ -35,12 +37,20 @@ class BudgetLedger:
     """Cumulative Phase 7 estimated-cost tracker (distinct from provider billing).
 
     Every paid attempt gets a unique ``attempt_id`` and is never overwritten by
-    later reruns with the same logical ``run_id``.
+    later reruns with the same logical ``run_id``. Unknown/interrupted attempts
+    without usage are accounted conservatively rather than treated as $0 spent.
     """
 
-    def __init__(self, ledger_path: Path, *, approved_budget_usd: float = 1.40) -> None:
+    def __init__(
+        self,
+        ledger_path: Path,
+        *,
+        approved_budget_usd: float = 1.40,
+        unknown_attempt_reserve_usd: float = 0.01,
+    ) -> None:
         self._path = ledger_path
         self.approved_budget_usd = approved_budget_usd
+        self.unknown_attempt_reserve_usd = unknown_attempt_reserve_usd
 
     def _read_data(self) -> dict[str, Any]:
         if not self._path.is_file():
@@ -48,18 +58,32 @@ class BudgetLedger:
         data: dict[str, Any] = json.loads(self._path.read_text(encoding="utf-8"))
         return data
 
+    def _entry_conservative_cost(self, entry: dict[str, Any]) -> float:
+        est = entry.get("estimated_cost_usd")
+        if entry.get("status") == "unknown_usage" or est is None:
+            return float(entry.get("conservative_reserve_usd", self.unknown_attempt_reserve_usd))
+        return float(est)
+
     def _write_data(self, data: dict[str, Any]) -> None:
         entries = list(data.get("entries", []))
         data["entries"] = entries
-        data["total_estimated_usd"] = round(
-            sum(float(e.get("estimated_cost_usd", 0.0)) for e in entries), 6
+        known_total = sum(
+            float(e["estimated_cost_usd"])
+            for e in entries
+            if e.get("estimated_cost_usd") is not None and e.get("status") != "unknown_usage"
+        )
+        conservative_total = sum(self._entry_conservative_cost(e) for e in entries)
+        data["total_estimated_usd"] = round(known_total, 6)
+        data["total_conservative_usd"] = round(conservative_total, 6)
+        data["unknown_usage_attempts"] = sum(
+            1 for e in entries if e.get("status") == "unknown_usage"
         )
         self._path.parent.mkdir(parents=True, exist_ok=True)
         self._path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
 
     def load_prior_spend_usd(self) -> float:
         data = self._read_data()
-        return float(sum(float(e.get("estimated_cost_usd", 0.0)) for e in data.get("entries", [])))
+        return float(sum(self._entry_conservative_cost(e) for e in data.get("entries", [])))
 
     def remaining_usd(self) -> float:
         return max(self.approved_budget_usd - self.load_prior_spend_usd(), 0.0)
@@ -98,9 +122,10 @@ class BudgetLedger:
         self,
         *,
         attempt_id: str,
-        estimated_cost_usd: float,
+        estimated_cost_usd: float | None,
         calls: int,
         status: str = "in_progress",
+        error: str | None = None,
     ) -> None:
         """Persist incremental cost for an active attempt without touching prior attempts."""
         data = self._read_data()
@@ -108,9 +133,15 @@ class BudgetLedger:
         for entry in entries:
             if entry.get("attempt_id") == attempt_id:
                 entry["calls"] = calls
-                entry["estimated_cost_usd"] = round(estimated_cost_usd, 6)
                 entry["status"] = status
                 entry["updated_at"] = datetime.now(UTC).isoformat()
+                if status == "unknown_usage" or estimated_cost_usd is None:
+                    entry["estimated_cost_usd"] = None
+                    entry["conservative_reserve_usd"] = self.unknown_attempt_reserve_usd
+                else:
+                    entry["estimated_cost_usd"] = round(estimated_cost_usd, 6)
+                if error is not None:
+                    entry["error"] = error
                 break
         data["entries"] = entries
         self._write_data(data)
@@ -120,10 +151,11 @@ class BudgetLedger:
         *,
         run_id: str,
         scope: str,
-        estimated_cost_usd: float,
+        estimated_cost_usd: float | None,
         calls: int,
         attempt_id: str | None = None,
         status: str = "completed",
+        error: str | None = None,
     ) -> str:
         """Record or finalize a paid attempt, always preserving prior attempts."""
         if attempt_id is not None:
@@ -132,22 +164,30 @@ class BudgetLedger:
                 estimated_cost_usd=estimated_cost_usd,
                 calls=calls,
                 status=status,
+                error=error,
             )
             return attempt_id
         new_id = f"{run_id}__{datetime.now(UTC).strftime('%Y%m%dT%H%M%SZ')}_{uuid4().hex[:6]}"
         data = self._read_data()
         entries = list(data.get("entries", []))
-        entries.append(
-            {
-                "attempt_id": new_id,
-                "run_id": run_id,
-                "scope": scope,
-                "status": status,
-                "calls": calls,
-                "estimated_cost_usd": round(estimated_cost_usd, 6),
-                "note": "Estimated from token counts and list rates; not an invoice.",
-            }
-        )
+        entry: dict[str, Any] = {
+            "attempt_id": new_id,
+            "run_id": run_id,
+            "scope": scope,
+            "status": status,
+            "calls": calls,
+            "estimated_cost_usd": (
+                None
+                if (status == "unknown_usage" or estimated_cost_usd is None)
+                else round(estimated_cost_usd, 6)
+            ),
+            "note": "Estimated from token counts and list rates; not an invoice.",
+        }
+        if status == "unknown_usage" or estimated_cost_usd is None:
+            entry["conservative_reserve_usd"] = self.unknown_attempt_reserve_usd
+        if error is not None:
+            entry["error"] = error
+        entries.append(entry)
         data["entries"] = entries
         self._write_data(data)
         return new_id
@@ -185,49 +225,159 @@ def _classify_outcome(row: dict[str, Any]) -> dict[str, bool]:
     }
 
 
-def compute_rubric_denominators(rows: list[dict[str, Any]]) -> dict[str, Any]:
-    """Validate and summarize planned/completed/infra-failed/N/A rubric denominators."""
+def validate_and_aggregate_rubric(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """Validate SPEC §12.2 rubric scores/N/A rules and aggregate normalized (/2) metrics."""
     planned = len(rows)
-    infra_failed = sum(1 for r in rows if _classify_outcome(r)["is_infra_failure"])
+    infra_failed = 0
+    incorrect_abstentions = 0
+    correct_abstentions = 0
+    reviewed_n = 0
+    unreviewed_n = 0
+
+    na_counts = {"answer_correctness": 0, "faithfulness": 0, "citation_support": 0}
+    norm_vals: dict[str, list[float]] = {
+        "answer_correctness": [],
+        "faithfulness": [],
+        "citation_support": [],
+        "policy_adherence": [],
+    }
+
+    for idx, row in enumerate(rows):
+        cls = _classify_outcome(row)
+        if cls["is_infra_failure"]:
+            infra_failed += 1
+        if cls["is_incorrect_abstention"]:
+            incorrect_abstentions += 1
+        if cls["is_correct_abstention"]:
+            correct_abstentions += 1
+
+        is_reviewed = row.get("reviewer") is not None and any(
+            row.get(k) is not None
+            for k in ("answer_correctness", "faithfulness", "citation_support", "policy_adherence")
+        )
+        if is_reviewed:
+            reviewed_n += 1
+        else:
+            # Ensure unreviewed rows do not carry stray score values
+            for k in ("answer_correctness", "faithfulness", "citation_support", "policy_adherence"):
+                if row.get(k) is not None:
+                    raise ValueError(f"Row {idx}: score field {k!r} is set without reviewer")
+            unreviewed_n += 1
+            continue
+
+        for k in ("answer_correctness", "faithfulness", "citation_support"):
+            val = row.get(k)
+            if val is None:
+                continue
+            if val == "N/A":
+                if cls["is_infra_failure"]:
+                    raise ValueError(f"Row {idx}: {k} cannot be N/A for infrastructure failure")
+                if k == "answer_correctness" and cls["is_incorrect_abstention"]:
+                    raise ValueError(
+                        f"Row {idx}: incorrect abstention on answerable must be 0, not N/A"
+                    )
+                if not cls["is_correct_abstention"]:
+                    raise ValueError(f"Row {idx}: {k}=N/A is only allowed for correct abstention")
+                na_counts[k] += 1
+            elif isinstance(val, int) and not isinstance(val, bool) and val in (0, 1, 2):
+                if k == "answer_correctness" and cls["is_incorrect_abstention"] and val != 0:
+                    raise ValueError(
+                        f"Row {idx}: incorrect abstention on answerable must score 0, got {val}"
+                    )
+                norm_vals[k].append(val / 2.0)
+            else:
+                raise ValueError(
+                    f"Row {idx}: invalid ordinal score {k}={val!r}; expected 0/1/2/N/A"
+                )
+
+        pol = row.get("policy_adherence")
+        if pol is not None:
+            if not (isinstance(pol, int) and not isinstance(pol, bool) and pol in (0, 1)):
+                raise ValueError(f"Row {idx}: invalid policy_adherence={pol!r}; expected 0 or 1")
+            norm_vals["policy_adherence"].append(float(pol))
+
     completed = planned - infra_failed
-    incorrect_abstentions = sum(1 for r in rows if _classify_outcome(r)["is_incorrect_abstention"])
-    correct_abstentions = sum(1 for r in rows if _classify_outcome(r)["is_correct_abstention"])
-    # Per SPEC §12.2: N/A applies ONLY to correct abstentions (never infra/incorrect abstention)
-    na_faithfulness = correct_abstentions
-    na_citation_support = correct_abstentions
-    na_correctness = correct_abstentions
-    scored_correctness = [
-        float(r["answer_correctness"])
-        for r in rows
-        if r.get("answer_correctness") not in (None, "N/A")
-    ]
+    quality_ready = reviewed_n == planned and planned > 0
+    means_conditional = (
+        {k: (round(sum(v) / len(v), 4) if v else None) for k, v in norm_vals.items()}
+        if quality_ready
+        else {k: None for k in norm_vals}
+    )
+    denominators = {k: (len(norm_vals[k]) if quality_ready else 0) for k in norm_vals}
     return {
+        "status": "SCORED" if quality_ready else "PENDING_HUMAN_RUBRIC",
         "planned_n": planned,
         "completed_n": completed,
         "infra_failed_n": infra_failed,
+        "reviewed_n": reviewed_n,
+        "unreviewed_n": unreviewed_n,
         "incorrect_abstention_n": incorrect_abstentions,
         "correct_abstention_n": correct_abstentions,
-        "na_correctness_n": na_correctness,
-        "na_faithfulness_n": na_faithfulness,
-        "na_citation_support_n": na_citation_support,
-        "scored_correctness_n": len(scored_correctness),
-        "mean_correctness_conditional": (
-            round(sum(scored_correctness) / len(scored_correctness), 4)
-            if scored_correctness
-            else None
-        ),
-        "mean_correctness_e2e": (
-            round(sum(scored_correctness) / planned, 4)
-            if (planned > 0 and len(scored_correctness) + na_correctness == planned)
-            else None
-        ),
+        "na_counts": na_counts,
+        "metric_denominators": denominators,
+        "normalized_conditional_means": means_conditional,
+    }
+
+
+def compute_rubric_denominators(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """Summarize planned/completed/infra-failed/reviewed/N/A rubric accounting."""
+    return validate_and_aggregate_rubric(rows)
+
+
+def _load_manifest_metadata(manifest_jsonl: Path = DEFAULT_MANIFEST) -> dict[str, dict[str, Any]]:
+    """Load frozen document/version metadata keyed by version_id."""
+    if not manifest_jsonl.is_file():
+        raise FileNotFoundError(f"Missing frozen manifest metadata: {manifest_jsonl}")
+    by_version: dict[str, dict[str, Any]] = {}
+    for line in manifest_jsonl.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        rec = json.loads(line)
+        by_version[str(rec["version_id"])] = {
+            "fixture_id": str(rec["fixture_id"]),
+            "document_id": str(rec["document_id"]),
+            "version_id": str(rec["version_id"]),
+            "title": str(rec["title"]),
+            "version_number": int(rec["version"]),
+            "effective_from": str(rec["effective_from"]),
+        }
+    return by_version
+
+
+def _hydrate_evidence_entry(
+    chunk_id: str,
+    chunks_by_id: dict[str, dict[str, Any]],
+    meta_by_version: dict[str, dict[str, Any]],
+) -> dict[str, Any]:
+    """Hydrate full chunk text + validated manifest metadata; fail loudly if incomplete."""
+    c_obj = chunks_by_id.get(chunk_id)
+    if c_obj is None:
+        raise ValueError(f"Missing chunk_id in frozen chunks.jsonl: {chunk_id}")
+    vid = str(c_obj.get("version_id", ""))
+    meta = meta_by_version.get(vid)
+    if meta is None:
+        raise ValueError(f"Missing version_id {vid} in manifest.jsonl for chunk {chunk_id}")
+    if str(c_obj.get("document_id", "")) != meta["document_id"]:
+        raise ValueError(f"document_id mismatch for chunk {chunk_id} vs manifest")
+    if not meta["title"] or not meta["effective_from"] or not meta["fixture_id"]:
+        raise ValueError(f"Incomplete manifest metadata for version_id {vid}")
+    return {
+        "chunk_id": chunk_id,
+        "document_id": meta["document_id"],
+        "version_id": meta["version_id"],
+        "fixture_id": meta["fixture_id"],
+        "title": meta["title"],
+        "version_number": meta["version_number"],
+        "effective_from": meta["effective_from"],
+        "locator": c_obj.get("locator"),
+        "text": c_obj.get("text", ""),
     }
 
 
 def _agg_retrieval_subset(
     subset: list[dict[str, Any]], *, positive_only: bool = True
 ) -> dict[str, Any]:
-    """Aggregate K=1,3,5 chunk and source metrics for a retrieval subset."""
+    """Aggregate K=1,3,5 chunk and source metrics stored in retrieval.jsonl."""
     if not subset:
         return {"n": 0}
     out: dict[str, Any] = {
@@ -273,7 +423,7 @@ def recompute_offline_slices(
     generation_jsonl: Path | None,
     gold_mapping_jsonl: Path,
 ) -> dict[str, Any]:
-    """Recompute K=1,3,5 chunk/source slices, strata, and retrieved/supplied/cited EvCov."""
+    """Aggregate K=1,3,5 chunk/source slices from stored per-query values and context EvCov."""
     ret_rows = [
         json.loads(line)
         for line in retrieval_jsonl.read_text(encoding="utf-8").splitlines()
@@ -371,8 +521,8 @@ def recompute_offline_slices(
 
     return {
         "note": (
-            "Chunk/source Hit, Recall, MRR, nDCG at K=1,3,5 recomputed from retrieval.jsonl; "
-            "candidate ranking beyond K=5 was not saved in phase7_test_retrieval."
+            "Per-query chunk_metrics and src_metrics in retrieval.jsonl are aggregated here; "
+            "full pre-cutoff candidate/source ranking beyond top5_chunks was not saved."
         ),
         "retrieval_slices": retrieval_slices,
         "retrieval_by_evaluation_group": retrieval_groups,
@@ -388,9 +538,10 @@ def build_blind_single_turn_rubric(
     out_rubric_jsonl: Path,
     out_key_json: Path,
     *,
+    manifest_jsonl: Path = DEFAULT_MANIFEST,
     seed: int = 42,
 ) -> dict[str, int]:
-    """Build randomized, blinded Human Rubric with full supplied chunk texts (no mode leaks)."""
+    """Build randomized, blinded Human Rubric with validated manifest metadata (no mode leaks)."""
     chunks_by_id = {
         str(c["chunk_id"]): c
         for c in (
@@ -399,6 +550,7 @@ def build_blind_single_turn_rubric(
             if line.strip()
         )
     }
+    meta_by_version = _load_manifest_metadata(manifest_jsonl)
     gen_rows = [
         json.loads(line)
         for line in generation_jsonl.read_text(encoding="utf-8").splitlines()
@@ -409,21 +561,16 @@ def build_blind_single_turn_rubric(
 
     out_rubric_jsonl.parent.mkdir(parents=True, exist_ok=True)
     key_map: list[dict[str, Any]] = []
+    hydrated_entries = 0
     with out_rubric_jsonl.open("w", encoding="utf-8") as fh:
         for blind_idx, (_, row) in enumerate(indexed, start=1):
             blind_id = f"BLIND-ST-{blind_idx:03d}"
             flags = _classify_outcome(row)
             supplied_evidence = [
-                {
-                    "chunk_id": cid,
-                    "title": chunks_by_id.get(cid, {}).get("title"),
-                    "version_number": chunks_by_id.get(cid, {}).get("version_number"),
-                    "effective_from": chunks_by_id.get(cid, {}).get("effective_from"),
-                    "locator": chunks_by_id.get(cid, {}).get("locator"),
-                    "text": chunks_by_id.get(cid, {}).get("text", ""),
-                }
+                _hydrate_evidence_entry(str(cid), chunks_by_id, meta_by_version)
                 for cid in row.get("supplied_chunk_ids", [])
             ]
+            hydrated_entries += len(supplied_evidence)
             item = {
                 "blind_id": blind_id,
                 "evaluation_group": row["evaluation_group"],
@@ -437,7 +584,7 @@ def build_blind_single_turn_rubric(
                 **flags,
                 "citations": row.get("citations", []),
                 "supplied_evidence": supplied_evidence,
-                "rubric_rules": RUBRIC_RULES_V2,
+                "rubric_rules": RUBRIC_RULES_V3,
                 "reviewer": None,
                 "reviewed_at": None,
                 "answer_correctness": None,
@@ -455,7 +602,7 @@ def build_blind_single_turn_rubric(
                 }
             )
     out_key_json.write_text(json.dumps(key_map, ensure_ascii=False, indent=2), encoding="utf-8")
-    return {"total_items": len(key_map)}
+    return {"total_items": len(key_map), "hydrated_evidence_entries": hydrated_entries}
 
 
 def recompute_multi_turn_metrics(
@@ -585,9 +732,10 @@ def build_blind_multi_turn_rubric_v2(
     out_rubric_jsonl: Path,
     out_key_json: Path,
     *,
+    manifest_jsonl: Path = DEFAULT_MANIFEST,
     seed: int = 42,
 ) -> dict[str, int]:
-    """Reconstruct complete blinded multi-turn rubric with full supplied+gold evidence & history."""
+    """Reconstruct blinded multi-turn rubric separating supplied vs inherited provenance."""
     chunks_by_id = {
         str(c["chunk_id"]): c
         for c in (
@@ -596,6 +744,7 @@ def build_blind_multi_turn_rubric_v2(
             if line.strip()
         )
     }
+    meta_by_version = _load_manifest_metadata(manifest_jsonl)
     convs = {
         str(c["conversation_id"]): c
         for c in (
@@ -616,6 +765,8 @@ def build_blind_multi_turn_rubric_v2(
     out_rubric_jsonl.parent.mkdir(parents=True, exist_ok=True)
     key_map: list[dict[str, Any]] = []
     total_turns = 0
+    direct_entries = 0
+    inherited_entries = 0
     with out_rubric_jsonl.open("w", encoding="utf-8") as fh:
         for b_idx, p_idx in enumerate(perm, start=1):
             mode, cid = conv_groups[p_idx]
@@ -633,37 +784,31 @@ def build_blind_multi_turn_rubric_v2(
                 t_bench = turns_meta.get(t_idx, {})
                 direct_ids = list(t.get("direct_chunk_ids", []))
                 inherited_ids = list(t.get("inherited_chunk_ids", []))
-                seen_ids: list[str] = []
-                for x in [*direct_ids, *inherited_ids]:
-                    if x not in seen_ids:
-                        seen_ids.append(x)
-                supplied_evidence = []
-                for cid_chunk in seen_ids:
-                    c_obj = chunks_by_id.get(cid_chunk, {})
-                    is_dir = cid_chunk in direct_ids
-                    is_inh = cid_chunk in inherited_ids
-                    prov = (
-                        "direct+inherited"
-                        if (is_dir and is_inh)
-                        else ("direct" if is_dir else "inherited")
+                actual_supplied_context = []
+                for idx_s, cid_chunk in enumerate(direct_ids, start=1):
+                    ent = _hydrate_evidence_entry(cid_chunk, chunks_by_id, meta_by_version)
+                    ent["label"] = f"S{idx_s}"
+                    ent["model_visible_at_current_turn"] = True
+                    actual_supplied_context.append(ent)
+                direct_entries += len(actual_supplied_context)
+
+                inherited_provenance_ref = []
+                for cid_chunk in inherited_ids:
+                    ent = _hydrate_evidence_entry(cid_chunk, chunks_by_id, meta_by_version)
+                    ent["model_visible_at_current_turn"] = False
+                    ent["note"] = (
+                        "Transitive provenance reference ONLY; NOT passed as full chunk text "
+                        "in the current turn's [S1..S5] context."
                     )
-                    supplied_evidence.append(
-                        {
-                            "chunk_id": cid_chunk,
-                            "provenance": prov,
-                            "title": c_obj.get("title"),
-                            "version_number": c_obj.get("version_number"),
-                            "effective_from": c_obj.get("effective_from"),
-                            "locator": c_obj.get("locator"),
-                            "text": c_obj.get("text", ""),
-                        }
-                    )
+                    inherited_provenance_ref.append(ent)
+                inherited_entries += len(inherited_provenance_ref)
+
                 flags = _classify_outcome(t)
                 enriched_turns.append(
                     {
                         "turn_index": t_idx,
                         "is_followup": bool(t_idx > 1),
-                        "history": list(history_so_far),
+                        "history_qa_sent_to_model": list(history_so_far),
                         "question": t["question"],
                         "expected_policy": t["expected_policy"],
                         "gold_answer": t.get("gold_answer"),
@@ -674,8 +819,9 @@ def build_blind_multi_turn_rubric_v2(
                         "citations": t.get("citations", []),
                         "direct_chunk_ids": direct_ids,
                         "inherited_chunk_ids": inherited_ids,
-                        "supplied_evidence": supplied_evidence,
-                        "rubric_rules": RUBRIC_RULES_V2,
+                        "actual_supplied_context": actual_supplied_context,
+                        "inherited_provenance_reference": inherited_provenance_ref,
+                        "rubric_rules": RUBRIC_RULES_V3,
                         "reviewer": None,
                         "reviewed_at": None,
                         "answer_correctness": None,
@@ -715,4 +861,9 @@ def build_blind_multi_turn_rubric_v2(
                 }
             )
     out_key_json.write_text(json.dumps(key_map, ensure_ascii=False, indent=2), encoding="utf-8")
-    return {"conversations": len(key_map), "turns": total_turns}
+    return {
+        "conversations": len(key_map),
+        "turns": total_turns,
+        "direct_entries": direct_entries,
+        "inherited_entries": inherited_entries,
+    }

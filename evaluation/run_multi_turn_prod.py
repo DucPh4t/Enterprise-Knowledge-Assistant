@@ -310,7 +310,22 @@ async def _run_async(args: argparse.Namespace) -> int:
         )
 
         if args.llm == "deepseek":
-            tracker = CostTracker(max_cost_usd=min(float(args.max_cost_usd), rem_budget))
+            aid_cap = attempt_id or ""
+
+            def _on_usage(tr: CostTracker, _u: Any) -> None:
+                if aid_cap:
+                    ledger.update_attempt(
+                        attempt_id=aid_cap,
+                        estimated_cost_usd=tr.total_cost_usd,
+                        calls=tr.call_count,
+                        status="in_progress",
+                    )
+
+            tracker = CostTracker(
+                max_cost_usd=min(float(args.max_cost_usd), rem_budget),
+                min_call_headroom_usd=0.002,
+                on_record=_on_usage,
+            )
             llm_provider: Any = DeepSeekLLMProvider(
                 api_key=settings.deepseek_api_key.get_secret_value(),
                 base_url=settings.llm_base_url,
@@ -345,6 +360,10 @@ async def _run_async(args: argparse.Namespace) -> int:
         rubric_rows: list[dict[str, Any]] = []
         mode_stats: dict[str, Any] = {}
 
+        run_completed = False
+        tracker_ref: CostTracker = tracker
+        try_mt = True
+        _ = try_mt
         for mode in modes:
             planned_turns = 0
             completed_turns = 0
@@ -530,18 +549,31 @@ async def _run_async(args: argparse.Namespace) -> int:
         (run_dir / "multi_turn_summary.json").write_text(
             json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8"
         )
+        run_completed = True
         if attempt_id is not None:
             ledger.record(
                 run_id=args.run_id,
                 scope=f"production ChatService H0 45x{{{args.modes}}}",
                 estimated_cost_usd=tracker.total_cost_usd,
-                calls=len(mt_rows),
+                calls=tracker.call_count,
                 attempt_id=attempt_id,
                 status="completed",
             )
         print(f"Saved production H0 multi-turn artifacts to {run_dir}")
         return 0
     finally:
+        if attempt_id is not None and not locals().get("run_completed", False):
+            tr = locals().get("tracker_ref")
+            known_cost = tr.total_cost_usd if tr is not None and tr.call_count > 0 else None
+            ledger.record(
+                run_id=args.run_id,
+                scope=f"production ChatService H0 45x{{{args.modes}}}",
+                estimated_cost_usd=known_cost,
+                calls=tr.call_count if tr is not None else 0,
+                attempt_id=attempt_id,
+                status="unknown_usage",
+                error="Interrupted or failed before completion",
+            )
         with contextlib.suppress(Exception):
             eval_engine.dispose()
         with contextlib.suppress(Exception):

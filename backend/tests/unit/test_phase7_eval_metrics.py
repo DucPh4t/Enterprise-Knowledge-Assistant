@@ -167,17 +167,24 @@ def test_rubric_denominators_and_na_rules() -> None:
     from evaluation.phase7_lib import compute_rubric_denominators
 
     rows = [
-        {"expected_policy": "answer", "answer_status": "answered", "answer_correctness": 2},
+        {
+            "expected_policy": "answer",
+            "answer_status": "answered",
+            "reviewer": "human",
+            "answer_correctness": 2,
+        },
         # Incorrect abstention on answerable: correctness MUST be 0, NOT N/A
         {
             "expected_policy": "answer",
             "answer_status": "insufficient_evidence",
+            "reviewer": "human",
             "answer_correctness": 0,
         },
         # Correct abstention on unanswerable: N/A allowed
         {
             "expected_policy": "abstain",
             "answer_status": "insufficient_evidence",
+            "reviewer": "human",
             "answer_correctness": "N/A",
         },
         # Infra failure: NOT correct abstention, NOT N/A
@@ -189,9 +196,9 @@ def test_rubric_denominators_and_na_rules() -> None:
     assert den["infra_failed_n"] == 1
     assert den["incorrect_abstention_n"] == 1
     assert den["correct_abstention_n"] == 1
-    assert den["na_correctness_n"] == 1
-    assert den["na_faithfulness_n"] == 1
-    assert den["mean_correctness_conditional"] == pytest.approx(1.0)
+    assert den["na_counts"]["answer_correctness"] == 1
+    assert den["reviewed_n"] == 3
+    assert den["unreviewed_n"] == 1
 
 
 def test_recompute_multi_turn_metrics_propagation(tmp_path: Path) -> None:
@@ -267,3 +274,258 @@ def test_sufficient_chunk_sets_and_k135_metrics() -> None:
     assert m["hit@3"] == 1.0
     assert m["recall@3"] == 1.0
     assert m["mrr@3"] == pytest.approx(0.5)
+
+
+def test_rubric_validation_normalization_and_unreviewed_handling() -> None:
+    from evaluation.phase7_lib import validate_and_aggregate_rubric
+
+    # Unreviewed rows must keep means None (never 0.0)
+    unrev = validate_and_aggregate_rubric(
+        [{"expected_policy": "answer", "answer_status": "answered", "reviewer": None}]
+    )
+    assert unrev["status"] == "PENDING_HUMAN_RUBRIC"
+    assert unrev["unreviewed_n"] == 1
+    assert unrev["normalized_conditional_means"]["answer_correctness"] is None
+
+    # 2/2 normalizes to 1.0; correct abstention N/A excluded from denominator
+    scored = validate_and_aggregate_rubric(
+        [
+            {
+                "expected_policy": "answer",
+                "answer_status": "answered",
+                "reviewer": "human",
+                "answer_correctness": 2,
+                "faithfulness": 2,
+                "citation_support": 1,
+                "policy_adherence": 1,
+            },
+            {
+                "expected_policy": "abstain",
+                "answer_status": "insufficient_evidence",
+                "reviewer": "human",
+                "answer_correctness": "N/A",
+                "faithfulness": "N/A",
+                "citation_support": "N/A",
+                "policy_adherence": 1,
+            },
+        ]
+    )
+    assert scored["status"] == "SCORED"
+    assert scored["normalized_conditional_means"]["answer_correctness"] == pytest.approx(1.0)
+    assert scored["normalized_conditional_means"]["citation_support"] == pytest.approx(0.5)
+    assert scored["metric_denominators"]["answer_correctness"] == 1
+    assert scored["na_counts"]["faithfulness"] == 1
+
+    # Reject 999
+    with pytest.raises(ValueError, match="invalid ordinal score"):
+        validate_and_aggregate_rubric(
+            [
+                {
+                    "expected_policy": "answer",
+                    "answer_status": "answered",
+                    "reviewer": "human",
+                    "answer_correctness": 999,
+                }
+            ]
+        )
+
+    # Reject N/A on incorrect abstention
+    with pytest.raises(ValueError, match="incorrect abstention"):
+        validate_and_aggregate_rubric(
+            [
+                {
+                    "expected_policy": "answer",
+                    "answer_status": "insufficient_evidence",
+                    "reviewer": "human",
+                    "answer_correctness": "N/A",
+                }
+            ]
+        )
+
+    # Reject N/A on infra failure
+    with pytest.raises(ValueError, match="infrastructure failure"):
+        validate_and_aggregate_rubric(
+            [
+                {
+                    "expected_policy": "abstain",
+                    "status": "failed",
+                    "answer_status": "error",
+                    "reviewer": "human",
+                    "faithfulness": "N/A",
+                }
+            ]
+        )
+
+
+def test_budget_precheck_mock_transport_and_unknown_usage(tmp_path: Path) -> None:
+    import asyncio
+    import json
+
+    import httpx
+
+    from app.core.errors import ServiceUnavailableError
+    from app.domain.rag import GenerationConfig, LLMMessage
+    from app.providers.llm import CostTracker, DeepSeekLLMProvider
+
+    calls = 0
+
+    def _handler(_request: httpx.Request) -> httpx.Response:
+        nonlocal calls
+        calls += 1
+        return httpx.Response(
+            200,
+            json={
+                "model": "deepseek-chat",
+                "choices": [{"message": {"content": "ok"}, "finish_reason": "stop"}],
+                "usage": {
+                    "prompt_tokens": 1000,
+                    "completion_tokens": 200,
+                    "total_tokens": 1200,
+                    "prompt_cache_hit_tokens": 0,
+                    "prompt_cache_miss_tokens": 1000,
+                },
+            },
+        )
+
+    ledger = BudgetLedger(
+        tmp_path / "ledger.json", approved_budget_usd=0.05, unknown_attempt_reserve_usd=0.02
+    )
+    aid = ledger.start_attempt(run_id="mock_run", scope="unit")
+    tracker = CostTracker(
+        max_cost_usd=0.005,
+        min_call_headroom_usd=0.004,
+        on_record=lambda tr, _u: ledger.update_attempt(
+            attempt_id=aid,
+            estimated_cost_usd=tr.total_cost_usd,
+            calls=tr.call_count,
+            status="in_progress",
+        ),
+    )
+    provider = DeepSeekLLMProvider(
+        api_key="sk-test-valid-key-0000",
+        allow_external_llm=True,
+        cost_tracker=tracker,
+        transport=httpx.MockTransport(_handler),
+    )
+    cfg = GenerationConfig(model="deepseek-chat")
+    msgs = [LLMMessage(role="user", content="hi")]
+
+    # First call succeeds (remaining=0.005 >= headroom=0.004)
+    asyncio.run(provider.generate(msgs, cfg))
+    assert calls == 1
+    assert tracker.total_cost_usd > 0
+
+    # Force spend close to cap -> pre-call headroom blocks BEFORE 2nd network call
+    tracker.total_cost_usd = 0.002
+    with pytest.raises(ServiceUnavailableError):
+        asyncio.run(provider.generate(msgs, cfg))
+    assert calls == 1
+
+    # Unknown-usage attempt is accounted conservatively
+    ledger.record(
+        run_id="crashed",
+        scope="unit",
+        estimated_cost_usd=None,
+        calls=0,
+        status="unknown_usage",
+    )
+    data = json.loads((tmp_path / "ledger.json").read_text(encoding="utf-8"))
+    assert data["unknown_usage_attempts"] == 1
+    assert data["total_conservative_usd"] > data["total_estimated_usd"]
+
+
+def test_metadata_hydration_and_mt_context_separation(tmp_path: Path) -> None:
+    import json
+
+    from evaluation.phase7_lib import build_blind_multi_turn_rubric_v2
+
+    chunks_p = tmp_path / "chunks.jsonl"
+    manifest_p = tmp_path / "manifest.jsonl"
+    convs_p = tmp_path / "convs.jsonl"
+    mt_p = tmp_path / "mt.jsonl"
+    out_r = tmp_path / "rubric.jsonl"
+    out_k = tmp_path / "key.json"
+
+    chunks_p.write_text(
+        "\n".join(
+            [
+                json.dumps(
+                    {
+                        "chunk_id": "c-dir",
+                        "document_id": "d1",
+                        "version_id": "v1",
+                        "text": "Direct text",
+                        "locator": {"page": 1},
+                    }
+                ),
+                json.dumps(
+                    {
+                        "chunk_id": "c-inh",
+                        "document_id": "d1",
+                        "version_id": "v1",
+                        "text": "Inherited text",
+                        "locator": {"page": 2},
+                    }
+                ),
+            ]
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    manifest_p.write_text(
+        json.dumps(
+            {
+                "fixture_id": "DOC-1",
+                "document_id": "d1",
+                "version_id": "v1",
+                "title": "Doc Title",
+                "version": 2,
+                "effective_from": "2026-01-01",
+            }
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    convs_p.write_text(
+        json.dumps(
+            {
+                "conversation_id": "conv-1",
+                "pattern": "coreference_ellipsis",
+                "turns": [{"turn_index": 1, "gold_evidence": []}],
+            }
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    mt_p.write_text(
+        json.dumps(
+            {
+                "mode": "R3",
+                "conversation_id": "conv-1",
+                "turn_index": 1,
+                "question": "Q1",
+                "expected_policy": "answer",
+                "gold_answer": "A1",
+                "answer": "Model A1",
+                "answer_status": "answered",
+                "citations": [],
+                "direct_chunk_ids": ["c-dir"],
+                "inherited_chunk_ids": ["c-inh"],
+            }
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    res = build_blind_multi_turn_rubric_v2(
+        mt_p, chunks_p, convs_p, out_r, out_k, manifest_jsonl=manifest_p
+    )
+    assert res["direct_entries"] == 1
+    assert res["inherited_entries"] == 1
+    row = json.loads(out_r.read_text(encoding="utf-8").splitlines()[0])
+    turn = row["turns"][0]
+    assert [e["chunk_id"] for e in turn["actual_supplied_context"]] == ["c-dir"]
+    assert turn["actual_supplied_context"][0]["title"] == "Doc Title"
+    assert turn["actual_supplied_context"][0]["version_number"] == 2
+    assert turn["actual_supplied_context"][0]["effective_from"] == "2026-01-01"
+    assert [e["chunk_id"] for e in turn["inherited_provenance_reference"]] == ["c-inh"]
+    assert turn["inherited_provenance_reference"][0]["model_visible_at_current_turn"] is False

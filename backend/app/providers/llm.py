@@ -7,7 +7,7 @@ import json
 import logging
 import re
 import time
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 from typing import Any, Protocol
 from urllib.parse import urlparse
@@ -57,14 +57,20 @@ class CostTracker:
     total_cost_usd: float = 0.0
     call_count: int = 0
     history: list[LLMUsage] = field(default_factory=list)
+    min_call_headroom_usd: float = 0.0
+    on_record: Callable[[CostTracker, LLMUsage], None] | None = None
 
     def check_budget_before_call(self) -> None:
-        if self.total_cost_usd >= self.max_cost_usd:
+        projected = self.total_cost_usd + max(self.min_call_headroom_usd, 0.0)
+        if self.total_cost_usd >= self.max_cost_usd or (
+            self.min_call_headroom_usd > 0 and projected > self.max_cost_usd
+        ):
             raise ServiceUnavailableError(
                 "Đã vượt trần chi phí tối đa cho phiên chạy LLM.",
                 code=DomainErrorCode.SERVICE_UNAVAILABLE,
                 details={
                     "total_cost_usd": round(self.total_cost_usd, 6),
+                    "projected_cost_usd": round(projected, 6),
                     "max_cost_usd": self.max_cost_usd,
                 },
             )
@@ -95,6 +101,8 @@ class CostTracker:
         self.total_cache_miss_tokens += usage.prompt_cache_miss_tokens
         self.total_cost_usd = round(self.total_cost_usd + usage.estimated_cost_usd, 8)
         self.history.append(usage)
+        if self.on_record is not None:
+            self.on_record(self, usage)
 
 
 class DeepSeekLLMProvider:

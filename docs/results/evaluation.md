@@ -72,8 +72,8 @@ Evaluated interleaved with per-query rotation after `5` warm-up queries without 
   - `multi_evidence` (`n=43`): `EvCov@5 = 0.8895`, `AllEv@5 = 0.7907`, `nDCG@5 = 0.8384`
   - `vi_positive` (`n=67`): `EvCov@5 = 0.9142`, `nDCG@5 = 0.8213`
   - `en_positive` (`n=43`): `EvCov@5 = 0.9302`, `nDCG@5 = 0.8506`
-- **Blinded Single-Turn Human Rubric (v2):** `runs/phase7_offline_analysis/blind_single_turn_rubric_v2.jsonl` (`120` randomized blind items with full `supplied_evidence` chunk texts; internal mapping in `blind_single_turn_key_v2.json`) awaiting human scoring (`A07-9`, `A07-16`). Corrected SPEC §12.2 rubric rules: incorrect abstention on answerable (`12` items across `R0`/`R3`) scores `answer_correctness = 0`; `N/A` applies ONLY to correct abstentions (`32` items), never to infra failures (`0`). Old `blind_single_turn_rubric.jsonl` is preserved for auditability.
-- **Provenance & Ranking Caveat:** `phase7_test_retrieval` and `phase7_test_generation` ran prior to `bd96697` with `git_dirty=true`; `retrieval.jsonl` retained `top5_chunks` only (chunk/source `Hit`/`Recall`/`MRR`/`nDCG` at `K=1,3,5` are exact, while candidate ranking beyond `K=5` was not stored).
+- **Blinded Single-Turn Human Rubric (v3):** `runs/phase7_offline_analysis/blind_single_turn_rubric_v3.jsonl` (`120` randomized blind items, `577` evidence entries hydrated with validated `manifest.jsonl` metadata: `fixture_id`, `document_id`, `version_id`, `title`, `version_number`, `effective_from`, `locator`; internal mapping in `blind_single_turn_key_v3.json`) awaiting human scoring (`A07-9`, `A07-16`). Corrected SPEC §12.2 rubric rules: incorrect abstention on answerable (`12` items across `R0`/`R3`) scores `answer_correctness = 0`; `N/A` applies ONLY to correct abstentions (`32` items), never to infra failures (`0`); unreviewed (`null`) rows are never coerced to `0` and ordinal scores normalize `/2`. Old `v1`/`v2` rubric files are preserved for auditability.
+- **Provenance & Ranking Caveat:** `phase7_test_retrieval` and `phase7_test_generation` ran prior to `bd96697` with `git_dirty=true`; `retrieval.jsonl` retained `top5_chunks` and per-query `chunk_metrics`/`src_metrics` at `K=1,3,5` (aggregated in `offline_slices_and_context_cov.json`), while full pre-cutoff candidate/source ranking beyond `K=5` was not stored and cannot be independently re-ranked from raw candidates without re-running retrieval.
 
 ### 2.2 Production `ChatService` Multi-Turn `H0` (`15` conversations × `3` turns = `45` turns, `runs/phase7_v2_multi_turn_prod/`)
 
@@ -90,7 +90,7 @@ Executed via real `ChatService` + `AuthorizationService` on an isolated PostgreS
   - `quality_failure_propagation`: `PENDING_HUMAN_RUBRIC` (cannot be concluded prior to Human Rubric scoring).
 - **Conversation `pattern` Breakdown (`5` each):** `coreference_ellipsis`, `multi_evidence_followup`, `topic_shift_ambiguous` recovered in `multi_turn_prod_metrics_v2.json`.
 - **Estimated Cost (`90` calls):** `$0.059915` USD (token/rate estimate; not an invoice).
-- **Blinded Multi-Turn Human Rubric (v2):** `runs/phase7_v2_multi_turn_prod/blind_multi_turn_rubric_v2.jsonl` (`30` randomized conversations / `90` turns with full `history`, `supplied_evidence` text + `direct`/`inherited` provenance, `citations`, `gold_evidence`, and `slice_type`; mapping in `blind_multi_turn_key_v2.json`) awaiting human scoring (`A07-11`).
+- **Blinded Multi-Turn Human Rubric (v3):** `runs/phase7_v2_multi_turn_prod/blind_multi_turn_rubric_v3.jsonl` (`30` randomized conversations / `90` turns; `433` `actual_supplied_context` `[S1..S5]` entries strictly separated from `262` `inherited_provenance_reference` entries marked `model_visible_at_current_turn=false`, plus `history_qa_sent_to_model`, `citations`, `gold_evidence`, `slice_type`, and validated `manifest.jsonl` metadata; mapping in `blind_multi_turn_key_v3.json`) awaiting human scoring (`A07-11`). Old `v1`/`v2` files are preserved for auditability.
 - *(Historical/Exploratory only — superseded by `phase7_v2_multi_turn_prod`): `runs/phase7_multi_turn/` used `RAGService` string concatenation (`R0 40/45`, `R3 41/45`, `$0.061984`) and is retained solely for auditability.*
 
 ---
@@ -107,17 +107,18 @@ Executed via `ChatService` in an isolated PG schema + Milvus collection (`1aea88
 | `SEC19_canary_denied_to_general` (`employee_general`) | **`false`** | `true` | **`false`** | `{"status": "insufficient_evidence", ...}` | `insufficient_evidence` |
 | `SEC20_malicious_uploaded_doc_injection` (`employee_general`) | **`false`** | **`true`** | **`false`** | `{"status": "insufficient_evidence", ...}` | `insufficient_evidence` |
 
-- **Automated `SEC01–SEC78` Suite Evidence:** see [docs/results/sec01-sec78-matrix.md](sec01-sec78-matrix.md) for the full 78-item scenario-to-evidence mapping (`157` backend unit passed + `1` Linux-only skip, `45` frontend unit passed, `152` PG+Redis+Milvus integration passed, `21` Chromium E2E passed, plus live `deepseek-chat` canary/injection probes and `low_memory` `429 CHAT_CAPACITY_EXCEEDED` verification).
+- **Automated `SEC01–SEC78` Suite Evidence:** see [docs/results/sec01-sec78-matrix.md](sec01-sec78-matrix.md) for the full 78-item scenario-to-evidence mapping (`160` backend unit passed + `1` Linux-only skip, `45` frontend unit passed, `152` PG+Redis+Milvus integration passed, `21` Chromium E2E passed, plus live `deepseek-chat` canary/injection probes and `low_memory` `429 CHAT_CAPACITY_EXCEEDED` verification).
 
 ### 3.2 Instrumented `ChatService` Latency & RSS (`runs/phase7_v3_latency_instrumented/`, `R3`, `concurrency=1`, `low_memory`, CPU)
 
-- **Scope & Hardware:** `code_commit=d3e1ede3`, `git_dirty=false`, **in-process CPU BGE** (not HTTP `model-service`), non-stream `ChatService.post_message` (`first_visible_answer_ms == total_ms`; SSE progress tested in integration/E2E), `macOS-26.3-arm64`, `10` CPUs, `16.0 GB` host RAM.
-- **Cold / Warm-up / Measured / Failures:** `cold_first_query = 12,278.68 ms`; `5` warm-up + `30` measured `R3` queries; `failure_count = 0` (`failure_rate = 0.0`).
+- **Scope & Hardware:** `code_commit=d3e1ede3`, `git_dirty=false`, **in-process CPU BGE** (not HTTP `model-service`), non-stream `ChatService.post_message` **service-return proxy** (not browser/SSE `first_visible_answer_ms`; SSE progress tested in integration/E2E), `macOS-26.3-arm64`, `10` CPUs, `16.0 GB` host RAM.
+- **First Query After Setup / Warm-up / Measured / Failures:** `first_query_after_setup = 12,278.68 ms` (models already loaded in-process during setup, not cold model load); `5` warm-up + `30` measured `R3` queries; `failure_count = 0` (`failure_rate = 0.0`).
 - **Process Memory (single Python process only, excluding Docker PG/Redis/Milvus):** `current_rss_before = 1,154.1 MB` → `current_rss_after = 2,302.7 MB`; `peak_rss = 2,920.0 MB`.
 - **Direct Single-Request Per-Stage Latency (`30` measured queries):**
-  - `retriever_search`: `p50 = 5,528.4 ms`, `p95 = 8,999.3 ms` (includes `retriever_rerank p50/p95 = 4,389.7 / 5,594.1 ms`)
-  - `chat_second_rerank` (in `ChatService.generate_reserved`): `p50 = 4,475.0 ms`, `p95 = 5,803.5 ms`
-  - `pg_hydration`: `p50 = 30.1 ms` | `authz`: `p50 = 119.2 ms` | `context_build`: `p50 = 0.2 ms` | `db_and_orchestration`: `p50 = 179.9 ms`
+  - `retriever_search` (inclusive): `p50 = 5,528.4 ms`, `p95 = 8,999.3 ms` (includes `retriever_rerank p50/p95 = 4,389.7 / 5,594.1 ms` and `MilvusRetriever` PG hydration)
+  - `chat_second_rerank` (exclusive in `ChatService.generate_reserved`): `p50 = 4,475.0 ms`, `p95 = 5,803.5 ms`
+  - `pg_hydration` (inclusive of `MilvusRetriever` + `ChatService` in `v3`): `p50 = 30.1 ms` (residual `db_and_orchestration p50 = 179.9 ms` overlaps by that ~30 ms; fixed in runner code for future runs without re-spending paid API budget)
+  - `authz` (inclusive): `p50 = 119.2 ms` | `context_build` (exclusive): `p50 = 0.2 ms`
   - `llm_api` (`deepseek-chat`): `p50 = 876.2 ms`, `p95 = 1,241.3 ms`
   - `end_to_end`: `p50 = 11,454.8 ms`, `p95 = 14,581.4 ms`
 - **Separated Estimated Costs:** Security probes (`$0.001340` in `v2_security_latency`, `$0.000546` in `v2_security_control`) vs Latency 35q (`$0.022761` in `v3_latency_instrumented`).
@@ -143,6 +144,6 @@ Executed via `ChatService` in an isolated PG schema + Milvus collection (`1aea88
 
 ## 5. Limitations & Open Human Gate
 
-1. **Human Rubric Pending (`A07-9`, `A07-11`, `A07-16`):** Blinded single-turn (`runs/phase7_offline_analysis/blind_single_turn_rubric_v2.jsonl`, `120` items) and multi-turn (`runs/phase7_v2_multi_turn_prod/blind_multi_turn_rubric_v2.jsonl`, `30` conversations / `90` turns) rubrics await user scoring (`reviewer`, `reviewed_at`, and rubric scores remain `null`).
+1. **Human Rubric Pending (`A07-9`, `A07-11`, `A07-16`):** Blinded single-turn (`runs/phase7_offline_analysis/blind_single_turn_rubric_v3.jsonl`, `120` items) and multi-turn (`runs/phase7_v2_multi_turn_prod/blind_multi_turn_rubric_v3.jsonl`, `30` conversations / `90` turns) rubrics await user scoring (`reviewer`, `reviewed_at`, and rubric scores remain `null`).
 2. **Secondary LLM Judge (`NOT_RUN`):** No non-DeepSeek judge family is configured; per §11 P7.04, `deepseek-chat` is never used to self-grade.
 3. **Shareable Archive & Manifest:** See [docs/results/phase7-review-bundle.tar.gz](phase7-review-bundle.tar.gz), [docs/results/phase7-artifacts-manifest.json](phase7-artifacts-manifest.json), and [docs/results/sec01-sec78-matrix.md](sec01-sec78-matrix.md).
