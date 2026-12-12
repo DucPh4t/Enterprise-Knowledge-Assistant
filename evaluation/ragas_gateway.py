@@ -12,6 +12,10 @@ import httpx
 
 MODEL = "ag/gemini-4-hydrogen-medium"
 BASE_URL = "http://127.0.0.1:20128/v1"
+JUDGE_MODEL_IDENTITIES = {
+    MODEL: {MODEL, "gemini-4-hydrogen-medium", "gemini-4-hydrogen"},
+    "cx/gpt-6-luna": {"cx/gpt-6-luna", "gpt-6-luna"},
+}
 RETURNED_MODELS = {MODEL, "gemini-4-hydrogen-medium", "gemini-4-hydrogen"}
 
 
@@ -129,7 +133,12 @@ class GuardedTransport(httpx.AsyncBaseTransport):
         *,
         confirmed: bool,
         allowed: bool,
+        model: str = MODEL,
     ):
+        if model not in JUDGE_MODEL_IDENTITIES:
+            raise RuntimeError("Unsupported explicit judge model")
+        self.model = model
+        self.returned_models = JUDGE_MODEL_IDENTITIES[model]
         self.inner, self.quota, self.trace = inner, quota, trace
         self.enabled = confirmed and allowed
 
@@ -139,7 +148,7 @@ class GuardedTransport(httpx.AsyncBaseTransport):
         if str(request.url) != BASE_URL + "/chat/completions" or request.method != "POST":
             raise RuntimeError("Only the declared local gateway completion endpoint is allowed")
         payload = json.loads(request.content)
-        if payload.get("model") != MODEL or payload.get("stream"):
+        if payload.get("model") != self.model or payload.get("stream"):
             raise RuntimeError("Judge identity/transport changed; refusing fallback")
         self.quota.begin(payload)
         data = None
@@ -163,12 +172,12 @@ class GuardedTransport(httpx.AsyncBaseTransport):
                     )
                     + "\n"
                 )
-            if data and data.get("model") not in RETURNED_MODELS:
+            if data and data.get("model") not in self.returned_models:
                 raise RuntimeError("Gateway returned a different/unknown model identity")
             return response
         finally:
             self.quota.finish(data)
-            if data and data.get("model") not in RETURNED_MODELS:
+            if data and data.get("model") not in self.returned_models:
                 self.quota.attempts[-1]["status"] = "identity_mismatch"
                 self.quota.save()
 

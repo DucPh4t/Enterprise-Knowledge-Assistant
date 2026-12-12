@@ -48,12 +48,12 @@ def metrics_for(llm):
     }
 
 
-def judge_llm(client):
+def judge_llm(client, model=MODEL):
     import instructor
     from ragas.llms import llm_factory
 
     return llm_factory(
-        MODEL,
+        model,
         provider="openai",
         adapter="instructor",
         client=client,

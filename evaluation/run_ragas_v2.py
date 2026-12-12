@@ -21,7 +21,7 @@ os.environ["LANGSMITH_TRACING"] = "false"
 os.environ["LANGCHAIN_TRACING_V2"] = "false"
 
 from evaluation.ragas_contract import digest, read_rows  # noqa: E402
-from evaluation.ragas_gateway import BASE_URL, MODEL, GuardedTransport  # noqa: E402
+from evaluation.ragas_gateway import BASE_URL, JUDGE_MODEL_IDENTITIES, MODEL, GuardedTransport  # noqa: E402
 from evaluation.ragas_v2.budget import ScopeQuota, validate_approval  # noqa: E402
 from evaluation.ragas_v2.calibration import (  # noqa: E402
     CRITERIA,
@@ -44,7 +44,9 @@ from evaluation.research_ragas_v2 import estimate_scope, rubric_c  # noqa: E402
 from evaluation.run_ragas import judge_llm  # noqa: E402
 
 
-def protocol(cases, smoke_report):
+def protocol(cases, smoke_report, judge_model=MODEL):
+    if judge_model not in JUDGE_MODEL_IDENTITIES:
+        raise GlobalStopError("Unsupported explicit judge model")
     import ragas.metrics.collections as metrics
 
     directory = Path(metrics.__file__).parent
@@ -59,7 +61,7 @@ def protocol(cases, smoke_report):
         schema=2,
         metrics=list(METRICS),
         criteria=CRITERIA,
-        model=MODEL,
+        model=judge_model,
         gateway=BASE_URL,
         temperature=0,
         seed=42,
@@ -186,7 +188,7 @@ async def execute(args):
     prepared = Path(args.output_dir)
     cases = load_dev(ROOT)
     smoke_report = json.loads(Path(args.smoke_report).read_text())
-    config, protocol_hash = protocol(cases, smoke_report)
+    config, protocol_hash = protocol(cases, smoke_report, args.judge_model)
     stored = json.loads((prepared / "protocol.json").read_text())
     if stored["protocol_hash"] != protocol_hash:
         raise GlobalStopError("Prepared config hash changed")
@@ -194,6 +196,8 @@ async def execute(args):
     execution_hash = digest([protocol_hash, sha(Path(args.annotations))])
     approval = json.loads(Path(args.approval).read_text())
     validate_approval(approval, execution_hash)
+    if approval.get("route", {}).get("model", config["model"]) != config["model"]:
+        raise GlobalStopError("Approved route/model mismatch")
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,79}", args.run_id or ""):
         raise GlobalStopError("Explicit safe run ID required")
     # Identity-bound local preflight is required before the first provider dispatch.
@@ -241,6 +245,7 @@ async def execute(args):
                         destination / "judge_traces.jsonl",
                         confirmed=True,
                         allowed=True,
+                        model=config["model"],
                     ),
                     follow_redirects=False,
                     trust_env=False,
@@ -248,7 +253,14 @@ async def execute(args):
                 ),
             )
             try:
-                await execute_pending(cases, METRICS, store, judge_llm(client), embedding, quota)
+                await execute_pending(
+                    cases,
+                    METRICS,
+                    store,
+                    judge_llm(client, model=config["model"]),
+                    embedding,
+                    quota,
+                )
             finally:
                 await client.close()
                 atomic_json(destination / "results.json", list(store.results.values()))
@@ -260,7 +272,9 @@ async def execute(args):
 
 def compare(args):
     cases = load_dev(ROOT)
-    _, protocol_hash = protocol(cases, json.loads(Path(args.smoke_report).read_text()))
+    _, protocol_hash = protocol(
+        cases, json.loads(Path(args.smoke_report).read_text()), args.judge_model
+    )
     run = Path(args.run_dir)
     recorded = json.loads((run / "protocol.json").read_text())
     if recorded["protocol_hash"] != protocol_hash:
@@ -316,6 +330,7 @@ def main(argv=None):
         nargs="?",
         default="prepare",
     )
+    p.add_argument("--judge-model", choices=sorted(JUDGE_MODEL_IDENTITIES), default=MODEL)
     p.add_argument("--output-dir", default=str(ROOT / "runs/phase7_ragas_v2/prepared"))
     p.add_argument("--smoke-report", default=str(ROOT / ".local/ragas_v2/bge-offline-smoke.json"))
     p.add_argument("--annotations")
@@ -336,7 +351,7 @@ def main(argv=None):
         return
     cases = load_dev(ROOT)
     smoke_report = json.loads(Path(args.smoke_report).read_text())
-    config, h = protocol(cases, smoke_report)
+    config, h = protocol(cases, smoke_report, args.judge_model)
     out = Path(args.output_dir)
     if args.mode == "post-review":
         run = Path(args.run_dir)

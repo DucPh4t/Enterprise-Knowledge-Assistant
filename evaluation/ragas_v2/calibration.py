@@ -550,7 +550,9 @@ def verify_calibration(root, report_path, confirmation_path, protocol_hash):
         paths[role] = root / rel
     cases = load_dev(root)
     recorded = json.loads(paths["protocol"].read_text())
-    _, current = protocol(cases, json.loads(paths["smoke"].read_text()))
+    _, current = protocol(
+        cases, json.loads(paths["smoke"].read_text()), recorded["config"]["model"]
+    )
     if (
         current != protocol_hash
         or recorded["protocol_hash"] != current
@@ -588,7 +590,10 @@ def verify_calibration(root, report_path, confirmation_path, protocol_hash):
         raise GlobalStopError("Quota/run binding mismatch")
     if any(a["status"] != "recorded" for a in quota["attempts"]):
         raise GlobalStopError("Unresolved provider usage in accepted evidence")
-    from evaluation.ragas_gateway import MODEL, RETURNED_MODELS
+    from evaluation.ragas_gateway import JUDGE_MODEL_IDENTITIES
+
+    model = recorded["config"]["model"]
+    returned_models = JUDGE_MODEL_IDENTITIES[model]
 
     traces = read_rows(paths["judge_traces"])
     if len(traces) != len(quota["attempts"]) or len(traces) < sum(
@@ -597,8 +602,8 @@ def verify_calibration(root, report_path, confirmation_path, protocol_hash):
         raise GlobalStopError("Provider trace coverage mismatch")
     for trace, attempt in zip(traces, quota["attempts"], strict=True):
         if (
-            trace["request"]["model"] != MODEL
-            or trace["response"]["model"] not in RETURNED_MODELS
+            trace["request"]["model"] != model
+            or trace["response"]["model"] not in returned_models
             or trace["response"].get("usage") != attempt["usage"]
         ):
             raise GlobalStopError("Provider identity/usage trace mismatch")
