@@ -40,7 +40,9 @@ if str(ROOT) not in sys.path:
 from evaluation.phase7_lib import (  # noqa: E402
     BudgetGuardedLLM,
     BudgetLedger,
+    effective_paid_budget,
     finalize_paid_attempt,
+    reserve_run_directory,
 )
 from evaluation.run_retrieval import (  # noqa: E402
     BENCH,
@@ -271,6 +273,8 @@ async def _run_async(args: argparse.Namespace) -> int:
         if not settings.allow_external_llm:
             raise SystemExit("ALLOW_EXTERNAL_LLM=false blocks outbound DeepSeek calls (SEC30).")
         rem_budget = ledger.require_headroom(0.01)
+    run_dir = reserve_run_directory(ROOT, args.run_id)
+    if args.llm == "deepseek":
         attempt_id = ledger.start_attempt(
             run_id=args.run_id,
             scope=(
@@ -540,7 +544,9 @@ async def _run_async(args: argparse.Namespace) -> int:
         timed_retriever = _TimedRetriever(base_retriever)
 
         effective_cap = (
-            min(float(args.max_cost_usd), rem_budget)
+            effective_paid_budget(
+                float(args.max_cost_usd), rem_budget, settings.llm_max_cost_usd_per_run
+            )
             if args.llm == "deepseek"
             else float(args.max_cost_usd)
         )
@@ -879,8 +885,6 @@ async def _run_async(args: argparse.Namespace) -> int:
                 else None
             )
 
-        run_dir = ROOT / "runs" / args.run_id
-        run_dir.mkdir(parents=True, exist_ok=True)
         if sec_results:
             with (run_dir / "security.jsonl").open("w", encoding="utf-8") as fh:
                 for r in sec_results:

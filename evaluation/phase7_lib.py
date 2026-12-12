@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import math
+import re
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -13,6 +15,28 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 BENCH = ROOT / "data" / "benchmark"
 DEFAULT_MANIFEST = ROOT / "data" / "synthetic" / "generated" / "manifest.jsonl"
+
+
+def reserve_run_directory(root: Path, run_id: str) -> Path:
+    """Claim a new output directory before work; published attempts are never overwritten."""
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", run_id):
+        raise SystemExit("run_id must be a single nonempty directory name, without path traversal.")
+    runs = root / "runs"
+    runs.mkdir(parents=True, exist_ok=True)
+    output = runs / run_id
+    try:
+        output.mkdir(exist_ok=False)
+    except FileExistsError as exc:
+        raise SystemExit(f"Run directory already exists: {output}; choose a new run_id.") from exc
+    return output
+
+
+def effective_paid_budget(requested: float, remaining: float, configured: float) -> float:
+    """CLI approval never raises the environment or cumulative ledger ceiling."""
+    if any(not math.isfinite(value) or value < 0 for value in (requested, remaining, configured)):
+        raise SystemExit("Paid budget ceilings must be finite nonnegative values.")
+    return min(requested, remaining, configured)
+
 
 RUBRIC_RULES_ST_V4: dict[str, str] = {
     "answer_correctness": (

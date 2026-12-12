@@ -32,8 +32,10 @@ from evaluation.phase7_lib import (  # noqa: E402
     BudgetGuardedLLM,
     BudgetLedger,
     build_blind_multi_turn_rubric_v2,
+    effective_paid_budget,
     finalize_paid_attempt,
     recompute_multi_turn_metrics,
+    reserve_run_directory,
 )
 from evaluation.run_retrieval import (  # noqa: E402
     BENCH,
@@ -110,6 +112,8 @@ async def _run_async(args: argparse.Namespace) -> int:
         if not settings.allow_external_llm:
             raise SystemExit("ALLOW_EXTERNAL_LLM=false blocks outbound DeepSeek calls (SEC30).")
         rem_budget = ledger.require_headroom(0.05)
+    run_dir = reserve_run_directory(ROOT, args.run_id)
+    if args.llm == "deepseek":
         attempt_id = ledger.start_attempt(
             run_id=args.run_id, scope=f"production ChatService H0 45x{{{args.modes}}}"
         )
@@ -325,7 +329,9 @@ async def _run_async(args: argparse.Namespace) -> int:
                     )
 
             tracker = CostTracker(
-                max_cost_usd=min(float(args.max_cost_usd), rem_budget),
+                max_cost_usd=effective_paid_budget(
+                    float(args.max_cost_usd), rem_budget, settings.llm_max_cost_usd_per_run
+                ),
                 min_call_headroom_usd=0.002,
                 on_state_change=_on_usage,
             )
@@ -516,8 +522,6 @@ async def _run_async(args: argparse.Namespace) -> int:
                 else 0.0,
             }
 
-        run_dir = ROOT / "runs" / args.run_id
-        run_dir.mkdir(parents=True, exist_ok=True)
         with (run_dir / "multi_turn.jsonl").open("w", encoding="utf-8") as fh:
             for r in mt_rows:
                 fh.write(json.dumps(r, ensure_ascii=False) + "\n")

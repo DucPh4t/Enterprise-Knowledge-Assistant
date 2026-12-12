@@ -61,11 +61,16 @@ def _policy_match(expected_policy: str, answer_status: str) -> bool:
 
 
 async def _run_async(args: argparse.Namespace) -> int:
+    if args.llm == "deepseek":
+        raise SystemExit("Deprecated exploratory runner. Use run_multi_turn_prod.py.")
     if args.llm == "deepseek" and not args.confirm_paid_budget:
         raise SystemExit(
             "Refusing to call paid DeepSeek API without explicit --confirm-paid-budget."
         )
 
+    from evaluation.phase7_lib import reserve_run_directory
+
+    run_dir = reserve_run_directory(ROOT, args.run_id)
     started_at = datetime.now(UTC).isoformat()
     code_provenance = _collect_code_provenance()
     test_lock = verify_test_benchmark_lock()
@@ -231,8 +236,6 @@ async def _run_async(args: argparse.Namespace) -> int:
             "estimated_cost_usd": round(cost_usd, 6),
         }
 
-    run_dir = ROOT / "runs" / args.run_id
-    run_dir.mkdir(parents=True, exist_ok=True)
     with (run_dir / "multi_turn.jsonl").open("w", encoding="utf-8") as fh:
         for r in mt_rows:
             fh.write(json.dumps(r, ensure_ascii=False) + "\n")

@@ -23,6 +23,7 @@ if str(ROOT / "backend") not in sys.path:
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from evaluation.phase7_lib import reserve_run_directory  # noqa: E402
 from evaluation.run_retrieval import (  # noqa: E402
     BENCH,
     GRID_ANALYZERS,
@@ -211,7 +212,7 @@ def main() -> int:
     )
     parser.add_argument("--run-id", default="phase7_test_retrieval")
     args = parser.parse_args()
-
+    run_dir = reserve_run_directory(ROOT, args.run_id)
     started_at = datetime.now(UTC).isoformat()
     code_provenance = _collect_code_provenance()
     test_lock = verify_test_benchmark_lock()
@@ -397,8 +398,6 @@ def main() -> int:
             "hit@5": paired_cluster_bootstrap(per_mode_rows["R3"], per_mode_rows[other], "hit@5"),
         }
 
-    run_dir = ROOT / "runs" / args.run_id
-    run_dir.mkdir(parents=True, exist_ok=True)
     completed_at = datetime.now(UTC).isoformat()
 
     config_payload = {

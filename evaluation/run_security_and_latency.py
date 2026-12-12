@@ -62,6 +62,7 @@ def _current_rss_mb() -> float:
 
 
 async def _run_async(args: argparse.Namespace) -> int:
+    raise SystemExit("Deprecated historical runner. Use run_security_and_latency_v2.py.")
     if not args.confirm_paid_budget:
         raise SystemExit("Refusing to call paid DeepSeek API without --confirm-paid-budget.")
 

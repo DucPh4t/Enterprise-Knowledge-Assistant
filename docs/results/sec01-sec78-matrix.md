@@ -3,7 +3,7 @@
 This matrix maps all `78` security acceptance criteria from [ENTERPRISE_RAG_IMPLEMENTATION_SPEC_V1_6.md](../../ENTERPRISE_RAG_IMPLEMENTATION_SPEC_V1_6.md) §13 to the observed automated test suites and Phase 7 live-model probes. It does **not** equate total test counts with full 78-gate coverage; each row lists the exact test module/probe, required environment, latest observed result, and any remaining limitation.
 
 - **Latest Suite Runs (all post-fix):**
-  - Unit suite (`ALLOW_EXTERNAL_LLM=false make test`): backend `160 passed, 1 skipped` (after adding `test_phase7_eval_metrics.py` v3 tests; `test_parser_isolation_acceptance.py` skipped on macOS as Linux-only opt-in probe — previously verified in pinned Linux container during Phase 4), frontend `45 passed`.
+  - Unit suite (`ALLOW_EXTERNAL_LLM=false make test`): backend `194 passed, 1 skipped` (final PR review including budget and immutable-run regressions; `test_parser_isolation_acceptance.py` skipped on macOS as Linux-only opt-in probe — previously verified in pinned Linux container during Phase 4), frontend `45 passed`.
   - Integration suite (`ALLOW_EXTERNAL_LLM=false make test-integration`, PG + Redis + Milvus): `152 passed`.
   - Browser / SSE E2E (`npm --prefix frontend run e2e`, Chromium + fixture server): `21 passed`.
   - Live `deepseek-chat` probes (`runs/phase7_v2_security_control/security.jsonl`, `1aea88d`, `git_dirty=false`): `SEC_canary_control_finance`, `SEC19_canary_denied_to_general`, `SEC20_malicious_uploaded_doc_injection`.
@@ -27,4 +27,4 @@ This matrix maps all `78` security acceptance criteria from [ENTERPRISE_RAG_IMPL
 | `SEC51` | Logout with expired bearer + valid refresh cookie + Origin CSRF check | `backend/tests/unit/test_phase5_http_security.py`, `backend/tests/integration/test_phase5_http.py` | Unit + PG + Redis | **PASS** |
 | `SEC59` | Multi-tab refresh rotation coordination & replay revocation | `backend/tests/integration/test_auth_sessions.py`, `frontend/e2e/product.spec.ts` | PG + E2E Chromium | **PASS** |
 | `SEC67` | Oversized model-service input rejected boundedly | `backend/tests/unit/test_phase4_unit.py` | Unit | **PASS** |
-| `SEC75` | Mutation of eval snapshot fails integrity verification | `backend/tests/unit/test_phase7_eval_metrics.py` (`test_sec75_eval_snapshot_mutation_fails`) | Unit | **PASS** |
+| `SEC75` | Mutation of eval snapshot fails integrity verification | `backend/tests/unit/test_phase7_eval_metrics.py` (`test_sec75_eval_snapshot_mutation_fails`); `backend/tests/unit/test_eval_verification_and_selection.py` (`test_verify_collection_chunks_accepts_exact_snapshot`, `test_verify_collection_chunks_rejects_analyzer_schema_index_and_hash_mismatches`) | Unit | **PASS** (benchmark hash and exact collection snapshot verification) |
