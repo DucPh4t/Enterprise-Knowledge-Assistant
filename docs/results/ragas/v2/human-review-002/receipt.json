@@ -1,0 +1,311 @@
+{
+  "annotations_path": "runs/phase7_ragas_v2/human_review_002/annotations.jsonl",
+  "annotations_sha256": "3bc6c714b1519eeb30f42e986d1c695c9b4ead29a4899194b26c4de19344f10e",
+  "api_approved": false,
+  "baseline_manifest_sha256": "6859ac78505e1145ab4aae2b413d5a44a88d87e6aba9ec7ae7b794cc16f7930c",
+  "calibration_accepted": false,
+  "context_precision_distribution": {
+    "0": 66,
+    "1": 24
+  },
+  "execution_hash": "c96b8e6fbd785e8dff68ecdb239a55c12d78fc7002391655f15afdca88785fd8",
+  "grades": {
+    "B2-CP-001": {
+      "useful": 0
+    },
+    "B2-CP-002": {
+      "useful": 0
+    },
+    "B2-CP-003": {
+      "useful": 0
+    },
+    "B2-CP-004": {
+      "useful": 0
+    },
+    "B2-CP-005": {
+      "useful": 0
+    },
+    "B2-CP-006": {
+      "useful": 1
+    },
+    "B2-CP-007": {
+      "useful": 0
+    },
+    "B2-CP-008": {
+      "useful": 0
+    },
+    "B2-CP-009": {
+      "useful": 0
+    },
+    "B2-CP-010": {
+      "useful": 1
+    },
+    "B2-CP-011": {
+      "useful": 0
+    },
+    "B2-CP-012": {
+      "useful": 0
+    },
+    "B2-CP-013": {
+      "useful": 0
+    },
+    "B2-CP-014": {
+      "useful": 1
+    },
+    "B2-CP-015": {
+      "useful": 0
+    },
+    "B2-CP-016": {
+      "useful": 0
+    },
+    "B2-CP-017": {
+      "useful": 0
+    },
+    "B2-CP-018": {
+      "useful": 0
+    },
+    "B2-CP-019": {
+      "useful": 0
+    },
+    "B2-CP-020": {
+      "useful": 0
+    },
+    "B2-CP-021": {
+      "useful": 0
+    },
+    "B2-CP-022": {
+      "useful": 0
+    },
+    "B2-CP-023": {
+      "useful": 0
+    },
+    "B2-CP-024": {
+      "useful": 0
+    },
+    "B2-CP-025": {
+      "useful": 0
+    },
+    "B2-CP-026": {
+      "useful": 1
+    },
+    "B2-CP-027": {
+      "useful": 0
+    },
+    "B2-CP-028": {
+      "useful": 1
+    },
+    "B2-CP-029": {
+      "useful": 0
+    },
+    "B2-CP-030": {
+      "useful": 1
+    },
+    "B2-CP-031": {
+      "useful": 0
+    },
+    "B2-CP-032": {
+      "useful": 1
+    },
+    "B2-CP-033": {
+      "useful": 0
+    },
+    "B2-CP-034": {
+      "useful": 0
+    },
+    "B2-CP-035": {
+      "useful": 1
+    },
+    "B2-CP-036": {
+      "useful": 1
+    },
+    "B2-CP-037": {
+      "useful": 0
+    },
+    "B2-CP-038": {
+      "useful": 1
+    },
+    "B2-CP-039": {
+      "useful": 1
+    },
+    "B2-CP-040": {
+      "useful": 1
+    },
+    "B2-CP-041": {
+      "useful": 0
+    },
+    "B2-CP-042": {
+      "useful": 0
+    },
+    "B2-CP-043": {
+      "useful": 1
+    },
+    "B2-CP-044": {
+      "useful": 0
+    },
+    "B2-CP-045": {
+      "useful": 0
+    },
+    "B2-CP-046": {
+      "useful": 1
+    },
+    "B2-CP-047": {
+      "useful": 0
+    },
+    "B2-CP-048": {
+      "useful": 0
+    },
+    "B2-CP-049": {
+      "useful": 0
+    },
+    "B2-CP-050": {
+      "useful": 0
+    },
+    "B2-CP-051": {
+      "useful": 1
+    },
+    "B2-CP-052": {
+      "useful": 0
+    },
+    "B2-CP-053": {
+      "useful": 0
+    },
+    "B2-CP-054": {
+      "useful": 0
+    },
+    "B2-CP-055": {
+      "useful": 1
+    },
+    "B2-CP-056": {
+      "useful": 0
+    },
+    "B2-CP-057": {
+      "useful": 1
+    },
+    "B2-CP-058": {
+      "useful": 1
+    },
+    "B2-CP-059": {
+      "useful": 0
+    },
+    "B2-CP-060": {
+      "useful": 0
+    },
+    "B2-CP-061": {
+      "useful": 1
+    },
+    "B2-CP-062": {
+      "useful": 1
+    },
+    "B2-CP-063": {
+      "useful": 0
+    },
+    "B2-CP-064": {
+      "useful": 0
+    },
+    "B2-CP-065": {
+      "useful": 0
+    },
+    "B2-CP-066": {
+      "useful": 0
+    },
+    "B2-CP-067": {
+      "useful": 0
+    },
+    "B2-CP-068": {
+      "useful": 0
+    },
+    "B2-CP-069": {
+      "useful": 0
+    },
+    "B2-CP-070": {
+      "useful": 1
+    },
+    "B2-CP-071": {
+      "useful": 1
+    },
+    "B2-CP-072": {
+      "useful": 0
+    },
+    "B2-CP-073": {
+      "useful": 0
+    },
+    "B2-CP-074": {
+      "useful": 0
+    },
+    "B2-CP-075": {
+      "useful": 0
+    },
+    "B2-CP-076": {
+      "useful": 0
+    },
+    "B2-CP-077": {
+      "useful": 0
+    },
+    "B2-CP-078": {
+      "useful": 0
+    },
+    "B2-CP-079": {
+      "useful": 1
+    },
+    "B2-CP-080": {
+      "useful": 0
+    },
+    "B2-CP-081": {
+      "useful": 0
+    },
+    "B2-CP-082": {
+      "useful": 0
+    },
+    "B2-CP-083": {
+      "useful": 0
+    },
+    "B2-CP-084": {
+      "useful": 0
+    },
+    "B2-CP-085": {
+      "useful": 0
+    },
+    "B2-CP-086": {
+      "useful": 0
+    },
+    "B2-CP-087": {
+      "useful": 0
+    },
+    "B2-CP-088": {
+      "useful": 1
+    },
+    "B2-CP-089": {
+      "useful": 0
+    },
+    "B2-CP-090": {
+      "useful": 0
+    }
+  },
+  "new_api_requests": 0,
+  "new_reviewed_n": 90,
+  "original_210_test_grades_changed": false,
+  "original_24_dev_grades_changed": false,
+  "prepared_path": "runs/phase7_ragas_v2/prepared_v2_human_cp_002",
+  "prior28_confirmations_preserved_exactly": true,
+  "prior_annotations_sha256": "434915dd2a6b207c7efdcab547e62c5684a0beb131bfaea033ec00cf1de1c255",
+  "prior_receipt_path": "runs/phase7_ragas_v2/human_review_001/receipt.json",
+  "prior_receipt_sha256": "720746d15a481210898e214c6aca1e098e7c5a422ee9f12f9bdf732e9349441e",
+  "protocol_hash": "417544d689a51155d30ceb2f5eb02efd832562e872745cf39b25ada5afa4b374",
+  "recorded_at": "2026-12-12T22:51:46+07:00",
+  "remaining_by_kind": {
+    "context_precision": 0,
+    "controls_cf": 0,
+    "reference_review": 22,
+    "relevance_optional": 37,
+    "rubric": 0
+  },
+  "reviewed_at_semantics": "Recording time of the explicit human confirmation; original reading time was not supplied",
+  "reviewed_by_kind": {
+    "context_precision": 90,
+    "controls_cf": 24,
+    "rubric": 4
+  },
+  "reviewer": "user (explicit chat confirmation)",
+  "source": "User explicitly supplied all90 Context Precision labels in this chat; copied exactly without AI regrading",
+  "total_reviewed_n": 118
+}
