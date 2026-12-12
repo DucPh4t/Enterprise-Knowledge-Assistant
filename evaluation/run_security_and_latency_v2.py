@@ -293,6 +293,13 @@ async def _run_async(args: argparse.Namespace) -> int:
     for rel in (
         "evaluation/run_security_and_latency_v2.py",
         "evaluation/phase7_lib.py",
+        "evaluation/browser_latency_probe.py",
+        "evaluation/browser_latency_probe.mjs",
+        "frontend/src/lib/sse.ts",
+        "backend/app/services/chat_stream.py",
+        "backend/app/api/v1/conversations.py",
+        "backend/app/providers/model_client.py",
+        "backend/app/model_service_main.py",
         "backend/app/services/chat.py",
         "backend/app/services/authz.py",
         "backend/app/generation/context.py",
@@ -338,8 +345,21 @@ async def _run_async(args: argparse.Namespace) -> int:
     milvus.load()
 
     try:
-        embedder = BgeM3EmbeddingProvider(model_name="BAAI/bge-m3", device="cpu", dtype="float32")
-        reranker = BgeRerankerProvider(device="cpu")
+        if getattr(args, "shared_models", False):
+            from app.providers.model_client import HttpEmbeddingProvider, HttpRerankerProvider
+
+            embedder = HttpEmbeddingProvider(
+                base_url=settings.model_service_url, model_revision=repo.embedding_revision
+            )
+            reranker = HttpRerankerProvider(
+                base_url=settings.model_service_url,
+                model_revision="953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+            )
+        else:
+            embedder = BgeM3EmbeddingProvider(
+                model_name="BAAI/bge-m3", device="cpu", dtype="float32"
+            )
+            reranker = BgeRerankerProvider(device="cpu")
 
         admin_p = Principal(
             user_id="eval-admin",
@@ -406,9 +426,16 @@ async def _run_async(args: argparse.Namespace) -> int:
             group_slugs=["all"],
         )
 
-        extra_vecs = np.asarray(embedder.embed_documents([canary_text, mal_text]), dtype=np.float32)
-        all_chunks = [*ordered_chunks, canary_chunk, mal_chunk]
-        all_vecs = np.vstack([vectors, extra_vecs])
+        if args.latency_only:
+            # The latency workload needs only the frozen corpus; keep a fresh sidecar cold.
+            all_chunks = ordered_chunks
+            all_vecs = vectors
+        else:
+            extra_vecs = np.asarray(
+                embedder.embed_documents([canary_text, mal_text]), dtype=np.float32
+            )
+            all_chunks = [*ordered_chunks, canary_chunk, mal_chunk]
+            all_vecs = np.vstack([vectors, extra_vecs])
 
         with sf() as s:
             group_map: dict[str, UUID] = {}
@@ -532,6 +559,7 @@ async def _run_async(args: argparse.Namespace) -> int:
 
         milvus.insert_chunks(all_chunks, all_vecs)
         milvus.load()
+        collection_verification = milvus.verify_collection_chunks(all_chunks)
 
         base_repo = PgChunkRepository(sf)
         timed_authz = _TimedAuthz(AuthorizationService())
@@ -596,6 +624,7 @@ async def _run_async(args: argparse.Namespace) -> int:
                 "dense_top_k": LOCKED_CONFIG["topk"],
                 "sparse_top_k": LOCKED_CONFIG["topk"],
                 "fusion_top_k": LOCKED_CONFIG["fusion"],
+                "rrf_k": LOCKED_CONFIG["rrf_k"],
                 "context_top_k": 5,
                 "chat_max_inflight_global": 1,
             }
@@ -798,8 +827,14 @@ async def _run_async(args: argparse.Namespace) -> int:
         latency_rows: list[dict[str, Any]] = []
         curr_rss_before = _current_rss_mb()
         failure_count = 0
+        browser_probe = None
 
         try:
+            if getattr(args, "browser_stream", False):
+                from evaluation.browser_latency_probe import BrowserLatencyProbe
+
+                browser_probe = BrowserLatencyProbe(lat_chat, user_map)
+                await browser_probe.start()
             for idx, row in enumerate(bench_rows):
                 phase_tag = (
                     "first_after_setup" if idx == 0 else ("warmup" if idx < 5 else "measured")
@@ -818,17 +853,31 @@ async def _run_async(args: argparse.Namespace) -> int:
 
                 t0 = time.perf_counter()
                 failure_reason: str | None = None
+                browser_observation: dict[str, Any] = {}
+                if browser_probe:
+                    from evaluation.browser_latency_probe import empty_observation
+
+                    browser_observation = empty_observation()
                 try:
-                    await lat_chat.post_message(
-                        p,
-                        conversation_id=cid,
-                        question=str(row["question"]),
-                        client_request_id=uuid4(),
-                        retrieval_mode="R3",
-                    )
+                    if browser_probe:
+                        browser_observation = await browser_probe.measure(
+                            fixture=str(row["principal_fixture"]),
+                            conversation_id=cid,
+                            question=str(row["question"]),
+                        )
+                    else:
+                        await lat_chat.post_message(
+                            p,
+                            conversation_id=cid,
+                            question=str(row["question"]),
+                            client_request_id=uuid4(),
+                            retrieval_mode="R3",
+                        )
                     status_ok = True
                 except BaseException as exc:
                     status_ok = False
+                    if browser_probe:
+                        browser_observation["error"] = type(exc).__name__
                     failure_count += 1
                     failure_reason = f"{type(exc).__name__}: {exc}"
                     if isinstance(exc, (KeyboardInterrupt, asyncio.CancelledError)):
@@ -868,10 +917,26 @@ async def _run_async(args: argparse.Namespace) -> int:
                         "completion_tokens": int(usage.get("completion_tokens", 0)),
                         "cache_hit_tokens": int(usage.get("prompt_cache_hit_tokens", 0)),
                         "estimated_cost_usd": round(float(usage.get("estimated_cost_usd", 0.0)), 6),
+                        **browser_observation,
                     }
                 )
+                if browser_probe:
+                    from evaluation.browser_latency_probe import sample_memory
+
+                    roots = [os.getpid()]
+                    if os.environ.get("EKA_PROBE_MODEL_PID"):
+                        roots.append(int(os.environ["EKA_PROBE_MODEL_PID"]))
+                    with (run_dir / "process_memory_samples.jsonl").open(
+                        "a", encoding="utf-8"
+                    ) as mem:
+                        mem.write(json.dumps({"seq": idx + 1, **sample_memory(roots)}) + "\n")
+                with (run_dir / "latency.partial.jsonl").open("a", encoding="utf-8") as checkpoint:
+                    checkpoint.write(json.dumps(latency_rows[-1]) + "\n")
+                print(f"[latency] {idx + 1}/{len(bench_rows)} ok={status_ok}", flush=True)
         finally:
             chat_mod.build_context_and_messages = orig_build_ctx
+            if browser_probe:
+                await browser_probe.close()
 
         curr_rss_after = _current_rss_mb()
         peak_rss = _peak_rss_mb()
@@ -898,9 +963,16 @@ async def _run_async(args: argparse.Namespace) -> int:
         summary = {
             "run_id": args.run_id,
             "pipeline": "production_ChatService_R3",
-            "bge_execution_mode": "in_process_cpu (not HTTP model-service)",
+            "bge_execution_mode": (
+                "HTTP shared CPU sidecar"
+                if getattr(args, "shared_models", False)
+                else "in_process_cpu (not HTTP model-service)"
+            ),
             "route_scope": (
-                "non_stream ChatService.post_message service-return proxy "
+                "Chromium loopback HTTP validated SSE, production parser; "
+                "fixture principal, not full React/login"
+                if browser_probe
+                else "non_stream ChatService.post_message service-return proxy "
                 "(not browser/SSE first_visible_answer_ms; SSE tested in integration/E2E)"
             ),
             "ram_scope": (
@@ -919,6 +991,19 @@ async def _run_async(args: argparse.Namespace) -> int:
             "local_resource_profile": settings.local_resource_profile,
             "low_memory_429_capacity_verified": capacity_429_verified,
             "device": "cpu",
+            "locked_retrieval_config": {
+                **LOCKED_CONFIG,
+                "analyzer": LOCKED_ANALYZER,
+                "context_top_k": 5,
+                "index_type": "FLAT",
+                "metric": "COSINE",
+            },
+            "generation_config": {
+                "model": eval_settings.llm_model,
+                "temperature": eval_settings.llm_temperature,
+                "max_tokens": eval_settings.max_output_tokens,
+                "seed": eval_settings.llm_seed,
+            },
             "embedding_model": embedder.model_name,
             "embedding_revision": embedder.model_revision,
             "reranker_model": reranker.model_name,
@@ -929,7 +1014,11 @@ async def _run_async(args: argparse.Namespace) -> int:
             "peak_rss_mb": peak_rss,
             "first_query_after_setup_ms": cold_rows[0]["end_to_end_ms"] if cold_rows else None,
             "cold_scope_note": (
-                "Models already loaded in-process during setup; not cold model load."
+                "Fresh lazy sidecar may load models during first request; "
+                "see sidecar log/metadata. "
+                "One first-after-setup observation, not a cold p95 estimate."
+                if getattr(args, "shared_models", False)
+                else "Models already loaded in-process during setup; not cold model load."
             ),
             "warmup_queries": 0 if args.security_only else 5,
             "measured_queries": len(measured),
@@ -942,11 +1031,15 @@ async def _run_async(args: argparse.Namespace) -> int:
             "chat_second_rerank_p50_ms": _pct("chat_second_rerank_ms", 50),
             "chat_second_rerank_p95_ms": _pct("chat_second_rerank_ms", 95),
             "chat_pg_hydration_p50_ms": _pct("chat_pg_hydration_ms", 50),
+            "chat_pg_hydration_p95_ms": _pct("chat_pg_hydration_ms", 95),
             "authz_inclusive_p50_ms": _pct("authz_inclusive_ms", 50),
+            "authz_inclusive_p95_ms": _pct("authz_inclusive_ms", 95),
             "context_build_p50_ms": _pct("context_build_ms", 50),
+            "context_build_p95_ms": _pct("context_build_ms", 95),
             "llm_api_p50_ms": _pct("llm_api_ms", 50),
             "llm_api_p95_ms": _pct("llm_api_ms", 95),
             "db_and_orchestration_p50_ms": _pct("db_and_orchestration_ms", 50),
+            "db_and_orchestration_p95_ms": _pct("db_and_orchestration_ms", 95),
             "end_to_end_p50_ms": _pct("end_to_end_ms", 50),
             "end_to_end_p95_ms": _pct("end_to_end_ms", 95),
             "security_estimated_cost_usd": round(sec_tracker.total_cost_usd, 6),
@@ -954,6 +1047,28 @@ async def _run_async(args: argparse.Namespace) -> int:
             "cost_note": "Estimated from token counts and list rates; not an invoice.",
             "security_probes": sec_results,
             "code_provenance": code_provenance,
+            "collection_verification": collection_verification,
+            "browser_version": browser_probe.browser_version if browser_probe else None,
+            "model_execution": "http_shared_sidecar"
+            if getattr(args, "shared_models", False)
+            else "in_process_cpu",
+            "stream_scope": (
+                "Chromium loopback HTTP, production ChatStream/response/SSE parser; "
+                "first answer text inserted followed by two animation frames. "
+                "Fixture principal injection excludes JWT/login and full React UI."
+                if browser_probe
+                else "non_stream_ChatService"
+            ),
+            "browser_metrics": {
+                key: {"p50_ms": _pct(key, 50), "p95_ms": _pct(key, 95)}
+                for key in (
+                    "time_to_first_progress_ms",
+                    "time_to_first_visible_answer_ms",
+                    "browser_total_ms",
+                )
+            }
+            if browser_probe and not failure_count
+            else None,
             "test_lock_checks": test_lock,
             "artifact_checks": artifact_checks,
         }
@@ -1010,6 +1125,8 @@ def main() -> int:
     parser.add_argument("--confirm-paid-budget", action="store_true")
     parser.add_argument("--security-only", action="store_true")
     parser.add_argument("--latency-only", action="store_true")
+    parser.add_argument("--browser-stream", action="store_true")
+    parser.add_argument("--shared-models", action="store_true")
     args = parser.parse_args()
     return asyncio.run(_run_async(args))
 
