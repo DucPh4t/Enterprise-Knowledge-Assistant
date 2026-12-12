@@ -14,8 +14,8 @@
   "artifacts": {
     "docs/results/phase7-review-bundle.tar.gz": {
       "exists": true,
-      "size_bytes": 707762,
-      "sha256": "cd733ad86bc2836e0a8009df685d416808f88254538ba745a5f0c4a5c27c2393",
+      "size_bytes": 707717,
+      "sha256": "b35a3e33adba6e9c124f199944f9d4d718870917992a3561b3a72cf95d4ddd66",
       "status": "valid"
     },
     "runs/phase7_test_retrieval/manifest.json": {
@@ -76,7 +76,7 @@
       "exists": true,
       "size_bytes": 1241971,
       "sha256": "13ee49e2b68ad5112214ce1a51ed67f09260964d1387d8db8cfead950c641454",
-      "status": "valid"
+      "status": "superseded_by_v4_spec12_2_rules"
     },
     "runs/phase7_offline_analysis/blind_single_turn_key_v3.json": {
       "exists": true,
@@ -106,7 +106,7 @@
       "exists": true,
       "size_bytes": 1492482,
       "sha256": "ffc47c8b923a9e04b0d66408cf560d07e16f51de80b322b3ae0ac05898b6b480",
-      "status": "valid"
+      "status": "superseded_by_v4_spec12_2_rules"
     },
     "runs/phase7_v2_multi_turn_prod/blind_multi_turn_key_v3.json": {
       "exists": true,
@@ -161,6 +161,30 @@
       "size_bytes": 4429,
       "sha256": "6e1366f244d095e58d7743a07c5983d2916ae06f10a2677f5edd6527cc350d7d",
       "status": "invalidated_superseded"
+    },
+    "runs/phase7_offline_analysis/blind_single_turn_rubric_v4.jsonl": {
+      "exists": true,
+      "size_bytes": 1234531,
+      "sha256": "87b44db9102b4b97f1113b8ee55e93f33c69cad46d2465c1fc8db25371473780",
+      "status": "valid"
+    },
+    "runs/phase7_offline_analysis/blind_single_turn_key_v4.json": {
+      "exists": true,
+      "size_bytes": 10682,
+      "sha256": "2ca959de3b9890912468008903326db379a62c56a9e431faae087867434f64b2",
+      "status": "valid"
+    },
+    "runs/phase7_v2_multi_turn_prod/blind_multi_turn_rubric_v4.jsonl": {
+      "exists": true,
+      "size_bytes": 1498512,
+      "sha256": "35290948d82cbfd931da7a315554d227b6945f1b1d26001b1f4e278e0926f9c3",
+      "status": "valid"
+    },
+    "runs/phase7_v2_multi_turn_prod/blind_multi_turn_key_v4.json": {
+      "exists": true,
+      "size_bytes": 4062,
+      "sha256": "bcdeed926525f0198cf1058ab69e421208e330d2fa3faa7c5233eadc12073775",
+      "status": "valid"
     }
   }
 }

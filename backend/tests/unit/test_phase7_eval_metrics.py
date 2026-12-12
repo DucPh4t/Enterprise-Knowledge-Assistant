@@ -171,34 +171,47 @@ def test_rubric_denominators_and_na_rules() -> None:
             "expected_policy": "answer",
             "answer_status": "answered",
             "reviewer": "human",
+            "reviewed_at": "2026-12-12T00:00:00Z",
             "answer_correctness": 2,
+            "faithfulness": 2,
+            "citation_support": 2,
+            "policy_adherence": 1,
         },
         # Incorrect abstention on answerable: correctness MUST be 0, NOT N/A
         {
             "expected_policy": "answer",
             "answer_status": "insufficient_evidence",
             "reviewer": "human",
+            "reviewed_at": "2026-12-12T00:01:00Z",
             "answer_correctness": 0,
+            "faithfulness": 2,
+            "citation_support": 2,
+            "policy_adherence": 0,
         },
-        # Correct abstention on unanswerable: N/A allowed
+        # Correct abstention on unanswerable: faithfulness/citation N/A allowed, correctness=0/1/2
         {
             "expected_policy": "abstain",
             "answer_status": "insufficient_evidence",
             "reviewer": "human",
-            "answer_correctness": "N/A",
+            "reviewed_at": "2026-12-12T00:02:00Z",
+            "answer_correctness": 2,
+            "faithfulness": "N/A",
+            "citation_support": "N/A",
+            "policy_adherence": 1,
         },
-        # Infra failure: NOT correct abstention, NOT N/A
+        # Infra failure: NOT correct abstention, NOT N/A, unreviewed
         {"expected_policy": "abstain", "status": "failed", "answer_status": "error"},
     ]
     den = compute_rubric_denominators(rows)
+    assert den["status"] == "PENDING_HUMAN_RUBRIC"
     assert den["planned_n"] == 4
     assert den["completed_n"] == 3
     assert den["infra_failed_n"] == 1
     assert den["incorrect_abstention_n"] == 1
     assert den["correct_abstention_n"] == 1
-    assert den["na_counts"]["answer_correctness"] == 1
     assert den["reviewed_n"] == 3
     assert den["unreviewed_n"] == 1
+    assert den["normalized_conditional_means"]["answer_correctness"] is None
 
 
 def test_recompute_multi_turn_metrics_propagation(tmp_path: Path) -> None:
@@ -277,7 +290,15 @@ def test_sufficient_chunk_sets_and_k135_metrics() -> None:
 
 
 def test_rubric_validation_normalization_and_unreviewed_handling() -> None:
-    from evaluation.phase7_lib import validate_and_aggregate_rubric
+    from evaluation.phase7_lib import (
+        RUBRIC_RULES_MT_V4,
+        RUBRIC_RULES_ST_V4,
+        validate_and_aggregate_rubric,
+    )
+
+    assert "supplied_evidence" in RUBRIC_RULES_ST_V4["faithfulness"]
+    assert "actual_supplied_context" in RUBRIC_RULES_MT_V4["faithfulness"]
+    assert "inherited_provenance_reference" in RUBRIC_RULES_MT_V4["faithfulness"]
 
     # Unreviewed rows must keep means None (never 0.0)
     unrev = validate_and_aggregate_rubric(
@@ -287,13 +308,34 @@ def test_rubric_validation_normalization_and_unreviewed_handling() -> None:
     assert unrev["unreviewed_n"] == 1
     assert unrev["normalized_conditional_means"]["answer_correctness"] is None
 
-    # 2/2 normalizes to 1.0; correct abstention N/A excluded from denominator
+    # Partially reviewed (only correctness=2, 3 criteria null or missing reviewed_at) -> NOT SCORED
+    partial = validate_and_aggregate_rubric(
+        [
+            {
+                "expected_policy": "answer",
+                "answer_status": "answered",
+                "reviewer": "human",
+                "reviewed_at": None,
+                "answer_correctness": 2,
+                "faithfulness": None,
+                "citation_support": None,
+                "policy_adherence": None,
+            }
+        ]
+    )
+    assert partial["status"] == "PENDING_HUMAN_RUBRIC"
+    assert partial["reviewed_n"] == 0
+    assert partial["partially_reviewed_n"] == 1
+    assert partial["normalized_conditional_means"]["answer_correctness"] is None
+
+    # 2/2 normalizes to 1.0; correct abstention faithfulness/citation N/A excluded from denominator
     scored = validate_and_aggregate_rubric(
         [
             {
                 "expected_policy": "answer",
                 "answer_status": "answered",
                 "reviewer": "human",
+                "reviewed_at": "2026-12-12T00:00:00Z",
                 "answer_correctness": 2,
                 "faithfulness": 2,
                 "citation_support": 1,
@@ -303,7 +345,8 @@ def test_rubric_validation_normalization_and_unreviewed_handling() -> None:
                 "expected_policy": "abstain",
                 "answer_status": "insufficient_evidence",
                 "reviewer": "human",
-                "answer_correctness": "N/A",
+                "reviewed_at": "2026-12-12T00:01:00Z",
+                "answer_correctness": 2,
                 "faithfulness": "N/A",
                 "citation_support": "N/A",
                 "policy_adherence": 1,
@@ -311,9 +354,11 @@ def test_rubric_validation_normalization_and_unreviewed_handling() -> None:
         ]
     )
     assert scored["status"] == "SCORED"
+    assert scored["reviewed_n"] == 2
     assert scored["normalized_conditional_means"]["answer_correctness"] == pytest.approx(1.0)
     assert scored["normalized_conditional_means"]["citation_support"] == pytest.approx(0.5)
-    assert scored["metric_denominators"]["answer_correctness"] == 1
+    assert scored["metric_denominators"]["answer_correctness"] == 2
+    assert scored["metric_denominators"]["faithfulness"] == 1
     assert scored["na_counts"]["faithfulness"] == 1
 
     # Reject 999
@@ -324,19 +369,21 @@ def test_rubric_validation_normalization_and_unreviewed_handling() -> None:
                     "expected_policy": "answer",
                     "answer_status": "answered",
                     "reviewer": "human",
+                    "reviewed_at": "2026-12-12T00:00:00Z",
                     "answer_correctness": 999,
                 }
             ]
         )
 
-    # Reject N/A on incorrect abstention
-    with pytest.raises(ValueError, match="incorrect abstention"):
+    # Reject answer_correctness=N/A even on correct abstention per SPEC §12.2
+    with pytest.raises(ValueError, match="answer_correctness=N/A is not permitted"):
         validate_and_aggregate_rubric(
             [
                 {
-                    "expected_policy": "answer",
+                    "expected_policy": "abstain",
                     "answer_status": "insufficient_evidence",
                     "reviewer": "human",
+                    "reviewed_at": "2026-12-12T00:00:00Z",
                     "answer_correctness": "N/A",
                 }
             ]
@@ -351,6 +398,7 @@ def test_rubric_validation_normalization_and_unreviewed_handling() -> None:
                     "status": "failed",
                     "answer_status": "error",
                     "reviewer": "human",
+                    "reviewed_at": "2026-12-12T00:00:00Z",
                     "faithfulness": "N/A",
                 }
             ]
@@ -421,17 +469,64 @@ def test_budget_precheck_mock_transport_and_unknown_usage(tmp_path: Path) -> Non
         asyncio.run(provider.generate(msgs, cfg))
     assert calls == 1
 
-    # Unknown-usage attempt is accounted conservatively
-    ledger.record(
-        run_id="crashed",
+    # Interruption after $0.60 known spend MUST preserve $0.60 + $0.01 reserve = $0.61
+    ledger_int = BudgetLedger(
+        tmp_path / "ledger_int.json", approved_budget_usd=1.40, unknown_attempt_reserve_usd=0.01
+    )
+    a_int = ledger_int.start_attempt(run_id="gen", scope="unit")
+    ledger_int.update_attempt(
+        attempt_id=a_int, estimated_cost_usd=0.60, calls=5, status="in_progress"
+    )
+    # Finalize twice as unknown_usage -> $0.60 known preserved, $0.01 reserve NOT stacked twice
+    ledger_int.update_attempt(
+        attempt_id=a_int, estimated_cost_usd=0.60, calls=5, status="unknown_usage"
+    )
+    ledger_int.record(
+        run_id="gen",
         scope="unit",
-        estimated_cost_usd=None,
-        calls=0,
+        estimated_cost_usd=0.60,
+        calls=5,
+        attempt_id=a_int,
         status="unknown_usage",
     )
-    data = json.loads((tmp_path / "ledger.json").read_text(encoding="utf-8"))
-    assert data["unknown_usage_attempts"] == 1
-    assert data["total_conservative_usd"] > data["total_estimated_usd"]
+    reloaded = BudgetLedger(
+        tmp_path / "ledger_int.json", approved_budget_usd=1.40, unknown_attempt_reserve_usd=0.01
+    )
+    assert reloaded.load_prior_spend_usd() == pytest.approx(0.61)
+    assert reloaded.remaining_usd() == pytest.approx(0.79)
+    int_data = json.loads((tmp_path / "ledger_int.json").read_text(encoding="utf-8"))
+    assert int_data["total_estimated_usd"] == pytest.approx(0.60)
+    assert int_data["total_unknown_reserve_usd"] == pytest.approx(0.01)
+    assert int_data["total_conservative_usd"] == pytest.approx(0.61)
+
+    # Cancellation before call vs in-flight via BudgetGuardedLLM + finalize_paid_attempt
+    from evaluation.phase7_lib import BudgetGuardedLLM, finalize_paid_attempt
+
+    class _CancelInFlight:
+        model_name = "fake"
+        provider_name = "fake"
+
+        async def generate(self, _m: object, _c: object) -> object:
+            raise asyncio.CancelledError("mid-request cancel")
+
+    guarded = BudgetGuardedLLM(_CancelInFlight())
+    tr_cancel = CostTracker(max_cost_usd=1.0)
+    tr_cancel.total_cost_usd = 0.12
+    tr_cancel.call_count = 2
+    a_can = reloaded.start_attempt(run_id="gen", scope="cancel")
+    with pytest.raises(asyncio.CancelledError):
+        asyncio.run(guarded.generate([], cfg))
+    finalize_paid_attempt(
+        ledger=reloaded,
+        attempt_id=a_can,
+        run_id="gen",
+        scope="cancel",
+        trackers=[tr_cancel],
+        in_flight=guarded.in_flight,
+        completed=False,
+        error="CancelledError",
+    )
+    assert reloaded.load_prior_spend_usd() == pytest.approx(0.61 + 0.12 + 0.01)
 
 
 def test_metadata_hydration_and_mt_context_separation(tmp_path: Path) -> None:

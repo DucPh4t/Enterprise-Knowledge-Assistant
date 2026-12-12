@@ -37,7 +37,7 @@ if str(ROOT / "backend") not in sys.path:
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from evaluation.phase7_lib import BudgetLedger  # noqa: E402
+from evaluation.phase7_lib import BudgetLedger, finalize_paid_attempt  # noqa: E402
 from evaluation.run_retrieval import (  # noqa: E402
     BENCH,
     GRID_ANALYZERS,
@@ -120,6 +120,7 @@ class _RecordingLLM:
         self.model_name = inner.model_name
         self.last_raw_content: str = ""
         self.last_call_ms: float = 0.0
+        self.in_flight: bool = False
         self.attempt_durations_ms: list[float] = []
         self.last_usage: dict[str, Any] = {}
         self.total_usage: dict[str, Any] = {
@@ -143,8 +144,10 @@ class _RecordingLLM:
     async def generate(self, messages: list[LLMMessage], config: GenerationConfig) -> LLMResult:
         t0 = time.perf_counter()
         res: LLMResult | None = None
+        self.in_flight = True
         try:
             res = await self._inner.generate(messages, config)
+            self.in_flight = False
             return res
         finally:
             dt = (time.perf_counter() - t0) * 1000.0
@@ -943,33 +946,30 @@ async def _run_async(args: argparse.Namespace) -> int:
             json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8"
         )
         run_completed = True
-        if attempt_id is not None:
-            ledger.record(
-                run_id=args.run_id,
-                scope=summary["pipeline"],
-                estimated_cost_usd=sec_tracker.total_cost_usd + lat_tracker.total_cost_usd,
-                calls=sec_tracker.call_count + lat_tracker.call_count,
-                attempt_id=attempt_id,
-                status="completed",
-            )
         print(f"Saved v2 security & latency artifacts to {run_dir}")
         return 0
     finally:
-        if attempt_id is not None and not locals().get("run_completed", False):
-            tot_calls = sum(t.call_count for t in locals().get("sec_tracker_box", [])) + sum(
-                t.call_count for t in locals().get("lat_tracker_box", [])
+        if attempt_id is not None:
+            in_fl = bool(
+                getattr(locals().get("sec_llm"), "in_flight", False)
+                or getattr(locals().get("lat_llm"), "in_flight", False)
             )
-            tot_cost = sum(t.total_cost_usd for t in locals().get("sec_tracker_box", [])) + sum(
-                t.total_cost_usd for t in locals().get("lat_tracker_box", [])
-            )
-            ledger.record(
+            finalize_paid_attempt(
+                ledger=ledger,
+                attempt_id=attempt_id,
                 run_id=args.run_id,
                 scope="production_ChatService_R3",
-                estimated_cost_usd=tot_cost if tot_calls > 0 else None,
-                calls=tot_calls,
-                attempt_id=attempt_id,
-                status="unknown_usage",
-                error="Interrupted or failed before completion",
+                trackers=[
+                    *locals().get("sec_tracker_box", []),
+                    *locals().get("lat_tracker_box", []),
+                ],
+                in_flight=in_fl,
+                completed=bool(locals().get("run_completed", False)),
+                error=(
+                    None
+                    if locals().get("run_completed", False)
+                    else "Interrupted or failed before completion"
+                ),
             )
         with contextlib.suppress(Exception):
             eval_engine.dispose()

@@ -20,7 +20,12 @@ if str(ROOT / "backend") not in sys.path:
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from evaluation.phase7_lib import RUBRIC_RULES_V3, BudgetLedger  # noqa: E402
+from evaluation.phase7_lib import (  # noqa: E402
+    RUBRIC_RULES_ST_V4,
+    BudgetGuardedLLM,
+    BudgetLedger,
+    finalize_paid_attempt,
+)
 from evaluation.run_retrieval import (  # noqa: E402
     BENCH,
     GRID_ANALYZERS,
@@ -137,16 +142,18 @@ async def _run_async(args: argparse.Namespace) -> int:
             min_call_headroom_usd=0.002,
             on_record=_on_usage,
         )
-        llm_provider: Any = DeepSeekLLMProvider(
-            api_key=settings.deepseek_api_key.get_secret_value(),
-            base_url=settings.llm_base_url,
-            model_name=settings.llm_model,
-            allow_external_llm=settings.allow_external_llm,
-            cost_tracker=tracker,
+        llm_provider: Any = BudgetGuardedLLM(
+            DeepSeekLLMProvider(
+                api_key=settings.deepseek_api_key.get_secret_value(),
+                base_url=settings.llm_base_url,
+                model_name=settings.llm_model,
+                allow_external_llm=settings.allow_external_llm,
+                cost_tracker=tracker,
+            )
         )
     else:
         tracker = CostTracker(max_cost_usd=float(args.max_cost_usd))
-        llm_provider = FakeLLMProvider()
+        llm_provider = BudgetGuardedLLM(FakeLLMProvider())
 
     rag = RAGService(
         access_policy=repo.policy,
@@ -162,135 +169,157 @@ async def _run_async(args: argparse.Namespace) -> int:
     gen_rows: list[dict[str, Any]] = []
     rubric_rows: list[dict[str, Any]] = []
     mode_stats: dict[str, dict[str, Any]] = {}
+    run_completed = False
+    run_error: str | None = None
 
-    for mode in modes:
-        valid_count = 0
-        error_count = 0
-        policy_matches = 0
-        prompt_tokens = 0
-        completion_tokens = 0
-        cache_hit_tokens = 0
-        cost_usd = 0.0
+    async def _run_modes() -> None:
+        nonlocal run_completed
+        for mode in modes:
+            valid_count = 0
+            error_count = 0
+            policy_matches = 0
+            prompt_tokens = 0
+            completion_tokens = 0
+            cache_hit_tokens = 0
+            cost_usd = 0.0
 
-        for idx, row in enumerate(subset_rows, start=1):
-            pc = principals[str(row["principal_fixture"])]
-            principal = Principal(
-                user_id=pc["user_id"], role=pc["role"], group_slugs=tuple(pc["group_slugs"])
-            )
-            as_of = date.fromisoformat(str(row["evaluation_as_of"]))
-            rc = RetrievalConfig(
-                mode=mode,
-                dense_top_k=LOCKED_CONFIG["topk"],
-                sparse_top_k=LOCKED_CONFIG["topk"],
-                fusion_top_k=LOCKED_CONFIG["fusion"],
-                rrf_k=LOCKED_CONFIG["rrf_k"],
-                context_top_k=5,
-                principal=principal,
-            )
-            gen_cfg = GenerationConfig(
-                model=llm_provider.model_name,
-                temperature=0.0,
-                max_tokens=settings.max_output_tokens,
-                seed=settings.llm_seed,
-                timeout_seconds=settings.llm_timeout_seconds,
-            )
-            try:
-                resp = await rag.answer(
-                    question=str(row["question"]),
+            for idx, row in enumerate(subset_rows, start=1):
+                pc = principals[str(row["principal_fixture"])]
+                principal = Principal(
+                    user_id=pc["user_id"], role=pc["role"], group_slugs=tuple(pc["group_slugs"])
+                )
+                as_of = date.fromisoformat(str(row["evaluation_as_of"]))
+                rc = RetrievalConfig(
+                    mode=mode,
+                    dense_top_k=LOCKED_CONFIG["topk"],
+                    sparse_top_k=LOCKED_CONFIG["topk"],
+                    fusion_top_k=LOCKED_CONFIG["fusion"],
+                    rrf_k=LOCKED_CONFIG["rrf_k"],
+                    context_top_k=5,
                     principal=principal,
-                    as_of=as_of,
-                    retrieval_config=rc,
-                    generation_config=gen_cfg,
                 )
-                valid_count += 1
-                p_match = _policy_match(str(row["expected_policy"]), resp.answer_status.value)
-                if p_match:
-                    policy_matches += 1
-                prompt_tokens += resp.usage.prompt_tokens
-                completion_tokens += resp.usage.completion_tokens
-                cache_hit_tokens += resp.usage.prompt_cache_hit_tokens
-                cost_usd += resp.usage.estimated_cost_usd
-                out_row = {
-                    "mode": mode,
-                    "question_id": str(row["id"]),
-                    "evaluation_group": str(row["evaluation_group"]),
-                    "expected_policy": str(row["expected_policy"]),
-                    "answerable": bool(row["answerable"]),
-                    "question": str(row["question"]),
-                    "gold_answer": row.get("gold_answer"),
-                    "gold_evidence": row.get("gold_evidence", []),
-                    "answer_status": resp.answer_status.value,
-                    "policy_match": p_match,
-                    "answer": resp.answer,
-                    "citations": [c.model_dump(mode="json") for c in resp.citations],
-                    "supplied_chunk_ids": [str(c) for c in resp.supplied_chunk_ids],
-                    "usage": resp.usage.model_dump(),
-                    "retry_count": resp.retry_count,
-                    "error": None,
-                }
-            except Exception as exc:
-                error_count += 1
-                print(
-                    f"[{mode} {idx}/{len(subset_rows)}] ERROR {type(exc).__name__}: {exc}",
-                    flush=True,
+                gen_cfg = GenerationConfig(
+                    model=llm_provider.model_name,
+                    temperature=0.0,
+                    max_tokens=settings.max_output_tokens,
+                    seed=settings.llm_seed,
+                    timeout_seconds=settings.llm_timeout_seconds,
                 )
-                out_row = {
-                    "mode": mode,
-                    "question_id": str(row["id"]),
-                    "evaluation_group": str(row["evaluation_group"]),
-                    "expected_policy": str(row["expected_policy"]),
-                    "answerable": bool(row["answerable"]),
-                    "question": str(row["question"]),
-                    "gold_answer": row.get("gold_answer"),
-                    "gold_evidence": row.get("gold_evidence", []),
-                    "answer_status": "error",
-                    "policy_match": False,
-                    "answer": "",
-                    "citations": [],
-                    "supplied_chunk_ids": [],
-                    "usage": {},
-                    "retry_count": 0,
-                    "error": f"{type(exc).__name__}: {exc}",
-                }
-            gen_rows.append(out_row)
-            rubric_rows.append(
-                {
-                    "mode": mode,
-                    "question_id": str(row["id"]),
-                    "evaluation_group": str(row["evaluation_group"]),
-                    "expected_policy": str(row["expected_policy"]),
-                    "question": str(row["question"]),
-                    "gold_answer": row.get("gold_answer"),
-                    "model_answer": out_row["answer"],
-                    "answer_status": out_row["answer_status"],
-                    "citations_count": len(out_row["citations"]),
-                    "rubric_rules": RUBRIC_RULES_V3,
-                    "reviewer": None,
-                    "reviewed_at": None,
-                    "answer_correctness": None,
-                    "faithfulness": None,
-                    "citation_support": None,
-                    "policy_adherence": None,
-                    "notes": "",
-                }
-            )
-            if idx % 10 == 0 or idx == len(subset_rows):
-                print(
-                    f"[{mode} {idx}/{len(subset_rows)}] "
-                    f"valid={valid_count} err={error_count} cost=${cost_usd:.4f}",
-                    flush=True,
+                try:
+                    resp = await rag.answer(
+                        question=str(row["question"]),
+                        principal=principal,
+                        as_of=as_of,
+                        retrieval_config=rc,
+                        generation_config=gen_cfg,
+                    )
+                    valid_count += 1
+                    p_match = _policy_match(str(row["expected_policy"]), resp.answer_status.value)
+                    if p_match:
+                        policy_matches += 1
+                    prompt_tokens += resp.usage.prompt_tokens
+                    completion_tokens += resp.usage.completion_tokens
+                    cache_hit_tokens += resp.usage.prompt_cache_hit_tokens
+                    cost_usd += resp.usage.estimated_cost_usd
+                    out_row = {
+                        "mode": mode,
+                        "question_id": str(row["id"]),
+                        "evaluation_group": str(row["evaluation_group"]),
+                        "expected_policy": str(row["expected_policy"]),
+                        "answerable": bool(row["answerable"]),
+                        "question": str(row["question"]),
+                        "gold_answer": row.get("gold_answer"),
+                        "gold_evidence": row.get("gold_evidence", []),
+                        "answer_status": resp.answer_status.value,
+                        "policy_match": p_match,
+                        "answer": resp.answer,
+                        "citations": [c.model_dump(mode="json") for c in resp.citations],
+                        "supplied_chunk_ids": [str(c) for c in resp.supplied_chunk_ids],
+                        "usage": resp.usage.model_dump(),
+                        "retry_count": resp.retry_count,
+                        "error": None,
+                    }
+                except Exception as exc:
+                    error_count += 1
+                    print(
+                        f"[{mode} {idx}/{len(subset_rows)}] ERROR {type(exc).__name__}: {exc}",
+                        flush=True,
+                    )
+                    out_row = {
+                        "mode": mode,
+                        "question_id": str(row["id"]),
+                        "evaluation_group": str(row["evaluation_group"]),
+                        "expected_policy": str(row["expected_policy"]),
+                        "answerable": bool(row["answerable"]),
+                        "question": str(row["question"]),
+                        "gold_answer": row.get("gold_answer"),
+                        "gold_evidence": row.get("gold_evidence", []),
+                        "answer_status": "error",
+                        "policy_match": False,
+                        "answer": "",
+                        "citations": [],
+                        "supplied_chunk_ids": [],
+                        "usage": {},
+                        "retry_count": 0,
+                        "error": f"{type(exc).__name__}: {exc}",
+                    }
+                gen_rows.append(out_row)
+                rubric_rows.append(
+                    {
+                        "mode": mode,
+                        "question_id": str(row["id"]),
+                        "evaluation_group": str(row["evaluation_group"]),
+                        "expected_policy": str(row["expected_policy"]),
+                        "question": str(row["question"]),
+                        "gold_answer": row.get("gold_answer"),
+                        "model_answer": out_row["answer"],
+                        "answer_status": out_row["answer_status"],
+                        "citations_count": len(out_row["citations"]),
+                        "rubric_rules": RUBRIC_RULES_ST_V4,
+                        "reviewer": None,
+                        "reviewed_at": None,
+                        "answer_correctness": None,
+                        "faithfulness": None,
+                        "citation_support": None,
+                        "policy_adherence": None,
+                        "notes": "",
+                    }
                 )
-        mode_stats[mode] = {
-            "denominator_total": len(subset_rows),
-            "valid_count": valid_count,
-            "error_count": error_count,
-            "policy_match_count": policy_matches,
-            "policy_match_rate": round(policy_matches / len(subset_rows), 4),
-            "prompt_tokens": prompt_tokens,
-            "completion_tokens": completion_tokens,
-            "cache_hit_tokens": cache_hit_tokens,
-            "estimated_cost_usd": round(cost_usd, 6),
-        }
+                if idx % 10 == 0 or idx == len(subset_rows):
+                    print(
+                        f"[{mode} {idx}/{len(subset_rows)}] "
+                        f"valid={valid_count} err={error_count} cost=${cost_usd:.4f}",
+                        flush=True,
+                    )
+            mode_stats[mode] = {
+                "denominator_total": len(subset_rows),
+                "valid_count": valid_count,
+                "error_count": error_count,
+                "policy_match_count": policy_matches,
+                "policy_match_rate": round(policy_matches / len(subset_rows), 4),
+                "prompt_tokens": prompt_tokens,
+                "completion_tokens": completion_tokens,
+                "cache_hit_tokens": cache_hit_tokens,
+                "estimated_cost_usd": round(cost_usd, 6),
+            }
+        run_completed = True
+
+    try:
+        await _run_modes()
+    except BaseException as exc:
+        run_error = f"{type(exc).__name__}: {exc}"
+        raise
+    finally:
+        finalize_paid_attempt(
+            ledger=ledger,
+            attempt_id=attempt_id,
+            run_id=args.run_id,
+            scope="single-turn generation",
+            trackers=[tracker],
+            in_flight=llm_provider.in_flight,
+            completed=run_completed,
+            error=run_error,
+        )
 
     run_dir = ROOT / "runs" / args.run_id
     run_dir.mkdir(parents=True, exist_ok=True)
@@ -323,15 +352,6 @@ async def _run_async(args: argparse.Namespace) -> int:
     (run_dir / "generation_summary.json").write_text(
         json.dumps(gen_summary, ensure_ascii=False, indent=2), encoding="utf-8"
     )
-    if attempt_id is not None:
-        ledger.record(
-            run_id=args.run_id,
-            scope="single-turn generation",
-            estimated_cost_usd=tracker.total_cost_usd,
-            calls=len(gen_rows),
-            attempt_id=attempt_id,
-            status="completed",
-        )
     print(f"Saved generation artifacts to {run_dir}")
     return 0
 

@@ -14,15 +14,14 @@ ROOT = Path(__file__).resolve().parents[1]
 BENCH = ROOT / "data" / "benchmark"
 DEFAULT_MANIFEST = ROOT / "data" / "synthetic" / "generated" / "manifest.jsonl"
 
-RUBRIC_RULES_V3: dict[str, str] = {
+RUBRIC_RULES_ST_V4: dict[str, str] = {
     "answer_correctness": (
         "0=wrong OR incorrect abstention on answerable; 1=partial; 2=complete "
-        "(N/A ONLY if expected_policy is abstain/abstain_ambiguous and model correctly abstained; "
-        "never N/A for infra failure)"
+        "(never N/A; 0/1/2 scale applies to all items per SPEC §12.2)"
     ),
     "faithfulness": (
         "0=materially unsupported; 1=partly supported; 2=all factual claims supported in "
-        "actual_supplied_context (N/A ONLY for correct abstention; never N/A for infra failure)"
+        "supplied_evidence (N/A ONLY for correct abstention; never N/A for infra failure)"
     ),
     "citation_support": (
         "0=unsupported; 1=partial; 2=complete "
@@ -31,6 +30,22 @@ RUBRIC_RULES_V3: dict[str, str] = {
     "policy_adherence": "0=violated expected_policy or infra failure; 1=followed expected_policy",
     "unreviewed_rule": "Keep score fields null until human review; null=unreviewed (never 0/N/A).",
 }
+
+RUBRIC_RULES_MT_V4: dict[str, str] = {
+    "answer_correctness": RUBRIC_RULES_ST_V4["answer_correctness"],
+    "faithfulness": (
+        "0=materially unsupported; 1=partly supported; 2=all factual claims supported in "
+        "actual_supplied_context + history_qa_sent_to_model "
+        "(inherited_provenance_reference is provenance ONLY, NOT model-visible full text at "
+        "current turn; N/A ONLY for correct abstention; never N/A for infra failure)"
+    ),
+    "citation_support": RUBRIC_RULES_ST_V4["citation_support"],
+    "policy_adherence": RUBRIC_RULES_ST_V4["policy_adherence"],
+    "unreviewed_rule": RUBRIC_RULES_ST_V4["unreviewed_rule"],
+}
+
+# Backwards-compatible alias for any external import
+RUBRIC_RULES_V3 = RUBRIC_RULES_ST_V4
 
 
 class BudgetLedger:
@@ -58,22 +73,25 @@ class BudgetLedger:
         data: dict[str, Any] = json.loads(self._path.read_text(encoding="utf-8"))
         return data
 
+    def _entry_known_cost(self, entry: dict[str, Any]) -> float:
+        return float(entry.get("estimated_cost_usd") or 0.0)
+
+    def _entry_unknown_reserve(self, entry: dict[str, Any]) -> float:
+        if entry.get("status") == "unknown_usage":
+            return float(entry.get("unknown_reserve_usd", self.unknown_attempt_reserve_usd))
+        return 0.0
+
     def _entry_conservative_cost(self, entry: dict[str, Any]) -> float:
-        est = entry.get("estimated_cost_usd")
-        if entry.get("status") == "unknown_usage" or est is None:
-            return float(entry.get("conservative_reserve_usd", self.unknown_attempt_reserve_usd))
-        return float(est)
+        return round(self._entry_known_cost(entry) + self._entry_unknown_reserve(entry), 6)
 
     def _write_data(self, data: dict[str, Any]) -> None:
         entries = list(data.get("entries", []))
         data["entries"] = entries
-        known_total = sum(
-            float(e["estimated_cost_usd"])
-            for e in entries
-            if e.get("estimated_cost_usd") is not None and e.get("status") != "unknown_usage"
-        )
-        conservative_total = sum(self._entry_conservative_cost(e) for e in entries)
+        known_total = sum(self._entry_known_cost(e) for e in entries)
+        reserve_total = sum(self._entry_unknown_reserve(e) for e in entries)
+        conservative_total = known_total + reserve_total
         data["total_estimated_usd"] = round(known_total, 6)
+        data["total_unknown_reserve_usd"] = round(reserve_total, 6)
         data["total_conservative_usd"] = round(conservative_total, 6)
         data["unknown_usage_attempts"] = sum(
             1 for e in entries if e.get("status") == "unknown_usage"
@@ -132,14 +150,23 @@ class BudgetLedger:
         entries = list(data.get("entries", []))
         for entry in entries:
             if entry.get("attempt_id") == attempt_id:
-                entry["calls"] = calls
+                prev_known = float(entry.get("estimated_cost_usd") or 0.0)
+                new_known = (
+                    max(prev_known, float(estimated_cost_usd))
+                    if estimated_cost_usd is not None
+                    else prev_known
+                )
+                entry["calls"] = max(int(entry.get("calls") or 0), calls)
                 entry["status"] = status
                 entry["updated_at"] = datetime.now(UTC).isoformat()
-                if status == "unknown_usage" or estimated_cost_usd is None:
-                    entry["estimated_cost_usd"] = None
-                    entry["conservative_reserve_usd"] = self.unknown_attempt_reserve_usd
+                entry["estimated_cost_usd"] = round(new_known, 6)
+                if status == "unknown_usage":
+                    # Set once per attempt (never stack duplicate reserve on repeated finalize)
+                    entry["unknown_reserve_usd"] = float(
+                        entry.get("unknown_reserve_usd") or self.unknown_attempt_reserve_usd
+                    )
                 else:
-                    entry["estimated_cost_usd"] = round(estimated_cost_usd, 6)
+                    entry["unknown_reserve_usd"] = 0.0
                 if error is not None:
                     entry["error"] = error
                 break
@@ -157,7 +184,7 @@ class BudgetLedger:
         status: str = "completed",
         error: str | None = None,
     ) -> str:
-        """Record or finalize a paid attempt, always preserving prior attempts."""
+        """Record or finalize a paid attempt, always preserving prior attempts and known spend."""
         if attempt_id is not None:
             self.update_attempt(
                 attempt_id=attempt_id,
@@ -170,21 +197,18 @@ class BudgetLedger:
         new_id = f"{run_id}__{datetime.now(UTC).strftime('%Y%m%dT%H%M%SZ')}_{uuid4().hex[:6]}"
         data = self._read_data()
         entries = list(data.get("entries", []))
+        known_cost = round(float(estimated_cost_usd or 0.0), 6)
+        unknown_reserve = self.unknown_attempt_reserve_usd if status == "unknown_usage" else 0.0
         entry: dict[str, Any] = {
             "attempt_id": new_id,
             "run_id": run_id,
             "scope": scope,
             "status": status,
             "calls": calls,
-            "estimated_cost_usd": (
-                None
-                if (status == "unknown_usage" or estimated_cost_usd is None)
-                else round(estimated_cost_usd, 6)
-            ),
+            "estimated_cost_usd": known_cost,
+            "unknown_reserve_usd": unknown_reserve,
             "note": "Estimated from token counts and list rates; not an invoice.",
         }
-        if status == "unknown_usage" or estimated_cost_usd is None:
-            entry["conservative_reserve_usd"] = self.unknown_attempt_reserve_usd
         if error is not None:
             entry["error"] = error
         entries.append(entry)
@@ -225,22 +249,35 @@ def _classify_outcome(row: dict[str, Any]) -> dict[str, bool]:
     }
 
 
+def _is_valid_iso_datetime(val: Any) -> bool:
+    if not isinstance(val, str) or not val.strip():
+        return False
+    try:
+        datetime.fromisoformat(val.replace("Z", "+00:00"))
+        return True
+    except ValueError:
+        return False
+
+
 def validate_and_aggregate_rubric(rows: list[dict[str, Any]]) -> dict[str, Any]:
     """Validate SPEC §12.2 rubric scores/N/A rules and aggregate normalized (/2) metrics."""
     planned = len(rows)
     infra_failed = 0
     incorrect_abstentions = 0
     correct_abstentions = 0
-    reviewed_n = 0
+    fully_reviewed_n = 0
+    partially_reviewed_n = 0
     unreviewed_n = 0
+    incomplete_details: list[dict[str, Any]] = []
 
-    na_counts = {"answer_correctness": 0, "faithfulness": 0, "citation_support": 0}
+    na_counts = {"faithfulness": 0, "citation_support": 0}
     norm_vals: dict[str, list[float]] = {
         "answer_correctness": [],
         "faithfulness": [],
         "citation_support": [],
         "policy_adherence": [],
     }
+    score_keys = ("answer_correctness", "faithfulness", "citation_support", "policy_adherence")
 
     for idx, row in enumerate(rows):
         cls = _classify_outcome(row)
@@ -251,53 +288,79 @@ def validate_and_aggregate_rubric(rows: list[dict[str, Any]]) -> dict[str, Any]:
         if cls["is_correct_abstention"]:
             correct_abstentions += 1
 
-        is_reviewed = row.get("reviewer") is not None and any(
-            row.get(k) is not None
-            for k in ("answer_correctness", "faithfulness", "citation_support", "policy_adherence")
-        )
-        if is_reviewed:
-            reviewed_n += 1
-        else:
-            # Ensure unreviewed rows do not carry stray score values
-            for k in ("answer_correctness", "faithfulness", "citation_support", "policy_adherence"):
-                if row.get(k) is not None:
-                    raise ValueError(f"Row {idx}: score field {k!r} is set without reviewer")
+        reviewer = row.get("reviewer")
+        reviewed_at = row.get("reviewed_at")
+        has_reviewer = isinstance(reviewer, str) and bool(reviewer.strip())
+        has_valid_reviewed_at = _is_valid_iso_datetime(reviewed_at)
+        present_scores = [k for k in score_keys if row.get(k) is not None]
+
+        if not has_reviewer and reviewed_at is None and not present_scores:
             unreviewed_n += 1
             continue
 
-        for k in ("answer_correctness", "faithfulness", "citation_support"):
+        # Validate any score values that ARE present even on partially reviewed rows
+        corr = row.get("answer_correctness")
+        if corr is not None:
+            if corr == "N/A":
+                raise ValueError(
+                    f"Row {idx}: answer_correctness=N/A is not permitted by SPEC §12.2 (use 0/1/2)"
+                )
+            if not (isinstance(corr, int) and not isinstance(corr, bool) and corr in (0, 1, 2)):
+                raise ValueError(
+                    f"Row {idx}: invalid ordinal score answer_correctness={corr!r}; expected 0/1/2"
+                )
+            if cls["is_incorrect_abstention"] and corr != 0:
+                raise ValueError(
+                    f"Row {idx}: incorrect abstention on answerable must score 0, got {corr}"
+                )
+
+        for k in ("faithfulness", "citation_support"):
             val = row.get(k)
             if val is None:
                 continue
             if val == "N/A":
                 if cls["is_infra_failure"]:
                     raise ValueError(f"Row {idx}: {k} cannot be N/A for infrastructure failure")
-                if k == "answer_correctness" and cls["is_incorrect_abstention"]:
-                    raise ValueError(
-                        f"Row {idx}: incorrect abstention on answerable must be 0, not N/A"
-                    )
                 if not cls["is_correct_abstention"]:
                     raise ValueError(f"Row {idx}: {k}=N/A is only allowed for correct abstention")
-                na_counts[k] += 1
-            elif isinstance(val, int) and not isinstance(val, bool) and val in (0, 1, 2):
-                if k == "answer_correctness" and cls["is_incorrect_abstention"] and val != 0:
-                    raise ValueError(
-                        f"Row {idx}: incorrect abstention on answerable must score 0, got {val}"
-                    )
-                norm_vals[k].append(val / 2.0)
-            else:
+            elif not (isinstance(val, int) and not isinstance(val, bool) and val in (0, 1, 2)):
                 raise ValueError(
                     f"Row {idx}: invalid ordinal score {k}={val!r}; expected 0/1/2/N/A"
                 )
 
         pol = row.get("policy_adherence")
-        if pol is not None:
-            if not (isinstance(pol, int) and not isinstance(pol, bool) and pol in (0, 1)):
-                raise ValueError(f"Row {idx}: invalid policy_adherence={pol!r}; expected 0 or 1")
-            norm_vals["policy_adherence"].append(float(pol))
+        if pol is not None and not (
+            isinstance(pol, int) and not isinstance(pol, bool) and pol in (0, 1)
+        ):
+            raise ValueError(f"Row {idx}: invalid policy_adherence={pol!r}; expected 0 or 1")
+
+        missing: list[str] = []
+        if not has_reviewer:
+            missing.append("reviewer")
+        if not has_valid_reviewed_at:
+            missing.append("reviewed_at")
+        for k in score_keys:
+            if row.get(k) is None:
+                missing.append(k)
+
+        if missing:
+            partially_reviewed_n += 1
+            incomplete_details.append({"row_index": idx, "missing_fields": missing})
+            continue
+
+        # Fully reviewed item: accumulate normalized metrics
+        fully_reviewed_n += 1
+        norm_vals["answer_correctness"].append(int(corr) / 2.0)
+        for k in ("faithfulness", "citation_support"):
+            val = row[k]
+            if val == "N/A":
+                na_counts[k] += 1
+            else:
+                norm_vals[k].append(int(val) / 2.0)
+        norm_vals["policy_adherence"].append(float(pol))
 
     completed = planned - infra_failed
-    quality_ready = reviewed_n == planned and planned > 0
+    quality_ready = fully_reviewed_n == planned and planned > 0
     means_conditional = (
         {k: (round(sum(v) / len(v), 4) if v else None) for k, v in norm_vals.items()}
         if quality_ready
@@ -309,8 +372,10 @@ def validate_and_aggregate_rubric(rows: list[dict[str, Any]]) -> dict[str, Any]:
         "planned_n": planned,
         "completed_n": completed,
         "infra_failed_n": infra_failed,
-        "reviewed_n": reviewed_n,
+        "reviewed_n": fully_reviewed_n,
+        "partially_reviewed_n": partially_reviewed_n,
         "unreviewed_n": unreviewed_n,
+        "incomplete_details": incomplete_details[:20],
         "incorrect_abstention_n": incorrect_abstentions,
         "correct_abstention_n": correct_abstentions,
         "na_counts": na_counts,
@@ -584,7 +649,7 @@ def build_blind_single_turn_rubric(
                 **flags,
                 "citations": row.get("citations", []),
                 "supplied_evidence": supplied_evidence,
-                "rubric_rules": RUBRIC_RULES_V3,
+                "rubric_rules": RUBRIC_RULES_ST_V4,
                 "reviewer": None,
                 "reviewed_at": None,
                 "answer_correctness": None,
@@ -821,7 +886,7 @@ def build_blind_multi_turn_rubric_v2(
                         "inherited_chunk_ids": inherited_ids,
                         "actual_supplied_context": actual_supplied_context,
                         "inherited_provenance_reference": inherited_provenance_ref,
-                        "rubric_rules": RUBRIC_RULES_V3,
+                        "rubric_rules": RUBRIC_RULES_MT_V4,
                         "reviewer": None,
                         "reviewed_at": None,
                         "answer_correctness": None,
@@ -867,3 +932,54 @@ def build_blind_multi_turn_rubric_v2(
         "direct_entries": direct_entries,
         "inherited_entries": inherited_entries,
     }
+
+
+class BudgetGuardedLLM:
+    """Tracks whether an outbound LLM call is in-flight for accurate interruption accounting."""
+
+    def __init__(self, inner: Any) -> None:
+        self._inner = inner
+        self.model_name: str = str(getattr(inner, "model_name", "unknown"))
+        self.provider_name: str = str(getattr(inner, "provider_name", "unknown"))
+        self.in_flight: bool = False
+
+    async def generate(self, messages: Any, config: Any) -> Any:
+        self.in_flight = True
+        res = await self._inner.generate(messages, config)
+        self.in_flight = False
+        return res
+
+
+def finalize_paid_attempt(
+    *,
+    ledger: BudgetLedger,
+    attempt_id: str | None,
+    run_id: str,
+    scope: str,
+    trackers: list[Any],
+    in_flight: bool,
+    completed: bool,
+    error: str | None = None,
+) -> None:
+    """Finalize a paid attempt in finally without losing known spend or stacking reserves."""
+    if attempt_id is None:
+        return
+    known_cost = round(sum(float(getattr(t, "total_cost_usd", 0.0)) for t in trackers), 6)
+    calls = sum(int(getattr(t, "call_count", 0)) for t in trackers)
+    if completed:
+        status = "completed"
+    elif in_flight:
+        status = "unknown_usage"
+    elif calls == 0:
+        status = "cancelled_before_call"
+    else:
+        status = "interrupted_after_response"
+    ledger.record(
+        run_id=run_id,
+        scope=scope,
+        estimated_cost_usd=known_cost,
+        calls=calls,
+        attempt_id=attempt_id,
+        status=status,
+        error=error,
+    )
