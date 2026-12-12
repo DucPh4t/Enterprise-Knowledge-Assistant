@@ -19,4 +19,4 @@ Active specification: `ENTERPRISE_RAG_IMPLEMENTATION_SPEC_V1_6.md`
 
 ## Optional secondary evaluation follow-up
 
-Ragas/Gemini via9router is prepared offline on `codex/phase7-ragas`; [preflight/cost disclosure](results/ragas/preflight.md). No inference, DEV human scores, calibrated judge or TEST Ragas results yet. Phase7 primary acceptance remains unchanged; Phase8 implementation has not started.
+Ragas/Gemini via9router is prepared offline on `codex/phase7-ragas`; [preflight/cost disclosure](results/ragas/preflight.md). Approved DEV pilot generated24/24 outputs at clean commit`65d8ba6`,estimated$0.013607/$0.10;[capture report](results/ragas/dev-generation-pilot.json). Blind24-item C/F packet is ready; no human scores, Gemini inference, calibrated judge or TEST Ragas results yet. Phase7 primary acceptance remains unchanged; Phase8 implementation has not started.
