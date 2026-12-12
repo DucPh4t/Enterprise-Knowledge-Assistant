@@ -6,6 +6,8 @@ All notable changes to Enterprise Knowledge Assistant (EKA) are documented here.
 
 ### Phase 7 — Optional Ragas supplement
 
+- Implemented the approved offline DEV v2 five-metric pipeline: immutable input/ACL/version contracts, existing BGE sidecar adapter and real offline smoke, strict native schemas, blind human packets, per-metric calibration diagnostics, checkpoint/subcall reuse and persistent scope quota.54 isolated tests PASS; independent review findings closed. No Answer Accuracy, new provider calls, calibration acceptance, TEST scoring or merge. See [implementation report](docs/results/ragas/v2/implementation-report.md).
+
 - Added research-only DEV v2 protocol, exact0.4.4 metric-source inventory, separate AI-assisted controls/rubric drafts and cost-only DEV/TEST workload estimates. No additional model calls or TEST scoring; protocol/quota/human control review still pending.
 
 - Prepared isolated pinned Ragas/Gemini judge via9router, DEV-only pilot generation/blind human packet, source/config-verified calibration gate, explicit quota ledger and read-only TEST disagreement reporting. Approved DEV pilot now has24 actual human C/F grades and103 Gemini requests: Faithfulness1.0/MAE0, FactualCorrectness0.2453/MAE0.7547. Calibration not accepted; no TEST judge result claimed. Fixed separate reasoning-token accounting and Instructor1.18 retry semantics with offline regression tests; historical raw scores/ledger preserved. Primary Phase7 acceptance and all210 grades remain unchanged.

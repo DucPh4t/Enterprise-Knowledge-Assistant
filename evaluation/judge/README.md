@@ -77,3 +77,24 @@ ALLOW_EXTERNAL_LLM=false ALLOW_EXTERNAL_JUDGE=false \
 ```
 
 These commands use existing local artifacts/dependencies; no prompt translation, provider request, embedding model loading or TEST performance evaluation. Future inference requires protocol review, real human control annotations and new cumulative quota approval; the old cap is not reset.
+
+
+## DEV v2 offline implementation
+
+The five-metric implementation now exists; the earlier research/pilot sections above remain historical. See [implementation report](../../docs/results/ragas/v2/implementation-report.md), [human review instructions](../../docs/results/ragas/v2/implementation/README-human-review.md) and [final proposed quota](../../docs/results/ragas/v2/implementation/quota.proposed.json). Answer Accuracy is excluded. API approval, calibration acceptance, TEST and merge remain pending. No TEST mode is provided by the v2 runner.
+
+The shared local BGE-M3 service was smoke-tested with real cached weights in offline mode, without loading another model in this evaluator. The existing smoke is at `.local/ragas_v2/bge-offline-smoke.json`; its tracked evidence copy is in the implementation report. Do not download another model. If the local service/fingerprint changes, obtain a new smoke and protocol rather than reusing a mismatched run.
+
+Safe offline commands (use a new output directory only if protocol really changed; do not use it to bypass run/quota state):
+
+```sh
+ALLOW_EXTERNAL_JUDGE=false ALLOW_EXTERNAL_LLM=false \
+  evaluation/judge/.venv/bin/pytest evaluation/judge/tests -q
+ALLOW_EXTERNAL_JUDGE=false ALLOW_EXTERNAL_LLM=false \
+  evaluation/judge/.venv/bin/python evaluation/run_ragas_v2.py prepare \
+  --output-dir runs/phase7_ragas_v2/prepared_v2_final
+```
+
+`prepare` validates frozen capture/source/ACL/version inputs and emits immutable blank packets, protocol and unapproved quota. It does not read credentials or create a provider client. Human scores belong in a separate JSONL copy; preserve the baseline. After actual rubric/control grading, `prepare --annotations <scored-copy>` binds an execution hash while leaving the approval template false. Live `execute` still requires explicit flags, actual human annotations and a separate config-bound scope approval. Scope and run locks, pending-call markers and cumulative ledgers survive crashes; completed results/subcalls are reused, configuration changes and unresolved usage stop execution. Never delete those files to retry a run.
+
+Post-judge `post-review --run-dir <captured-run> --output-dir <new-post-review-directory>` exports native recall claims/coverage without another API call. It hides verdicts/reasons, keeps pre-review IDs stable, and must preserve previously confirmed annotations. `compare --run-dir <captured-run> --annotations <complete-scored-copy> --review-dir <post-review-directory>` recomputes source-bound calibration; it cannot confer human acceptance. Relevancy remains diagnostic. No new annotation, acceptance or API authorization is implied by these instructions.

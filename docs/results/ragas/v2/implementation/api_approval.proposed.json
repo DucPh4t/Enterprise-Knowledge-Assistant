@@ -1,0 +1,15 @@
+{
+  "approved": false,
+  "caps": {
+    "input_units": 6700000,
+    "output_units": 1576960,
+    "requests": 770
+  },
+  "config_hash": null,
+  "kind": "dev",
+  "note": "NOT API APPROVAL. Human rubric/control grades must be completed first; offline prepare --annotations then binds the execution hash. Separate explicit user approval is required.",
+  "protocol_hash": "417544d689a51155d30ceb2f5eb02efd832562e872745cf39b25ada5afa4b374",
+  "reviewed_at": null,
+  "reviewer": null,
+  "scope_id": "ragas-dev-v2-001"
+}

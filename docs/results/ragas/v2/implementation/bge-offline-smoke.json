@@ -1,0 +1,22 @@
+{
+  "dimensions": 1024,
+  "external_model_api_requests": 0,
+  "fingerprint": {
+    "base_url": "http://127.0.0.1:8001",
+    "device": "cpu",
+    "dimension": 1024,
+    "dtype": "float32",
+    "model": "BAAI/bge-m3",
+    "normalized": true,
+    "revision": "5617a9f61b028005a4858fdac845db406aefb181"
+  },
+  "finite_unit_vectors": true,
+  "model_loaded_in_evaluator": false,
+  "new_weights_downloaded": false,
+  "repeated_text_cosine": 1.000000058573521,
+  "scope": "Real existing local model-service BGE inference only; no retrieval/index mutation or semantic calibration claim",
+  "status": "PASS",
+  "texts_sha256": "a8fa9d4dc24122988b92ca2b204b726022dfab3a93abfaaf960f8fb9b0b3baba",
+  "vector_count": 4,
+  "vectors_sha256": "3dc7f9f303be5d5ea6d7015ad99fcb34ea91a6525b1d5bc7e10312ae197d7a50"
+}

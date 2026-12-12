@@ -1,0 +1,132 @@
+{
+  "status": "OFFLINE_IMPLEMENTED_INFERENCE_NOT_AUTHORIZED",
+  "implementation_commit": "e2b9a17",
+  "protocol_hash": "417544d689a51155d30ceb2f5eb02efd832562e872745cf39b25ada5afa4b374",
+  "archive": {
+    "path": "docs/results/ragas/v2/implementation/ragas-dev-v2-offline-review.tar.gz",
+    "sha256": "86ac74a2581ac688210d03a05e69d9eaecbb9f4222f943364bd9bf714d64213f",
+    "size_bytes": 236950
+  },
+  "files": {
+    "docs/results/ragas/v2/implementation/README-human-review.md": {
+      "sha256": "2d9593fc4ea9a857db5973df27a96e7e606eeeef992e01dea9de0cf6f3f19657",
+      "size_bytes": 4177
+    },
+    "docs/results/ragas/v2/implementation/api_approval.proposed.json": {
+      "sha256": "c0bcfb96c6a7d3703f17ecf1339a674adb07027130a4b6fcbeef82a3a5e16e08",
+      "size_bytes": 511
+    },
+    "docs/results/ragas/v2/implementation/bge-offline-smoke.json": {
+      "sha256": "30537714744a097b8a210a60280490cc6e14e709a24fb4da4174b3443aecaff9",
+      "size_bytes": 794
+    },
+    "docs/results/ragas/v2/implementation/evaluation-lint.log": {
+      "sha256": "4427e78722f1a1f1b5beb551369194d97ccd95a6bcd2aeb751b35343699a7628",
+      "size_bytes": 46
+    },
+    "docs/results/ragas/v2/implementation/independent-code-review.md": {
+      "sha256": "a4a164bfefceb0314e0a5324246360cbcc67339c39f7305ce6b99cc98b0d87b9",
+      "size_bytes": 6392
+    },
+    "docs/results/ragas/v2/implementation/integrity-verification.json": {
+      "sha256": "e364e25885433c372afc5647e7c0687f67f5d09834561c196a6cb1442aebe7eb",
+      "size_bytes": 5524
+    },
+    "docs/results/ragas/v2/implementation/isolated-tests.log": {
+      "sha256": "8c61060d8395ef52d2c068d2a219ce3134ba817e2d04dfd3d099dd8821dfdde0",
+      "size_bytes": 781
+    },
+    "docs/results/ragas/v2/implementation/protocol.json": {
+      "sha256": "750f89448e466b10d483c0df384a38ce68bba345b1a93a9dc517244979665c01",
+      "size_bytes": 5162
+    },
+    "docs/results/ragas/v2/implementation/quota.proposed.json": {
+      "sha256": "01c3d067b858dcaaf7e67cd015763aca8320080009ae6c8a4bb95777ee0bc035",
+      "size_bytes": 11594
+    },
+    "docs/results/ragas/v2/implementation/repository-lint.log": {
+      "sha256": "931b4eac065223ca9b131eaf5edbe69060af19c2ff9b359462170b2e122614bb",
+      "size_bytes": 620
+    },
+    "docs/results/ragas/v2/implementation/repository-tests.log": {
+      "sha256": "71156e08d683e60ed3ee6f8c613d3bb68aad9b73057166bc8da6632f31c2784b",
+      "size_bytes": 1065
+    },
+    "docs/results/ragas/v2/implementation-report.md": {
+      "sha256": "fdcdadd956be5454f989d8ed8d4b68ce818ba0fb445515c05df87c3e3227ee93",
+      "size_bytes": 10866
+    },
+    "runs/phase7_ragas_v2/prepared_v2_final/README-human-review.md": {
+      "sha256": "2d9593fc4ea9a857db5973df27a96e7e606eeeef992e01dea9de0cf6f3f19657",
+      "size_bytes": 4177
+    },
+    "runs/phase7_ragas_v2/prepared_v2_final/api_approval.proposed.json": {
+      "sha256": "c0bcfb96c6a7d3703f17ecf1339a674adb07027130a4b6fcbeef82a3a5e16e08",
+      "size_bytes": 511
+    },
+    "runs/phase7_ragas_v2/prepared_v2_final/preparation_provenance.json": {
+      "sha256": "929bd67476f746211c372782e4fd980a4ab4f040143f079ce419a2c70904e75f",
+      "size_bytes": 84
+    },
+    "runs/phase7_ragas_v2/prepared_v2_final/protocol.json": {
+      "sha256": "750f89448e466b10d483c0df384a38ce68bba345b1a93a9dc517244979665c01",
+      "size_bytes": 5162
+    },
+    "runs/phase7_ragas_v2/prepared_v2_final/quota.proposed.json": {
+      "sha256": "01c3d067b858dcaaf7e67cd015763aca8320080009ae6c8a4bb95777ee0bc035",
+      "size_bytes": 11594
+    },
+    "runs/phase7_ragas_v2/prepared_v2_final/review/context_precision.jsonl": {
+      "sha256": "a6c3b67d8072a920221fba142db0103677dfb4eca62a93f723eb408411023b2e",
+      "size_bytes": 181797
+    },
+    "runs/phase7_ragas_v2/prepared_v2_final/review/context_precision.md": {
+      "sha256": "fe62f477d4d5521cb870b8a0348a22328c7f2427e665282005c009d30f97fd1e",
+      "size_bytes": 163131
+    },
+    "runs/phase7_ragas_v2/prepared_v2_final/review/controls_cf.jsonl": {
+      "sha256": "6835be9e569c182306e21c6810aca6ce7693353310d3bf003def0e8cd5bdc9fb",
+      "size_bytes": 179222
+    },
+    "runs/phase7_ragas_v2/prepared_v2_final/review/controls_cf.md": {
+      "sha256": "d47b8048d82581f0db5873c4e38242159192f56670809b1ee4a7923194244af2",
+      "size_bytes": 174073
+    },
+    "runs/phase7_ragas_v2/prepared_v2_final/review/key.json": {
+      "sha256": "531b91c116c8124cd6ae174742813d45fe7af75c2fbd5d0b69fa0f56d94cd41c",
+      "size_bytes": 37764
+    },
+    "runs/phase7_ragas_v2/prepared_v2_final/review/manifest.json": {
+      "sha256": "6859ac78505e1145ab4aae2b413d5a44a88d87e6aba9ec7ae7b794cc16f7930c",
+      "size_bytes": 1553
+    },
+    "runs/phase7_ragas_v2/prepared_v2_final/review/reference_review.jsonl": {
+      "sha256": "d035a0765bb21f81378002406bf4443773cd20eab045b47481c1600b240a6a15",
+      "size_bytes": 160420
+    },
+    "runs/phase7_ragas_v2/prepared_v2_final/review/reference_review.md": {
+      "sha256": "00aa24eb5e3c3b91d9d9d5bf4cc5ec97252621e5adab4208c20153330fdc15a6",
+      "size_bytes": 156531
+    },
+    "runs/phase7_ragas_v2/prepared_v2_final/review/relevance_optional.jsonl": {
+      "sha256": "ffb72a5699d693c95859b76b664c312caecef1d816a47cce482f2b4c05fdc3de",
+      "size_bytes": 40742
+    },
+    "runs/phase7_ragas_v2/prepared_v2_final/review/relevance_optional.md": {
+      "sha256": "029802ce88224a5b5a5f2fefb3a11f4b6f84709619344273bbd89f0d987289fc",
+      "size_bytes": 32130
+    },
+    "runs/phase7_ragas_v2/prepared_v2_final/review/rubric.jsonl": {
+      "sha256": "ba9e8f52d7b4f38aedac74879f84d6c0007636b83ac93ace1906854fd86b48da",
+      "size_bytes": 10420
+    },
+    "runs/phase7_ragas_v2/prepared_v2_final/review/rubric.md": {
+      "sha256": "2d45b21a9735e32993d996be43d898ba170a9fb06a7a17e4935b712da0c145be",
+      "size_bytes": 10021
+    }
+  },
+  "human_fields_empty": true,
+  "new_provider_requests": 0,
+  "calibration_accepted": false,
+  "test_scoring_executed": false
+}
