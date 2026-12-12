@@ -20,6 +20,7 @@ if str(ROOT / "backend") not in sys.path:
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from evaluation.phase7_lib import RUBRIC_RULES_V2, BudgetLedger  # noqa: E402
 from evaluation.run_retrieval import (  # noqa: E402
     BENCH,
     GRID_ANALYZERS,
@@ -107,6 +108,11 @@ async def _run_async(args: argparse.Namespace) -> int:
     retriever = MilvusRetriever(store=store, repository=repo, embedder=embedder, reranker=reranker)
 
     settings = get_settings()
+    ledger = BudgetLedger(
+        ROOT / "runs" / "phase7_offline_analysis" / "budget_ledger.json",
+        approved_budget_usd=1.40,
+    )
+    attempt_id: str | None = None
     if args.llm == "deepseek":
         if not args.confirm_paid_budget:
             raise SystemExit(
@@ -114,7 +120,9 @@ async def _run_async(args: argparse.Namespace) -> int:
             )
         if not settings.allow_external_llm:
             raise SystemExit("ALLOW_EXTERNAL_LLM=false blocks outbound DeepSeek calls (SEC30).")
-        tracker = CostTracker(max_cost_usd=float(args.max_cost_usd))
+        rem = ledger.require_headroom(0.01)
+        attempt_id = ledger.start_attempt(run_id=args.run_id, scope="single-turn generation")
+        tracker = CostTracker(max_cost_usd=min(float(args.max_cost_usd), rem))
         llm_provider: Any = DeepSeekLLMProvider(
             api_key=settings.deepseek_api_key.get_secret_value(),
             base_url=settings.llm_base_url,
@@ -123,6 +131,7 @@ async def _run_async(args: argparse.Namespace) -> int:
             cost_tracker=tracker,
         )
     else:
+        tracker = CostTracker(max_cost_usd=float(args.max_cost_usd))
         llm_provider = FakeLLMProvider()
 
     rag = RAGService(
@@ -230,6 +239,13 @@ async def _run_async(args: argparse.Namespace) -> int:
                     "error": f"{type(exc).__name__}: {exc}",
                 }
             gen_rows.append(out_row)
+            if attempt_id is not None and idx % 5 == 0:
+                ledger.update_attempt(
+                    attempt_id=attempt_id,
+                    estimated_cost_usd=tracker.total_cost_usd,
+                    calls=len(gen_rows),
+                    status="in_progress",
+                )
             rubric_rows.append(
                 {
                     "mode": mode,
@@ -241,6 +257,7 @@ async def _run_async(args: argparse.Namespace) -> int:
                     "model_answer": out_row["answer"],
                     "answer_status": out_row["answer_status"],
                     "citations_count": len(out_row["citations"]),
+                    "rubric_rules": RUBRIC_RULES_V2,
                     "reviewer": None,
                     "reviewed_at": None,
                     "answer_correctness": None,
@@ -299,6 +316,15 @@ async def _run_async(args: argparse.Namespace) -> int:
     (run_dir / "generation_summary.json").write_text(
         json.dumps(gen_summary, ensure_ascii=False, indent=2), encoding="utf-8"
     )
+    if attempt_id is not None:
+        ledger.record(
+            run_id=args.run_id,
+            scope="single-turn generation",
+            estimated_cost_usd=tracker.total_cost_usd,
+            calls=len(gen_rows),
+            attempt_id=attempt_id,
+            status="completed",
+        )
     print(f"Saved generation artifacts to {run_dir}")
     return 0
 

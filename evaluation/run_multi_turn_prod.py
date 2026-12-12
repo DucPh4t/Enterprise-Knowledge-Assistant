@@ -28,7 +28,11 @@ if str(ROOT / "backend") not in sys.path:
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from evaluation.phase7_lib import BudgetLedger  # noqa: E402
+from evaluation.phase7_lib import (  # noqa: E402
+    BudgetLedger,
+    build_blind_multi_turn_rubric_v2,
+    recompute_multi_turn_metrics,
+)
 from evaluation.run_retrieval import (  # noqa: E402
     BENCH,
     GRID_ANALYZERS,
@@ -36,6 +40,7 @@ from evaluation.run_retrieval import (  # noqa: E402
     MANIFEST,
     _collect_code_provenance,
     _jsonl,
+    _sha256_file,
     _verify_frozen_artifacts,
 )
 from evaluation.run_test_retrieval import (  # noqa: E402
@@ -95,15 +100,33 @@ async def _run_async(args: argparse.Namespace) -> int:
         ROOT / "runs" / "phase7_offline_analysis" / "budget_ledger.json",
         approved_budget_usd=1.40,
     )
+    attempt_id: str | None = None
+    rem_budget = ledger.remaining_usd()
     if args.llm == "deepseek":
         if not args.confirm_paid_budget:
             raise SystemExit("Refusing paid DeepSeek calls without --confirm-paid-budget.")
         if not settings.allow_external_llm:
             raise SystemExit("ALLOW_EXTERNAL_LLM=false blocks outbound DeepSeek calls (SEC30).")
-        ledger.require_headroom(0.05)
+        rem_budget = ledger.require_headroom(0.05)
+        attempt_id = ledger.start_attempt(
+            run_id=args.run_id, scope=f"production ChatService H0 45x{{{args.modes}}}"
+        )
 
     started_at = datetime.now(UTC).isoformat()
     code_provenance = _collect_code_provenance()
+    extra_files = [
+        "evaluation/run_multi_turn_prod.py",
+        "evaluation/phase7_lib.py",
+        "backend/app/services/chat.py",
+        "backend/app/services/authz.py",
+        "backend/app/generation/context.py",
+        "backend/app/generation/prompts.py",
+        "backend/app/providers/llm.py",
+    ]
+    for rel in extra_files:
+        fp = ROOT / rel
+        if fp.is_file():
+            code_provenance.setdefault("code_file_sha256", {})[rel] = _sha256_file(fp)
     test_lock = verify_test_benchmark_lock()
 
     convs = _jsonl(BENCH / "multi_turn" / "test" / "conversations.jsonl")
@@ -287,7 +310,7 @@ async def _run_async(args: argparse.Namespace) -> int:
         )
 
         if args.llm == "deepseek":
-            tracker = CostTracker(max_cost_usd=float(args.max_cost_usd))
+            tracker = CostTracker(max_cost_usd=min(float(args.max_cost_usd), rem_budget))
             llm_provider: Any = DeepSeekLLMProvider(
                 api_key=settings.deepseek_api_key.get_secret_value(),
                 base_url=settings.llm_base_url,
@@ -389,7 +412,7 @@ async def _run_async(args: argparse.Namespace) -> int:
                         row = {
                             "mode": mode,
                             "conversation_id": str(conv["conversation_id"]),
-                            "slice_type": str(conv.get("slice_type", "")),
+                            "slice_type": str(conv.get("pattern", "")),
                             "turn_index": int(turn["turn_index"]),
                             "is_followup": is_followup,
                             "query_rewrite_enabled": False,
@@ -413,7 +436,7 @@ async def _run_async(args: argparse.Namespace) -> int:
                         row = {
                             "mode": mode,
                             "conversation_id": str(conv["conversation_id"]),
-                            "slice_type": str(conv.get("slice_type", "")),
+                            "slice_type": str(conv.get("pattern", "")),
                             "turn_index": int(turn["turn_index"]),
                             "is_followup": is_followup,
                             "query_rewrite_enabled": False,
@@ -432,6 +455,13 @@ async def _run_async(args: argparse.Namespace) -> int:
                         }
                     mt_rows.append(row)
                     rubric_rows.append(row)
+                    if attempt_id is not None and len(mt_rows) % 5 == 0:
+                        ledger.update_attempt(
+                            attempt_id=attempt_id,
+                            estimated_cost_usd=tracker.total_cost_usd,
+                            calls=len(mt_rows),
+                            status="in_progress",
+                        )
                 if conv_ok:
                     conv_success += 1
                 if c_idx % 5 == 0:
@@ -468,51 +498,19 @@ async def _run_async(args: argparse.Namespace) -> int:
             for r in mt_rows:
                 fh.write(json.dumps(r, ensure_ascii=False) + "\n")
 
-        # Blinded multi-turn rubric (grouped by conversation+mode, shuffled)
-        conv_groups = [(mode, str(conv["conversation_id"])) for mode in modes for conv in convs]
-        perm = np.random.default_rng(42).permutation(len(conv_groups)).tolist()
-        blind_key: list[dict[str, str]] = []
-        with (run_dir / "blind_multi_turn_rubric.jsonl").open("w", encoding="utf-8") as fh:
-            for b_idx, p_idx in enumerate(perm, start=1):
-                m_i, cid_i = conv_groups[p_idx]
-                b_id = f"BLIND-MT-{b_idx:03d}"
-                turns_for_conv = [
-                    r for r in rubric_rows if r["mode"] == m_i and r["conversation_id"] == cid_i
-                ]
-                fh.write(
-                    json.dumps(
-                        {
-                            "blind_id": b_id,
-                            "slice_type": turns_for_conv[0]["slice_type"],
-                            "turns": [
-                                {
-                                    "turn_index": t["turn_index"],
-                                    "question": t["question"],
-                                    "gold_answer": t["gold_answer"],
-                                    "expected_policy": t["expected_policy"],
-                                    "model_answer": t["answer"],
-                                    "answer_status": t["answer_status"],
-                                    "citations": t["citations"],
-                                    "direct_chunk_ids": t["direct_chunk_ids"],
-                                    "inherited_chunk_ids": t["inherited_chunk_ids"],
-                                    "reviewer": None,
-                                    "reviewed_at": None,
-                                    "answer_correctness": None,
-                                    "faithfulness": None,
-                                    "citation_support": None,
-                                    "policy_adherence": None,
-                                }
-                                for t in turns_for_conv
-                            ],
-                        },
-                        ensure_ascii=False,
-                    )
-                    + "\n"
-                )
-                blind_key.append({"blind_id": b_id, "conversation_id": cid_i, "mode": m_i})
-        (run_dir / "blind_multi_turn_key.json").write_text(
-            json.dumps(blind_key, ensure_ascii=False, indent=2), encoding="utf-8"
+        chunks_path = ROOT / ".local" / "ingest_bge_full" / "chunks.jsonl"
+        build_blind_multi_turn_rubric_v2(
+            multi_turn_jsonl=run_dir / "multi_turn.jsonl",
+            chunks_jsonl=chunks_path,
+            conversations_jsonl=BENCH / "multi_turn" / "test" / "conversations.jsonl",
+            out_rubric_jsonl=run_dir / "blind_multi_turn_rubric.jsonl",
+            out_key_json=run_dir / "blind_multi_turn_key.json",
         )
+        recomputed = recompute_multi_turn_metrics(
+            run_dir / "multi_turn.jsonl",
+            BENCH / "multi_turn" / "test" / "conversations.jsonl",
+        )
+        mode_stats = recomputed["modes"]
 
         summary = {
             "run_id": args.run_id,
@@ -532,12 +530,14 @@ async def _run_async(args: argparse.Namespace) -> int:
         (run_dir / "multi_turn_summary.json").write_text(
             json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8"
         )
-        if args.llm == "deepseek":
+        if attempt_id is not None:
             ledger.record(
                 run_id=args.run_id,
-                scope="production ChatService H0 45x{R0,R3}",
+                scope=f"production ChatService H0 45x{{{args.modes}}}",
                 estimated_cost_usd=tracker.total_cost_usd,
-                calls=sum(s["completed_turns"] + s["failed_turns"] for s in mode_stats.values()),
+                calls=len(mt_rows),
+                attempt_id=attempt_id,
+                status="completed",
             )
         print(f"Saved production H0 multi-turn artifacts to {run_dir}")
         return 0

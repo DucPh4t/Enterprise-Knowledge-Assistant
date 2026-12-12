@@ -16,7 +16,6 @@ from evaluation.phase7_lib import (  # noqa: E402
     BudgetLedger,
     compute_evidence_coverage,
 )
-from evaluation.run_generation import _run_async as gen_run_async  # noqa: E402
 from evaluation.run_retrieval import _metrics  # noqa: E402
 from evaluation.run_test_retrieval import (  # noqa: E402
     paired_cluster_bootstrap,
@@ -107,34 +106,144 @@ def test_allow_external_llm_false_blocks_runner_even_with_confirm_flag(
     import asyncio
 
     import evaluation.run_generation as rg
+    import evaluation.run_multi_turn_prod as rmt
+    import evaluation.run_security_and_latency_v2 as rsl
 
     class _FakeSettings:
         allow_external_llm = False
 
-    monkeypatch.setattr(rg, "get_settings", lambda: _FakeSettings())
-    monkeypatch.setattr(rg, "verify_test_benchmark_lock", lambda: {"counts": {}})
-    monkeypatch.setattr(rg, "_collect_code_provenance", lambda: {})
-    monkeypatch.setattr(
-        rg.FileBackedChunkRepository,
-        "from_ingest_dir",
-        staticmethod(lambda **_kw: (_ for _ in ()).throw(AssertionError("should not load"))),
-    )
-    args = argparse.Namespace(
+    def _boom(*_a: object, **_kw: object) -> object:
+        raise AssertionError("setup/provider/network must not run when ALLOW_EXTERNAL_LLM=false")
+
+    for mod in (rg, rmt, rsl):
+        monkeypatch.setattr(mod, "get_settings", lambda: _FakeSettings())
+        monkeypatch.setattr(mod, "verify_test_benchmark_lock", _boom)
+        monkeypatch.setattr(mod.FileBackedChunkRepository, "from_ingest_dir", staticmethod(_boom))
+        monkeypatch.setattr(mod, "BgeM3EmbeddingProvider", _boom)
+        monkeypatch.setattr(mod, "DeepSeekLLMProvider", _boom)
+
+    args_gen = argparse.Namespace(
         run_id="x", modes="R3", llm="deepseek", max_cost_usd=1.0, confirm_paid_budget=True
     )
-    # Settings check happens after load; verify kill-switch message or AssertionError is not reached
-    with pytest.raises((SystemExit, AssertionError)):
-        asyncio.run(gen_run_async(args))
+    with pytest.raises(SystemExit, match="ALLOW_EXTERNAL_LLM=false"):
+        asyncio.run(rg._run_async(args_gen))
+
+    with pytest.raises(SystemExit, match="ALLOW_EXTERNAL_LLM=false"):
+        asyncio.run(rmt._run_async(args_gen))
+
+    args_sl = argparse.Namespace(
+        run_id="x",
+        llm="deepseek",
+        max_cost_usd=1.0,
+        confirm_paid_budget=True,
+        security_only=False,
+        latency_only=False,
+    )
+    with pytest.raises(SystemExit, match="ALLOW_EXTERNAL_LLM=false"):
+        asyncio.run(rsl._run_async(args_sl))
 
 
-def test_budget_ledger_cumulative_headroom(tmp_path: Path) -> None:
+def test_budget_ledger_cumulative_headroom_and_rerun_preservation(tmp_path: Path) -> None:
     ledger = BudgetLedger(tmp_path / "ledger.json", approved_budget_usd=1.40)
-    ledger.record(run_id="r1", scope="gen", estimated_cost_usd=0.60, calls=120)
-    ledger.record(run_id="r2", scope="mt", estimated_cost_usd=0.75, calls=90)
+    a1 = ledger.start_attempt(run_id="same_id", scope="gen")
+    ledger.update_attempt(attempt_id=a1, estimated_cost_usd=0.60, calls=60, status="interrupted")
+    a2 = ledger.start_attempt(run_id="same_id", scope="gen_rerun")
+    ledger.record(
+        run_id="same_id",
+        scope="gen_rerun",
+        estimated_cost_usd=0.75,
+        calls=90,
+        attempt_id=a2,
+        status="completed",
+    )
+    assert a1 != a2
     assert ledger.load_prior_spend_usd() == pytest.approx(1.35)
     assert ledger.remaining_usd() == pytest.approx(0.05)
     with pytest.raises(SystemExit, match="Insufficient remaining approved budget"):
         ledger.require_headroom(0.10)
+
+
+def test_rubric_denominators_and_na_rules() -> None:
+    from evaluation.phase7_lib import compute_rubric_denominators
+
+    rows = [
+        {"expected_policy": "answer", "answer_status": "answered", "answer_correctness": 2},
+        # Incorrect abstention on answerable: correctness MUST be 0, NOT N/A
+        {
+            "expected_policy": "answer",
+            "answer_status": "insufficient_evidence",
+            "answer_correctness": 0,
+        },
+        # Correct abstention on unanswerable: N/A allowed
+        {
+            "expected_policy": "abstain",
+            "answer_status": "insufficient_evidence",
+            "answer_correctness": "N/A",
+        },
+        # Infra failure: NOT correct abstention, NOT N/A
+        {"expected_policy": "abstain", "status": "failed", "answer_status": "error"},
+    ]
+    den = compute_rubric_denominators(rows)
+    assert den["planned_n"] == 4
+    assert den["completed_n"] == 3
+    assert den["infra_failed_n"] == 1
+    assert den["incorrect_abstention_n"] == 1
+    assert den["correct_abstention_n"] == 1
+    assert den["na_correctness_n"] == 1
+    assert den["na_faithfulness_n"] == 1
+    assert den["mean_correctness_conditional"] == pytest.approx(1.0)
+
+
+def test_recompute_multi_turn_metrics_propagation(tmp_path: Path) -> None:
+    import json
+
+    from evaluation.phase7_lib import recompute_multi_turn_metrics
+
+    convs_p = tmp_path / "convs.jsonl"
+    convs_p.write_text(
+        json.dumps({"conversation_id": "c1", "pattern": "coreference_ellipsis", "turns": []})
+        + "\n",
+        encoding="utf-8",
+    )
+    mt_p = tmp_path / "mt.jsonl"
+    mt_rows = [
+        {
+            "mode": "R0",
+            "conversation_id": "c1",
+            "turn_index": 1,
+            "expected_policy": "answer",
+            "answer_status": "answered",
+            "policy_match": True,
+            "latency_ms": 100.0,
+        },
+        {
+            "mode": "R0",
+            "conversation_id": "c1",
+            "turn_index": 2,
+            "expected_policy": "answer",
+            "answer_status": "insufficient_evidence",
+            "policy_match": False,
+            "latency_ms": 110.0,
+        },
+        {
+            "mode": "R0",
+            "conversation_id": "c1",
+            "turn_index": 3,
+            "expected_policy": "answer",
+            "answer_status": "insufficient_evidence",
+            "policy_match": False,
+            "latency_ms": 120.0,
+        },
+    ]
+    mt_p.write_text("\n".join(json.dumps(r) for r in mt_rows) + "\n", encoding="utf-8")
+    out = recompute_multi_turn_metrics(mt_p, convs_p)
+    r0 = out["modes"]["R0"]
+    assert r0["infra_failure_propagation"]["numerator"] == 0
+    assert r0["infra_failure_propagation"]["conditional_denominator"] == 0
+    assert r0["policy_failure_propagation"]["numerator"] == 1
+    assert r0["policy_failure_propagation"]["conditional_denominator"] == 1
+    assert r0["policy_failure_propagation"]["rate"] == pytest.approx(1.0)
+    assert r0["quality_failure_propagation"] == "PENDING_HUMAN_RUBRIC"
 
 
 def test_sufficient_chunk_sets_and_k135_metrics() -> None:
