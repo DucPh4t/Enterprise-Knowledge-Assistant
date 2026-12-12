@@ -1,0 +1,200 @@
+{
+  "natural_generation": {
+    "occurrences": 90,
+    "occurrence_weighted": {
+      "n": 90,
+      "confusion": [
+        [
+          57,
+          0
+        ],
+        [
+          5,
+          28
+        ]
+      ],
+      "agreement": 0.9444444444444444,
+      "precision": 1.0,
+      "recall": 0.8484848484848485,
+      "f1": 0.9180327868852459,
+      "per_class_f1": [
+        0.957983193277311,
+        0.9180327868852459
+      ],
+      "macro_f1": 0.9380079900812784,
+      "TN": 57,
+      "FP": 0,
+      "FN": 5,
+      "TP": 28
+    },
+    "frozen_unique_key": {
+      "unique_keys": 80,
+      "conflicting_keys": 0,
+      "conflicts": [],
+      "scored_keys": 80,
+      "statistics": {
+        "n": 80,
+        "confusion": [
+          [
+            56,
+            0
+          ],
+          [
+            5,
+            19
+          ]
+        ],
+        "agreement": 0.9375,
+        "precision": 1.0,
+        "recall": 0.7916666666666666,
+        "f1": 0.8837209302325582,
+        "per_class_f1": [
+          0.9572649572649573,
+          0.8837209302325582
+        ],
+        "macro_f1": 0.9204929437487577,
+        "TN": 56,
+        "FP": 0,
+        "FN": 5,
+        "TP": 19
+      }
+    }
+  },
+  "synthetic_control": {
+    "occurrences": 20,
+    "occurrence_weighted": {
+      "n": 20,
+      "confusion": [
+        [
+          15,
+          0
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "agreement": 0.9,
+      "precision": 1.0,
+      "recall": 0.6,
+      "f1": 0.75,
+      "per_class_f1": [
+        0.9375,
+        0.75
+      ],
+      "macro_f1": 0.84375,
+      "TN": 15,
+      "FP": 0,
+      "FN": 2,
+      "TP": 3
+    },
+    "frozen_unique_key": {
+      "unique_keys": 20,
+      "conflicting_keys": 0,
+      "conflicts": [],
+      "scored_keys": 20,
+      "statistics": {
+        "n": 20,
+        "confusion": [
+          [
+            15,
+            0
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "agreement": 0.9,
+        "precision": 1.0,
+        "recall": 0.6,
+        "f1": 0.75,
+        "per_class_f1": [
+          0.9375,
+          0.75
+        ],
+        "macro_f1": 0.84375,
+        "TN": 15,
+        "FP": 0,
+        "FN": 2,
+        "TP": 3
+      }
+    }
+  },
+  "pooled": {
+    "occurrences": 110,
+    "occurrence_weighted": {
+      "n": 110,
+      "confusion": [
+        [
+          72,
+          0
+        ],
+        [
+          7,
+          31
+        ]
+      ],
+      "agreement": 0.9363636363636364,
+      "precision": 1.0,
+      "recall": 0.8157894736842105,
+      "f1": 0.8985507246376812,
+      "per_class_f1": [
+        0.9536423841059603,
+        0.8985507246376812
+      ],
+      "macro_f1": 0.9260965543718207,
+      "TN": 72,
+      "FP": 0,
+      "FN": 7,
+      "TP": 31
+    },
+    "frozen_unique_key": {
+      "unique_keys": 90,
+      "conflicting_keys": 1,
+      "conflicts": [
+        {
+          "key": "64ad0d4523444db9e1d4ffe062ab7d092d1e69bae43325dd363ddd404ebe38cd",
+          "occurrences": [
+            "R3:dev-010:rank2",
+            "CTRL-023:rank4"
+          ],
+          "blind_ids": [
+            "B2-CP-036"
+          ],
+          "predictions": [
+            1,
+            0
+          ]
+        }
+      ],
+      "scored_keys": 89,
+      "statistics": {
+        "n": 89,
+        "confusion": [
+          [
+            66,
+            0
+          ],
+          [
+            5,
+            18
+          ]
+        ],
+        "agreement": 0.9438202247191011,
+        "precision": 1.0,
+        "recall": 0.782608695652174,
+        "f1": 0.8780487804878049,
+        "per_class_f1": [
+          0.9635036496350365,
+          0.8780487804878049
+        ],
+        "macro_f1": 0.9207762150614207,
+        "TN": 66,
+        "FP": 0,
+        "FN": 5,
+        "TP": 18
+      }
+    }
+  }
+}

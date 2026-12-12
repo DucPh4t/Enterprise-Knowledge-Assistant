@@ -1,0 +1,144 @@
+{
+  "status": "OFFLINE_FINAL_AUDIT_COMPLETE_USER_DECISION_PENDING",
+  "created_date": "2026-12-13",
+  "original_DEV_protocol_hash": "979cb26cf9984fe6a57242984bc43c6145b217507eaf5093420ce04c6f00032e",
+  "source_calibration_report_sha256": "6cdcc6321a0f34c53f0e91356863240afc20aab08d390d866ba652937d9875ef",
+  "archive": {
+    "path": "docs/results/ragas/v2/final-dev-calibration-audit-2026-12-13/final-dev-audit-bundle.tar.gz",
+    "sha256": "63cbc759699e482e487815dc01b7db07f32b6f092d28becd91c6b06bad12388b",
+    "size_bytes": 317561
+  },
+  "files": {
+    "docs/results/ragas/v2/final-dev-calibration-audit-2026-12-13/README.md": {
+      "sha256": "6c7491e9b2131327456b63a2c6c869c5ac0510dfc2bdc9d87dafa7a409ae9681",
+      "size_bytes": 1396
+    },
+    "docs/results/ragas/v2/final-dev-calibration-audit-2026-12-13/annotation-audit.json": {
+      "sha256": "386660aef4f639b798b553d34e7115550a64357eceab5228fcc4eab124b4b96f",
+      "size_bytes": 61496
+    },
+    "docs/results/ragas/v2/final-dev-calibration-audit-2026-12-13/annotation-audit.md": {
+      "sha256": "b508871b754b58c5e9da7215857dc0f48b58cd629088f23587ceb46879d6e665",
+      "size_bytes": 21105
+    },
+    "docs/results/ragas/v2/final-dev-calibration-audit-2026-12-13/audit-checks.json": {
+      "sha256": "3a2e97455c2bc5aae9c1c176cb24995cd60731a8524ff7f284601ed490abde40",
+      "size_bytes": 1086
+    },
+    "docs/results/ragas/v2/final-dev-calibration-audit-2026-12-13/audit-data.json": {
+      "sha256": "6d637976ffd4ed767a3d06b0e5525f0a9fbc638cf42722a05a98ca8266037db4",
+      "size_bytes": 1164577
+    },
+    "docs/results/ragas/v2/final-dev-calibration-audit-2026-12-13/audit-source.py": {
+      "sha256": "6472e754e8ee63c03a136b93279c800674691ffa8be8f328127ec0c6c2eb26db",
+      "size_bytes": 14216
+    },
+    "docs/results/ragas/v2/final-dev-calibration-audit-2026-12-13/calibration-decision.proposed.json": {
+      "sha256": "16dfafac95bd517544c1ddaa9fda873eb7995f3c96fba3957ae83dbea1d5dfe3",
+      "size_bytes": 2241
+    },
+    "docs/results/ragas/v2/final-dev-calibration-audit-2026-12-13/calibration-gates.md": {
+      "sha256": "f6457f5f076ad44141c8c49b50026a8156bed0b105d85323beabef8f69ed66b4",
+      "size_bytes": 6431
+    },
+    "docs/results/ragas/v2/final-dev-calibration-audit-2026-12-13/calibration-source-snapshot.json": {
+      "sha256": "6cdcc6321a0f34c53f0e91356863240afc20aab08d390d866ba652937d9875ef",
+      "size_bytes": 300080
+    },
+    "docs/results/ragas/v2/final-dev-calibration-audit-2026-12-13/cp-036-exact-payload.md": {
+      "sha256": "b3ea83f5a04e0deefbf3054f30c176834ac02396859b59c67de3a8cada97791f",
+      "size_bytes": 4719
+    },
+    "docs/results/ragas/v2/final-dev-calibration-audit-2026-12-13/cp-036-exact-request.json": {
+      "sha256": "5e116fb9c5ae8b13f08cd52466311db2413655a79b1f3213683777564b83bd9f",
+      "size_bytes": 6414
+    },
+    "docs/results/ragas/v2/final-dev-calibration-audit-2026-12-13/cp-036-two-observations.json": {
+      "sha256": "1e4e5b123561320efc5abd66cf525f600cb671e4eb1d940a7db61340802c1a6a",
+      "size_bytes": 18941
+    },
+    "docs/results/ragas/v2/final-dev-calibration-audit-2026-12-13/cp-all110-occurrences.json": {
+      "sha256": "87c76ace3e4527ebab1da55d617b39aaacb82b6a65860679615b76c75fabdd1b",
+      "size_bytes": 1047673
+    },
+    "docs/results/ragas/v2/final-dev-calibration-audit-2026-12-13/cp-disagreement-occurrences.json": {
+      "sha256": "6a3a0da0e425797db0b3bae095c6115db886d8445d1508a938088ed181ea67c2",
+      "size_bytes": 66825
+    },
+    "docs/results/ragas/v2/final-dev-calibration-audit-2026-12-13/cp-disagreements.md": {
+      "sha256": "c70ae3e155b294c9c7c2ff7ec3fe8767f678775a57db26cd5d39c5b96afb867a",
+      "size_bytes": 17014
+    },
+    "docs/results/ragas/v2/final-dev-calibration-audit-2026-12-13/cp-statistics.json": {
+      "sha256": "8991fe1de7ad1d4cfdfe2cacd6b7d587581463840e2de3d5152fd62de3ac9fe9",
+      "size_bytes": 3800
+    },
+    "docs/results/ragas/v2/final-dev-calibration-audit-2026-12-13/faithfulness-exact-agreement.diagnostic.json": {
+      "sha256": "601cd072e9d86774a5e4f3bcb60edcedbfdd23acf525b0ec75f274234c5788fe",
+      "size_bytes": 923
+    },
+    "docs/results/ragas/v2/final-dev-calibration-audit-2026-12-13/final-dev-calibration-audit.md": {
+      "sha256": "507dd449e1e08e60aade9510a4b9bf56a54334870f345b7258ba2852db49eb2f",
+      "size_bytes": 23009
+    },
+    "docs/results/ragas/v2/final-dev-calibration-audit-2026-12-13/gates.csv": {
+      "sha256": "d5597dc91bd12ae34a91c30708f245f5a090992eeb4048ec95f8127f1d627957",
+      "size_bytes": 7440
+    },
+    "docs/results/ragas/v2/final-dev-calibration-audit-2026-12-13/gates.json": {
+      "sha256": "26a0d614dcbd93654883f92cd469f4ab2943b4eb07f37cdc14c4eea9d73bbc68",
+      "size_bytes": 15877
+    },
+    "docs/results/ragas/v2/final-dev-calibration-audit-2026-12-13/human-context-catalogue.txt": {
+      "sha256": "a0370c4ea8d7da2dbd77ea86c8dfc6828c4e51c6f52d08019fe4f377963fb81b",
+      "size_bytes": 126645
+    },
+    "docs/results/ragas/v2/final-dev-calibration-audit-2026-12-13/implementation-audit.md": {
+      "sha256": "8cdad0409d1207332113f8f2992c750633b54c36d60d8fdeedaf8fe8b190a559",
+      "size_bytes": 8960
+    },
+    "docs/results/ragas/v2/final-dev-calibration-audit-2026-12-13/native-DEV-replay22.json": {
+      "sha256": "3f08f423c6042b651b468f48a9512625bba3751c6245bd47abaae5898c316228",
+      "size_bytes": 9788
+    },
+    "docs/results/ragas/v2/final-dev-calibration-audit-2026-12-13/native-replay.md": {
+      "sha256": "7453994aa41accb01209344d4822dff9ca1fd03c9ee67417586229429531b68d",
+      "size_bytes": 2146
+    },
+    "docs/results/ragas/v2/final-dev-calibration-audit-2026-12-13/protected-inputs.json": {
+      "sha256": "81fdba37e64a7e6996277914fcf7e46cba8b6344bc2fbf294eeec47c0148ed73",
+      "size_bytes": 36179
+    },
+    "docs/results/ragas/v2/final-dev-calibration-audit-2026-12-13/quote-source.py": {
+      "sha256": "72c342609aeb8d8f03b3788dac0d00f0c22f4b8024c7cc0d11dbb7a4f93809ec",
+      "size_bytes": 10033
+    },
+    "docs/results/ragas/v2/final-dev-calibration-audit-2026-12-13/source-inventory.json": {
+      "sha256": "d4148110095916c14bdf10680a1e438cf76c2df05e8375c9b7405bb31c117231",
+      "size_bytes": 4425
+    },
+    "docs/results/ragas/v2/final-dev-calibration-audit-2026-12-13/test-execution-plan.md": {
+      "sha256": "8070adbe20516121031ce69a968a46dcc57109758267c2dbb06484788c445f1e",
+      "size_bytes": 13411
+    },
+    "docs/results/ragas/v2/final-dev-calibration-audit-2026-12-13/test-quota.proposed.json": {
+      "sha256": "8fc750a4bd1ff941aa87fa2455859113fbd59e338ddea8baaeee62d5bf6945b4",
+      "size_bytes": 7997
+    },
+    "docs/results/ragas/v2/final-dev-calibration-audit-2026-12-13/trace-bindings.json": {
+      "sha256": "ebe24ad5d12029d666abf025482cc6428ae6fdde79755e25bb0d3134ad876749",
+      "size_bytes": 77212
+    },
+    "docs/results/ragas/v2/final-dev-calibration-audit-2026-12-13/verification.log": {
+      "sha256": "6c969aa7a865f3ccd014704995815da29ebd149dbadf06401e9a7e4157d8cdab",
+      "size_bytes": 687
+    }
+  },
+  "protected_input_files_count": 282,
+  "provider_API_requests": 0,
+  "TEST_metric_scoring_calls": 0,
+  "official_metric_acceptance_recorded": false,
+  "thresholds_changed": false,
+  "annotations_changed": false,
+  "cleanup_performed": false
+}

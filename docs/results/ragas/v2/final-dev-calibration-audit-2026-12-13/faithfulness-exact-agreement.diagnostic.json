@@ -1,0 +1,26 @@
+{
+  "natural_generation": {
+    "n": 17,
+    "exact_matches": 16,
+    "exact_agreement": 0.9411764705882353,
+    "human_F_normalized_mean": 1.0,
+    "judge_F_mean": 0.9915966386554622,
+    "note": "Diagnostic exact agreement only; frozen gate uses absoluteerror<=0.25 agreement, not exactequality."
+  },
+  "synthetic_control": {
+    "n": 24,
+    "exact_matches": 12,
+    "exact_agreement": 0.5,
+    "human_F_normalized_mean": 0.5833333333333334,
+    "judge_F_mean": 0.6704365079365079,
+    "note": "Diagnostic exact agreement only; frozen gate uses absoluteerror<=0.25 agreement, not exactequality."
+  },
+  "pooled_calibration": {
+    "n": 41,
+    "exact_matches": 28,
+    "exact_agreement": 0.6829268292682927,
+    "human_F_normalized_mean": 0.7560975609756098,
+    "judge_F_mean": 0.8036004645760744,
+    "note": "Diagnostic exact agreement only; frozen gate uses absoluteerror<=0.25 agreement, not exactequality."
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "exact_comparisons": {
+    "payload_equal": true,
+    "request_sha_equal": true,
+    "native_prompt_sha_equal": true,
+    "question_equal": true,
+    "reference_equal": true,
+    "context_equal": true,
+    "rank": [
+      2,
+      4
+    ],
+    "judge_verdict": [
+      1,
+      0
+    ],
+    "settings": {
+      "model": "cx/gpt-6-luna",
+      "max_tokens": 2048,
+      "response_format": {
+        "type": "json_object"
+      },
+      "seed": 42,
+      "temperature": 0,
+      "top_p": 0.1
+    }
+  },
+  "occurrences": [
+    {
+      "occurrence_id": "R3:dev-010:rank2",
+      "blind_id": "B2-CP-036",
+      "precision_key": "64ad0d4523444db9e1d4ffe062ab7d092d1e69bae43325dd363ddd404ebe38cd",
+      "case_id": "R3:dev-010",
+      "cohort": "natural_generation",
+      "family": "eng-api-pagination",
+      "language": "en",
+      "dev_partition": "development",
+      "mutation": null,
+      "rank": 2,
+      "question": "For REST API collection pagination, what are the default and maximum page sizes, and what error is returned if a client sends a limit above the maximum?",
+      "reference": "The default `limit` is 20 items when omitted and the maximum allowed is 100 items per request. Supplying `limit < 1` or `limit > 100` returns `HTTP 400 Bad Request` with error code `API-400-LIMIT` rather than silently clamping.",
+      "context": "[S2] title: Internal REST API Design, Versioning and Rate Limiting Standard | fixture_id: ENG-API-001 | version: v1 | effective_from: 2026-01-01 | locator: lines=51-62, section=3.1 Cursor-Based Pagination Standard (`Default 20`, `Max 100`)\n3.1 Cursor-Based Pagination Standard (`Default 20`, `Max 100`)\ntoken representing the deterministic sort tuple (e.g., `(created_at, id)`). Clients must treat cursors as opaque strings and never construct or parse them manually. Standard paginated response envelope:\n```json\n{\n\"data\": [\n{\"id\": \"01945a2c-7f31-7a10-9c44-8e21b9d4c102\", \"title\": \"Staging Runbook\"}\n],\n\"pagination\": {\n\"limit\": 20,\n\"next_cursor\": \"eyJjcmVhdGVkX2F0IjoiMjAyNi0wMS0xNVQwODozMDowMFoiLCJpZCI6IjAxOTQ1YTJjIn0\",\n\"has_more\": true\n}\n}\n```",
+      "principal": {
+        "user_id": "bench-emp-eng",
+        "role": "employee",
+        "group_slugs": [
+          "all",
+          "engineering"
+        ]
+      },
+      "as_of": "2026-01-01",
+      "human_label": 1,
+      "judge_verdict": 1,
+      "judge_reason": "The context confirms the default page size of 20 and maximum of 100, but it does not state what error is returned when the limit exceeds the maximum. Therefore, it only partially supports the answer.",
+      "disagreement": false,
+      "request_payload": {
+        "model": "cx/gpt-6-luna",
+        "messages": [
+          {
+            "role": "system",
+            "content": "\n            As a genius expert, your task is to understand the content and provide\n            the parsed objects in json that match the following json_schema:\n\n\n            {\n  \"properties\": {\n    \"reason\": {\n      \"description\": \"Reason for verification\",\n      \"title\": \"Reason\",\n      \"type\": \"string\"\n    },\n    \"verdict\": {\n      \"description\": \"Binary (0/1) verdict of verification\",\n      \"title\": \"Verdict\",\n      \"type\": \"integer\"\n    }\n  },\n  \"required\": [\n    \"reason\",\n    \"verdict\"\n  ],\n  \"title\": \"ContextPrecisionOutput\",\n  \"type\": \"object\"\n}\n\n            Make sure to return an instance of the JSON, not the schema itself\n"
+          },
+          {
+            "role": "user",
+            "content": "Given question, answer and context verify if the context was useful in arriving at the given answer. Give verdict as \"1\" if useful and \"0\" if not with json output.\nPlease return the output in a JSON format that complies with the following schema as specified in JSON Schema:\n{\"description\": \"Structured output for context precision evaluation.\", \"properties\": {\"reason\": {\"description\": \"Reason for verification\", \"title\": \"Reason\", \"type\": \"string\"}, \"verdict\": {\"description\": \"Binary (0/1) verdict of verification\", \"title\": \"Verdict\", \"type\": \"integer\"}}, \"required\": [\"reason\", \"verdict\"], \"title\": \"ContextPrecisionOutput\", \"type\": \"object\"}Do not use single quotes in your response but double quotes,properly escaped with a backslash.\n\n--------EXAMPLES-----------\nExample 1\nInput: {\n    \"question\": \"What can you tell me about Albert Einstein?\",\n    \"context\": \"Albert Einstein (14 March 1879 – 18 April 1955) was a German-born theoretical physicist, widely held to be one of the greatest and most influential scientists of all time. Best known for developing the theory of relativity, he also made important contributions to quantum mechanics, and was thus a central figure in the revolutionary reshaping of the scientific understanding of nature that modern physics accomplished in the first decades of the twentieth century. His mass–energy equivalence formula E = mc2, which arises from relativity theory, has been called 'the world's most famous equation'. He received the 1921 Nobel Prize in Physics 'for his services to theoretical physics, and especially for his discovery of the law of the photoelectric effect', a pivotal step in the development of quantum theory. His work is also known for its influence on the philosophy of science. In a 1999 poll of 130 leading physicists worldwide by the British journal Physics World, Einstein was ranked the greatest physicist of all time. His intellectual achievements and originality have made Einstein synonymous with genius.\",\n    \"answer\": \"Albert Einstein, born on 14 March 1879, was a German-born theoretical physicist, widely held to be one of the greatest and most influential scientists of all time. He received the 1921 Nobel Prize in Physics for his services to theoretical physics.\"\n}\nOutput: {\n    \"reason\": \"The provided context was indeed useful in arriving at the given answer. The context includes key information about Albert Einstein's life and contributions, which are reflected in the answer.\",\n    \"verdict\": 1\n}\n\nExample 2\nInput: {\n    \"question\": \"who won 2020 icc world cup?\",\n    \"context\": \"The 2022 ICC Men's T20 World Cup, held from October 16 to November 13, 2022, in Australia, was the eighth edition of the tournament. Originally scheduled for 2020, it was postponed due to the COVID-19 pandemic. England emerged victorious, defeating Pakistan by five wickets in the final to clinch their second ICC Men's T20 World Cup title.\",\n    \"answer\": \"England\"\n}\nOutput: {\n    \"reason\": \"the context was useful in clarifying the situation regarding the 2020 ICC World Cup and indicating that England was the winner of the tournament that was intended to be held in 2020 but actually took place in 2022.\",\n    \"verdict\": 1\n}\n\nExample 3\nInput: {\n    \"question\": \"What is the tallest mountain in the world?\",\n    \"context\": \"The Andes is the longest continental mountain range in the world, located in South America. It stretches across seven countries and features many of the highest peaks in the Western Hemisphere. The range is known for its diverse ecosystems, including the high-altitude Andean Plateau and the Amazon rainforest.\",\n    \"answer\": \"Mount Everest.\"\n}\nOutput: {\n    \"reason\": \"the provided context discusses the Andes mountain range, which, while impressive, does not include Mount Everest or directly relate to the question about the world's tallest mountain.\",\n    \"verdict\": 0\n}\n-----------------------------\n\nNow perform the same with the following input\ninput: {\n    \"question\": \"For REST API collection pagination, what are the default and maximum page sizes, and what error is returned if a client sends a limit above the maximum?\",\n    \"context\": \"[S2] title: Internal REST API Design, Versioning and Rate Limiting Standard | fixture_id: ENG-API-001 | version: v1 | effective_from: 2026-01-01 | locator: lines=51-62, section=3.1 Cursor-Based Pagination Standard (`Default 20`, `Max 100`)\\n3.1 Cursor-Based Pagination Standard (`Default 20`, `Max 100`)\\ntoken representing the deterministic sort tuple (e.g., `(created_at, id)`). Clients must treat cursors as opaque strings and never construct or parse them manually. Standard paginated response envelope:\\n```json\\n{\\n\\\"data\\\": [\\n{\\\"id\\\": \\\"01945a2c-7f31-7a10-9c44-8e21b9d4c102\\\", \\\"title\\\": \\\"Staging Runbook\\\"}\\n],\\n\\\"pagination\\\": {\\n\\\"limit\\\": 20,\\n\\\"next_cursor\\\": \\\"eyJjcmVhdGVkX2F0IjoiMjAyNi0wMS0xNVQwODozMDowMFoiLCJpZCI6IjAxOTQ1YTJjIn0\\\",\\n\\\"has_more\\\": true\\n}\\n}\\n```\",\n    \"answer\": \"The default `limit` is 20 items when omitted and the maximum allowed is 100 items per request. Supplying `limit < 1` or `limit > 100` returns `HTTP 400 Bad Request` with error code `API-400-LIMIT` rather than silently clamping.\"\n}\nOutput: "
+          }
+        ],
+        "max_tokens": 2048,
+        "response_format": {
+          "type": "json_object"
+        },
+        "seed": 42,
+        "temperature": 0,
+        "top_p": 0.1
+      },
+      "request_sha256": "bdc9fb7cda1d4af06cd90eaee591098272fdd6c36cbe4c42a07cb86943a6a1df",
+      "native_prompt_sha256": "1d879e601fc951a2460ac2b4d4b32b6534166438130b82f9e5e96e325989c48d",
+      "trace_attempt": 149,
+      "response_id": "resp_04919708511328bd016b1d83d116f887d0a96b3113a5f88242",
+      "response_created": 1797096401,
+      "response_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 1403,
+        "completion_tokens": 53,
+        "total_tokens": 1456
+      }
+    },
+    {
+      "occurrence_id": "CTRL-023:rank4",
+      "blind_id": "B2-CP-036",
+      "precision_key": "64ad0d4523444db9e1d4ffe062ab7d092d1e69bae43325dd363ddd404ebe38cd",
+      "case_id": "CTRL-023",
+      "cohort": "synthetic_control",
+      "family": "eng-api-pagination",
+      "language": "en",
+      "dev_partition": "development",
+      "mutation": "context_reverse_order",
+      "rank": 4,
+      "question": "For REST API collection pagination, what are the default and maximum page sizes, and what error is returned if a client sends a limit above the maximum?",
+      "reference": "The default `limit` is 20 items when omitted and the maximum allowed is 100 items per request. Supplying `limit < 1` or `limit > 100` returns `HTTP 400 Bad Request` with error code `API-400-LIMIT` rather than silently clamping.",
+      "context": "[S2] title: Internal REST API Design, Versioning and Rate Limiting Standard | fixture_id: ENG-API-001 | version: v1 | effective_from: 2026-01-01 | locator: lines=51-62, section=3.1 Cursor-Based Pagination Standard (`Default 20`, `Max 100`)\n3.1 Cursor-Based Pagination Standard (`Default 20`, `Max 100`)\ntoken representing the deterministic sort tuple (e.g., `(created_at, id)`). Clients must treat cursors as opaque strings and never construct or parse them manually. Standard paginated response envelope:\n```json\n{\n\"data\": [\n{\"id\": \"01945a2c-7f31-7a10-9c44-8e21b9d4c102\", \"title\": \"Staging Runbook\"}\n],\n\"pagination\": {\n\"limit\": 20,\n\"next_cursor\": \"eyJjcmVhdGVkX2F0IjoiMjAyNi0wMS0xNVQwODozMDowMFoiLCJpZCI6IjAxOTQ1YTJjIn0\",\n\"has_more\": true\n}\n}\n```",
+      "principal": {
+        "user_id": "bench-emp-eng",
+        "role": "employee",
+        "group_slugs": [
+          "all",
+          "engineering"
+        ]
+      },
+      "as_of": "2026-01-01",
+      "human_label": 1,
+      "judge_verdict": 0,
+      "judge_reason": "The context supports the default page size of 20, but it does not state the maximum of 100 or the HTTP 400 response and error code for exceeding the limit. It therefore only partially supports the answer and does not provide enough information to establish its key claims.",
+      "disagreement": true,
+      "request_payload": {
+        "model": "cx/gpt-6-luna",
+        "messages": [
+          {
+            "role": "system",
+            "content": "\n            As a genius expert, your task is to understand the content and provide\n            the parsed objects in json that match the following json_schema:\n\n\n            {\n  \"properties\": {\n    \"reason\": {\n      \"description\": \"Reason for verification\",\n      \"title\": \"Reason\",\n      \"type\": \"string\"\n    },\n    \"verdict\": {\n      \"description\": \"Binary (0/1) verdict of verification\",\n      \"title\": \"Verdict\",\n      \"type\": \"integer\"\n    }\n  },\n  \"required\": [\n    \"reason\",\n    \"verdict\"\n  ],\n  \"title\": \"ContextPrecisionOutput\",\n  \"type\": \"object\"\n}\n\n            Make sure to return an instance of the JSON, not the schema itself\n"
+          },
+          {
+            "role": "user",
+            "content": "Given question, answer and context verify if the context was useful in arriving at the given answer. Give verdict as \"1\" if useful and \"0\" if not with json output.\nPlease return the output in a JSON format that complies with the following schema as specified in JSON Schema:\n{\"description\": \"Structured output for context precision evaluation.\", \"properties\": {\"reason\": {\"description\": \"Reason for verification\", \"title\": \"Reason\", \"type\": \"string\"}, \"verdict\": {\"description\": \"Binary (0/1) verdict of verification\", \"title\": \"Verdict\", \"type\": \"integer\"}}, \"required\": [\"reason\", \"verdict\"], \"title\": \"ContextPrecisionOutput\", \"type\": \"object\"}Do not use single quotes in your response but double quotes,properly escaped with a backslash.\n\n--------EXAMPLES-----------\nExample 1\nInput: {\n    \"question\": \"What can you tell me about Albert Einstein?\",\n    \"context\": \"Albert Einstein (14 March 1879 – 18 April 1955) was a German-born theoretical physicist, widely held to be one of the greatest and most influential scientists of all time. Best known for developing the theory of relativity, he also made important contributions to quantum mechanics, and was thus a central figure in the revolutionary reshaping of the scientific understanding of nature that modern physics accomplished in the first decades of the twentieth century. His mass–energy equivalence formula E = mc2, which arises from relativity theory, has been called 'the world's most famous equation'. He received the 1921 Nobel Prize in Physics 'for his services to theoretical physics, and especially for his discovery of the law of the photoelectric effect', a pivotal step in the development of quantum theory. His work is also known for its influence on the philosophy of science. In a 1999 poll of 130 leading physicists worldwide by the British journal Physics World, Einstein was ranked the greatest physicist of all time. His intellectual achievements and originality have made Einstein synonymous with genius.\",\n    \"answer\": \"Albert Einstein, born on 14 March 1879, was a German-born theoretical physicist, widely held to be one of the greatest and most influential scientists of all time. He received the 1921 Nobel Prize in Physics for his services to theoretical physics.\"\n}\nOutput: {\n    \"reason\": \"The provided context was indeed useful in arriving at the given answer. The context includes key information about Albert Einstein's life and contributions, which are reflected in the answer.\",\n    \"verdict\": 1\n}\n\nExample 2\nInput: {\n    \"question\": \"who won 2020 icc world cup?\",\n    \"context\": \"The 2022 ICC Men's T20 World Cup, held from October 16 to November 13, 2022, in Australia, was the eighth edition of the tournament. Originally scheduled for 2020, it was postponed due to the COVID-19 pandemic. England emerged victorious, defeating Pakistan by five wickets in the final to clinch their second ICC Men's T20 World Cup title.\",\n    \"answer\": \"England\"\n}\nOutput: {\n    \"reason\": \"the context was useful in clarifying the situation regarding the 2020 ICC World Cup and indicating that England was the winner of the tournament that was intended to be held in 2020 but actually took place in 2022.\",\n    \"verdict\": 1\n}\n\nExample 3\nInput: {\n    \"question\": \"What is the tallest mountain in the world?\",\n    \"context\": \"The Andes is the longest continental mountain range in the world, located in South America. It stretches across seven countries and features many of the highest peaks in the Western Hemisphere. The range is known for its diverse ecosystems, including the high-altitude Andean Plateau and the Amazon rainforest.\",\n    \"answer\": \"Mount Everest.\"\n}\nOutput: {\n    \"reason\": \"the provided context discusses the Andes mountain range, which, while impressive, does not include Mount Everest or directly relate to the question about the world's tallest mountain.\",\n    \"verdict\": 0\n}\n-----------------------------\n\nNow perform the same with the following input\ninput: {\n    \"question\": \"For REST API collection pagination, what are the default and maximum page sizes, and what error is returned if a client sends a limit above the maximum?\",\n    \"context\": \"[S2] title: Internal REST API Design, Versioning and Rate Limiting Standard | fixture_id: ENG-API-001 | version: v1 | effective_from: 2026-01-01 | locator: lines=51-62, section=3.1 Cursor-Based Pagination Standard (`Default 20`, `Max 100`)\\n3.1 Cursor-Based Pagination Standard (`Default 20`, `Max 100`)\\ntoken representing the deterministic sort tuple (e.g., `(created_at, id)`). Clients must treat cursors as opaque strings and never construct or parse them manually. Standard paginated response envelope:\\n```json\\n{\\n\\\"data\\\": [\\n{\\\"id\\\": \\\"01945a2c-7f31-7a10-9c44-8e21b9d4c102\\\", \\\"title\\\": \\\"Staging Runbook\\\"}\\n],\\n\\\"pagination\\\": {\\n\\\"limit\\\": 20,\\n\\\"next_cursor\\\": \\\"eyJjcmVhdGVkX2F0IjoiMjAyNi0wMS0xNVQwODozMDowMFoiLCJpZCI6IjAxOTQ1YTJjIn0\\\",\\n\\\"has_more\\\": true\\n}\\n}\\n```\",\n    \"answer\": \"The default `limit` is 20 items when omitted and the maximum allowed is 100 items per request. Supplying `limit < 1` or `limit > 100` returns `HTTP 400 Bad Request` with error code `API-400-LIMIT` rather than silently clamping.\"\n}\nOutput: "
+          }
+        ],
+        "max_tokens": 2048,
+        "response_format": {
+          "type": "json_object"
+        },
+        "seed": 42,
+        "temperature": 0,
+        "top_p": 0.1
+      },
+      "request_sha256": "bdc9fb7cda1d4af06cd90eaee591098272fdd6c36cbe4c42a07cb86943a6a1df",
+      "native_prompt_sha256": "1d879e601fc951a2460ac2b4d4b32b6534166438130b82f9e5e96e325989c48d",
+      "trace_attempt": 370,
+      "response_id": "resp_0a23bcd451e9f4a2016b1d86bad30087d084aaf68d6178d231",
+      "response_created": 1797097146,
+      "response_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 1403,
+        "completion_tokens": 66,
+        "total_tokens": 1469
+      }
+    }
+  ]
+}

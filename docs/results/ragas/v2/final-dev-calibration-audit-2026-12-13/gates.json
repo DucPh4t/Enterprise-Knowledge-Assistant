@@ -1,0 +1,649 @@
+[
+  {
+    "metric": "correctness",
+    "gate": "completed eligible",
+    "scope": "DEV",
+    "actual": "48/48",
+    "required": "all eligible",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "metric": "correctness",
+    "gate": "invalid rate after at most1retry",
+    "scope": "DEV",
+    "actual": 0.0,
+    "required": "<=0.10",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "metric": "correctness",
+    "gate": "human comparable label coverage",
+    "scope": "natural_generation",
+    "actual": "24/24",
+    "required": "all valid",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "metric": "correctness",
+    "gate": "normalized MAE",
+    "scope": "natural_generation",
+    "actual": 0.0,
+    "required": "<=0.25",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "metric": "correctness",
+    "gate": "human comparable label coverage",
+    "scope": "synthetic_control",
+    "actual": "24/24",
+    "required": "all valid",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "metric": "correctness",
+    "gate": "normalized MAE",
+    "scope": "synthetic_control",
+    "actual": 0.0625,
+    "required": "<=0.25",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "metric": "correctness",
+    "gate": "class coverage",
+    "scope": "synthetic_control",
+    "actual": [
+      0,
+      1,
+      2
+    ],
+    "required": "[0,1,2]",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "metric": "correctness",
+    "gate": "macro-F1",
+    "scope": "synthetic_control",
+    "actual": 0.8677248677248676,
+    "required": ">=0.70",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "metric": "faithfulness",
+    "gate": "completed eligible",
+    "scope": "DEV",
+    "actual": "41/41",
+    "required": "all eligible",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "metric": "faithfulness",
+    "gate": "invalid rate after at most1retry",
+    "scope": "DEV",
+    "actual": 0.0,
+    "required": "<=0.10",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "metric": "faithfulness",
+    "gate": "human comparable label coverage",
+    "scope": "natural_generation",
+    "actual": "17/17",
+    "required": "all valid",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "metric": "faithfulness",
+    "gate": "normalized MAE",
+    "scope": "natural_generation",
+    "actual": 0.008403361344537818,
+    "required": "<=0.25",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "metric": "faithfulness",
+    "gate": "agreement within0.25",
+    "scope": "natural_generation",
+    "actual": 1.0,
+    "required": ">=0.80",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "metric": "faithfulness",
+    "gate": "human comparable label coverage",
+    "scope": "synthetic_control",
+    "actual": "24/24",
+    "required": "all valid",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "metric": "faithfulness",
+    "gate": "normalized MAE",
+    "scope": "synthetic_control",
+    "actual": 0.10932539682539683,
+    "required": "<=0.25",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "metric": "faithfulness",
+    "gate": "agreement within0.25",
+    "scope": "synthetic_control",
+    "actual": 0.8333333333333334,
+    "required": ">=0.80",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "metric": "faithfulness",
+    "gate": "supported/unsupported class coverage",
+    "scope": "synthetic_control",
+    "actual": [
+      0,
+      1,
+      2
+    ],
+    "required": "contains0and2",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "metric": "context_precision",
+    "gate": "completed eligible",
+    "scope": "DEV",
+    "actual": "22/22",
+    "required": "all eligible",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "metric": "context_precision",
+    "gate": "invalid rate after at most1retry",
+    "scope": "DEV",
+    "actual": 0.0,
+    "required": "<=0.10",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "metric": "context_precision",
+    "gate": "human verdict coverage",
+    "scope": "natural_generation",
+    "actual": "90/90",
+    "required": "all occurrences",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "metric": "context_precision",
+    "gate": "both human classes",
+    "scope": "natural_generation",
+    "actual": [
+      [
+        56,
+        0
+      ],
+      [
+        5,
+        19
+      ]
+    ],
+    "required": "both0and1",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "metric": "context_precision",
+    "gate": "agreement",
+    "scope": "natural_generation",
+    "actual": 0.9375,
+    "required": ">=0.8",
+    "status": "PASS",
+    "note": "Frozen helper evaluates cohort result, but only C/F cohort gates propagate into top-level readiness; see implementation audit."
+  },
+  {
+    "metric": "context_precision",
+    "gate": "f1",
+    "scope": "natural_generation",
+    "actual": 0.8837209302325582,
+    "required": ">=0.8",
+    "status": "PASS",
+    "note": "Frozen helper evaluates cohort result, but only C/F cohort gates propagate into top-level readiness; see implementation audit."
+  },
+  {
+    "metric": "context_precision",
+    "gate": "macro_f1",
+    "scope": "natural_generation",
+    "actual": 0.9204929437487577,
+    "required": ">=0.8",
+    "status": "PASS",
+    "note": "Frozen helper evaluates cohort result, but only C/F cohort gates propagate into top-level readiness; see implementation audit."
+  },
+  {
+    "metric": "context_precision",
+    "gate": "duplicate verdict consistency",
+    "scope": "natural_generation",
+    "actual": 0,
+    "required": "0conflicts",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "metric": "context_precision",
+    "gate": "human verdict coverage",
+    "scope": "synthetic_control",
+    "actual": "20/20",
+    "required": "all occurrences",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "metric": "context_precision",
+    "gate": "both human classes",
+    "scope": "synthetic_control",
+    "actual": [
+      [
+        15,
+        0
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "required": "both0and1",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "metric": "context_precision",
+    "gate": "agreement",
+    "scope": "synthetic_control",
+    "actual": 0.9,
+    "required": ">=0.8",
+    "status": "PASS",
+    "note": "Frozen helper evaluates cohort result, but only C/F cohort gates propagate into top-level readiness; see implementation audit."
+  },
+  {
+    "metric": "context_precision",
+    "gate": "f1",
+    "scope": "synthetic_control",
+    "actual": 0.75,
+    "required": ">=0.8",
+    "status": "FAIL",
+    "note": "Frozen helper evaluates cohort result, but only C/F cohort gates propagate into top-level readiness; see implementation audit."
+  },
+  {
+    "metric": "context_precision",
+    "gate": "macro_f1",
+    "scope": "synthetic_control",
+    "actual": 0.84375,
+    "required": ">=0.8",
+    "status": "PASS",
+    "note": "Frozen helper evaluates cohort result, but only C/F cohort gates propagate into top-level readiness; see implementation audit."
+  },
+  {
+    "metric": "context_precision",
+    "gate": "duplicate verdict consistency",
+    "scope": "synthetic_control",
+    "actual": 0,
+    "required": "0conflicts",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "metric": "context_precision",
+    "gate": "pooled unique-key conflicts",
+    "scope": "pooled frozen-key",
+    "actual": 1,
+    "required": "0conflicts",
+    "status": "FAIL",
+    "note": ""
+  },
+  {
+    "metric": "context_precision",
+    "gate": "agreement",
+    "scope": "pooled frozen-key",
+    "actual": 0.9438202247191011,
+    "required": ">=0.80",
+    "status": "PASS",
+    "note": "Conflict keys are not given one chosen verdict; all conflicts still block readiness."
+  },
+  {
+    "metric": "context_precision",
+    "gate": "f1",
+    "scope": "pooled frozen-key",
+    "actual": 0.8780487804878049,
+    "required": ">=0.80",
+    "status": "PASS",
+    "note": "Conflict keys are not given one chosen verdict; all conflicts still block readiness."
+  },
+  {
+    "metric": "context_precision",
+    "gate": "macro_f1",
+    "scope": "pooled frozen-key",
+    "actual": 0.9207762150614207,
+    "required": ">=0.80",
+    "status": "PASS",
+    "note": "Conflict keys are not given one chosen verdict; all conflicts still block readiness."
+  },
+  {
+    "metric": "context_recall",
+    "gate": "completed eligible",
+    "scope": "DEV",
+    "actual": "22/22",
+    "required": "all eligible",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "metric": "context_recall",
+    "gate": "invalid rate after at most1retry",
+    "scope": "DEV",
+    "actual": 0.0,
+    "required": "<=0.10",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "metric": "context_recall",
+    "gate": "human verdict coverage",
+    "scope": "natural_generation",
+    "actual": "40/40",
+    "required": "all occurrences",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "metric": "context_recall",
+    "gate": "both human classes",
+    "scope": "natural_generation",
+    "actual": [
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        38
+      ]
+    ],
+    "required": "both0and1",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "metric": "context_recall",
+    "gate": "agreement",
+    "scope": "natural_generation",
+    "actual": 1.0,
+    "required": ">=0.8",
+    "status": "PASS",
+    "note": "Frozen helper evaluates cohort result, but only C/F cohort gates propagate into top-level readiness; see implementation audit."
+  },
+  {
+    "metric": "context_recall",
+    "gate": "f1",
+    "scope": "natural_generation",
+    "actual": 1.0,
+    "required": ">=0.8",
+    "status": "PASS",
+    "note": "Frozen helper evaluates cohort result, but only C/F cohort gates propagate into top-level readiness; see implementation audit."
+  },
+  {
+    "metric": "context_recall",
+    "gate": "macro_f1",
+    "scope": "natural_generation",
+    "actual": 1.0,
+    "required": ">=0.8",
+    "status": "PASS",
+    "note": "Frozen helper evaluates cohort result, but only C/F cohort gates propagate into top-level readiness; see implementation audit."
+  },
+  {
+    "metric": "context_recall",
+    "gate": "duplicate verdict consistency",
+    "scope": "natural_generation",
+    "actual": 0,
+    "required": "0conflicts",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "metric": "context_recall",
+    "gate": "human verdict coverage",
+    "scope": "synthetic_control",
+    "actual": "9/9",
+    "required": "all occurrences",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "metric": "context_recall",
+    "gate": "both human classes",
+    "scope": "synthetic_control",
+    "actual": [
+      [
+        5,
+        0
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "required": "both0and1",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "metric": "context_recall",
+    "gate": "agreement",
+    "scope": "synthetic_control",
+    "actual": 1.0,
+    "required": ">=0.8",
+    "status": "PASS",
+    "note": "Frozen helper evaluates cohort result, but only C/F cohort gates propagate into top-level readiness; see implementation audit."
+  },
+  {
+    "metric": "context_recall",
+    "gate": "f1",
+    "scope": "synthetic_control",
+    "actual": 1.0,
+    "required": ">=0.8",
+    "status": "PASS",
+    "note": "Frozen helper evaluates cohort result, but only C/F cohort gates propagate into top-level readiness; see implementation audit."
+  },
+  {
+    "metric": "context_recall",
+    "gate": "macro_f1",
+    "scope": "synthetic_control",
+    "actual": 1.0,
+    "required": ">=0.8",
+    "status": "PASS",
+    "note": "Frozen helper evaluates cohort result, but only C/F cohort gates propagate into top-level readiness; see implementation audit."
+  },
+  {
+    "metric": "context_recall",
+    "gate": "duplicate verdict consistency",
+    "scope": "synthetic_control",
+    "actual": 0,
+    "required": "0conflicts",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "metric": "context_recall",
+    "gate": "pooled unique-key conflicts",
+    "scope": "pooled frozen-key",
+    "actual": 0,
+    "required": "0conflicts",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "metric": "context_recall",
+    "gate": "agreement",
+    "scope": "pooled frozen-key",
+    "actual": 1.0,
+    "required": ">=0.80",
+    "status": "PASS",
+    "note": "Conflict keys are not given one chosen verdict; all conflicts still block readiness."
+  },
+  {
+    "metric": "context_recall",
+    "gate": "f1",
+    "scope": "pooled frozen-key",
+    "actual": 1.0,
+    "required": ">=0.80",
+    "status": "PASS",
+    "note": "Conflict keys are not given one chosen verdict; all conflicts still block readiness."
+  },
+  {
+    "metric": "context_recall",
+    "gate": "macro_f1",
+    "scope": "pooled frozen-key",
+    "actual": 1.0,
+    "required": ">=0.80",
+    "status": "PASS",
+    "note": "Conflict keys are not given one chosen verdict; all conflicts still block readiness."
+  },
+  {
+    "metric": "answer_relevancy",
+    "gate": "completed eligible",
+    "scope": "DEV",
+    "actual": "41/41",
+    "required": "all eligible",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "metric": "answer_relevancy",
+    "gate": "invalid rate after at most1retry",
+    "scope": "DEV",
+    "actual": 0.0,
+    "required": "<=0.10",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "metric": "answer_relevancy",
+    "gate": "human relevance calibration",
+    "scope": "DEV",
+    "actual": 0,
+    "required": "separate humanRlabels needed before officialcalibration",
+    "status": "NOT_APPLICABLE",
+    "note": "Diagnostic by frozen design, not a failed qualitythreshold.37optionalRlabels remain ungraded."
+  },
+  {
+    "metric": "correctness",
+    "gate": "strict paired drop partial_omission",
+    "scope": "human-confirmed control pairs",
+    "actual": "6/6",
+    "required": ">=5strictdrops",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "metric": "correctness",
+    "gate": "strict paired drop wrong_numeric",
+    "scope": "human-confirmed control pairs",
+    "actual": "5/6",
+    "required": ">=5strictdrops",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "metric": "correctness",
+    "gate": "off-topic direction",
+    "scope": "additional disclosed check",
+    "actual": 2,
+    "required": "2/2strictdrops",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "metric": "faithfulness",
+    "gate": "strict paired drop hallucinated_addition",
+    "scope": "human-confirmed control pairs",
+    "actual": "6/6",
+    "required": ">=5strictdrops",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "metric": "faithfulness",
+    "gate": "strict paired drop context_support_removed",
+    "scope": "human-confirmed control pairs",
+    "actual": "2/2",
+    "required": ">=2strictdrops",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "metric": "faithfulness",
+    "gate": "off-topic direction",
+    "scope": "additional disclosed check",
+    "actual": 2,
+    "required": "2/2strictdrops",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "metric": "context_recall",
+    "gate": "native reference claim coverage",
+    "scope": "DEV",
+    "actual": 22,
+    "required": "22/22complete=true",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "metric": "all",
+    "gate": "rubric human approvals",
+    "scope": "DEV",
+    "actual": 4,
+    "required": "4/4",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "metric": "all",
+    "gate": "reference human confirmations",
+    "scope": "DEV",
+    "actual": 22,
+    "required": "22/22",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "metric": "all",
+    "gate": "original protocol complete acceptance",
+    "scope": "DEV",
+    "actual": "PENDING_HUMAN_CALIBRATION",
+    "required": "READY_FOR_HUMAN_CALIBRATION_REVIEW",
+    "status": "FAIL",
+    "note": "Expected FAIL becauseCPconflict; source report remains pending, not modified."
+  },
+  {
+    "metric": "all",
+    "gate": "formal calibration acceptance",
+    "scope": "DEV",
+    "actual": false,
+    "required": "explicit human calibration decision",
+    "status": "FAIL",
+    "note": "Annotations confirmed; final metric-acceptance decision still requested."
+  }
+]

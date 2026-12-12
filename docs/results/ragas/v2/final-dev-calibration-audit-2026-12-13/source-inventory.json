@@ -1,0 +1,67 @@
+{
+  "packages": {
+    "ragas": "0.4.4",
+    "instructor": "1.18.0",
+    "openai": "3.68.0",
+    "pydantic": "2.14.4",
+    "numpy": "2.5.5",
+    "httpx": "0.29.0"
+  },
+  "files": {
+    "evaluation/judge/.venv/lib/python3.12/site-packages/ragas/metrics/collections/context_precision/metric.py": {
+      "sha256": "09567b9d9ad08c33e448618de5685eb89376d40a390eede56db5ecc8e03d138a",
+      "lines": 330
+    },
+    "evaluation/ragas_v2/metrics.py": {
+      "sha256": "ec808c09858590e970e130199cce889108fd641cfcb97e75c976c1c68d5f4c66",
+      "lines": 168
+    },
+    "evaluation/ragas_v2/calibration.py": {
+      "sha256": "1deeaf3580a17865e4ae7a75942603f1dde8ed72a7b08a1f73fe4c1e70aca49d",
+      "lines": 638
+    },
+    "evaluation/ragas_v2/packets.py": {
+      "sha256": "e137256f730358d6e6871331583bf97e3639fa6c56b67a3b429c8b71655ade7a",
+      "lines": 377
+    },
+    "evaluation/ragas_v2/state.py": {
+      "sha256": "644f2c3fef9c2ee17715c12ba3dd8b5f216c60361610783fda59d38c87211408",
+      "lines": 121
+    },
+    "evaluation/ragas_gateway.py": {
+      "sha256": "8d4d5e230a85c3fee8e0f43e8728018c4034c15d69135589f044404976bc74d2",
+      "lines": 185
+    },
+    "evaluation/run_ragas.py": {
+      "sha256": "4aa9f3e3487442d72da9f1a6a7b8fc27ff232118ca8f24ceadf84bd5aceb1e3e",
+      "lines": 427
+    },
+    "evaluation/run_ragas_v2.py": {
+      "sha256": "f2d9eaae68537be407a0c0db7de3c78c8e140ce2ba5e7c08599343f6fd4344de",
+      "lines": 407
+    },
+    "evaluation/judge/.venv/lib/python3.12/site-packages/ragas/metrics/collections/context_precision/util.py": {
+      "sha256": "95356441c02e2d2615b1b33fb56fe01131dbc0b18d5a696188ab17184e0248ef",
+      "lines": 67
+    },
+    "evaluation/judge/.venv/lib/python3.12/site-packages/ragas/llms/base.py": {
+      "sha256": "38435f8ada03d7525d0d6c8ff33a0fe9fd5c30cb3af22eef7cee962f62afb01d",
+      "lines": 1275
+    },
+    "evaluation/judge/.venv/lib/python3.12/site-packages/ragas/llms/adapters/instructor.py": {
+      "sha256": "d5a0ca5afc0c3e7cb5d3b9846582dad3262c5689dc32841c179878656d5cc759",
+      "lines": 51
+    }
+  },
+  "native_methods": {
+    "ascore": {
+      "first_line": 81,
+      "source": "    async def ascore(\n        self, user_input: str, reference: str, retrieved_contexts: List[str]\n    ) -> MetricResult:\n        \"\"\"\n        Calculate context precision score using reference.\n\n        Args:\n            user_input: The question being asked\n            reference: The reference answer to compare against\n            retrieved_contexts: The retrieved contexts to evaluate\n\n        Returns:\n            MetricResult with context precision score (0.0-1.0, higher is better)\n        \"\"\"\n        # Input validation\n        if not user_input:\n            raise ValueError(\"user_input cannot be empty\")\n        if not reference:\n            raise ValueError(\"reference cannot be empty\")\n        if not retrieved_contexts:\n            raise ValueError(\"retrieved_contexts cannot be empty\")\n\n        # Evaluate each retrieved context\n        verdicts = []\n        for context in retrieved_contexts:\n            # Create input data and generate prompt\n            input_data = ContextPrecisionInput(\n                question=user_input, context=context, answer=reference\n            )\n            prompt_string = self.prompt.to_string(input_data)\n            result = await self.llm.agenerate(prompt_string, ContextPrecisionOutput)\n            verdicts.append(result.verdict)\n\n        # Calculate average precision\n        score = self._calculate_average_precision(verdicts)\n        return MetricResult(value=float(score))\n"
+    },
+    "_calculate_average_precision": {
+      "first_line": 118,
+      "source": "    def _calculate_average_precision(self, verdicts: List[int]) -> float:\n        \"\"\"Calculate average precision from binary verdicts.\"\"\"\n        cumsum = 0\n        numerator = 0.0\n        for i, v in enumerate(verdicts):\n            cumsum += v\n            if v:\n                numerator += cumsum / (i + 1)\n\n        denominator = cumsum + 1e-10\n        score = numerator / denominator\n\n        if np.isnan(score):\n            # Match legacy warning behavior\n            import logging\n\n            logging.warning(\n                \"Invalid response format. Expected a list of dictionaries with keys 'verdict'\"\n            )\n\n        return score\n"
+    }
+  },
+  "offline_only": true
+}

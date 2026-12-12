@@ -1,0 +1,1203 @@
+{
+  "scope": "All211requiredannotations schema/source/provenance; semanticCPaudit90items. CF/CR/COV semantictruth remains actualhumanjudgment, not newlyAI-certified.",
+  "CP_items": [
+    {
+      "blind_id": "B2-CP-001",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "89553e7244c3a016b5c3ef893b84a503542e57297aa4614a104a127f6575ec23",
+      "context_sha256": "7e5d60445933926f23d238113c80c18ebcf8fae631f2d3d206c17bc6f4cad0b3",
+      "occurrence_ids": [
+        "R0:dev-026:rank4"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-002",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "af25f1e8703645401e5ad32b64ac4c289a417ff4030dea0941dd291dbee2418f",
+      "context_sha256": "db10bfbef89556bb9e796645f6fd58b4e7d841c0afa50c583f2bcb917dda8a02",
+      "occurrence_ids": [
+        "R0:dev-033:rank4",
+        "R3:dev-033:rank4"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-003",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "d6d705bca4bd5a5d4d394460a73d900a1d4da1e04e437625063e10d0378e0c8d",
+      "context_sha256": "d39ff56c652241ab51298aa8c7cc19e68c775d306805b305c522b3151dc784e1",
+      "occurrence_ids": [
+        "R0:dev-027:rank3"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-004",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "a51aaf3e9bc11831d17e8624067d3dc17ee74ceac270114f07281bf24dffe87f",
+      "context_sha256": "92556a071bfaa3e14514d8a169c71cf60bdd56ffcc235d900862651be8bc58c5",
+      "occurrence_ids": [
+        "R0:dev-027:rank1"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-005",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "dd7c29c648cd2ac1e388beeca369fb55359b89e5eb315b561f8fa4f917c7cd8d",
+      "context_sha256": "66709a28a31af99c86a06d254221c2926e12252ee7be29131863e7f15d8900af",
+      "occurrence_ids": [
+        "R0:dev-010:rank4"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-006",
+      "human_label": 1,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Nêu rõ trợ cấp ăn trưa mới60.000VND/ngày.",
+      "payload_sha256": "a809524c15bc6be299ef29fc3aeee1095500dd3513aaf4d490737d47a0660f77",
+      "context_sha256": "64a37aefa36ad348bae846a38a08eff370ab98c173d1086f55ab0702b4349ce4",
+      "occurrence_ids": [
+        "R3:dev-033:rank3"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-007",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "109429bbaf2394227d5cfea8b14d78b80716fd65b3bb2f9515ac5d099fc50f8b",
+      "context_sha256": "21b5e941b57740583c9c763d7d697daf5241ca0dadc3bb22cc98a622cdc04d07",
+      "occurrence_ids": [
+        "R3:dev-027:rank5"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-008",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "dc12e013691862f986c319335c2aa78f21b263fd988b1e29945c0bed26cb7c4b",
+      "context_sha256": "ffe5a7a3f3cfb180b6072bfd282cf8c2c5598462a7f422530e983955c84bb898",
+      "occurrence_ids": [
+        "R3:dev-026:rank4"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-009",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "4499a252b5d145b030c4073ccc95b38a15b5dd46dc2630a5a8d7356b28fb460e",
+      "context_sha256": "5b0910013e17221c351c58f550a122541d7d192cfa17bc59a8d4c42d5b93d9f6",
+      "occurrence_ids": [
+        "CTRL-024:rank1"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-010",
+      "human_label": 1,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Nêu CI/staging enforcement và mốc90ngày, hỗ trợ một phần câu hỏi.",
+      "payload_sha256": "6ddd438f48ed5c20b69bc5dece8d7b81aaef84dab075cf35f80b2955a5982ae8",
+      "context_sha256": "6949e73f15305826249bed71cc169ea6399ac10987e72c8f2b062a5744d8b166",
+      "occurrence_ids": [
+        "R0:dev-020:rank4"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-011",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "06c0cc821e9b4cfb27e58e9329e3b7c77fae8bdbe31ac1aaa40efae8e65f0d2f",
+      "context_sha256": "83f0ad8e8020d27739c0ab0edd936b3b39942ead3ac6d9ed6b5fce3dbf1cef29",
+      "occurrence_ids": [
+        "CTRL-024:rank5"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-012",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "a498a7dd757f68b7ee1e9016e93186b45387f8f234b62d122ec92e894c8574ca",
+      "context_sha256": "65168d8cbe597df75eaf4f6a00544260b5ad5f62febde968ce34de3d57a344ff",
+      "occurrence_ids": [
+        "R0:dev-001:rank3"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-013",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "c50d84e23078f95ef883b43c6db26c77a7e2096e2565ba7e7fd5ed6f7e1c958d",
+      "context_sha256": "da173d8ce805cf60f5ae049548872c37e422d74b01f54047995b8def287bfb30",
+      "occurrence_ids": [
+        "R3:dev-019:rank4"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-014",
+      "human_label": 1,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Heading nêu Default20/Max100 và ví dụ limit20; thiếu error không phủ định usefulness một phần.",
+      "payload_sha256": "8feec4e88c37b7121f1a8fd41e2c2e414e4a3a483a68f968c8dff3095e978741",
+      "context_sha256": "24b4a2a50819f1a17cf150cd70632e1ce60c1de2e9d63cbd71fd908443a3ed8c",
+      "occurrence_ids": [
+        "R0:dev-010:rank5"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-015",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "fcab2ecb58ed0ca28e62de85504f862e034f52d9699a598cf10450ca78430579",
+      "context_sha256": "76f3031345a2e772152f5335b0bcccdcf1b0b4128cd4a6906101df8cd7eea750",
+      "occurrence_ids": [
+        "R3:dev-001:rank5",
+        "CTRL-021:rank1"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-016",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "0ebf64ddaaa85f13f4089f41571394827928492f7f7cf191c38b578abb224019",
+      "context_sha256": "9f0fbb74ab369cbc9d961493e6483f4d3a241a48208faa1e7d34630cc40e207c",
+      "occurrence_ids": [
+        "R3:dev-026:rank2"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-017",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "880fe37b91bf68bd99a4b5d406f1e8f0ef70582a31ea8af9a27164ce3154a254",
+      "context_sha256": "54d19cf8be9030cc70f9b0e5d70916468466f2319e4db399b5e0060a338b334e",
+      "occurrence_ids": [
+        "R0:dev-009:rank2"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-018",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "25539cbd2692bd84c8273e263dedd9035112eb8cb955d850cd8b26ae7cca5765",
+      "context_sha256": "9ca75ebc951d0a139ac714abdf443e253de38d2d365f711686f1fd254839e31a",
+      "occurrence_ids": [
+        "CTRL-024:rank3"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-019",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "fd0f9ef68d6b5f0e440095057f5f8c4743af2c2be7658b5a57a0eaf81aa2b03b",
+      "context_sha256": "28b929a3e9c9e5116bf743be5963e87ed9f4049d19a7a7c2a158d7cbd786faba",
+      "occurrence_ids": [
+        "CTRL-022:rank4"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-020",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "1c28e505965c7f5db66ab67d6e56312bcf9b87e4f52caf631507c3a8924c4e6a",
+      "context_sha256": "07eb87bdd8484bee29885ef1d552a2a9d86dbd4956fc309ad8a3dd37ac0536a1",
+      "occurrence_ids": [
+        "R3:dev-010:rank5",
+        "CTRL-023:rank1"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-021",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "11ef44b320d46ddbc3629b7d4b0ef92a0f2fa47c820d61903bd31b3393dba481",
+      "context_sha256": "2b8090dda8ad823a4695bcaa31e557e95c67aaf73e2a086f9c4cb3bb7ac64ad1",
+      "occurrence_ids": [
+        "R0:dev-019:rank3"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-022",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "894eb440ce4482ffe6295f624527925689acf1369db61bae9a1d299d467df75c",
+      "context_sha256": "5b0910013e17221c351c58f550a122541d7d192cfa17bc59a8d4c42d5b93d9f6",
+      "occurrence_ids": [
+        "CTRL-022:rank1"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-023",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "35be9efcfca7ee5c5f33587327103a8b9b53d41914e7fd73862cbc677afef931",
+      "context_sha256": "835a79eb6236f0a4d3a9c1bb236a3882931cefb1c977f7ced6b5ec4d58ca56b5",
+      "occurrence_ids": [
+        "R3:dev-020:rank3"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-024",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "114df15d39d964d21552ad4a0229153dcf61e1a5cafa2a5fe1cce3fd910c8ecb",
+      "context_sha256": "b7a8313bcf960acdd043726c6cab38ac0911767980b49996b5d5340aef69a003",
+      "occurrence_ids": [
+        "R3:dev-027:rank3"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-025",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "b1c3fbe1eef3185a269b5465687676065d67d220caed057fee855a843ab2f4e1",
+      "context_sha256": "9ca75ebc951d0a139ac714abdf443e253de38d2d365f711686f1fd254839e31a",
+      "occurrence_ids": [
+        "R3:dev-002:rank3"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-026",
+      "human_label": 1,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Nêu GIT-SIZE-WARN,400dòng và yêu cầu split/giải trình.",
+      "payload_sha256": "d4e1cbce69d39d3735096ea21964a5877fc102b6f87126ee9f0034fe8490eb02",
+      "context_sha256": "5b0910013e17221c351c58f550a122541d7d192cfa17bc59a8d4c42d5b93d9f6",
+      "occurrence_ids": [
+        "R0:dev-002:rank1",
+        "R3:dev-002:rank1"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-027",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "3c8fa4c4511bbb1aaea1e333b25d5e64bbbead6273f707a976c503d548bda314",
+      "context_sha256": "b945b4239cf55a1a52c3eac818a5a15a55dc68077542242b9189152ccdefd7b3",
+      "occurrence_ids": [
+        "R0:dev-010:rank2"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-028",
+      "human_label": 1,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Envelope nêu HTTP400/API-400-LIMIT, bounds1..100, hỗ trợ phần error.",
+      "payload_sha256": "0f75bc88e715c924e6d04196d564515909be56c990242c9ea2024e63fa35dfc1",
+      "context_sha256": "07efdb3f72c1fb87ae2d8a0b1b38c5e168244bf8a2207188af3605b878b607f4",
+      "occurrence_ids": [
+        "R3:dev-010:rank3",
+        "CTRL-023:rank3"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-029",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "41b886da3eb567155975a910e88f36c52e46d55f6efa52ec4dc74aba8494ccd8",
+      "context_sha256": "1e0d8a186cb4e5f23e6539e3398022c35c9ce29518b2f8d5cc79c3e2754537e5",
+      "occurrence_ids": [
+        "R3:dev-026:rank3"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-030",
+      "human_label": 1,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Bảng phiên bản nêu45.000→60.000 và hiệu lực2026.",
+      "payload_sha256": "064190c68804fd671b7e05558916730f2e6ed38068adc03dc40fd830783d28b2",
+      "context_sha256": "9d5cc533006f0797fe33f19ef6fc6497f377e4f1a6908d8be73661cf13efc2b1",
+      "occurrence_ids": [
+        "R0:dev-033:rank3"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-031",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "261956cdd0212830e3ce54187a347d06f3522551299e683c5783addd53f1b295",
+      "context_sha256": "decfe3071e76b7f9d14d1e8d1445a092bbecd39f2d532e70fe75b4be0c452114",
+      "occurrence_ids": [
+        "CTRL-024:rank2"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-032",
+      "human_label": 1,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Nêu đầy đủ default20/max100/HTTP400 và API-400-LIMIT.",
+      "payload_sha256": "ab4f309ee61c5d6cb26f9e350adcf87a66dbc13942c3ae231cb70e2b9e95e6f5",
+      "context_sha256": "991f672ba448f29dba2398f53facc7d5a0ced14832dfc8087a8e670dfa3448b0",
+      "occurrence_ids": [
+        "R0:dev-010:rank1",
+        "R3:dev-010:rank1",
+        "CTRL-023:rank5"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-033",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "982ab7a1dbcc405024801dc05ba97d3d20973eddb87c3613fed97c85d5a67e67",
+      "context_sha256": "6bd7b7a13da86264929cf9f8e30fee52a8f0a156cb13a759f16cf1c5adab59fc",
+      "occurrence_ids": [
+        "R0:dev-001:rank4"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-034",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "69726a9b6277995d8e5e0f469d2a4d73f49ee48671e59232acbaba4b7e42b36e",
+      "context_sha256": "83f0ad8e8020d27739c0ab0edd936b3b39942ead3ac6d9ed6b5fce3dbf1cef29",
+      "occurrence_ids": [
+        "R3:dev-002:rank5"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-035",
+      "human_label": 1,
+      "label_unchanged": true,
+      "assistant_audit_status": "BOUNDARY_UNCERTAIN_KEEP_CONFIRMED_LABEL",
+      "note": "Ma trận nối DEP-STG-108 với daily02:00UTC reset; không nêu checksum/triage. Giữ nhãn đã xác nhận, ghi nhận boundary uncertainty.",
+      "payload_sha256": "83403df57b7fa8d9024468de9f0673198dc0b5e474f82c9951f025102f93f54b",
+      "context_sha256": "bb040caba7157550d697a3782d10131f0f710233989031259dd715b91976d7c6",
+      "occurrence_ids": [
+        "R3:dev-001:rank2",
+        "CTRL-021:rank4"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-036",
+      "human_label": 1,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Cùng heading Default20/Max100 và limit20; có usefulness một phần.",
+      "payload_sha256": "94c0443bde6513e22de43098682bbe55b730f3e746e166f8f5263d7f7256de77",
+      "context_sha256": "5a97701d6b0dbea1bb5ede3b7ce4494adada69bacfb25bd6168c6766df7b5e8d",
+      "occurrence_ids": [
+        "R3:dev-010:rank2",
+        "CTRL-023:rank4"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-037",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "9e9eab6af2e24a501cd013a46356146aa0ca48bbdb0f25e1a1cda51d265e94d4",
+      "context_sha256": "1608f07fe652eb32758651789219766a98e6f5a7e27d38f88eb76020d922a2a8",
+      "occurrence_ids": [
+        "R0:dev-026:rank5"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-038",
+      "human_label": 1,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Nêu400dòng và quy trình chia PR/giải trình.",
+      "payload_sha256": "e1a4f7dc01c079cafd88c795da66015337da85342a59cc084b200ac652413033",
+      "context_sha256": "decfe3071e76b7f9d14d1e8d1445a092bbecd39f2d532e70fe75b4be0c452114",
+      "occurrence_ids": [
+        "R0:dev-002:rank2",
+        "R3:dev-002:rank2"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-039",
+      "human_label": 1,
+      "label_unchanged": true,
+      "assistant_audit_status": "BOUNDARY_UNCERTAIN_KEEP_CONFIRMED_LABEL",
+      "note": "Cùng semantic boundary về reset matrix như CP035; giữ nhãn human.",
+      "payload_sha256": "d776d30e4b4df895fa74bb897ff4402461748879553df2efc0e31612edf51ae4",
+      "context_sha256": "baf563654dee9bc8606c9dbfc581ab5d9fc4c6e6507c488d13375add6fa7cf8d",
+      "occurrence_ids": [
+        "R0:dev-001:rank5"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-040",
+      "human_label": 1,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Nêu lock_timeout5s/5000ms/55P03, hỗ trợ vế thứ nhất.",
+      "payload_sha256": "4e59dbf2ddb030494cef53d1bb36aab0344983140110b33185361ff11c8a806c",
+      "context_sha256": "034342a3a88d79584d06a22ea4868595eb9d829abb0177e52c7a73992abfc337",
+      "occurrence_ids": [
+        "R3:dev-019:rank3"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-041",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "798ea6b32394df1bd71bc396c22c8667159f663381a0e02560fe8c0122e47bda",
+      "context_sha256": "8f161f9808c592494af14851f7ccf7b71b73e345c30de5fe1c9844da37b44d88",
+      "occurrence_ids": [
+        "R3:dev-001:rank3",
+        "CTRL-021:rank3"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-042",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "1bf3fca1651c057c301658717766e780c390297d93208e3e474fc9ca0653c7c8",
+      "context_sha256": "28b929a3e9c9e5116bf743be5963e87ed9f4049d19a7a7c2a158d7cbd786faba",
+      "occurrence_ids": [
+        "CTRL-024:rank4"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-043",
+      "human_label": 1,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Nêu60.000/ngày và WFH hợp lệ.",
+      "payload_sha256": "f6b2797df25ef30905e851184ca39b876b02639651ca5917bd9baea14b9f9961",
+      "context_sha256": "b878f53685b623c97f7c4667a3692e24d14bdd93021bdcf0490578d4ca6fc6b0",
+      "occurrence_ids": [
+        "R0:dev-033:rank1",
+        "R3:dev-033:rank1"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-044",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "e85a041b35401549c215c4501e95263f206df2d53e4a05cc9fa14ef46df1fe5f",
+      "context_sha256": "2651124c654e5a50e439a6e615a0eb4c6224d7e2ff988bf4493ed3afb6abcdd6",
+      "occurrence_ids": [
+        "R3:dev-020:rank4"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-045",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "0325fb9bb93eaa9d542c083cc5225a0fd70933e96b36d81d6697044533155acb",
+      "context_sha256": "dd0e559239fc2b8d93f60ca606acf4fe88ff1a9c7249edbc96da9e8744034aa7",
+      "occurrence_ids": [
+        "R0:dev-027:rank4"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-046",
+      "human_label": 1,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Nêu DEP-STG-108 checksum và Slack/manual rerun triage.",
+      "payload_sha256": "8a467f9454a7e3fbe3b6bb3b0fecf5ecfa200122a7ecc29ddd6d40ac7732453c",
+      "context_sha256": "ebb4b2e59f1574deb7363aa5a9c07bf4abfa36f547ccb4832ae3948e1d1ca8d5",
+      "occurrence_ids": [
+        "R0:dev-001:rank1",
+        "R3:dev-001:rank1",
+        "CTRL-021:rank5"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-047",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "9acaaddd7bea4c64292bda3d64a1569141eb706130213d9927865d97c435e237",
+      "context_sha256": "83f0ad8e8020d27739c0ab0edd936b3b39942ead3ac6d9ed6b5fce3dbf1cef29",
+      "occurrence_ids": [
+        "CTRL-022:rank5"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-048",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "97cc97a30484ed1873babed848b51cf81b61951ba79628f83cf40d260229501d",
+      "context_sha256": "b945b4239cf55a1a52c3eac818a5a15a55dc68077542242b9189152ccdefd7b3",
+      "occurrence_ids": [
+        "R0:dev-026:rank2"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-049",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "8d9e93b2fff07f4ce71a0bdf117c50d510cf84f1f5d6804b20e945307ef41763",
+      "context_sha256": "dfeba971d4430eac86105addcaf582b3b8680e6732573155ba5dae6060f9eafc",
+      "occurrence_ids": [
+        "R0:dev-026:rank3"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-050",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "928cfd760c0aa0a9fec057edc292fc4ab8ef55db248bce6257fbaddc42604d47",
+      "context_sha256": "04daf838e82dfedcc4efd011d3c5d6e6b483bfff4630687715a4d68c39762af1",
+      "occurrence_ids": [
+        "R0:dev-033:rank2"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-051",
+      "human_label": 1,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Cùng facts lunch version comparison như CP030.",
+      "payload_sha256": "0eabd17ab2bf61cb37dd3ccb8825dabb87cd684aebbe784914624d8c436fbb82",
+      "context_sha256": "98091e7a6c894840cf772d8d5ee8422b7e9b2fc6aa2f006363fa14a3fb31b829",
+      "occurrence_ids": [
+        "R3:dev-033:rank2"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-052",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "72805c8439f7ae931300e8b16be1c1770a93ac8604aca6d870540d7a0b67f1dd",
+      "context_sha256": "8b59c8f7e26b9eec173617351e71223962575c5c8d6ca54635e28631d22c4379",
+      "occurrence_ids": [
+        "R3:dev-009:rank5"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-053",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "3b216a1134b11faa01911b71aa66b59546fb09bd225acc0f7dd32ff92aec7be0",
+      "context_sha256": "55b4617ca693d042250a7d648f8f6cdbd48fc1eb635e155b7597425ff98d1d72",
+      "occurrence_ids": [
+        "R3:dev-009:rank2"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-054",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "2fc96158cc3f7a27ec79b33afb39e5650f5176e491167459e6ff72aadbfd0369",
+      "context_sha256": "d7c025940ef2f1ba0afb1f09bce31d97b4b9ba09244f60c0c1dd417384ed911b",
+      "occurrence_ids": [
+        "R0:dev-009:rank5"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-055",
+      "human_label": 1,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Nêu750.000/người, VAT/danh sách khách/menu, hỗ trợ các ý được hỏi.",
+      "payload_sha256": "56a446f0a9b8d6bbd2c0df49988cc30ab6de6e3b351fdde4e0f4b4eb4810b89e",
+      "context_sha256": "9edb1f73af5dfcb4cb3ee0a47aa7554e219d856aada7d3528df5d6867da27ae4",
+      "occurrence_ids": [
+        "R3:dev-027:rank4"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-056",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "60cfe61f8b8023d046d9e4377909693f6b78e0f510d342e77d2f832d57c4b3cb",
+      "context_sha256": "8cbf1d0b8bfe21e53dfd5ce96fe0d0821e9759ff96402dfb170464c5a144b688",
+      "occurrence_ids": [
+        "R3:dev-033:rank5"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-057",
+      "human_label": 1,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Nêu lock5s và migration nonzero→ArgoCD abort107/stderr channel.",
+      "payload_sha256": "1a7304c7ee69be80428a63e4c5a0f1303f5734e2ae95a982cc458a358415cb00",
+      "context_sha256": "69b95629215b8d0a11ba5fbc9cf6e18aa6a4c7bb5263ffb5e058991f4047f0bb",
+      "occurrence_ids": [
+        "R0:dev-019:rank1",
+        "R3:dev-019:rank1"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-058",
+      "human_label": 1,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Cùng timeout facts như CP040; không cần một chunk tự đủ cả hai vế.",
+      "payload_sha256": "51e71b9acc57dc1e2c57545f78bfa60fcd8d2b75ab2f952988e308574a27a990",
+      "context_sha256": "b93270b2a662eb2cff998908e3039bcbd263429e360e3f457c211f29c19762e3",
+      "occurrence_ids": [
+        "R0:dev-019:rank4"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-059",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "b634b09517a49879bcabaac032666f4359a4c5a682c5b074f54c48f3717bc962",
+      "context_sha256": "72b42c812f110febd7dfcb89cb241be490050b43f5fe135c2a5edab9107805ad",
+      "occurrence_ids": [
+        "R0:dev-033:rank5"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-060",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "dc15ac5d401e621bb5e925a565e43c07721d386112132d98c6100da91dceec18",
+      "context_sha256": "83fa4ac9a9adbefe593666e5be313982295046ec4fcd2c57e680ca144c734b29",
+      "occurrence_ids": [
+        "R3:dev-009:rank3"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-061",
+      "human_label": 1,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Cùng enforcement facts như CP010.",
+      "payload_sha256": "71529cd3d77f37bb0837e4996f59da68136834e1d090a0ba93ababe5b4d81d55",
+      "context_sha256": "489f718a6d5e6b79e6cbc84940ce7afa58ccb3b3c33303c959d3ce54c80caaa0",
+      "occurrence_ids": [
+        "R3:dev-020:rank2"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-062",
+      "human_label": 1,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Nêu90-day notice/day60 tracking; thiếu CI part không làm vô ích.",
+      "payload_sha256": "7789d569d78ac982bcd6c3e246458d853639cdc844868ae353d7312e1f5ae12d",
+      "context_sha256": "f2992ee7cbf219178160de537cb2281aceb6869bf2f886fad7293bfdc60e28da",
+      "occurrence_ids": [
+        "R0:dev-020:rank1",
+        "R3:dev-020:rank1"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-063",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "b8f329409b2572f81f5c4557a8b70aa6c1ef88182c79de39259ba2cd33cce233",
+      "context_sha256": "849bfc4809c9001b2cea281a997f95a00bb2978a50aa172c0f614923aa723fe8",
+      "occurrence_ids": [
+        "R0:dev-002:rank3"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-064",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "e581dffd00b7371a8a50b1ffb6258469d8beb9885aa3d9dd771c8a4231fed60b",
+      "context_sha256": "cd58dae2802c5a1c9989ed9c6fadd910ea5f927b66e400c4ffba9faa15545073",
+      "occurrence_ids": [
+        "R0:dev-002:rank5"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-065",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "bf630ccdabd2b788b75244f4c80bd86f19ac31fac765da4a01353174b043ba5b",
+      "context_sha256": "9ca75ebc951d0a139ac714abdf443e253de38d2d365f711686f1fd254839e31a",
+      "occurrence_ids": [
+        "CTRL-022:rank3"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-066",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "67f974f50ab6fa5e860f6dfcfc29d58ba4b71578e10ae35b8d6b3d8df911439c",
+      "context_sha256": "f0de6d9dfd771ec4eb9f29fe62a9cdb8e16780607c9d9e1350a333e3cbe18b17",
+      "occurrence_ids": [
+        "R0:dev-019:rank5"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-067",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "c384af52fff67e611d2a1a16513f6632fa5513728efd42de5f6fde81515ff84e",
+      "context_sha256": "28b929a3e9c9e5116bf743be5963e87ed9f4049d19a7a7c2a158d7cbd786faba",
+      "occurrence_ids": [
+        "R3:dev-002:rank4"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-068",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "99aee45c6c280898bfc7bd5f4126815ae16567acebb042f5ddd09020350cf789",
+      "context_sha256": "180d74bbd2e80c0af9b08264dcc1cbf34bbf4b37afe7ea23b74eadc1e095a519",
+      "occurrence_ids": [
+        "R3:dev-009:rank4"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-069",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "49126f99c4b0b13c94a30764bc24431edc4c299d4a40b1483abbdbec79bfafe0",
+      "context_sha256": "1e4f4184c9d27d860105343319229532708ce4e0bb778d87134fc9dc8b5d383d",
+      "occurrence_ids": [
+        "R0:dev-001:rank2"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-070",
+      "human_label": 1,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Nêu đủ IngestionWrite rate/burst/scope/rejection code.",
+      "payload_sha256": "b47b2d40ab558f19df39a3d79ed8e85c9399c178815e5b9823b0a59a0c1ccbe5",
+      "context_sha256": "9f4a892f10678e8e5b65a80fc164fa1c603919ec41327813e4e76a8626d20204",
+      "occurrence_ids": [
+        "R0:dev-026:rank1",
+        "R3:dev-026:rank1"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-071",
+      "human_label": 1,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Nêu750.000 cả3cấp và VAT/menu/guest list.",
+      "payload_sha256": "4b01ab54c3502f5d620126fdd23ee2172f5cbe74526a1146429b4b930d9997ba",
+      "context_sha256": "3ebe004f4500ed7717216dae38de5f15730a308a96972ce0b4b16951603173ee",
+      "occurrence_ids": [
+        "R3:dev-027:rank2"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-072",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "1384901b0e23c01a580c8da287f90424f2f079dc62c50bc10ea9b8b2d83032fd",
+      "context_sha256": "51710a0785d49d4cf40cef4816faeb406c4ee4f8600694645ea77a58103a9e12",
+      "occurrence_ids": [
+        "R0:dev-027:rank5"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-073",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "6c6ff7ea93301773d786f32ed66926ac854900f599bb4e6de4087d41f9570196",
+      "context_sha256": "2e75ea3c947a4d3f4da3d037b775cd4b1f8e6959fc810f19e58529582af1b24d",
+      "occurrence_ids": [
+        "R0:dev-019:rank2"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-074",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "7f0aa41a33fc19825909e6cda845ec7ce858b12e1474d1f57182c627a7c3773b",
+      "context_sha256": "7b4ba34795790666d507ea51095e18ce276370ccc592e3c88a53873c786d02e1",
+      "occurrence_ids": [
+        "R0:dev-009:rank4"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-075",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "00359cd94b13c07bc5e14f7c1522a861ef18fcec0089689bd7977a82a8c293cd",
+      "context_sha256": "c1493f08b29fc2b1a862b37667c0447e25d9158182a2ae79630a7eeded0b180d",
+      "occurrence_ids": [
+        "R3:dev-010:rank4",
+        "CTRL-023:rank2"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-076",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "c1e410a3b6d49b1f98437c9a80b6eef6e5bf14a2bfeb06036ede29bcec622cd9",
+      "context_sha256": "d61a13764f7f56a5c8ab3059d492150d59f0c0a28532349e6a1e560b2f2aee10",
+      "occurrence_ids": [
+        "R0:dev-002:rank4"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-077",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "ff5a5b753a0d7b5a8bb82ae171b261b854dea4a9e11d527f8e7d6b655530f6a9",
+      "context_sha256": "dcdb8228673610855bccea397d745532170b5926624de87b867837f7da7fbf81",
+      "occurrence_ids": [
+        "R0:dev-020:rank2"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-078",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "e7c178ea607c30e2e2fd29c6cf303d61bd7241753193ee523573632f72085b68",
+      "context_sha256": "baf563654dee9bc8606c9dbfc581ab5d9fc4c6e6507c488d13375add6fa7cf8d",
+      "occurrence_ids": [
+        "R3:dev-020:rank5"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-079",
+      "human_label": 1,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Nêu lock_timeout5s; production canary error code không được nhầm thành staging107.",
+      "payload_sha256": "4d4c62d58814e0cfc834287e727f29b4f847997f1eee3b1a9ad30420952094b5",
+      "context_sha256": "4162f5cecbca8e0cdaeab505208e9a3f71c2477d3557bcfea63f5f687220a100",
+      "occurrence_ids": [
+        "R3:dev-019:rank2"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-080",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "7a0378e3e9a55b1a624e1a6747cc170052e9f94a8c9b0a071a8cc86ff0f1e209",
+      "context_sha256": "b80c140526440efa66151d2afd8672a842d1d596fad875f08f0879b1ac59a365",
+      "occurrence_ids": [
+        "R0:dev-027:rank2"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-081",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "bc35b6c4f63cf07c439ac23355b92e3bf14d88733f7b70459472bec93eaa277e",
+      "context_sha256": "8f161f9808c592494af14851f7ccf7b71b73e345c30de5fe1c9844da37b44d88",
+      "occurrence_ids": [
+        "R0:dev-020:rank3"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-082",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "d29ee7ad3afa52dd9b992e438e96c6d94da5092cc90d05fd7da74f2773905184",
+      "context_sha256": "f5bfaa8a6382f50abe9a2781c71c2cbd39ff28114cde9dd018fd4e5075c35407",
+      "occurrence_ids": [
+        "R3:dev-001:rank4",
+        "CTRL-021:rank2"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-083",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "9485e27dfc71f031a4b0c8011e217702daf072be13f0e1cbc620430606b1fbbb",
+      "context_sha256": "68639688d600ad2007d66a94a859858571a724443594013b8d23bfae98d13ac6",
+      "occurrence_ids": [
+        "R0:dev-020:rank5"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-084",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "0a590c8fcbd3f7aee494e3338efab089b4bcfb542cc7bbc4ecd4e28ce189f08b",
+      "context_sha256": "decfe3071e76b7f9d14d1e8d1445a092bbecd39f2d532e70fe75b4be0c452114",
+      "occurrence_ids": [
+        "CTRL-022:rank2"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-085",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "e1eaf3cdb863da72328fc98660d444ae33ba7b7ae7d38b026b9a313833d3484c",
+      "context_sha256": "c13576827493e658d2c3bde9db91a34d145370b9e91d711fd63f4f3b066ee148",
+      "occurrence_ids": [
+        "R3:dev-019:rank5"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-086",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "3a0e016dd5ca39293c9318ed6b31add2209299f951e86b5fbe9dcc62b8567525",
+      "context_sha256": "4364d442ac6af02d9a1150ad94427baa3420523abf2e5ece260c83948cb57fc2",
+      "occurrence_ids": [
+        "R3:dev-027:rank1"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-087",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "a0ef7e412a259a537228f06c6a8d109372e78c98bb934167c2758b54aa4fd45f",
+      "context_sha256": "5aa449ae5225b0272080ab02f8447c10ea8f33ed0f74663a894d3173368f0f4c",
+      "occurrence_ids": [
+        "R0:dev-010:rank3"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-088",
+      "human_label": 1,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Nêu one-time pause tối đa24giờ.",
+      "payload_sha256": "c8e32ced0925275b57b197bb55d6666d8acec96ae104afbf41346c523dad5698",
+      "context_sha256": "ee71bd1ac93fdcde2740944302e3002ca194b295076bbbfe83f78772163eff82",
+      "occurrence_ids": [
+        "R0:dev-009:rank1",
+        "R3:dev-009:rank1"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-089",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "2d3481146f2e8327b302bdc1569267e7118add0e76f5a90f947551c2ffe615c4",
+      "context_sha256": "6731e0317a3f6de2c96e99329319c71c6b864bc12c8f1aaf9ca8ab65b32c102a",
+      "occurrence_ids": [
+        "R3:dev-026:rank5"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    },
+    {
+      "blind_id": "B2-CP-090",
+      "human_label": 0,
+      "label_unchanged": true,
+      "assistant_audit_status": "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC",
+      "note": "Không nêu fact cụ thể được hỏi trong question/reference; cùng chủ đề, title hoặc cross-reference đơn thuần chưa đủ. Đối chiếu full context trong catalogue.",
+      "payload_sha256": "d511ce8f118f2bccbaf08562d731a3a82ac5f1d47b13a8411058891a55f53538",
+      "context_sha256": "90c057c5e4a71c8a23945076bae3307671fff6a44fca9989846abea9040f27e1",
+      "occurrence_ids": [
+        "R0:dev-009:rank3"
+      ],
+      "human_confirmation_source": "snapshot004 preserves originalCPuserlabels"
+    }
+  ],
+  "CP_counts": {
+    "CONSISTENT_WITH_PARTIAL_UTILITY_RUBRIC": 88,
+    "BOUNDARY_UNCERTAIN_KEEP_CONFIRMED_LABEL": 2
+  },
+  "required_confirmed": 211,
+  "optional_R_ungraded": 37,
+  "labels_changed": 0,
+  "new_human_accepts": 0
+}

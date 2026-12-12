@@ -1,0 +1,237 @@
+{
+  "status": "COST_ONLY_PROPOSAL_NOT_TEST_EXECUTION_OR_APPROVAL",
+  "judge_model": "cx/gpt-6-luna",
+  "judge_provider": "codex",
+  "auth_type": "oauth",
+  "planned_outputs": 120,
+  "outputs_by_mode": {
+    "R0": 60,
+    "R3": 60
+  },
+  "disposition_by_mode": {
+    "R0": {
+      "eligible": 37,
+      "correct_abstention_na": 16,
+      "incorrect_abstention": 7
+    },
+    "R3": {
+      "eligible": 39,
+      "incorrect_abstention": 5,
+      "correct_abstention_na": 16
+    }
+  },
+  "per_metric": {
+    "faithfulness": {
+      "planned_rows": 120,
+      "eligible_rows": 76,
+      "noncomparable_rows": 44,
+      "eligible_by_mode": {
+        "R0": 37,
+        "R3": 39
+      },
+      "initial_requests": 152,
+      "max_requests_one_metric_retry": 304,
+      "serialized_payload_input_units_initial": 1070592,
+      "input_cap_two_attempts_plus15pct_rounded100k": 2500000,
+      "output_cap_two_attempts": 622592,
+      "local_embedding_texts_initial": 0,
+      "rough_native_prompt_tokens_chars4_to_chars2": [
+        197038,
+        394075
+      ],
+      "native_prompt_utf8_bytes": 846335,
+      "serialized_prompt_list_sha256": "c5dce5db167c03a1f47cc23511e69d655ca49496ca9cb041308bdaadf078b0fc"
+    },
+    "context_recall": {
+      "planned_rows": 120,
+      "eligible_rows": 88,
+      "noncomparable_rows": 32,
+      "eligible_by_mode": {
+        "R0": 44,
+        "R3": 44
+      },
+      "initial_requests": 88,
+      "max_requests_one_metric_retry": 176,
+      "serialized_payload_input_units_initial": 1207915,
+      "input_cap_two_attempts_plus15pct_rounded100k": 2800000,
+      "output_cap_two_attempts": 360448,
+      "local_embedding_texts_initial": 0,
+      "rough_native_prompt_tokens_chars4_to_chars2": [
+        238136,
+        476271
+      ],
+      "native_prompt_utf8_bytes": 1015029,
+      "serialized_prompt_list_sha256": "c47ac12044cac4b013376bcf6fc38e772169348810069cfab18b360399da9fd2"
+    },
+    "correctness": {
+      "planned_rows": 120,
+      "eligible_rows": 120,
+      "noncomparable_rows": 0,
+      "eligible_by_mode": {
+        "R0": 60,
+        "R3": 60
+      },
+      "initial_requests": 120,
+      "max_requests_one_metric_retry": 240,
+      "serialized_payload_input_units_initial": 1576762,
+      "input_cap_two_attempts_plus15pct_rounded100k": 3700000,
+      "output_cap_two_attempts": 491520,
+      "local_embedding_texts_initial": 0,
+      "rough_native_prompt_tokens_chars4_to_chars2": [
+        331366,
+        662732
+      ],
+      "native_prompt_utf8_bytes": 1417580,
+      "serialized_prompt_list_sha256": "a0855f5c0f308170fdf9581ec84dbff007f84f54f05e3cdcb8e66bbedc150c8f"
+    },
+    "answer_relevancy": {
+      "planned_rows": 120,
+      "eligible_rows": 76,
+      "noncomparable_rows": 44,
+      "eligible_by_mode": {
+        "R0": 37,
+        "R3": 39
+      },
+      "initial_requests": 228,
+      "max_requests_one_metric_retry": 456,
+      "serialized_payload_input_units_initial": 725436,
+      "input_cap_two_attempts_plus15pct_rounded100k": 1700000,
+      "output_cap_two_attempts": 933888,
+      "local_embedding_texts_initial": 304,
+      "rough_native_prompt_tokens_chars4_to_chars2": [
+        115035,
+        230070
+      ],
+      "native_prompt_utf8_bytes": 470052,
+      "serialized_prompt_list_sha256": "86db49e0d3db1710e085f4d6129ce7ad9e668fc313e7daf782c9d4f22a687b6f"
+    },
+    "context_precision": {
+      "planned_rows": 120,
+      "eligible_rows": 88,
+      "noncomparable_rows": 32,
+      "eligible_by_mode": {
+        "R0": 44,
+        "R3": 44
+      },
+      "initial_requests": 429,
+      "max_requests_one_metric_retry": 858,
+      "serialized_payload_input_units_initial": 2848244,
+      "input_cap_two_attempts_plus15pct_rounded100k": 6600000,
+      "output_cap_two_attempts": 1757184,
+      "local_embedding_texts_initial": 0,
+      "rough_native_prompt_tokens_chars4_to_chars2": [
+        573798,
+        1147596
+      ],
+      "native_prompt_utf8_bytes": 2376497,
+      "serialized_prompt_list_sha256": "42a4a340d9ed4f31173724e8ee82545b52289d2626e758d4f172974deedfe6bd"
+    }
+  },
+  "profiles": {
+    "official_recommended": {
+      "metrics": [
+        "faithfulness",
+        "context_recall",
+        "correctness"
+      ],
+      "initial_requests": 360,
+      "max_requests": 720,
+      "serialized_payload_input_units_initial": 3855269,
+      "input_cap_two_attempts_plus15pct_rounded100k": 8900000,
+      "output_cap_two_attempts": 1474560,
+      "rough_native_prompt_tokens_chars4_to_chars2": [
+        766540,
+        1533078
+      ],
+      "new_generation_calls": 0,
+      "remote_embedding_calls": 0,
+      "usd_cost": null
+    },
+    "official_plus_optional_AR_diagnostic": {
+      "metrics": [
+        "faithfulness",
+        "context_recall",
+        "correctness",
+        "answer_relevancy"
+      ],
+      "initial_requests": 588,
+      "max_requests": 1176,
+      "serialized_payload_input_units_initial": 4580705,
+      "input_cap_two_attempts_plus15pct_rounded100k": 10600000,
+      "output_cap_two_attempts": 2408448,
+      "rough_native_prompt_tokens_chars4_to_chars2": [
+        881575,
+        1763148
+      ],
+      "new_generation_calls": 0,
+      "remote_embedding_calls": 0,
+      "usd_cost": null
+    }
+  },
+  "DEV_usage_planning_context": {
+    "faithfulness": {
+      "calls": 82,
+      "input_units": 576697,
+      "prompt_tokens": 130476,
+      "output_units": 20186
+    },
+    "answer_relevancy": {
+      "calls": 123,
+      "input_units": 398778,
+      "prompt_tokens": 87837,
+      "output_units": 6458
+    },
+    "context_precision": {
+      "calls": 110,
+      "input_units": 719448,
+      "prompt_tokens": 156115,
+      "output_units": 6776
+    },
+    "context_recall": {
+      "calls": 22,
+      "input_units": 292976,
+      "prompt_tokens": 66561,
+      "output_units": 4348
+    },
+    "correctness": {
+      "calls": 48,
+      "input_units": 618854,
+      "prompt_tokens": 143001,
+      "output_units": 4230
+    }
+  },
+  "TEST_metric_ascore_calls": 0,
+  "new_provider_requests": 0,
+  "thresholds_changed": false,
+  "assumptions": [
+    "Actual Luna Instructor envelopes and native prompt serialization are reused. Reference evidence includes title, effective date and source hash, as in DEV.",
+    "Faithfulness NLI claims use the captured answer as a serialization placeholder. These are not predicted TEST statements; actual decomposition length is unknown.",
+    "Input caps allow two attempts plus 15% headroom, rounded up to 100k. Provider tokenization and reasoning may vary. Cap exhaustion stops execution.",
+    "Each dispatch reserves 2048 output units. Completion plus separately reported reasoning is reconciled conservatively.",
+    "OAuth USD/credits conversion is unknown; no paid fallback. TEST needs its own approval and scope, and cannot reuse remaining DEV authorization.",
+    "AR is an optional diagnostic requiring separate opt-in and budget. CP is inventory only and excluded from both proposed execution profiles."
+  ],
+  "source_hashes": {
+    "runs/phase7_offline_analysis/blind_single_turn_rubric_v4.jsonl": "87b44db9102b4b97f1113b8ee55e93f33c69cad46d2465c1fc8db25371473780",
+    "runs/phase7_offline_analysis/blind_single_turn_key_v4.json": "2ca959de3b9890912468008903326db379a62c56a9e431faae087867434f64b2",
+    "data/benchmark/test/questions.jsonl": "8ca70d98c16456252dcf7ccc895b910ea8b9e20dc80e38e11a67bcb46b7c3d40",
+    "data/benchmark/benchmark.lock.json": "8781c462ee2f0b9af310eb2b2828a052a08c3adc76fc853733cc834bb3f176e5",
+    "data/synthetic/corpus.lock.json": "30397a45449312607466cf03d3ed406c2341942100960e0196cc4e1fa8f16a27",
+    "data/synthetic/generated/manifest.jsonl": "fcedbbe702ec9505fe40603cf7e687e37b77b5422dba6eca8f5f3561bf2278e3"
+  },
+  "expected_policy_variants_checked": {
+    "DEV": [
+      "abstain",
+      "abstain_ambiguous",
+      "answer",
+      "answer_current_version"
+    ],
+    "TEST": [
+      "abstain",
+      "abstain_ambiguous",
+      "answer",
+      "answer_current_version"
+    ],
+    "new_variant_count": 0
+  }
+}

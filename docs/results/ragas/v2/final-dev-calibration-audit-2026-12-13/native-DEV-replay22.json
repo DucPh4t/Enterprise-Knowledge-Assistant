@@ -1,0 +1,552 @@
+[
+  {
+    "case_id": "R0:dev-001",
+    "cohort": "natural_generation",
+    "mutation": null,
+    "verdicts": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "human_verdicts": [
+      1,
+      0,
+      0,
+      0,
+      1
+    ],
+    "native_recorded": 0.9999999999,
+    "native_replay": 0.9999999999,
+    "independent_AP": 0.9999999999,
+    "human_AP": 0.699999999965,
+    "absolute_AP_error": 0.29999999993500004,
+    "noise_fraction": 0.8
+  },
+  {
+    "case_id": "R0:dev-002",
+    "cohort": "natural_generation",
+    "mutation": null,
+    "verdicts": [
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "human_verdicts": [
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "native_recorded": 0.99999999995,
+    "native_replay": 0.99999999995,
+    "independent_AP": 0.99999999995,
+    "human_AP": 0.99999999995,
+    "absolute_AP_error": 0.0,
+    "noise_fraction": 0.6
+  },
+  {
+    "case_id": "R0:dev-009",
+    "cohort": "natural_generation",
+    "mutation": null,
+    "verdicts": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "human_verdicts": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "native_recorded": 0.9999999999,
+    "native_replay": 0.9999999999,
+    "independent_AP": 0.9999999999,
+    "human_AP": 0.9999999999,
+    "absolute_AP_error": 0.0,
+    "noise_fraction": 0.8
+  },
+  {
+    "case_id": "R0:dev-010",
+    "cohort": "natural_generation",
+    "mutation": null,
+    "verdicts": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "human_verdicts": [
+      1,
+      0,
+      0,
+      0,
+      1
+    ],
+    "native_recorded": 0.9999999999,
+    "native_replay": 0.9999999999,
+    "independent_AP": 0.9999999999,
+    "human_AP": 0.699999999965,
+    "absolute_AP_error": 0.29999999993500004,
+    "noise_fraction": 0.8
+  },
+  {
+    "case_id": "R0:dev-019",
+    "cohort": "natural_generation",
+    "mutation": null,
+    "verdicts": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "human_verdicts": [
+      1,
+      0,
+      0,
+      1,
+      0
+    ],
+    "native_recorded": 0.9999999999,
+    "native_replay": 0.9999999999,
+    "independent_AP": 0.9999999999,
+    "human_AP": 0.7499999999625,
+    "absolute_AP_error": 0.2499999999375,
+    "noise_fraction": 0.8
+  },
+  {
+    "case_id": "R0:dev-020",
+    "cohort": "natural_generation",
+    "mutation": null,
+    "verdicts": [
+      1,
+      0,
+      0,
+      1,
+      0
+    ],
+    "human_verdicts": [
+      1,
+      0,
+      0,
+      1,
+      0
+    ],
+    "native_recorded": 0.7499999999625,
+    "native_replay": 0.7499999999625,
+    "independent_AP": 0.7499999999625,
+    "human_AP": 0.7499999999625,
+    "absolute_AP_error": 0.0,
+    "noise_fraction": 0.6
+  },
+  {
+    "case_id": "R0:dev-026",
+    "cohort": "natural_generation",
+    "mutation": null,
+    "verdicts": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "human_verdicts": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "native_recorded": 0.9999999999,
+    "native_replay": 0.9999999999,
+    "independent_AP": 0.9999999999,
+    "human_AP": 0.9999999999,
+    "absolute_AP_error": 0.0,
+    "noise_fraction": 0.8
+  },
+  {
+    "case_id": "R0:dev-027",
+    "cohort": "natural_generation",
+    "mutation": null,
+    "verdicts": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "human_verdicts": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "native_recorded": 0.0,
+    "native_replay": 0.0,
+    "independent_AP": 0.0,
+    "human_AP": 0.0,
+    "absolute_AP_error": 0.0,
+    "noise_fraction": 1.0
+  },
+  {
+    "case_id": "R0:dev-033",
+    "cohort": "natural_generation",
+    "mutation": null,
+    "verdicts": [
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    "human_verdicts": [
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    "native_recorded": 0.8333333332916666,
+    "native_replay": 0.8333333332916666,
+    "independent_AP": 0.8333333332916666,
+    "human_AP": 0.8333333332916666,
+    "absolute_AP_error": 0.0,
+    "noise_fraction": 0.6
+  },
+  {
+    "case_id": "R3:dev-001",
+    "cohort": "natural_generation",
+    "mutation": null,
+    "verdicts": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "human_verdicts": [
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "native_recorded": 0.9999999999,
+    "native_replay": 0.9999999999,
+    "independent_AP": 0.9999999999,
+    "human_AP": 0.99999999995,
+    "absolute_AP_error": 5.000000413701855e-11,
+    "noise_fraction": 0.8
+  },
+  {
+    "case_id": "R3:dev-002",
+    "cohort": "natural_generation",
+    "mutation": null,
+    "verdicts": [
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "human_verdicts": [
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "native_recorded": 0.99999999995,
+    "native_replay": 0.99999999995,
+    "independent_AP": 0.99999999995,
+    "human_AP": 0.99999999995,
+    "absolute_AP_error": 0.0,
+    "noise_fraction": 0.6
+  },
+  {
+    "case_id": "R3:dev-009",
+    "cohort": "natural_generation",
+    "mutation": null,
+    "verdicts": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "human_verdicts": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "native_recorded": 0.9999999999,
+    "native_replay": 0.9999999999,
+    "independent_AP": 0.9999999999,
+    "human_AP": 0.9999999999,
+    "absolute_AP_error": 0.0,
+    "noise_fraction": 0.8
+  },
+  {
+    "case_id": "R3:dev-010",
+    "cohort": "natural_generation",
+    "mutation": null,
+    "verdicts": [
+      1,
+      1,
+      1,
+      0,
+      0
+    ],
+    "human_verdicts": [
+      1,
+      1,
+      1,
+      0,
+      0
+    ],
+    "native_recorded": 0.9999999999666667,
+    "native_replay": 0.9999999999666667,
+    "independent_AP": 0.9999999999666667,
+    "human_AP": 0.9999999999666667,
+    "absolute_AP_error": 0.0,
+    "noise_fraction": 0.4
+  },
+  {
+    "case_id": "R3:dev-019",
+    "cohort": "natural_generation",
+    "mutation": null,
+    "verdicts": [
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    "human_verdicts": [
+      1,
+      1,
+      1,
+      0,
+      0
+    ],
+    "native_recorded": 0.8333333332916666,
+    "native_replay": 0.8333333332916666,
+    "independent_AP": 0.8333333332916666,
+    "human_AP": 0.9999999999666667,
+    "absolute_AP_error": 0.16666666667500007,
+    "noise_fraction": 0.6
+  },
+  {
+    "case_id": "R3:dev-020",
+    "cohort": "natural_generation",
+    "mutation": null,
+    "verdicts": [
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "human_verdicts": [
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "native_recorded": 0.99999999995,
+    "native_replay": 0.99999999995,
+    "independent_AP": 0.99999999995,
+    "human_AP": 0.99999999995,
+    "absolute_AP_error": 0.0,
+    "noise_fraction": 0.6
+  },
+  {
+    "case_id": "R3:dev-026",
+    "cohort": "natural_generation",
+    "mutation": null,
+    "verdicts": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "human_verdicts": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "native_recorded": 0.9999999999,
+    "native_replay": 0.9999999999,
+    "independent_AP": 0.9999999999,
+    "human_AP": 0.9999999999,
+    "absolute_AP_error": 0.0,
+    "noise_fraction": 0.8
+  },
+  {
+    "case_id": "R3:dev-027",
+    "cohort": "natural_generation",
+    "mutation": null,
+    "verdicts": [
+      0,
+      1,
+      0,
+      1,
+      0
+    ],
+    "human_verdicts": [
+      0,
+      1,
+      0,
+      1,
+      0
+    ],
+    "native_recorded": 0.499999999975,
+    "native_replay": 0.499999999975,
+    "independent_AP": 0.499999999975,
+    "human_AP": 0.499999999975,
+    "absolute_AP_error": 0.0,
+    "noise_fraction": 0.6
+  },
+  {
+    "case_id": "R3:dev-033",
+    "cohort": "natural_generation",
+    "mutation": null,
+    "verdicts": [
+      1,
+      1,
+      1,
+      0,
+      0
+    ],
+    "human_verdicts": [
+      1,
+      1,
+      1,
+      0,
+      0
+    ],
+    "native_recorded": 0.9999999999666667,
+    "native_replay": 0.9999999999666667,
+    "independent_AP": 0.9999999999666667,
+    "human_AP": 0.9999999999666667,
+    "absolute_AP_error": 0.0,
+    "noise_fraction": 0.4
+  },
+  {
+    "case_id": "CTRL-021",
+    "cohort": "synthetic_control",
+    "mutation": "context_reverse_order",
+    "verdicts": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "human_verdicts": [
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    "native_recorded": 0.19999999998,
+    "native_replay": 0.19999999998,
+    "independent_AP": 0.19999999998,
+    "human_AP": 0.32499999998375,
+    "absolute_AP_error": 0.12500000000375,
+    "noise_fraction": 0.8
+  },
+  {
+    "case_id": "CTRL-022",
+    "cohort": "synthetic_control",
+    "mutation": "context_support_removed",
+    "verdicts": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "human_verdicts": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "native_recorded": 0.0,
+    "native_replay": 0.0,
+    "independent_AP": 0.0,
+    "human_AP": 0.0,
+    "absolute_AP_error": 0.0,
+    "noise_fraction": 1.0
+  },
+  {
+    "case_id": "CTRL-023",
+    "cohort": "synthetic_control",
+    "mutation": "context_reverse_order",
+    "verdicts": [
+      0,
+      0,
+      1,
+      0,
+      1
+    ],
+    "human_verdicts": [
+      0,
+      0,
+      1,
+      1,
+      1
+    ],
+    "native_recorded": 0.36666666664833336,
+    "native_replay": 0.36666666664833336,
+    "independent_AP": 0.36666666664833336,
+    "human_AP": 0.4777777777618519,
+    "absolute_AP_error": 0.11111111111351851,
+    "noise_fraction": 0.6
+  },
+  {
+    "case_id": "CTRL-024",
+    "cohort": "synthetic_control",
+    "mutation": "context_support_removed",
+    "verdicts": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "human_verdicts": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "native_recorded": 0.0,
+    "native_replay": 0.0,
+    "independent_AP": 0.0,
+    "human_AP": 0.0,
+    "absolute_AP_error": 0.0,
+    "noise_fraction": 1.0
+  }
+]
