@@ -1,0 +1,24 @@
+{
+  "approved": false,
+  "caps": {
+    "input_units": 6697010,
+    "output_units": 1574912,
+    "requests": 769
+  },
+  "config_hash": "d2ec71a154b4dd46840e8cba4c7593bd1f4b57c3e93c0e7dfa86fb735e5e189a",
+  "kind": "dev",
+  "note": "Model switch requested, but automatic approval review rejected inference because prior explicit destination approval was Antigravity OAuth. Explicit CodexOAuth synthetic-egress/quota approval is required. No Luna inference dispatched.",
+  "prior_unresolved_reservation_audit_sha256": "62bb78d211d1a434f3dc1b5539c4deb57a90a0f3a64b9734f4a2aa94322fc3c3",
+  "protocol_hash": "979cb26cf9984fe6a57242984bc43c6145b217507eaf5093420ce04c6f00032e",
+  "reviewed_at": null,
+  "reviewer": null,
+  "route": {
+    "auth_type": "oauth",
+    "base_url": "http://127.0.0.1:20128/v1",
+    "model": "cx/gpt-6-luna",
+    "paid_fallback_allowed": false,
+    "provider": "codex",
+    "stop_when_quota_exhausted": true
+  },
+  "scope_id": "ragas-dev-v2-luna-001"
+}

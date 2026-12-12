@@ -1,0 +1,31 @@
+{
+  "recorded_at": "2026-12-13T00:18:01.215045+07:00",
+  "declared_model": "cx/gpt-6-luna",
+  "selected_provider": "codex",
+  "auth_type": "oauth",
+  "connections": [
+    {
+      "provider": "antigravity",
+      "auth_type": "oauth",
+      "active": true,
+      "test_status": "active"
+    },
+    {
+      "provider": "antigravity",
+      "auth_type": "oauth",
+      "active": true,
+      "test_status": "active"
+    },
+    {
+      "provider": "codex",
+      "auth_type": "oauth",
+      "active": true,
+      "test_status": "active"
+    }
+  ],
+  "combo_count": 0,
+  "model_available": true,
+  "model_service_available": true,
+  "paid_fallback_allowed": false,
+  "provider_identity_limit": "Model route and local connection attestation; not independent proof of upstream weights"
+}
