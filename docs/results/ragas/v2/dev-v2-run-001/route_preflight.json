@@ -1,0 +1,16 @@
+{
+  "recorded_at": "2026-12-12T23:02:26.025646+07:00",
+  "model_list_http": 200,
+  "declared_model_available": true,
+  "connections": [
+    {
+      "provider": "antigravity",
+      "auth_type": "oauth",
+      "active": true
+    }
+  ],
+  "combo_count": 0,
+  "model_service_http": 200,
+  "paid_fallback_allowed": false,
+  "provider_inference_requests": 0
+}

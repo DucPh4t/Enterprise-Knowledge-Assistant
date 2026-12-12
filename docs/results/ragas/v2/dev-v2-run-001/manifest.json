@@ -1,0 +1,14 @@
+{
+  "archive_sha256": "3cccd47c21981dbee45d12cfc31f8f6d8f287747f41ec18a61bbf5260a15081f",
+  "archive_bytes": 5245,
+  "source_hashes": {
+    "runs/phase7_ragas_v2/dev_v2_authorization_001/api_approval.json": "7eada4935780815d5832a1aab078a516aa6cd6941fc5e0dd1bea433008535ff3",
+    "runs/phase7_ragas_v2/dev_v2_authorization_001/route_preflight.json": "b4879c68bfef2e81de9a17f6d0494429459b691b38fbbb5507c618f7ce75e3f4",
+    "runs/phase7_ragas_v2/phase7_ragas_dev_v2_001/checkpoint.json": "8ad709d79a06405d6486ed2310d907385ea7468232d0f95db0b76e264b399ad4",
+    "runs/phase7_ragas_v2/phase7_ragas_dev_v2_001/judge_traces.jsonl": "d219455a9b23ec5c6ea89f8da440a6a5d7761154ee129d19b4a1e3aaa0446454",
+    "runs/phase7_ragas_v2/phase7_ragas_dev_v2_001/protocol.json": "fd8b8d8f7b07b677f3a1ff126bc60af0275fde718e9cbeb5c23e9b49c63228e4",
+    "runs/phase7_ragas_v2/phase7_ragas_dev_v2_001/quota_snapshot.json": "7f8ad280f88662599d06bf0b4eb47c0efe8aa9bf4366c7ed8231cfe9e91b30d7",
+    "runs/phase7_ragas_v2/phase7_ragas_dev_v2_001/results.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "status": "STOPPED_UPSTREAM_ACCESS_DENIED_USAGE_UNRESOLVED"
+}

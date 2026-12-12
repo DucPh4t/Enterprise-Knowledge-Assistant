@@ -1,0 +1,39 @@
+{
+  "status": "STOPPED_UPSTREAM_ACCESS_DENIED_USAGE_UNRESOLVED",
+  "run_id": "phase7_ragas_dev_v2_001",
+  "code_provenance": {
+    "code_commit": "970aa4428e208628fcede00234850d908be59f90",
+    "git_dirty": false
+  },
+  "protocol_hash": "417544d689a51155d30ceb2f5eb02efd832562e872745cf39b25ada5afa4b374",
+  "execution_hash": "0141369cfe0d56bd37db094d12126df7e0c5d78050a3701158daba22891ea8ee",
+  "explicit_user_api_approval": true,
+  "approved_caps": {
+    "requests": 770,
+    "input_units": 6700000,
+    "output_units": 1576960
+  },
+  "attempted_requests": 1,
+  "completed_metrics": 0,
+  "total_planned_metrics": 240,
+  "valid_quality_scores": 0,
+  "gateway_http_status": 503,
+  "connection_provider": "antigravity",
+  "connection_auth_type": "oauth",
+  "connection_status": "unavailable",
+  "last_upstream_error_code": 403,
+  "upstream_error_at": "2026-12-12T16:02:48.961Z",
+  "root_cause_scope": "Gateway connection reports upstream403; cannot determine exhausted quota versus OAuth access rejection from this evidence",
+  "usage_status": "unknown_usage",
+  "input_reserved_units": 2990,
+  "output_reserved_units": 2048,
+  "pending_operations": 1,
+  "automatic_retry_performed": false,
+  "paid_fallback_performed": false,
+  "quota_reset_performed": false,
+  "calibration_accepted": false,
+  "test_executed": false,
+  "merge_performed": false,
+  "action_required": "Restore/verify Antigravity OAuth access on the declared model, then audit unresolved usage and pending operation before any resume. Do not delete or relabel unknown usage as recorded without evidence.",
+  "oauth_usd": null
+}
