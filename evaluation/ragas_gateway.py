@@ -17,7 +17,12 @@ RETURNED_MODELS = {MODEL, "gemini-4-hydrogen-medium", "gemini-4-hydrogen"}
 
 class QuotaLedger:
     def __init__(
-        self, path: Path, *, max_requests: int, max_input_units: int, max_output_tokens: int
+        self,
+        path: Path,
+        *,
+        max_requests: int,
+        max_input_units: int,
+        max_output_tokens: int,
     ):
         if min(max_requests, max_input_units, max_output_tokens) <= 0 or path.exists():
             raise ValueError("Positive quota caps and a new ledger path are required")
@@ -44,6 +49,11 @@ class QuotaLedger:
                     input_unit_note=(
                         "Conservative max(serialized UTF-8 request bytes, reported input tokens); "
                         "not an exact tokenizer or a provider quota unit"
+                    ),
+                    output_unit_note=(
+                        "Completion tokens plus separately reported reasoning tokens, or the "
+                        "in-flight/unknown reservation. Conservative: may double-count reasoning "
+                        "when an upstream includes it in completion_tokens. Not OAuth credits."
                     ),
                     attempts=self.attempts,
                 ),
@@ -84,15 +94,29 @@ class QuotaLedger:
         usage = (response or {}).get("usage", {})
         if not isinstance(usage, dict):
             usage = {}
-        if any(
-            type(usage.get(k)) is not int or usage[k] < 0
-            for k in ("prompt_tokens", "completion_tokens")
+        details = usage.get("completion_tokens_details")
+        if details is None:
+            details = {}
+        reasoning = details.get("reasoning_tokens", 0) if isinstance(details, dict) else None
+        if (
+            any(
+                type(usage.get(k)) is not int or usage[k] < 0
+                for k in ("prompt_tokens", "completion_tokens")
+            )
+            or type(reasoning) is not int
+            or reasoning < 0
         ):
             item["status"] = "unknown_usage"
         else:
             self.input_units += max(usage["prompt_tokens"] - item["reserved_input"], 0)
-            self.output_units += usage["completion_tokens"] - item["reserved_output"]
-            item.update(status="recorded", usage=usage, returned_model=response.get("model"))
+            output_units = usage["completion_tokens"] + reasoning
+            self.output_units += output_units - item["reserved_output"]
+            item.update(
+                status="recorded",
+                usage=usage,
+                observed_output_units=output_units,
+                returned_model=response.get("model"),
+            )
         self.save()
 
 

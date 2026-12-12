@@ -12,8 +12,9 @@ os.environ["LANGSMITH_TRACING"] = "false"
 os.environ["LANGCHAIN_TRACING_V2"] = "false"
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
-from evaluation.run_ragas import config_and_hash, dry_estimate, metrics_for
 from ragas.llms.base import InstructorBaseRagasLLM
+
+from evaluation.run_ragas import config_and_hash, dry_estimate, judge_llm, metrics_for
 
 
 class ScriptedLLM(InstructorBaseRagasLLM):
@@ -28,7 +29,11 @@ class ScriptedLLM(InstructorBaseRagasLLM):
             return response_model(statements=["The policy allows 12 days."])
         return response_model(
             statements=[
-                dict(statement="The policy allows 12 days.", reason="source supports it", verdict=1)
+                dict(
+                    statement="The policy allows 12 days.",
+                    reason="source supports it",
+                    verdict=1,
+                )
             ]
         )
 
@@ -37,7 +42,9 @@ def test_real_ragas_metrics_have_expected_scores_and_config_hash():
     async def check():
         metrics = metrics_for(ScriptedLLM())
         f = await metrics["faithfulness"].ascore(
-            user_input="How many days?", response="12 days.", retrieved_contexts=["12 days."]
+            user_input="How many days?",
+            response="12 days.",
+            retrieved_contexts=["12 days."],
         )
         c = await metrics["factual_correctness"].ascore(response="12 days.", reference="12 days.")
         assert f.value == 1.0 and c.value == 1.0
@@ -71,17 +78,20 @@ def test_dry_estimate_never_creates_network_client(monkeypatch):
 
 def test_openai_instructor_pipeline_is_guarded_and_has_no_hidden_sdk_retry(tmp_path):
     import httpx
-    import instructor
-    from evaluation.ragas_gateway import BASE_URL, MODEL, GuardedTransport, QuotaLedger
     from openai import AsyncOpenAI
-    from ragas.llms import llm_factory
+
+    from evaluation.ragas_gateway import BASE_URL, MODEL, GuardedTransport, QuotaLedger
 
     calls = []
     bodies = [
         {"statements": ["The policy allows 12 days."]},
         {
             "statements": [
-                {"statement": "The policy allows 12 days.", "reason": "Supported", "verdict": 1}
+                {
+                    "statement": "The policy allows 12 days.",
+                    "reason": "Supported",
+                    "verdict": 1,
+                }
             ]
         },
     ]
@@ -109,7 +119,10 @@ def test_openai_instructor_pipeline_is_guarded_and_has_no_hidden_sdk_retry(tmp_p
 
     async def check():
         quota = QuotaLedger(
-            tmp_path / "quota.json", max_requests=2, max_input_units=100000, max_output_tokens=4096
+            tmp_path / "quota.json",
+            max_requests=2,
+            max_input_units=100000,
+            max_output_tokens=4096,
         )
         http = httpx.AsyncClient(
             transport=GuardedTransport(
@@ -122,22 +135,17 @@ def test_openai_instructor_pipeline_is_guarded_and_has_no_hidden_sdk_retry(tmp_p
             trust_env=False,
         )
         client = AsyncOpenAI(
-            api_key="local-test-secret", base_url=BASE_URL, max_retries=0, http_client=http
+            api_key="local-test-secret",
+            base_url=BASE_URL,
+            max_retries=0,
+            http_client=http,
         )
         try:
-            llm = llm_factory(
-                MODEL,
-                provider="openai",
-                adapter="instructor",
-                client=client,
-                mode=instructor.Mode.JSON,
-                temperature=0,
-                seed=42,
-                max_tokens=2048,
-                max_retries=1,
-            )
+            llm = judge_llm(client)
             score = await metrics_for(llm)["faithfulness"].ascore(
-                user_input="How many?", response="12 days.", retrieved_contexts=["12 days."]
+                user_input="How many?",
+                response="12 days.",
+                retrieved_contexts=["12 days."],
             )
             assert score.value == 1
         finally:
@@ -146,3 +154,54 @@ def test_openai_instructor_pipeline_is_guarded_and_has_no_hidden_sdk_retry(tmp_p
         assert "local-test-secret" not in (tmp_path / "traces.jsonl").read_text()
 
     asyncio.run(check())
+
+
+def test_malformed_json_has_one_http_attempt_without_hidden_instructor_retry():
+    import httpx
+    import pytest
+    from instructor.v2.core.errors import InstructorRetryException
+    from openai import AsyncOpenAI
+    from pydantic import BaseModel
+
+    from evaluation.ragas_gateway import BASE_URL, MODEL
+
+    calls = []
+
+    class Output(BaseModel):
+        claims: list[str]
+
+    def handle(request):
+        calls.append(request)
+        return httpx.Response(
+            200,
+            json=dict(
+                id="mock",
+                object="chat.completion",
+                created=0,
+                model=MODEL,
+                choices=[
+                    dict(
+                        index=0,
+                        message=dict(role="assistant", content="{bad-json"),
+                        finish_reason="stop",
+                    )
+                ],
+                usage=dict(prompt_tokens=100, completion_tokens=20, total_tokens=120),
+            ),
+        )
+
+    async def check():
+        client = AsyncOpenAI(
+            api_key="local-test-secret",
+            base_url=BASE_URL,
+            max_retries=0,
+            http_client=httpx.AsyncClient(transport=httpx.MockTransport(handle)),
+        )
+        try:
+            with pytest.raises(InstructorRetryException):
+                await judge_llm(client).agenerate("Return claims.", Output)
+        finally:
+            await client.close()
+
+    asyncio.run(check())
+    assert len(calls) == 1, "Only the outer metric loop may retry; Instructor must not retry HTTP"

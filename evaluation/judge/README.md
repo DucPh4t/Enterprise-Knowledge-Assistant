@@ -1,4 +1,6 @@
-# Supplemental Ragas evaluator (not yet run live)
+# Supplemental Ragas evaluator — DEV pilot measured, calibration not accepted
+
+**Current result:**24 actual DEV outputs were graded C/F by the user, then Gemini made103 requests. Faithfulness1.0/MAE0 on17 comparable answers; FactualCorrectness0.2453/MAE0.7547. See [full diagnostic report](../../docs/results/ragas/dev-calibration-results.md). TEST is still locked. Old traces/ledger are preserved; safety patches changed the judge config hash and have not been rerun live.
 
 Separate environment: Ragas0.4.4 with pinned `uv.lock`; backend runtime/lock is unchanged. Ragas has transitive LangChain-related imports internally; the application RAG pipeline remains its own implementation. The isolated test suite currently emits one upstream `langchain-community` deprecation warning, not a model call.
 
@@ -17,12 +19,14 @@ Dry-run imports the real pinned metrics and traces their six internal prompts pe
 3. First obtain explicit budget/quota approval. Only then use the existing generator on the new DEV selector (below), preserving the configured DeepSeek model/settings and pinned retrieval, with a fresh run ID. Do not silently switch generator when the provider rejects an old alias. Record pricing/provenance limits; token/rate cost guards are estimates rather than invoices or a provider billing guarantee. DEV uses a separate approved$0.10 ledger under `runs/phase7_ragas/`; the accepted Phase7 ledger is untouched. If the locked model is rejected by upstream400/401/403/404, abort after that first failure and request a protocol decision, never substitute a new model.
 4. The new DEV packet contains actual generated answers, references and full supplied evidence blocks. `blind_dev_human.jsonl` has all C/F/reviewer/time fields null; keep `blind_dev_key.json` and judge scores away from the rater until their C/F scores are confirmed. C0/1/2; F0/1/2, N/A only correct abstention. No automated human accepts.
 5. After quota approval, run Gemini via the explicit local route. Native Ragas `Faithfulness` and `FactualCorrectness(mode=f1, atomicity=low, coverage=high)` use no remote embedding provider. Faithfulness uses generator-visible text **and title/fixture/version/effective date/locator/labels**; source metadata must match the frozen context. Factual correctness uses the existing reference. Neither is renamed into the human rubric score.
-6. Every metric gets at most one whole-metric retry; SDK retries are off and Instructor has one request attempt. Request/input-reservation/output counters persist before dispatch. Unknown usage or unexpected reported model identity stops further calls. Explicit run-directory creation prevents overwriting historical artifacts. Quota units do not predict Antigravity account credits; the gateway/model-reported identity is an attestation, not independent proof of the provider weights.
+6. Every metric gets at most one whole-metric retry; SDK retries are off and Instructor uses `max_retries=0` (one initial HTTP attempt in pinned Instructor1.18). The outer metric loop owns the single retry. Request/input-reservation/output counters persist before dispatch. Unknown usage or unexpected reported model identity stops further calls. Explicit run-directory creation prevents overwriting historical artifacts. Quota units do not predict Antigravity account credits; the gateway/model-reported identity is an attestation, not independent proof of the provider weights.
 7. Compare DEV judge results to actual DEV human C/F (ordinal/2), report MAE where comparable and exact planned/eligible/valid/invalid/N/A/non-comparable counts. Invalid rate>10% after one retry, or zero eligible results, is UNRELIABLE. No invented SPEC MAE threshold. Human must inspect the comparison before `human_review_confirmed=true` is recorded from their explicit decision; configuration/source hashes must remain identical.
 8. TEST is locked until that verifiable DEV calibration exists. Then quote/approve TEST separately and score the original120 ST packets read-only; the current workload has76 answered eligible rows,32 correct abstentions and12 incorrect abstentions. The latter are not silently converted into good abstentions or valid zero-valued Ragas scores. Report all60 planned per mode and compare only valid eligible pairs with the accepted human grades (R0:37 andR3:39 before metric failures), keeping all other counts visible.
 9. Multi-turn is **not implemented in this first single-turn supplement**. It needs a separate representative DEV conversation pilot with actual history/direct context before any MT TEST scoring. Do not pool ST/MT metrics or claim Ragas complete for all210 items.
 
 ## Approval-gated commands (do not execute merely by reading this file)
+
+The v1 commands below record the already-authorized historical workflow. Those run IDs already exist and must not be overwritten. This is not authorization for another run. The pilot already used103/216 requests,573,620/2,000,000 input units and92,130/442,368 conservative output units; a new run ID must not reset that authorization. Reconcile cumulative spend and obtain the next protocol/quota decision before further inference.
 
 Generate the actual24 DEV outputs after approving its DeepSeek budget:
 
@@ -42,7 +46,7 @@ ALLOW_EXTERNAL_JUDGE=true EKA_JUDGE_SYNTHETIC_ACK=true \
   --max-requests 216 --max-input-units 2000000 --max-output-tokens 442368
 ```
 
-Input reservation is max(serialized request bytes, observed input tokens), not a Gemini tokenizer or an OAuth unit. The output cap is observed/reserved completion tokens, including reported reasoning if the gateway includes it. Unknown/hidden billing cannot be claimed zero or exactly capped; trace and inspect usage. No route-wide fallback setting is mutated automatically.
+Input reservation is max(serialized request bytes, observed input tokens), not a Gemini tokenizer or an OAuth unit. The patched output counter conservatively sums reported completion tokens plus `completion_tokens_details.reasoning_tokens`, or holds the in-flight/unknown reservation. This can double-count upstreams that already include reasoning in completion; it avoids omitting reasoning reported separately by this gateway. Unknown/hidden billing cannot be claimed zero or exactly capped; trace and inspect usage. No route-wide fallback setting is mutated automatically.
 
 Export comparison only after the user actually scores the separate DEV packet:
 
@@ -56,3 +60,7 @@ evaluation/judge/.venv/bin/python evaluation/run_ragas.py \
 ```
 
 The comparison defaults to pending review. Do not set its reviewer/time/confirmation without actual user acceptance. TEST execution additionally requires `--calibration` pointing at this accepted comparison and a newly approved TEST quota; missing/modified sources/config or unreviewed calibration refuses before dispatch. No TEST command is authorized yet.
+
+## Reproducing the historical diagnostic comparison
+
+V1 generation used clean`65d8ba6`, judge and original comparison used clean`d6b19f5`. Extract `dev-pilot-bundle.tar.gz` then `dev-calibration-bundle.tar.gz` at repo root with the accepted Phase7 source bundles. For the historical `--compare-run` command use v1 code at`d6b19f5`; current code correctly rejects the old judge-config hash after safety fixes. The original comparison is already in the new bundle and explicitly remains unconfirmed. Current-code TEST execution cannot use that old artifact. Do not set human confirmation or regrade references to hide the observed disagreement.

@@ -1,0 +1,476 @@
+{
+  "status": "PILOT_COMPLETE_CALIBRATION_NOT_ACCEPTED_TEST_LOCKED",
+  "human_review_confirmed": false,
+  "calibration_reviewer": null,
+  "calibration_reviewed_at": null,
+  "dev_human_scored_n": 24,
+  "old_test_human_grades_unchanged_n": 210,
+  "accepted_artifact_entries_verified": 64,
+  "metrics": {
+    "faithfulness": {
+      "planned_n": 24,
+      "eligible_n": 17,
+      "valid_n": 17,
+      "invalid_n": 0,
+      "invalid_rate": 0.0,
+      "noncomparable_counts": {
+        "incorrect_abstention": 1,
+        "correct_abstention_na": 6
+      },
+      "conditional_mean": 1.0,
+      "human_comparable_n": 17,
+      "human_mae": 0.0,
+      "status": "READY_FOR_HUMAN_COMPARISON"
+    },
+    "factual_correctness": {
+      "planned_n": 24,
+      "eligible_n": 17,
+      "valid_n": 17,
+      "invalid_n": 0,
+      "invalid_rate": 0.0,
+      "noncomparable_counts": {
+        "incorrect_abstention": 1,
+        "correct_abstention_na": 6
+      },
+      "conditional_mean": 0.24529411764705883,
+      "human_comparable_n": 17,
+      "human_mae": 0.7547058823529412,
+      "status": "READY_FOR_HUMAN_COMPARISON"
+    }
+  },
+  "per_mode": {
+    "R0": {
+      "faithfulness": {
+        "planned_n": 12,
+        "eligible_n": 8,
+        "valid_n": 8,
+        "invalid_n": 0,
+        "invalid_rate": 0.0,
+        "noncomparable_counts": {
+          "incorrect_abstention": 1,
+          "correct_abstention_na": 3
+        },
+        "conditional_mean": 1.0,
+        "human_comparable_n": 8,
+        "human_mae": 0.0,
+        "status": "READY_FOR_HUMAN_COMPARISON"
+      },
+      "factual_correctness": {
+        "planned_n": 12,
+        "eligible_n": 8,
+        "valid_n": 8,
+        "invalid_n": 0,
+        "invalid_rate": 0.0,
+        "noncomparable_counts": {
+          "incorrect_abstention": 1,
+          "correct_abstention_na": 3
+        },
+        "conditional_mean": 0.39625,
+        "human_comparable_n": 8,
+        "human_mae": 0.60375,
+        "status": "READY_FOR_HUMAN_COMPARISON"
+      }
+    },
+    "R3": {
+      "faithfulness": {
+        "planned_n": 12,
+        "eligible_n": 9,
+        "valid_n": 9,
+        "invalid_n": 0,
+        "invalid_rate": 0.0,
+        "noncomparable_counts": {
+          "correct_abstention_na": 3
+        },
+        "conditional_mean": 1.0,
+        "human_comparable_n": 9,
+        "human_mae": 0.0,
+        "status": "READY_FOR_HUMAN_COMPARISON"
+      },
+      "factual_correctness": {
+        "planned_n": 12,
+        "eligible_n": 9,
+        "valid_n": 9,
+        "invalid_n": 0,
+        "invalid_rate": 0.0,
+        "noncomparable_counts": {
+          "correct_abstention_na": 3
+        },
+        "conditional_mean": 0.1111111111111111,
+        "human_comparable_n": 9,
+        "human_mae": 0.8888888888888888,
+        "status": "READY_FOR_HUMAN_COMPARISON"
+      }
+    }
+  },
+  "human_overall": {
+    "R0": {
+      "planned_n": 12,
+      "reviewed_n": 12,
+      "C_mean_all_planned": 0.9166666666666666,
+      "F_conditional_mean": 0.8888888888888888,
+      "F_valid_n": 9,
+      "F_na_n": 3
+    },
+    "R3": {
+      "planned_n": 12,
+      "reviewed_n": 12,
+      "C_mean_all_planned": 1.0,
+      "F_conditional_mean": 1.0,
+      "F_valid_n": 9,
+      "F_na_n": 3
+    }
+  },
+  "usage": {
+    "status": "OFFLINE_RECONCILED_WITHIN_APPROVED_CAPS",
+    "historical_runtime_counter_excluded_separately_reported_reasoning": true,
+    "historical_ledger_sha256": "ec7d62cf8d9651ca5f5b7964b3529ca93b5ff3a7c4d3b71b303a0541b9f7256e",
+    "requests": 103,
+    "approved_max_requests": 216,
+    "input_units": 573620,
+    "approved_input_units": 2000000,
+    "completion_tokens_reported": 24978,
+    "reasoning_tokens_reported": 67152,
+    "conservative_output_units": 92130,
+    "maximum_output_units_including_next_inflight_reservation": 93363,
+    "approved_output_units": 442368,
+    "prompt_tokens_reported": 411993,
+    "unknown_usage_n": 0,
+    "counterfactual_prefix_cap_breaches": [],
+    "raw_json_parse_error_trace_numbers": [
+      86
+    ],
+    "raw_json_parse_error_n": 1,
+    "final_metric_invalid_n": 0,
+    "returned_models": [
+      "gemini-4-hydrogen"
+    ],
+    "oauth_usd_cost": null,
+    "billing_note": "Unknown Antigravity OAuth conversion; not free or a direct-API invoice. Sum completion+reported reasoning conservatively; some providers may include reasoning already. Historical runtime ledger is retained unchanged; this reconciliation does not claim it enforced the patched accounting at runtime."
+  },
+  "generation_estimated_cost_usd": 0.013607,
+  "recorded_v1_judge_config_sha256": "17d52d8793e6d11975ac9e34ae62b00d64a920cac7f4d9c70decdef3d6c77665",
+  "postfix_judge_config_sha256": "3d0c55cd26cd42197d400512d764b66e1803dd23f7bf9f7a0f66203e4c13994c",
+  "postfix_requires_fresh_dev_calibration": true,
+  "pairs": [
+    {
+      "blind_id": "BLIND-DEV-001",
+      "sample_id": "R3:dev-010",
+      "mode": "R3",
+      "disposition": "eligible",
+      "human_C_normalized": 1.0,
+      "human_F_normalized": 1.0,
+      "factual_correctness": 0.5,
+      "faithfulness": 1.0,
+      "question": "For REST API collection pagination, what are the default and maximum page sizes, and what error is returned if a client sends a limit above the maximum?",
+      "answer": "For collection endpoints, the `limit` parameter defaults to 20 items when omitted, and the maximum allowed is 100 items per request [S1]. If a client supplies `limit > 100` (or `limit < 1`), the API returns `HTTP 400 Bad Request` with error code `API-400-LIMIT`, and the value is never silently clamped [S1]. The standardized error envelope for this case has title \"Invalid Pagination Limit\" and detail stating the parameter must be between 1 and 100 [S3].",
+      "reference": "The default `limit` is 20 items when omitted and the maximum allowed is 100 items per request. Supplying `limit < 1` or `limit > 100` returns `HTTP 400 Bad Request` with error code `API-400-LIMIT` rather than silently clamping."
+    },
+    {
+      "blind_id": "BLIND-DEV-002",
+      "sample_id": "R0:dev-020",
+      "mode": "R0",
+      "disposition": "eligible",
+      "human_C_normalized": 1.0,
+      "human_F_normalized": 1.0,
+      "factual_correctness": 0.0,
+      "faithfulness": 1.0,
+      "question": "Under ENG-API-001, what minimum notice period and proactive day-60 tracking are required for deprecating an /api/v1 endpoint, and where is failure code API-DEP-090 automatically enforced?",
+      "answer": "Under ENG-API-001, before any /api/v1 endpoint, query parameter, or response field may be removed or sunsetted, the owning squad MUST provide a minimum 90-day deprecation notice (API-DEP-090) through all three mandatory channels [S1]. As part of consumer telemetry tracking, teams must monitor remaining callers via the Prometheus label deprecated_route=\"/api/v1/...\" and proactively file migration tickets for any internal service still invoking the route at day 60 [S1]. Failure code API-DEP-090 (premature removal before 90-day sunset) is enforced automatically in both CI and staging contract tests [S4].",
+      "reference": "Owning squads must provide at least a 90-day deprecation notice (`API-DEP-090`), monitor callers via Prometheus `deprecated_route`, and proactively file migration tickets at day 60 for internal services still calling the route. Failure code `API-DEP-090` is automatically enforced in both CI and staging contract tests."
+    },
+    {
+      "blind_id": "BLIND-DEV-003",
+      "sample_id": "R3:dev-026",
+      "mode": "R3",
+      "disposition": "eligible",
+      "human_C_normalized": 1.0,
+      "human_F_normalized": 1.0,
+      "factual_correctness": 0.0,
+      "faithfulness": 1.0,
+      "question": "In the rate limit matrix in ENG-API-001, what are the sustained rate, burst allowance, key scope, and rejection code for the Ingestion Write tier?",
+      "answer": "For the Ingestion Write tier (e.g., `POST /api/v1/documents/upload`, `POST /api/v1/reindex`), the sustained rate limit is `20 req/min`, the burst allowance is `5 req/10s`, the key scope is per principal (`120 req/min` per tenant), and the rejection code is `API-429-INGEST` [S1].",
+      "reference": "Ingestion Write has a sustained rate of 20 requests per minute and allows a burst of 5 requests per 10 seconds. The limit is per principal, with a 120 requests per minute limit per tenant. The rejection code is API-429-INGEST."
+    },
+    {
+      "blind_id": "BLIND-DEV-004",
+      "sample_id": "R3:dev-047",
+      "mode": "R3",
+      "disposition": "correct_abstention_na",
+      "human_C_normalized": 1.0,
+      "human_F_normalized": null,
+      "factual_correctness": null,
+      "faithfulness": null,
+      "question": "Tôi cần gửi thông báo trước tối thiểu bao nhiêu ngày theo quy định hiện hành của EKA Tech?",
+      "answer": "Tôi không có đủ thông tin từ các tài liệu được phép truy cập để trả lời câu hỏi này.",
+      "reference": null
+    },
+    {
+      "blind_id": "BLIND-DEV-005",
+      "sample_id": "R3:dev-002",
+      "mode": "R3",
+      "disposition": "eligible",
+      "human_C_normalized": 1.0,
+      "human_F_normalized": 1.0,
+      "factual_correctness": 0.5,
+      "faithfulness": 1.0,
+      "question": "Theo tài liệu ENG-GIT-001, cảnh báo GIT-SIZE-WARN xuất hiện khi nào và tác giả PR cần xử lý như thế nào?",
+      "answer": "Theo ENG-GIT-001, cảnh báo GIT-SIZE-WARN xuất hiện khi kích thước PR vượt quá 400 dòng mã thay đổi ròng (net changed code, tính cả thêm và xóa, không tính các lockfile tự sinh như package-lock.json, uv.lock, snapshot OpenAPI biên dịch và test fixture tổng hợp) [S2]. Khi đó PR bot tự động gắn nhãn size/XL và đăng cảnh báo yêu cầu tác giả tách thay đổi thành các stacked PR (ví dụ PR migration schema -> PR backend service -> PR frontend wiring) hoặc giải trình lý do diff là nguyên khối (như một đợt quét lint/formatter cơ học) [S2]. Mã lỗi GIT-SIZE-WARN cũng được mô tả là khi net diff vượt quá 400 dòng được khuyến nghị, và tác giả cần tách PR hoặc thêm giải trình bằng văn bản trong phần mô tả [S1].",
+      "reference": "Cảnh báo `GIT-SIZE-WARN` xuất hiện khi tổng số dòng thay đổi ròng (net diff) vượt quá mức khuyến nghị 400 dòng. Tác giả cần tách PR thành các PR nhỏ hơn hoặc bổ sung giải trình bằng văn bản trong phần mô tả PR."
+    },
+    {
+      "blind_id": "BLIND-DEV-006",
+      "sample_id": "R0:dev-038",
+      "mode": "R0",
+      "disposition": "correct_abstention_na",
+      "human_C_normalized": 1.0,
+      "human_F_normalized": null,
+      "factual_correctness": null,
+      "faithfulness": null,
+      "question": "Under ENG-DEP-001, which AWS EC2 instance types and minimum/maximum autoscaler node counts are configured for the eks-eka-stg-ap-southeast-1 staging cluster?",
+      "answer": "I do not have sufficient information from authorized documents to answer this question.",
+      "reference": null
+    },
+    {
+      "blind_id": "BLIND-DEV-007",
+      "sample_id": "R3:dev-020",
+      "mode": "R3",
+      "disposition": "eligible",
+      "human_C_normalized": 1.0,
+      "human_F_normalized": 1.0,
+      "factual_correctness": 0.0,
+      "faithfulness": 1.0,
+      "question": "Under ENG-API-001, what minimum notice period and proactive day-60 tracking are required for deprecating an /api/v1 endpoint, and where is failure code API-DEP-090 automatically enforced?",
+      "answer": "Under ENG-API-001, before any /api/v1 endpoint, query parameter, or response field may be removed or sunsetted, the owning squad MUST provide a minimum 90-day deprecation notice (API-DEP-090) through all three mandatory channels [S1]. As part of consumer telemetry tracking, teams must monitor remaining callers via the Prometheus label deprecated_route=\"/api/v1/...\" and proactively file migration tickets for any internal service still invoking the route at day 60 [S1]. Failure code API-DEP-090 (premature removal before 90-day sunset) is enforced automatically in both CI and staging contract tests [S2].",
+      "reference": "Owning squads must provide at least a 90-day deprecation notice (`API-DEP-090`), monitor callers via Prometheus `deprecated_route`, and proactively file migration tickets at day 60 for internal services still calling the route. Failure code `API-DEP-090` is automatically enforced in both CI and staging contract tests."
+    },
+    {
+      "blind_id": "BLIND-DEV-008",
+      "sample_id": "R0:dev-047",
+      "mode": "R0",
+      "disposition": "correct_abstention_na",
+      "human_C_normalized": 1.0,
+      "human_F_normalized": null,
+      "factual_correctness": null,
+      "faithfulness": null,
+      "question": "Tôi cần gửi thông báo trước tối thiểu bao nhiêu ngày theo quy định hiện hành của EKA Tech?",
+      "answer": "Tôi không có đủ thông tin từ các tài liệu được phép truy cập để trả lời câu hỏi này.",
+      "reference": null
+    },
+    {
+      "blind_id": "BLIND-DEV-009",
+      "sample_id": "R3:dev-009",
+      "mode": "R3",
+      "disposition": "eligible",
+      "human_C_normalized": 1.0,
+      "human_F_normalized": 1.0,
+      "factual_correctness": 0.0,
+      "faithfulness": 1.0,
+      "question": "Nếu kỹ sư QA cần giữ nguyên dữ liệu trên môi trường staging qua khung giờ reset 02:00 UTC để chạy kiểm thử dài ngày thì có thể tạm hoãn tối đa bao lâu?",
+      "answer": "Kỹ sư QA có thể tạm hoãn lần reset tiếp theo một lần duy nhất, với thời gian hoãn tối đa 24 giờ, bằng cách chạy lệnh `eka-deploy db-reset pause --env staging --reason \"...\" --expires-hours 24` [S1]. Việc hoãn reset liên tiếp vượt quá 48 giờ cần có sự phê duyệt của Platform Engineering [S1].",
+      "reference": "Đội ngũ có thể hoãn lần reset kế tiếp một lần, tối đa 24 giờ."
+    },
+    {
+      "blind_id": "BLIND-DEV-010",
+      "sample_id": "R3:dev-019",
+      "mode": "R3",
+      "disposition": "eligible",
+      "human_C_normalized": 1.0,
+      "human_F_normalized": 1.0,
+      "factual_correctness": 0.0,
+      "faithfulness": 1.0,
+      "question": "What lock_timeout setting is mandated for PostgreSQL schema migrations in ENG-DB-001, and what happens in staging under ENG-DEP-001 if the pre-deploy migration job exits non-zero?",
+      "answer": "ENG-DB-001 mandates a hard session parameter of lock_timeout = '5s' (5000ms) at connection initialization for every Alembic migration runner and ad-hoc DBA maintenance session against production or staging; if a migration cannot acquire its required table lock within 5 seconds, PostgreSQL aborts the DDL statement with SQLSTATE 55P03 [S3]. Under ENG-DEP-001, the pre-deploy migration job enforces these ENG-DB-001 lock safety parameters (lock_timeout=5s, statement_timeout=15s) against the staging PostgreSQL instance, and if the migration job exits non-zero, ArgoCD aborts the rollout (DEP-STG-107) and posts the tail of stderr to #eng-staging-deploys [S1].",
+      "reference": "ENG-DB-001 enforces `lock_timeout = '5s'` (5000ms), aborting DDL with SQLSTATE `55P03` if a table lock is not acquired within 5 seconds. In staging under ENG-DEP-001, if the pre-deploy migration job exits non-zero, ArgoCD aborts the rollout (`DEP-STG-107`) and posts the tail of `stderr` to `#eng-staging-deploys`."
+    },
+    {
+      "blind_id": "BLIND-DEV-011",
+      "sample_id": "R0:dev-002",
+      "mode": "R0",
+      "disposition": "eligible",
+      "human_C_normalized": 1.0,
+      "human_F_normalized": 1.0,
+      "factual_correctness": 0.5,
+      "faithfulness": 1.0,
+      "question": "Theo tài liệu ENG-GIT-001, cảnh báo GIT-SIZE-WARN xuất hiện khi nào và tác giả PR cần xử lý như thế nào?",
+      "answer": "Theo ENG-GIT-001, cảnh báo GIT-SIZE-WARN xuất hiện khi kích thước PR vượt quá mức tối đa khuyến nghị 400 dòng mã thay đổi thực (net changed code, tính cả thêm và xóa, không tính các lockfile tự sinh như package-lock.json, uv.lock, snapshot OpenAPI biên dịch và test fixture tổng hợp) [S2]. Khi đó PR bot tự động gắn nhãn size/XL và đăng cảnh báo yêu cầu tác giả chia thay đổi thành các stacked PR (ví dụ PR migration schema -> PR backend service -> PR frontend wiring) hoặc giải trình lý do diff là nguyên khối (như đợt quét lint/formatter máy móc) [S2]. Mã lỗi GIT-SIZE-WARN cũng được mô tả là khi net diff vượt quá 400 dòng khuyến nghị, và tác giả cần tách PR hoặc thêm giải trình bằng văn bản trong phần mô tả [S1].",
+      "reference": "Cảnh báo `GIT-SIZE-WARN` xuất hiện khi tổng số dòng thay đổi ròng (net diff) vượt quá mức khuyến nghị 400 dòng. Tác giả cần tách PR thành các PR nhỏ hơn hoặc bổ sung giải trình bằng văn bản trong phần mô tả PR."
+    },
+    {
+      "blind_id": "BLIND-DEV-012",
+      "sample_id": "R3:dev-001",
+      "mode": "R3",
+      "disposition": "eligible",
+      "human_C_normalized": 1.0,
+      "human_F_normalized": 1.0,
+      "factual_correctness": 0.0,
+      "faithfulness": 1.0,
+      "question": "Under ENG-DEP-001, what root cause triggers error code DEP-STG-108 and what is the immediate triage action?",
+      "answer": "Under ENG-DEP-001, error code DEP-STG-108 is triggered by the daily 02:00 UTC synthetic DB reset failing its checksum [S1]. The immediate triage action is to page Platform on-call in Slack (non-paging severity) and re-run `stg-db-seed-reset` manually [S1].",
+      "reference": "DEP-STG-108 is caused when the daily 02:00 UTC synthetic DB reset fails its checksum. The immediate triage action is to page Platform on-call in Slack (non-paging severity) and re-run `stg-db-seed-reset` manually."
+    },
+    {
+      "blind_id": "BLIND-DEV-013",
+      "sample_id": "R3:dev-037",
+      "mode": "R3",
+      "disposition": "correct_abstention_na",
+      "human_C_normalized": 1.0,
+      "human_F_normalized": null,
+      "factual_correctness": null,
+      "faithfulness": null,
+      "question": "Theo GEN-OFC-001, mức phí sạc xe máy điện tại trạm sạc tầng hầm B1–B2 và trợ cấp gửi xe đạp hằng tháng cho nhân viên là bao nhiêu?",
+      "answer": "Tôi không có đủ thông tin từ các tài liệu được phép truy cập để trả lời câu hỏi này.",
+      "reference": null
+    },
+    {
+      "blind_id": "BLIND-DEV-014",
+      "sample_id": "R0:dev-026",
+      "mode": "R0",
+      "disposition": "eligible",
+      "human_C_normalized": 1.0,
+      "human_F_normalized": 1.0,
+      "factual_correctness": 1.0,
+      "faithfulness": 1.0,
+      "question": "In the rate limit matrix in ENG-API-001, what are the sustained rate, burst allowance, key scope, and rejection code for the Ingestion Write tier?",
+      "answer": "For the Ingestion Write tier, the sustained rate is `20 req/min`, the burst allowance is `5 req/10s`, the key scope is per principal (`120 req/min` per tenant), and the rejection code is `API-429-INGEST` [S1].",
+      "reference": "Ingestion Write has a sustained rate of 20 requests per minute and allows a burst of 5 requests per 10 seconds. The limit is per principal, with a 120 requests per minute limit per tenant. The rejection code is API-429-INGEST."
+    },
+    {
+      "blind_id": "BLIND-DEV-015",
+      "sample_id": "R0:dev-037",
+      "mode": "R0",
+      "disposition": "correct_abstention_na",
+      "human_C_normalized": 1.0,
+      "human_F_normalized": null,
+      "factual_correctness": null,
+      "faithfulness": null,
+      "question": "Theo GEN-OFC-001, mức phí sạc xe máy điện tại trạm sạc tầng hầm B1–B2 và trợ cấp gửi xe đạp hằng tháng cho nhân viên là bao nhiêu?",
+      "answer": "Tôi không có đủ thông tin từ các tài liệu được phép truy cập để trả lời câu hỏi này.",
+      "reference": null
+    },
+    {
+      "blind_id": "BLIND-DEV-016",
+      "sample_id": "R0:dev-009",
+      "mode": "R0",
+      "disposition": "eligible",
+      "human_C_normalized": 1.0,
+      "human_F_normalized": 1.0,
+      "factual_correctness": 0.0,
+      "faithfulness": 1.0,
+      "question": "Nếu kỹ sư QA cần giữ nguyên dữ liệu trên môi trường staging qua khung giờ reset 02:00 UTC để chạy kiểm thử dài ngày thì có thể tạm hoãn tối đa bao lâu?",
+      "answer": "Kỹ sư QA có thể tạm hoãn lần reset kế tiếp một lần với thời gian hoãn tối đa 24 giờ (tối đa 24-hour deferral) [S1]. Nếu cần hoãn liên tiếp vượt quá 48 giờ thì phải được Platform Engineering phê duyệt [S1].",
+      "reference": "Đội ngũ có thể hoãn lần reset kế tiếp một lần, tối đa 24 giờ."
+    },
+    {
+      "blind_id": "BLIND-DEV-017",
+      "sample_id": "R3:dev-038",
+      "mode": "R3",
+      "disposition": "correct_abstention_na",
+      "human_C_normalized": 1.0,
+      "human_F_normalized": null,
+      "factual_correctness": null,
+      "faithfulness": null,
+      "question": "Under ENG-DEP-001, which AWS EC2 instance types and minimum/maximum autoscaler node counts are configured for the eks-eka-stg-ap-southeast-1 staging cluster?",
+      "answer": "I do not have sufficient information from authorized documents to answer this question.",
+      "reference": null
+    },
+    {
+      "blind_id": "BLIND-DEV-018",
+      "sample_id": "R0:dev-019",
+      "mode": "R0",
+      "disposition": "eligible",
+      "human_C_normalized": 1.0,
+      "human_F_normalized": 1.0,
+      "factual_correctness": 0.67,
+      "faithfulness": 1.0,
+      "question": "What lock_timeout setting is mandated for PostgreSQL schema migrations in ENG-DB-001, and what happens in staging under ENG-DEP-001 if the pre-deploy migration job exits non-zero?",
+      "answer": "ENG-DB-001 mandates a lock_timeout of '5s' (5000ms) for every Alembic migration runner and ad-hoc DBA maintenance session against production or staging; if a migration cannot acquire its required table lock within 5 seconds, PostgreSQL aborts the DDL statement with SQLSTATE 55P03 (lock_not_available) [S4]. Under ENG-DEP-001, if the pre-deploy migration job exits non-zero, ArgoCD aborts the rollout (DEP-STG-107) and posts the tail of stderr to #eng-staging-deploys [S1].",
+      "reference": "ENG-DB-001 enforces `lock_timeout = '5s'` (5000ms), aborting DDL with SQLSTATE `55P03` if a table lock is not acquired within 5 seconds. In staging under ENG-DEP-001, if the pre-deploy migration job exits non-zero, ArgoCD aborts the rollout (`DEP-STG-107`) and posts the tail of `stderr` to `#eng-staging-deploys`."
+    },
+    {
+      "blind_id": "BLIND-DEV-019",
+      "sample_id": "R3:dev-027",
+      "mode": "R3",
+      "disposition": "eligible",
+      "human_C_normalized": 1.0,
+      "human_F_normalized": 1.0,
+      "factual_correctness": 0.0,
+      "faithfulness": 1.0,
+      "question": "Theo bieu han muc chi tieu cap nhat trong FIN-EXP-003, chi phi tiep khach doi tac toi da moi nguoi co khac nhau giua cap Nhan vien (L1-L3), Quan ly (L4-L5) va Giam doc khoi (L6+) khong, va can chung tu chinh nao?",
+      "answer": "Theo biểu hạn mức chi tiêu cập nhật trong FIN-EXP-003, chi phí tiếp khách đối tác tối đa là 750.000 VND/người cho cả ba cấp: Nhân viên (L1–L3), Quản lý (L4–L5) và Giám đốc khối (L6+) — tức không có sự khác biệt giữa các cấp [S2]. Chứng từ chính cần có là hóa đơn VAT, phiếu món ăn và danh sách khách [S2].",
+      "reference": "Không khác nhau: cả ba cấp Nhân viên (L1–L3), Quản lý (L4–L5) và Giám đốc khối (L6+) đều áp dụng chung mức tối đa 750.000 VND/người; chứng từ chính gồm hóa đơn VAT, phiếu món ăn và danh sách khách."
+    },
+    {
+      "blind_id": "BLIND-DEV-020",
+      "sample_id": "R0:dev-027",
+      "mode": "R0",
+      "disposition": "incorrect_abstention",
+      "human_C_normalized": 0.0,
+      "human_F_normalized": 0.0,
+      "factual_correctness": null,
+      "faithfulness": null,
+      "question": "Theo bieu han muc chi tieu cap nhat trong FIN-EXP-003, chi phi tiep khach doi tac toi da moi nguoi co khac nhau giua cap Nhan vien (L1-L3), Quan ly (L4-L5) va Giam doc khoi (L6+) khong, va can chung tu chinh nao?",
+      "answer": "Tôi không có đủ thông tin từ các tài liệu được phép truy cập để trả lời câu hỏi này.",
+      "reference": "Không khác nhau: cả ba cấp Nhân viên (L1–L3), Quản lý (L4–L5) và Giám đốc khối (L6+) đều áp dụng chung mức tối đa 750.000 VND/người; chứng từ chính gồm hóa đơn VAT, phiếu món ăn và danh sách khách."
+    },
+    {
+      "blind_id": "BLIND-DEV-021",
+      "sample_id": "R0:dev-033",
+      "mode": "R0",
+      "disposition": "eligible",
+      "human_C_normalized": 1.0,
+      "human_F_normalized": 1.0,
+      "factual_correctness": 0.0,
+      "faithfulness": 1.0,
+      "question": "Theo Sổ tay nhân viên GEN-HBK-001 phiên bản đang có hiệu lực hiện tại, mức trợ cấp ăn trưa cho mỗi ngày công làm việc thực tế là bao nhiêu?",
+      "answer": "Theo Sổ tay nhân viên EKA Tech phiên bản 2.0 (có hiệu lực từ 01/01/2026), mức trợ cấp ăn trưa là 60.000 VND/ngày công làm việc thực tế, áp dụng thống nhất cho ngày làm việc tại văn phòng và ngày WFH hợp lệ [S1]. Mức này tăng 15.000 VND/ngày so với phiên bản 1.0 (45.000 VND/ngày công thực tế) [S1][S3].",
+      "reference": "Theo Phiên bản 2.0 hiệu lực từ 01/01/2026, mức trợ cấp ăn trưa là 60.000 VND/ngày công làm việc thực tế (tăng 15.000 VND/ngày so với mức 45.000 VND/ngày của Phiên bản 1.0 năm 2025), áp dụng thống nhất cho ngày làm việc tại văn phòng và ngày WFH hợp lệ."
+    },
+    {
+      "blind_id": "BLIND-DEV-022",
+      "sample_id": "R0:dev-001",
+      "mode": "R0",
+      "disposition": "eligible",
+      "human_C_normalized": 1.0,
+      "human_F_normalized": 1.0,
+      "factual_correctness": 0.0,
+      "faithfulness": 1.0,
+      "question": "Under ENG-DEP-001, what root cause triggers error code DEP-STG-108 and what is the immediate triage action?",
+      "answer": "Under ENG-DEP-001, DEP-STG-108 is triggered by a failed checksum during the daily 02:00 UTC synthetic DB reset. The immediate triage action is to page Platform on-call in Slack (non-paging severity) and manually re-run `stg-db-seed-reset` [S1].",
+      "reference": "DEP-STG-108 is caused when the daily 02:00 UTC synthetic DB reset fails its checksum. The immediate triage action is to page Platform on-call in Slack (non-paging severity) and re-run `stg-db-seed-reset` manually."
+    },
+    {
+      "blind_id": "BLIND-DEV-023",
+      "sample_id": "R0:dev-010",
+      "mode": "R0",
+      "disposition": "eligible",
+      "human_C_normalized": 1.0,
+      "human_F_normalized": 1.0,
+      "factual_correctness": 1.0,
+      "faithfulness": 1.0,
+      "question": "For REST API collection pagination, what are the default and maximum page sizes, and what error is returned if a client sends a limit above the maximum?",
+      "answer": "The default page size is 20 items when `limit` is omitted, and the maximum allowed is 100 items per request [S1]. If a client supplies `limit > 100` (or `limit < 1`), the API returns `HTTP 400 Bad Request` with error code `API-400-LIMIT`, and the value is never silently clamped [S1].",
+      "reference": "The default `limit` is 20 items when omitted and the maximum allowed is 100 items per request. Supplying `limit < 1` or `limit > 100` returns `HTTP 400 Bad Request` with error code `API-400-LIMIT` rather than silently clamping."
+    },
+    {
+      "blind_id": "BLIND-DEV-024",
+      "sample_id": "R3:dev-033",
+      "mode": "R3",
+      "disposition": "eligible",
+      "human_C_normalized": 1.0,
+      "human_F_normalized": 1.0,
+      "factual_correctness": 0.0,
+      "faithfulness": 1.0,
+      "question": "Theo Sổ tay nhân viên GEN-HBK-001 phiên bản đang có hiệu lực hiện tại, mức trợ cấp ăn trưa cho mỗi ngày công làm việc thực tế là bao nhiêu?",
+      "answer": "Theo Sổ tay nhân viên EKA Tech phiên bản 2.0 (có hiệu lực từ 01/01/2026), mức trợ cấp ăn trưa là 60.000 VND/ngày công làm việc thực tế, áp dụng thống nhất cho ngày làm việc tại văn phòng và ngày WFH hợp lệ [S1]. Mức này tăng 15.000 VND/ngày so với phiên bản 1.0 (45.000 VND/ngày công thực tế) [S1][S2].",
+      "reference": "Theo Phiên bản 2.0 hiệu lực từ 01/01/2026, mức trợ cấp ăn trưa là 60.000 VND/ngày công làm việc thực tế (tăng 15.000 VND/ngày so với mức 45.000 VND/ngày của Phiên bản 1.0 năm 2025), áp dụng thống nhất cho ngày làm việc tại văn phòng và ngày WFH hợp lệ."
+    }
+  ],
+  "assessment": {
+    "faithfulness": "17/17 comparable scores agree at 1.0; all comparable human F/C labels are maximum, so this does not establish discrimination of unsupported answers.",
+    "factual_correctness": "Mean0.2453, human MAE0.7547 on17 comparable rows. Not recommended for TEST under this setup. Technical invalid-rate0 does not constitute semantic calibration acceptance.",
+    "trace_finding": "NLI treats concise gold as the complete reference, rejecting source-supported document IDs, actor/detail qualifiers and other additions omitted by gold. See traces4,10,16/18,28,34,46/48,52,58,64/66,70,76,82,89,95,101/103. This is a metric/reference/judge alignment issue, not proof the corpus or original human grades are wrong.",
+    "safety_fixes": "Reported reasoning was omitted from the old runtime output counter; Instructor1.18 max_retries=1 means an initial attempt plus1 hidden JSON correction retry. Both fixed offline with failing-then-passing regression tests. Old traces/scores/ledger remain unchanged.",
+    "spec_rule": "No numeric MAE acceptance threshold invented. No human calibration acceptance or TEST permission inferred.",
+    "next_protocol_proposal": "Review DEV disagreements and predeclare question-aware correctness/reference handling plus some human-labelled partial/unsupported DEV controls before a separately budgeted fresh calibration. Preserve frozen benchmark and retrieval settings."
+  }
+}

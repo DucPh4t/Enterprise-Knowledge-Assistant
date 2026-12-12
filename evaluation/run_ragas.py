@@ -48,6 +48,23 @@ def metrics_for(llm):
     }
 
 
+def judge_llm(client):
+    import instructor
+    from ragas.llms import llm_factory
+
+    return llm_factory(
+        MODEL,
+        provider="openai",
+        adapter="instructor",
+        client=client,
+        mode=instructor.Mode.JSON,
+        temperature=0,
+        seed=42,
+        max_tokens=2048,
+        max_retries=0,
+    )
+
+
 def config_and_hash() -> tuple[dict[str, Any], str]:
     from importlib.metadata import version
 
@@ -66,6 +83,7 @@ def config_and_hash() -> tuple[dict[str, Any], str]:
         max_tokens=2048,
         metric_attempts=2,
         sdk_retries=0,
+        instructor_retries=0,
         structured_adapter="instructor.JSON",
         scope="single_turn_only",
         code_sha256={
@@ -266,9 +284,7 @@ async def run(args) -> None:
         max_output_tokens=args.max_output_tokens,
     )
     import httpx
-    import instructor
     from openai import AsyncOpenAI
-    from ragas.llms import llm_factory
 
     http = httpx.AsyncClient(
         transport=GuardedTransport(
@@ -283,19 +299,12 @@ async def run(args) -> None:
         timeout=120,
     )
     client = AsyncOpenAI(
-        api_key=env["EKA_JUDGE_API_KEY"], base_url=BASE_URL, max_retries=0, http_client=http
+        api_key=env["EKA_JUDGE_API_KEY"],
+        base_url=BASE_URL,
+        max_retries=0,
+        http_client=http,
     )
-    llm = llm_factory(
-        MODEL,
-        provider="openai",
-        adapter="instructor",
-        client=client,
-        mode=instructor.Mode.JSON,
-        temperature=0,
-        seed=42,
-        max_tokens=2048,
-        max_retries=1,
-    )
+    llm = judge_llm(client)
     scorers = metrics_for(llm)
     records = [
         dict(

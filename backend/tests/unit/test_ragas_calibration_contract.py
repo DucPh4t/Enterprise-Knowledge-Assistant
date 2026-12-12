@@ -161,6 +161,52 @@ def test_gateway_model_mismatch_is_fatal_and_credentials_never_enter_trace(tmp_p
     assert "secret-test-key" not in trace.read_text()
 
 
+def test_gateway_counts_separately_reported_reasoning_before_next_dispatch(tmp_path):
+    mod = importlib.import_module("evaluation.ragas_gateway")
+    quota = mod.QuotaLedger(
+        tmp_path / "quota.json", max_requests=3, max_input_units=10000, max_output_tokens=800
+    )
+    quota.begin({"messages": [], "max_tokens": 800})
+    quota.finish(
+        {
+            "model": mod.MODEL,
+            "usage": {
+                "prompt_tokens": 100,
+                "completion_tokens": 134,
+                "completion_tokens_details": {"reasoning_tokens": 611},
+            },
+        }
+    )
+    assert quota.output_units == 745
+    assert json.loads(quota.path.read_text())["output_units"] == 745
+    with pytest.raises(RuntimeError, match="Quota exhausted"):
+        quota.begin({"messages": [], "max_tokens": 100})
+    assert len(quota.attempts) == 1
+
+
+@pytest.mark.parametrize("reasoning", [-1, "611", True])
+def test_gateway_malformed_reasoning_usage_is_unknown_and_blocks(tmp_path, reasoning):
+    mod = importlib.import_module("evaluation.ragas_gateway")
+    quota = mod.QuotaLedger(
+        tmp_path / "quota.json", max_requests=3, max_input_units=10000, max_output_tokens=4096
+    )
+    quota.begin({"messages": [], "max_tokens": 2048})
+    quota.finish(
+        {
+            "model": mod.MODEL,
+            "usage": {
+                "prompt_tokens": 100,
+                "completion_tokens": 134,
+                "completion_tokens_details": {"reasoning_tokens": reasoning},
+            },
+        }
+    )
+    assert quota.attempts[0]["status"] == "unknown_usage"
+    assert quota.output_units == 2048
+    with pytest.raises(RuntimeError, match="unresolved previous usage"):
+        quota.begin({"messages": [], "max_tokens": 100})
+
+
 def test_judge_never_dispatches_when_external_judge_disabled(tmp_path):
     import asyncio
 
