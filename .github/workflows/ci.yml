@@ -81,9 +81,11 @@ jobs:
         run: |
           docker compose -f infra/compose/core.compose.yaml up -d --wait --wait-timeout 180
           docker compose -f infra/compose/milvus.compose.yaml up -d --wait --wait-timeout 180
-      - name: SSE security integration
+      - name: SSE security and evaluation-probe integration
         working-directory: backend
-        run: uv run pytest -p no:cacheprovider tests/integration/test_phase6_*.py
+        run: >-
+          uv run pytest -p no:cacheprovider tests/integration/test_phase6_*.py
+          tests/integration/test_phase7_browser_probe.py
       - name: Playwright browser acceptance
         run: npm --prefix frontend run e2e
       - name: Stop infrastructure

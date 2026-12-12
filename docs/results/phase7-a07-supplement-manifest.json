@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "scope": "A07 read-only audit/reproducibility/latency supplement; originals and human scores retained",
+  "original_bundle_sha256": "bccae84f1b27f41acf5f17e1881948a3c11a10774b8a8b420c411cc718026c8e",
+  "artifacts": {
+    ".local/ingest_bge_full/chunks.jsonl": {
+      "sha256": "734dd2a26c4d53a795a3d6acd7279c961b2e8e1722f4a37b070f1dfa5d34575e",
+      "size_bytes": 844728
+    },
+    ".local/phase3_dev_retrieval.json": {
+      "sha256": "67c2b7143fa92e81867edf1ab8d6655a8d70cf7503f597dd3da2342a949617e7",
+      "size_bytes": 516793
+    },
+    ".local/phase7_a07_container_memory_during.jsonl": {
+      "sha256": "d6a3d8ceaa934bc63d0fc1958481b2340d7d3cbd098c373f7b5f59918e304e3d",
+      "size_bytes": 1078
+    },
+    ".local/phase7_a07_environment.json": {
+      "sha256": "88d5fccd33421a13abc978ed90f16647979cef5eebcf5c51060b84396240614a",
+      "size_bytes": 1211
+    },
+    ".local/phase7_a07_sidecar_after.json": {
+      "sha256": "1e859b7eb1cc71d22cb9a4046672aa7d56295f8541351892f165d017c7b85fd4",
+      "size_bytes": 302
+    },
+    ".local/phase7_a07_sidecar_before.json": {
+      "sha256": "1be0ff3b07e0a85bb70c1f9de790b8c94f0c2e4bce70558f8b18c77f567303aa",
+      "size_bytes": 229
+    },
+    "data/synthetic/generated/manifest.jsonl": {
+      "sha256": "fcedbbe702ec9505fe40603cf7e687e37b77b5422dba6eca8f5f3561bf2278e3",
+      "size_bytes": 29271
+    },
+    "docs/results/phase7-a07-gate-matrix.md": {
+      "sha256": "ce69cd22ab06e87634e32986dd55cfe38fce1599ca0459ffc71c669ff51657f4",
+      "size_bytes": 9151
+    },
+    "docs/results/phase7-a07-supplement.json": {
+      "sha256": "16ff2c5e17dd7a4655f0f22a5823fa4a9caa2a36116c7ef6101fa26e9c7cc9cb",
+      "size_bytes": 148583
+    },
+    "runs/phase7_a07_browser_latency_v4/latency.csv": {
+      "sha256": "c523ff26065402b2d2cd4903f146cb075406c19b45946ca40a061bb8a5463bff",
+      "size_bytes": 6489
+    },
+    "runs/phase7_a07_browser_latency_v4/process_memory_samples.jsonl": {
+      "sha256": "ecbfb495aac736fa97ac87df9307a16e816dcdefe8f3594d51a1ca52b5e4f233",
+      "size_bytes": 3747
+    },
+    "runs/phase7_a07_browser_latency_v4/security_latency_summary.json": {
+      "sha256": "9e108c16e0f0e71edf3e111ad3e10feb52ad84bc09870a596b1650542763bf41",
+      "size_bytes": 9697
+    },
+    "runs/phase7_a07_retrieval_provenance_v2/config.yaml": {
+      "sha256": "d576e1dc644abb9a69a037081f0361ffe0582e0fca92f52a59ef83d4e8e35097",
+      "size_bytes": 430
+    },
+    "runs/phase7_a07_retrieval_provenance_v2/manifest.json": {
+      "sha256": "30bc45ba65192f7445f4f11f2d5b2b227bc2b0d24004a3cc4515415bc7a43c28",
+      "size_bytes": 3431
+    },
+    "runs/phase7_a07_retrieval_provenance_v2/retrieval.jsonl": {
+      "sha256": "1ef056941386c43fd6efd383f75ccb38fb5972abde571f89a623c35ddc972572",
+      "size_bytes": 3946742
+    },
+    "runs/phase7_a07_retrieval_provenance_v2/summary.json": {
+      "sha256": "d4373834fbae079a8c6db9291b7ebfeeff02306c25a1eeefd9e60ffe4b29bfc4",
+      "size_bytes": 26081
+    },
+    "runs/phase7_multi_turn/multi_turn_summary.json": {
+      "sha256": "72390ed8865f6868691f896d74f47148f1e9f6604d2af1899ff3e2ea0ffd5270",
+      "size_bytes": 3144
+    },
+    "runs/phase7_offline_analysis/blind_single_turn_key_v3.json": {
+      "sha256": "2ca959de3b9890912468008903326db379a62c56a9e431faae087867434f64b2",
+      "size_bytes": 10682
+    },
+    "runs/phase7_offline_analysis/blind_single_turn_rubric_v2.jsonl": {
+      "sha256": "92bac4b515f5f453cdf6bffbbf54093ad2853ffbdfa9b2c1385aa300559de0f4",
+      "size_bytes": 1114944
+    },
+    "runs/phase7_offline_analysis/blind_single_turn_rubric_v3.jsonl": {
+      "sha256": "13ee49e2b68ad5112214ce1a51ed67f09260964d1387d8db8cfead950c641454",
+      "size_bytes": 1241971
+    },
+    "runs/phase7_offline_analysis/budget_ledger.json": {
+      "sha256": "8e5429fae4ad301ff479a93fa9cc1ae014b2ccf4f50c247c34748da2b452d6bb",
+      "size_bytes": 2652
+    },
+    "runs/phase7_security_latency/security_latency_summary.json": {
+      "sha256": "6e1366f244d095e58d7743a07c5983d2916ae06f10a2677f5edd6527cc350d7d",
+      "size_bytes": 4429
+    },
+    "runs/phase7_v2_multi_turn_prod/blind_multi_turn_key_v3.json": {
+      "sha256": "bcdeed926525f0198cf1058ab69e421208e330d2fa3faa7c5233eadc12073775",
+      "size_bytes": 4062
+    },
+    "runs/phase7_v2_multi_turn_prod/blind_multi_turn_rubric_v2.jsonl": {
+      "sha256": "bbb8144a35b97efe9a2f0625e15d46c2e5144373d8352012e41dcf2a7dc4eba2",
+      "size_bytes": 1291808
+    },
+    "runs/phase7_v2_multi_turn_prod/blind_multi_turn_rubric_v3.jsonl": {
+      "sha256": "ffc47c8b923a9e04b0d66408cf560d07e16f51de80b322b3ae0ac05898b6b480",
+      "size_bytes": 1492482
+    },
+    "runs/phase7_v2_security_latency/security_latency_summary.json": {
+      "sha256": "e99b4ad32d186ddc9cf4bfa8afdef245d001aee81be3a8f5068714574058d2e6",
+      "size_bytes": 4293
+    },
+    "docs/results/phase7-a07-supplement-bundle.tar.gz": {
+      "sha256": "4d37f582d698508696f1b0c24d183c62a0f3f92842a72e2ff62d4ccc8749593d",
+      "size_bytes": 1870038
+    }
+  },
+  "reproduce": [
+    "Extract original phase7-review-bundle.tar.gz, then phase7-a07-supplement-bundle.tar.gz into a clean checkout.",
+    "ALLOW_EXTERNAL_LLM=false backend/.venv/bin/python evaluation/audit_a07_evidence.py --output /tmp/phase7-a07-reproduced.json"
+  ],
+  "no_credentials_weights_embeddings_or_caches": true
+}

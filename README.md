@@ -4,7 +4,7 @@ Bilingual (Vietnamese/English) Enterprise RAG assistant for the synthetic organi
 
 ## Current Status
 
-Phases 1–5 are merged. Phase 6 adds the Vietnamese web client and validated-answer SSE on `codex/phase6-frontend`; see [docs/STATUS.md](docs/STATUS.md) and the [Phase 6 report](docs/implementation/phase-6.md) for verification and review status.
+Phases 1–6 are merged (`a7906e7`). Phase 7 automated evaluation (`R0–R5` on 150 frozen TEST queries, 60-query generation, production `ChatService` `H0` 45-turn multi-turn, `SEC19`/`SEC20` canary/malicious-doc probes, `152` integration & `21` E2E security checks, and instrumented `ChatService` latency/RAM) is complete on `codex/phase7-evaluation`; see [docs/STATUS.md](docs/STATUS.md), [docs/results/evaluation.md](docs/results/evaluation.md), and [docs/results/phase7-artifacts-manifest.json](docs/results/phase7-artifacts-manifest.json) Human Rubric is complete (120 single-turn + 90 multi-turn scores); see [human results and limitations](docs/results/phase7-human-results.md). The user accepted Phase 7 with its documented limitations on 2026-12-12; see the [acceptance record](docs/results/phase7-acceptance.md). PR #5 is authorized to merge after final-head CI. The [A07 evidence matrix](docs/results/phase7-a07-gate-matrix.md) and [supplement manifest](docs/results/phase7-a07-supplement-manifest.json) cover the clean retrieval replay, shared-sidecar Chromium/SSE timing and NUL projection audit.
 
 ## Quickstart (Local Host)
 
