@@ -1,0 +1,74 @@
+{
+  "status": "PENDING_HUMAN_CALIBRATION",
+  "new_confirmations": 71,
+  "total_DEVv2_confirmations": 211,
+  "new_recall_verdicts": {
+    "attributed_1": 42,
+    "attributed_0": 7
+  },
+  "new_native_reference_coverage_confirmations": 22,
+  "context_recall_comparison": {
+    "natural_generation": {
+      "agreement": 1.0,
+      "confusion": [
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          38
+        ]
+      ],
+      "f1": 1.0,
+      "macro_f1": 1.0,
+      "n": 40,
+      "per_class_f1": [
+        1.0,
+        1.0
+      ],
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "synthetic_control": {
+      "agreement": 1.0,
+      "confusion": [
+        [
+          5,
+          0
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      "f1": 1.0,
+      "macro_f1": 1.0,
+      "n": 9,
+      "per_class_f1": [
+        1.0,
+        1.0
+      ],
+      "precision": 1.0,
+      "recall": 1.0
+    }
+  },
+  "reference_claim_human_coverage_complete": true,
+  "metrics_ready_for_human_calibration_review": {
+    "answer_relevancy": false,
+    "context_precision": false,
+    "context_recall": true,
+    "correctness": true,
+    "faithfulness": true
+  },
+  "open_findings": [
+    "Context Precision controlpositiveF1=.75 below .80 criterion",
+    "Context Precision B2-CP-036 duplicate verdict conflict",
+    "Answer Relevancy remains diagnostic;37optionalREL ungraded"
+  ],
+  "new_api_requests": 0,
+  "calibration_accepted": false,
+  "test_executed": false,
+  "merge_performed": false,
+  "prior_140_confirmations_unchanged": true
+}

@@ -1,0 +1,12 @@
+{
+  "status": "HUMAN_CR_COV_RECORDED_CALIBRATION_PENDING",
+  "archive_sha256": "7ac9cfd44243de416e83fdd732c33defae1a07241fcd8562f67b8a6947de8413",
+  "files": {
+    "runs/phase7_ragas_v2/human_review_004/annotations.jsonl": "90b4cffb82fa572182523783be2a91e23b368dbcc1c45e3ed7546f92e20145df",
+    "runs/phase7_ragas_v2/human_review_004/receipt.json": "54096db72a5958f85470243a216cbd43ee5645378dd12a6984f70b41454aa039",
+    "runs/phase7_ragas_v2/human_review_004/calibration_comparison.json": "6cdcc6321a0f34c53f0e91356863240afc20aab08d390d866ba652937d9875ef"
+  },
+  "prior_run_bundle_manifest": "docs/results/ragas/v2/luna-dev-results/artifacts-manifest.json",
+  "new_api_requests": 0,
+  "calibration_accepted": false
+}

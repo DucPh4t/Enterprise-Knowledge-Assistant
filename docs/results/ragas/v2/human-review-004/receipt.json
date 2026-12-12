@@ -1,0 +1,248 @@
+{
+  "annotations_path": "runs/phase7_ragas_v2/human_review_004/annotations.jsonl",
+  "annotations_sha256": "90b4cffb82fa572182523783be2a91e23b368dbcc1c45e3ed7546f92e20145df",
+  "calibration_accepted": false,
+  "grades": {
+    "B2-COV-001": {
+      "complete": true
+    },
+    "B2-COV-002": {
+      "complete": true
+    },
+    "B2-COV-003": {
+      "complete": true
+    },
+    "B2-COV-004": {
+      "complete": true
+    },
+    "B2-COV-005": {
+      "complete": true
+    },
+    "B2-COV-006": {
+      "complete": true
+    },
+    "B2-COV-007": {
+      "complete": true
+    },
+    "B2-COV-008": {
+      "complete": true
+    },
+    "B2-COV-009": {
+      "complete": true
+    },
+    "B2-COV-010": {
+      "complete": true
+    },
+    "B2-COV-011": {
+      "complete": true
+    },
+    "B2-COV-012": {
+      "complete": true
+    },
+    "B2-COV-013": {
+      "complete": true
+    },
+    "B2-COV-014": {
+      "complete": true
+    },
+    "B2-COV-015": {
+      "complete": true
+    },
+    "B2-COV-016": {
+      "complete": true
+    },
+    "B2-COV-017": {
+      "complete": true
+    },
+    "B2-COV-018": {
+      "complete": true
+    },
+    "B2-COV-019": {
+      "complete": true
+    },
+    "B2-COV-020": {
+      "complete": true
+    },
+    "B2-COV-021": {
+      "complete": true
+    },
+    "B2-COV-022": {
+      "complete": true
+    },
+    "B2-CR-001": {
+      "attributed": 1
+    },
+    "B2-CR-002": {
+      "attributed": 1
+    },
+    "B2-CR-003": {
+      "attributed": 1
+    },
+    "B2-CR-004": {
+      "attributed": 1
+    },
+    "B2-CR-005": {
+      "attributed": 1
+    },
+    "B2-CR-006": {
+      "attributed": 1
+    },
+    "B2-CR-007": {
+      "attributed": 1
+    },
+    "B2-CR-008": {
+      "attributed": 1
+    },
+    "B2-CR-009": {
+      "attributed": 0
+    },
+    "B2-CR-010": {
+      "attributed": 1
+    },
+    "B2-CR-011": {
+      "attributed": 1
+    },
+    "B2-CR-012": {
+      "attributed": 1
+    },
+    "B2-CR-013": {
+      "attributed": 1
+    },
+    "B2-CR-014": {
+      "attributed": 1
+    },
+    "B2-CR-015": {
+      "attributed": 0
+    },
+    "B2-CR-016": {
+      "attributed": 1
+    },
+    "B2-CR-017": {
+      "attributed": 1
+    },
+    "B2-CR-018": {
+      "attributed": 1
+    },
+    "B2-CR-019": {
+      "attributed": 1
+    },
+    "B2-CR-020": {
+      "attributed": 1
+    },
+    "B2-CR-021": {
+      "attributed": 1
+    },
+    "B2-CR-022": {
+      "attributed": 0
+    },
+    "B2-CR-023": {
+      "attributed": 1
+    },
+    "B2-CR-024": {
+      "attributed": 1
+    },
+    "B2-CR-025": {
+      "attributed": 1
+    },
+    "B2-CR-026": {
+      "attributed": 1
+    },
+    "B2-CR-027": {
+      "attributed": 1
+    },
+    "B2-CR-028": {
+      "attributed": 0
+    },
+    "B2-CR-029": {
+      "attributed": 1
+    },
+    "B2-CR-030": {
+      "attributed": 1
+    },
+    "B2-CR-031": {
+      "attributed": 1
+    },
+    "B2-CR-032": {
+      "attributed": 1
+    },
+    "B2-CR-033": {
+      "attributed": 1
+    },
+    "B2-CR-034": {
+      "attributed": 1
+    },
+    "B2-CR-035": {
+      "attributed": 1
+    },
+    "B2-CR-036": {
+      "attributed": 1
+    },
+    "B2-CR-037": {
+      "attributed": 1
+    },
+    "B2-CR-038": {
+      "attributed": 1
+    },
+    "B2-CR-039": {
+      "attributed": 1
+    },
+    "B2-CR-040": {
+      "attributed": 1
+    },
+    "B2-CR-041": {
+      "attributed": 0
+    },
+    "B2-CR-042": {
+      "attributed": 1
+    },
+    "B2-CR-043": {
+      "attributed": 0
+    },
+    "B2-CR-044": {
+      "attributed": 1
+    },
+    "B2-CR-045": {
+      "attributed": 0
+    },
+    "B2-CR-046": {
+      "attributed": 1
+    },
+    "B2-CR-047": {
+      "attributed": 1
+    },
+    "B2-CR-048": {
+      "attributed": 1
+    },
+    "B2-CR-049": {
+      "attributed": 1
+    }
+  },
+  "merge_performed": false,
+  "new_COV_complete_true_n": 22,
+  "new_CR_distribution": {
+    "0": 7,
+    "1": 42
+  },
+  "new_api_requests": 0,
+  "new_reviewed_n": 71,
+  "prior140_confirmations_preserved_exactly": true,
+  "prior_annotations_path": "runs/phase7_ragas_v2/phase7_ragas_dev_v2_luna_001/annotations_post_review_pending.jsonl",
+  "prior_annotations_sha256": "dd9134fc5d002ee99a1c45dfb566b886731821c910d3598195499575b791286c",
+  "protocol_hash": "979cb26cf9984fe6a57242984bc43c6145b217507eaf5093420ce04c6f00032e",
+  "recorded_at": "2026-12-13T00:54:00+07:00",
+  "remaining_ungraded_optional_relevance": 37,
+  "review_manifest_sha256": "fe0d0e1d359aa09edbafe67528d15ddd61336a30505b915d496dd19c0dddfc92",
+  "reviewed_at_semantics": "Recording time of explicit human confirmation; original reading time was not supplied",
+  "reviewed_by_kind": {
+    "context_precision": 90,
+    "controls_cf": 24,
+    "recall_verdict": 49,
+    "reference_coverage": 22,
+    "reference_review": 22,
+    "rubric": 4
+  },
+  "reviewer": "user (explicit chat confirmation)",
+  "source": "Exact49CR labels and22COV confirmations explicitly supplied by user in chat; no AI regrading",
+  "test_executed": false,
+  "total_reviewed_n": 211
+}
