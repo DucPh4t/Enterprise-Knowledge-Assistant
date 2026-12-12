@@ -6,6 +6,8 @@ All notable changes to Enterprise Knowledge Assistant (EKA) are documented here.
 
 ### Phase 7 — Optional Ragas supplement
 
+- Added explicit source-bound9Router Luna judge selection and completed the separately approved CodexOAuth DEVv2 run:385requests,174valid/66noncomparable metricitems, noinvalid/retry. Preserved priorquota reservation and allhuman grades. Calibration remains pending (CPcontrolF1=.75/duplicateconflict,49CR+22COV humanitems); no TEST ormerge.
+
 - Implemented the approved offline DEV v2 five-metric pipeline: immutable input/ACL/version contracts, existing BGE sidecar adapter and real offline smoke, strict native schemas, blind human packets, per-metric calibration diagnostics, checkpoint/subcall reuse and persistent scope quota.54 isolated tests PASS; independent review findings closed. No Answer Accuracy, new provider calls, calibration acceptance, TEST scoring or merge. See [implementation report](docs/results/ragas/v2/implementation-report.md).
 
 - Added research-only DEV v2 protocol, exact0.4.4 metric-source inventory, separate AI-assisted controls/rubric drafts and cost-only DEV/TEST workload estimates. No additional model calls or TEST scoring; protocol/quota/human control review still pending.

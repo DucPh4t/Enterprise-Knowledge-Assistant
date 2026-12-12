@@ -1,0 +1,244 @@
+{
+  "status": "DEV_EXECUTION_COMPLETE_CALIBRATION_PENDING",
+  "archive": {
+    "path": "docs/results/ragas/v2/luna-dev-results/luna-dev-review-bundle.tar.gz",
+    "sha256": "a21263f9111d4edc08d0e80111125bfa0a6ae3fb1fa25c5f5dfd2c6916312d7f",
+    "size_bytes": 1481076
+  },
+  "source_files": {
+    ".local/ragas_v2/bge-offline-smoke.json": {
+      "sha256": "30537714744a097b8a210a60280490cc6e14e709a24fb4da4174b3443aecaff9",
+      "size_bytes": 794
+    },
+    "docs/results/ragas/v2/luna-dev-results/README.md": {
+      "sha256": "c3cf1cc25f20a74ed83189dbdfdd0f039361a14e280cd6d4f39b28d002e5272b",
+      "size_bytes": 7693
+    },
+    "docs/results/ragas/v2/luna-dev-results/calibration_comparison.json": {
+      "sha256": "44e84c7cf2cca8412b229e93bdf14195dbb4feb8dd1f16ba1b6dc7f5b259168c",
+      "size_bytes": 300255
+    },
+    "docs/results/ragas/v2/luna-dev-results/context_precision_conflicts.json": {
+      "sha256": "a16ff453bd7f36472a65839bd5aec790cbd698d30b5d899801b56898ef89a755",
+      "size_bytes": 2722
+    },
+    "docs/results/ragas/v2/luna-dev-results/execution-summary.json": {
+      "sha256": "4c183d1187ef26ce8cd2deefbe9109f21c13605b840ff28b8a58eb9e348cbdfa",
+      "size_bytes": 2348
+    },
+    "docs/results/ragas/v2/luna-dev-results/human-pair-availability.json": {
+      "sha256": "f09be52a23d34a0d258babdf4a686bc139eda1964d73885808bc3faa1af6f70b",
+      "size_bytes": 735
+    },
+    "docs/results/ragas/v2/luna-dev-results/independent-review.md": {
+      "sha256": "ed9d03647139001b7c39ad8bc49492d7f018f119569c3a43318aed72d5c3bd4a",
+      "size_bytes": 2875
+    },
+    "docs/results/ragas/v2/luna-dev-results/lint.log": {
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "size_bytes": 19
+    },
+    "docs/results/ragas/v2/luna-dev-results/offline-tests.log": {
+      "sha256": "d16eaf4463041035c7fcface445cd7ec1c8131691e9e363c29561dc85d919209",
+      "size_bytes": 781
+    },
+    "docs/results/ragas/v2/luna-dev-results/protocol.json": {
+      "sha256": "40d32250c586c2194e3cdd61f8cb685b1b1e07d32711a5922509bdc25996b65c",
+      "size_bytes": 5522
+    },
+    "docs/results/ragas/v2/luna-dev-results/quota_snapshot.json": {
+      "sha256": "64aad5344880486e566cf7237218649fa6563ad3f7846079a5ea9ddc5a52fe6c",
+      "size_bytes": 155611
+    },
+    "runs/phase7_ragas_v2/luna_authorization_001/annotations.jsonl": {
+      "sha256": "0f05d4aa7c1a5d6ef9c7b5dec64c4ad694e0ebf3d318612c974f12d71fd88bc8",
+      "size_bytes": 581725
+    },
+    "runs/phase7_ragas_v2/luna_authorization_001/api_approval.json": {
+      "sha256": "96a4e4e4f2131280e886abada5f3ce3cf43156b60361ee77da8c3ecae9bf8e14",
+      "size_bytes": 1019
+    },
+    "runs/phase7_ragas_v2/luna_authorization_001/route_preflight.json": {
+      "sha256": "0669a2704c1e4bb51120fc0153f953bfb14234bb6e7a46942fbe16ac8994acf5",
+      "size_bytes": 780
+    },
+    "runs/phase7_ragas_v2/luna_authorization_001/switch_audit.json": {
+      "sha256": "62bb78d211d1a434f3dc1b5539c4deb57a90a0f3a64b9734f4a2aa94322fc3c3",
+      "size_bytes": 1501
+    },
+    "runs/phase7_ragas_v2/luna_post_review_001/context_precision.jsonl": {
+      "sha256": "b2ecf06cd7b8fcb2f44cd5541e0de298d9239c200b7b2c1fc7a631d92ba49d4d",
+      "size_bytes": 181797
+    },
+    "runs/phase7_ragas_v2/luna_post_review_001/context_precision.md": {
+      "sha256": "fe62f477d4d5521cb870b8a0348a22328c7f2427e665282005c009d30f97fd1e",
+      "size_bytes": 163131
+    },
+    "runs/phase7_ragas_v2/luna_post_review_001/controls_cf.jsonl": {
+      "sha256": "811a86caa0a363da87c75ae3f0155853bcdb3a0fc5a67f03926cd3ba62fcff30",
+      "size_bytes": 179222
+    },
+    "runs/phase7_ragas_v2/luna_post_review_001/controls_cf.md": {
+      "sha256": "d47b8048d82581f0db5873c4e38242159192f56670809b1ee4a7923194244af2",
+      "size_bytes": 174073
+    },
+    "runs/phase7_ragas_v2/luna_post_review_001/key.json": {
+      "sha256": "83cde35921830dae789fa5452d18399eee234b393cb7d0133cfafcd2a7b63e50",
+      "size_bytes": 50991
+    },
+    "runs/phase7_ragas_v2/luna_post_review_001/manifest.json": {
+      "sha256": "fe0d0e1d359aa09edbafe67528d15ddd61336a30505b915d496dd19c0dddfc92",
+      "size_bytes": 2051
+    },
+    "runs/phase7_ragas_v2/luna_post_review_001/recall_verdict.jsonl": {
+      "sha256": "f884d4ffa03435009d99b0272cbf83fc89807f780c99a8a8388df7518438dda9",
+      "size_bytes": 298984
+    },
+    "runs/phase7_ragas_v2/luna_post_review_001/recall_verdict.md": {
+      "sha256": "c40045972e548002b46031d4e008216ce225e016615d8a57c7b803eb6082bf3f",
+      "size_bytes": 290010
+    },
+    "runs/phase7_ragas_v2/luna_post_review_001/reference_coverage.jsonl": {
+      "sha256": "32ad7df95a7e71b464d5d306f8cbb34d746982a1a07f6627c8993b0fd672ca04",
+      "size_bytes": 140698
+    },
+    "runs/phase7_ragas_v2/luna_post_review_001/reference_coverage.md": {
+      "sha256": "5de207362aa5498736f405c8a3c4141218bbc48dd7ca27e6a39b499fa12191f1",
+      "size_bytes": 137590
+    },
+    "runs/phase7_ragas_v2/luna_post_review_001/reference_review.jsonl": {
+      "sha256": "28ab876d2293be86190db260af9839a4bbb6e9d5cc3cbb354751e2e429e5a736",
+      "size_bytes": 160420
+    },
+    "runs/phase7_ragas_v2/luna_post_review_001/reference_review.md": {
+      "sha256": "00aa24eb5e3c3b91d9d9d5bf4cc5ec97252621e5adab4208c20153330fdc15a6",
+      "size_bytes": 156531
+    },
+    "runs/phase7_ragas_v2/luna_post_review_001/relevance_optional.jsonl": {
+      "sha256": "f29eb0012aa6cc65bb34ea4ac1f30783c0fb3232f3af48a021c87bbfcfae0472",
+      "size_bytes": 40742
+    },
+    "runs/phase7_ragas_v2/luna_post_review_001/relevance_optional.md": {
+      "sha256": "029802ce88224a5b5a5f2fefb3a11f4b6f84709619344273bbd89f0d987289fc",
+      "size_bytes": 32130
+    },
+    "runs/phase7_ragas_v2/luna_post_review_001/rubric.jsonl": {
+      "sha256": "23bef96c1a202157a6e611eb44badcc890307543efb40388a62d24e07107e37f",
+      "size_bytes": 10420
+    },
+    "runs/phase7_ragas_v2/luna_post_review_001/rubric.md": {
+      "sha256": "2d45b21a9735e32993d996be43d898ba170a9fb06a7a17e4935b712da0c145be",
+      "size_bytes": 10021
+    },
+    "runs/phase7_ragas_v2/phase7_ragas_dev_v2_luna_001/annotations_post_review_pending.jsonl": {
+      "sha256": "dd9134fc5d002ee99a1c45dfb566b886731821c910d3598195499575b791286c",
+      "size_bytes": 1021407
+    },
+    "runs/phase7_ragas_v2/phase7_ragas_dev_v2_luna_001/calibration_comparison.json": {
+      "sha256": "44e84c7cf2cca8412b229e93bdf14195dbb4feb8dd1f16ba1b6dc7f5b259168c",
+      "size_bytes": 300255
+    },
+    "runs/phase7_ragas_v2/phase7_ragas_dev_v2_luna_001/checkpoint.json": {
+      "sha256": "7685bb423f972347091372beeabe947cf13f9abce34fae4c2ebdc51c290f2383",
+      "size_bytes": 560754
+    },
+    "runs/phase7_ragas_v2/phase7_ragas_dev_v2_luna_001/context_precision_conflicts.json": {
+      "sha256": "a16ff453bd7f36472a65839bd5aec790cbd698d30b5d899801b56898ef89a755",
+      "size_bytes": 2722
+    },
+    "runs/phase7_ragas_v2/phase7_ragas_dev_v2_luna_001/judge_traces.jsonl": {
+      "sha256": "e980ca492f81524c0ace5f791a0b5ea173c84a209a8aa421c6b1e55ce7057a14",
+      "size_bytes": 3056943
+    },
+    "runs/phase7_ragas_v2/phase7_ragas_dev_v2_luna_001/protocol.json": {
+      "sha256": "40d32250c586c2194e3cdd61f8cb685b1b1e07d32711a5922509bdc25996b65c",
+      "size_bytes": 5522
+    },
+    "runs/phase7_ragas_v2/phase7_ragas_dev_v2_luna_001/quota_snapshot.json": {
+      "sha256": "64aad5344880486e566cf7237218649fa6563ad3f7846079a5ea9ddc5a52fe6c",
+      "size_bytes": 155611
+    },
+    "runs/phase7_ragas_v2/phase7_ragas_dev_v2_luna_001/results.json": {
+      "sha256": "3e6b0cf3b067d07ee0db70d0eb36ea23a87f79a7e75078fff6e8b3c2d669730c",
+      "size_bytes": 328021
+    },
+    "runs/phase7_ragas_v2/prepared_v2_luna_001/api_approval.proposed.json": {
+      "sha256": "bf6d85c9f754406f3535adf0a8eeff44b38e859552027fc106f955b63dadbf70",
+      "size_bytes": 511
+    },
+    "runs/phase7_ragas_v2/prepared_v2_luna_001/preparation_provenance.json": {
+      "sha256": "18bb73ebc6df3018eda8e16c316488ccf2fbdb70274a0544858065587a9cb182",
+      "size_bytes": 85
+    },
+    "runs/phase7_ragas_v2/prepared_v2_luna_001/protocol.json": {
+      "sha256": "882eb9a1df3afc86853f604038853328deefd40c0ffc85cff14419376258f4e4",
+      "size_bytes": 5148
+    },
+    "runs/phase7_ragas_v2/prepared_v2_luna_001/quota.proposed.json": {
+      "sha256": "01c3d067b858dcaaf7e67cd015763aca8320080009ae6c8a4bb95777ee0bc035",
+      "size_bytes": 11594
+    },
+    "runs/phase7_ragas_v2/prepared_v2_luna_001/review/context_precision.jsonl": {
+      "sha256": "b2ecf06cd7b8fcb2f44cd5541e0de298d9239c200b7b2c1fc7a631d92ba49d4d",
+      "size_bytes": 181797
+    },
+    "runs/phase7_ragas_v2/prepared_v2_luna_001/review/context_precision.md": {
+      "sha256": "fe62f477d4d5521cb870b8a0348a22328c7f2427e665282005c009d30f97fd1e",
+      "size_bytes": 163131
+    },
+    "runs/phase7_ragas_v2/prepared_v2_luna_001/review/controls_cf.jsonl": {
+      "sha256": "811a86caa0a363da87c75ae3f0155853bcdb3a0fc5a67f03926cd3ba62fcff30",
+      "size_bytes": 179222
+    },
+    "runs/phase7_ragas_v2/prepared_v2_luna_001/review/controls_cf.md": {
+      "sha256": "d47b8048d82581f0db5873c4e38242159192f56670809b1ee4a7923194244af2",
+      "size_bytes": 174073
+    },
+    "runs/phase7_ragas_v2/prepared_v2_luna_001/review/key.json": {
+      "sha256": "531b91c116c8124cd6ae174742813d45fe7af75c2fbd5d0b69fa0f56d94cd41c",
+      "size_bytes": 37764
+    },
+    "runs/phase7_ragas_v2/prepared_v2_luna_001/review/manifest.json": {
+      "sha256": "d8b2a6df4a87968f198802bbb0d364cdd7f4052172c600e711832ee1474cf6f3",
+      "size_bytes": 1553
+    },
+    "runs/phase7_ragas_v2/prepared_v2_luna_001/review/reference_review.jsonl": {
+      "sha256": "28ab876d2293be86190db260af9839a4bbb6e9d5cc3cbb354751e2e429e5a736",
+      "size_bytes": 160420
+    },
+    "runs/phase7_ragas_v2/prepared_v2_luna_001/review/reference_review.md": {
+      "sha256": "00aa24eb5e3c3b91d9d9d5bf4cc5ec97252621e5adab4208c20153330fdc15a6",
+      "size_bytes": 156531
+    },
+    "runs/phase7_ragas_v2/prepared_v2_luna_001/review/relevance_optional.jsonl": {
+      "sha256": "f29eb0012aa6cc65bb34ea4ac1f30783c0fb3232f3af48a021c87bbfcfae0472",
+      "size_bytes": 40742
+    },
+    "runs/phase7_ragas_v2/prepared_v2_luna_001/review/relevance_optional.md": {
+      "sha256": "029802ce88224a5b5a5f2fefb3a11f4b6f84709619344273bbd89f0d987289fc",
+      "size_bytes": 32130
+    },
+    "runs/phase7_ragas_v2/prepared_v2_luna_001/review/rubric.jsonl": {
+      "sha256": "23bef96c1a202157a6e611eb44badcc890307543efb40388a62d24e07107e37f",
+      "size_bytes": 10420
+    },
+    "runs/phase7_ragas_v2/prepared_v2_luna_001/review/rubric.md": {
+      "sha256": "2d45b21a9735e32993d996be43d898ba170a9fb06a7a17e4935b712da0c145be",
+      "size_bytes": 10021
+    },
+    "runs/phase7_ragas_v2/scopes/ragas-dev-v2-luna-001.json": {
+      "sha256": "64aad5344880486e566cf7237218649fa6563ad3f7846079a5ea9ddc5a52fe6c",
+      "size_bytes": 155611
+    }
+  },
+  "prerequisite_baseline_bundles": [
+    "docs/results/ragas/dev-pilot-bundle.tar.gz",
+    "docs/results/ragas/dev-calibration-bundle.tar.gz",
+    "docs/results/phase7-review-bundle.tar.gz"
+  ],
+  "new_human_grades_recorded": false,
+  "new_CR_COV_items_blank": 71,
+  "preserved_prior_human_confirmations": 140,
+  "test_executed": false,
+  "calibration_accepted": false
+}

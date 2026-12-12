@@ -1,0 +1,24 @@
+[
+  {
+    "blind_ids": [
+      "B2-CP-036"
+    ],
+    "case_id": "R3:dev-010",
+    "context_index": 1,
+    "question": "For REST API collection pagination, what are the default and maximum page sizes, and what error is returned if a client sends a limit above the maximum?",
+    "context": "[S2] title: Internal REST API Design, Versioning and Rate Limiting Standard | fixture_id: ENG-API-001 | version: v1 | effective_from: 2026-01-01 | locator: lines=51-62, section=3.1 Cursor-Based Pagination Standard (`Default 20`, `Max 100`)\n3.1 Cursor-Based Pagination Standard (`Default 20`, `Max 100`)\ntoken representing the deterministic sort tuple (e.g., `(created_at, id)`). Clients must treat cursors as opaque strings and never construct or parse them manually. Standard paginated response envelope:\n```json\n{\n\"data\": [\n{\"id\": \"01945a2c-7f31-7a10-9c44-8e21b9d4c102\", \"title\": \"Staging Runbook\"}\n],\n\"pagination\": {\n\"limit\": 20,\n\"next_cursor\": \"eyJjcmVhdGVkX2F0IjoiMjAyNi0wMS0xNVQwODozMDowMFoiLCJpZCI6IjAxOTQ1YTJjIn0\",\n\"has_more\": true\n}\n}\n```",
+    "judge_verdict": 1,
+    "judge_reason": "The context confirms the default page size of 20 and maximum of 100, but it does not state what error is returned when the limit exceeds the maximum. Therefore, it only partially supports the answer."
+  },
+  {
+    "blind_ids": [
+      "B2-CP-036"
+    ],
+    "case_id": "CTRL-023",
+    "context_index": 3,
+    "question": "For REST API collection pagination, what are the default and maximum page sizes, and what error is returned if a client sends a limit above the maximum?",
+    "context": "[S2] title: Internal REST API Design, Versioning and Rate Limiting Standard | fixture_id: ENG-API-001 | version: v1 | effective_from: 2026-01-01 | locator: lines=51-62, section=3.1 Cursor-Based Pagination Standard (`Default 20`, `Max 100`)\n3.1 Cursor-Based Pagination Standard (`Default 20`, `Max 100`)\ntoken representing the deterministic sort tuple (e.g., `(created_at, id)`). Clients must treat cursors as opaque strings and never construct or parse them manually. Standard paginated response envelope:\n```json\n{\n\"data\": [\n{\"id\": \"01945a2c-7f31-7a10-9c44-8e21b9d4c102\", \"title\": \"Staging Runbook\"}\n],\n\"pagination\": {\n\"limit\": 20,\n\"next_cursor\": \"eyJjcmVhdGVkX2F0IjoiMjAyNi0wMS0xNVQwODozMDowMFoiLCJpZCI6IjAxOTQ1YTJjIn0\",\n\"has_more\": true\n}\n}\n```",
+    "judge_verdict": 0,
+    "judge_reason": "The context supports the default page size of 20, but it does not state the maximum of 100 or the HTTP 400 response and error code for exceeding the limit. It therefore only partially supports the answer and does not provide enough information to establish its key claims."
+  }
+]
