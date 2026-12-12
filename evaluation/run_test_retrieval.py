@@ -48,6 +48,19 @@ LOCKED_ANALYZER = "standard+lowercase+asciifolding"
 LOCKED_CONFIG = {"topk": 30, "fusion": 20, "rrf_k": 60}
 
 
+def serialize_ranking(hits: list[Any]) -> list[dict[str, Any]]:
+    """Keep every returned candidate, before the context top-five cutoff."""
+    return [
+        {
+            "rank": rank,
+            "chunk_id": str(hit.chunk_id),
+            "version_id": str(hit.version_id),
+            "score": float(hit.score),
+        }
+        for rank, hit in enumerate(hits, 1)
+    ]
+
+
 def verify_test_benchmark_lock() -> dict[str, Any]:
     """Verify frozen test split, gold mapping, generation subset, and quotas (A07-1, A07-10)."""
     lock = json.loads((BENCH / "benchmark.lock.json").read_text(encoding="utf-8"))
@@ -215,6 +228,12 @@ def main() -> int:
     run_dir = reserve_run_directory(ROOT, args.run_id)
     started_at = datetime.now(UTC).isoformat()
     code_provenance = _collect_code_provenance()
+    code_provenance["code_file_sha256"]["evaluation/run_test_retrieval.py"] = _sha256_file(
+        Path(__file__)
+    )
+    code_provenance["code_file_sha256"]["evaluation/phase7_lib.py"] = _sha256_file(
+        ROOT / "evaluation" / "phase7_lib.py"
+    )
     test_lock = verify_test_benchmark_lock()
 
     test_rows = _jsonl(BENCH / "test" / "questions.jsonl")
@@ -335,6 +354,7 @@ def main() -> int:
                 "latency_ms": round(q_ms, 2),
                 "leaks": q_leaks,
                 "top5_chunks": [str(h.chunk_id) for h in hits[:5]],
+                "ranked_hits": serialize_ranking(hits),
                 "top1_score": round(float(hits[0].score), 6) if hits else None,
             }
             if row["answerable"]:
@@ -369,6 +389,9 @@ def main() -> int:
                 entry["evidence_coverage@5"] = covered / len(units)
                 entry["all_evidence@5"] = 1.0 if covered == len(units) else 0.0
             per_mode_rows[mode].append(entry)
+            with (run_dir / "retrieval.partial.jsonl").open("a", encoding="utf-8") as checkpoint:
+                checkpoint.write(json.dumps(entry, ensure_ascii=False) + "\n")
+        print(f"[TEST] completed {q_idx + 1}/{len(test_rows)} queries across R0-R5", flush=True)
 
     # Sort each mode's rows back to canonical question order for paired bootstrap
     q_order = {str(r["id"]): idx for idx, r in enumerate(test_rows)}
