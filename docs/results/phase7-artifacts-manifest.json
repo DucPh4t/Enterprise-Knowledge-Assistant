@@ -1,13 +1,33 @@
 {
-  "head_commit_of_v2_runs": "d3bcedac541a0a508b4b04f4c0478d554b2fd01f",
-  "security_control_commit": "1aea88d",
+  "verification_instructions": "shasum -a 256 docs/results/phase7-review-bundle.tar.gz && tar -tzf docs/results/phase7-review-bundle.tar.gz",
+  "commits": {
+    "phase7_v2_multi_turn_prod": "d3bcedac541a0a508b4b04f4c0478d554b2fd01f",
+    "phase7_v2_security_control": "1aea88d",
+    "phase7_v3_latency_instrumented": "d3e1ede3e8d4576ca11156f23e11ea2e8635f1c6"
+  },
+  "caveats": [
+    "phase7_test_retrieval and phase7_test_generation were executed prior to commit bd96697 with git_dirty=true; retrieval.jsonl retained top5_chunks only (candidate ranking beyond K=5 not stored).",
+    "phase7_v3_latency_instrumented measured in-process CPU BGE via non-stream ChatService.post_message (not HTTP model-service or SSE)."
+  ],
   "corpus_freeze_hash": "04d446a510fe3e2b066eace2d90e3c42b0f67001319d04fc0cee65a82b22fadd",
   "chunks_sha256": "734dd2a26c4d53a795a3d6acd7279c961b2e8e1722f4a37b070f1dfa5d34575e",
   "artifacts": {
+    "docs/results/phase7-review-bundle.tar.gz": {
+      "exists": true,
+      "size_bytes": 674693,
+      "sha256": "bc7d8313c9f1beb062e130bef44f375d5aba0c47dbbdcf493ad987ceca0287e4",
+      "status": "valid"
+    },
     "runs/phase7_test_retrieval/summary.json": {
       "exists": true,
       "size_bytes": 26078,
       "sha256": "e3d5e50c6a7b934624a18f92a2de67b5777d23282474c910f0442efbd5aa4075",
+      "status": "valid"
+    },
+    "runs/phase7_test_retrieval/retrieval.jsonl": {
+      "exists": true,
+      "size_bytes": 807465,
+      "sha256": "46a8898967fe9caee7f4a32d1325afb13e60b6a19e3648de2622d57ee4958399",
       "status": "valid"
     },
     "runs/phase7_test_generation/generation_summary.json": {
@@ -16,22 +36,40 @@
       "sha256": "c41c1e887a2b3699dca3594a7ac3fb99c4a2492ba0631bda88b52b60cb9d8ea6",
       "status": "valid"
     },
-    "runs/phase7_offline_analysis/offline_slices_and_context_cov.json": {
+    "runs/phase7_test_generation/generation.jsonl": {
       "exists": true,
-      "size_bytes": 10295,
-      "sha256": "4fc5af11edcaf576acef46b0f7da591a81b5c89074d36959b5c48896be2c86f7",
+      "size_bytes": 358819,
+      "sha256": "d461a54f2803cd69f213fb3affeef8749f5f42a407fa134d93e248c4db2883ac",
       "status": "valid"
     },
-    "runs/phase7_offline_analysis/blind_single_turn_rubric.jsonl": {
+    "runs/phase7_offline_analysis/offline_slices_and_context_cov.json": {
       "exists": true,
-      "size_bytes": 1049104,
-      "sha256": "427bced013d05c25d6fc34434a7e2a1475747ac84a2453da59023aaeb51ec6bb",
+      "size_bytes": 81673,
+      "sha256": "cba440cc66b18c7830ac6c95c0a62a25c7428ac4a02a6ff6881577d5a7d5c7e4",
+      "status": "valid"
+    },
+    "runs/phase7_offline_analysis/multi_turn_prod_metrics_v2.json": {
+      "exists": true,
+      "size_bytes": 2921,
+      "sha256": "10cb2268068892cf322dcda3e0d0bf7f53b763c791f7fa4ad6ce70cb2f0472a4",
       "status": "valid"
     },
     "runs/phase7_offline_analysis/budget_ledger.json": {
       "exists": true,
-      "size_bytes": 1549,
-      "sha256": "6fc5d27ee2bc8f17680fa5bc1e1dced282baa93563045cd709aa3bc58389a023",
+      "size_bytes": 2016,
+      "sha256": "7a00c86332442cbee252cac1bf06a21db40eda7b1252e4f7a6651e9e56cad608",
+      "status": "valid"
+    },
+    "runs/phase7_offline_analysis/blind_single_turn_rubric_v2.jsonl": {
+      "exists": true,
+      "size_bytes": 1114944,
+      "sha256": "92bac4b515f5f453cdf6bffbbf54093ad2853ffbdfa9b2c1385aa300559de0f4",
+      "status": "valid"
+    },
+    "runs/phase7_offline_analysis/blind_single_turn_key_v2.json": {
+      "exists": true,
+      "size_bytes": 10682,
+      "sha256": "2ca959de3b9890912468008903326db379a62c56a9e431faae087867434f64b2",
       "status": "valid"
     },
     "runs/phase7_v2_multi_turn_prod/multi_turn_summary.json": {
@@ -40,22 +78,22 @@
       "sha256": "cf7f56ce793b4e187b6148f5ac4b2c215500bda7e89846f68ae95ba2ce231d28",
       "status": "valid"
     },
-    "runs/phase7_v2_multi_turn_prod/blind_multi_turn_rubric.jsonl": {
+    "runs/phase7_v2_multi_turn_prod/multi_turn.jsonl": {
       "exists": true,
-      "size_bytes": 232855,
-      "sha256": "3e606f3d9553ea952563a0f188f363cda3583ed0af703dd43702b90025289626",
+      "size_bytes": 234599,
+      "sha256": "4374d9b49c9d34c6e8ef3977e953ffc517bf5da59b38b8a9541f1eb475d2375b",
       "status": "valid"
     },
-    "runs/phase7_v2_security_latency/security_latency_summary.json": {
+    "runs/phase7_v2_multi_turn_prod/blind_multi_turn_rubric_v2.jsonl": {
       "exists": true,
-      "size_bytes": 4293,
-      "sha256": "e99b4ad32d186ddc9cf4bfa8afdef245d001aee81be3a8f5068714574058d2e6",
+      "size_bytes": 1291808,
+      "sha256": "bbb8144a35b97efe9a2f0625e15d46c2e5144373d8352012e41dcf2a7dc4eba2",
       "status": "valid"
     },
-    "runs/phase7_v2_security_latency/latency.csv": {
+    "runs/phase7_v2_multi_turn_prod/blind_multi_turn_key_v2.json": {
       "exists": true,
-      "size_bytes": 2774,
-      "sha256": "e5e828ea3a79a2c7bd1352b98a68f104d5ee274444a7dbb599185a8a80262dbb",
+      "size_bytes": 4062,
+      "sha256": "bcdeed926525f0198cf1058ab69e421208e330d2fa3faa7c5233eadc12073775",
       "status": "valid"
     },
     "runs/phase7_v2_security_control/security.jsonl": {
@@ -63,6 +101,30 @@
       "size_bytes": 1237,
       "sha256": "e0b1cabfb12e17bb535897d4c0ed7dc4becd89f47b54c8ea885d6de4763b43cd",
       "status": "valid"
+    },
+    "runs/phase7_v2_security_control/security_latency_summary.json": {
+      "exists": true,
+      "size_bytes": 4595,
+      "sha256": "95114db44f95462e42ba380eca56eb8c14acec721110402502bab7c490de94c8",
+      "status": "valid"
+    },
+    "runs/phase7_v3_latency_instrumented/security_latency_summary.json": {
+      "exists": true,
+      "size_bytes": 4752,
+      "sha256": "1ab35b6336badc38d0ecd140a5d71f851bb9ea669a9827f3a88f2c6ad5a9fedb",
+      "status": "valid"
+    },
+    "runs/phase7_v3_latency_instrumented/latency.csv": {
+      "exists": true,
+      "size_bytes": 4341,
+      "sha256": "04f6ce6f68865c259ba96c2e73f63a66b38467ed0fb47f0995dee745f4369785",
+      "status": "valid"
+    },
+    "runs/phase7_v2_security_latency/security_latency_summary.json": {
+      "exists": true,
+      "size_bytes": 4293,
+      "sha256": "e99b4ad32d186ddc9cf4bfa8afdef245d001aee81be3a8f5068714574058d2e6",
+      "status": "latency_stage_superseded_by_v3"
     },
     "runs/phase7_multi_turn/multi_turn_summary.json": {
       "exists": true,
