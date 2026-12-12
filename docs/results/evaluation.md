@@ -228,3 +228,7 @@ The old14 direct-context entries refer to six unique frozen chunks containing NU
 The explicitly approved supplement cap was $0.10; actual token/rate estimate $0.010808, bringing the cumulative estimate to $0.256436 with $0 unknown reserve, within $1.40. This is not an invoice. The append-only budget ledger gained the new attempt; all36 other manifest-listed artifacts retain their hashes, including the original review bundle.
 
 Local lint/typecheck and202 backend tests (one opt-in Linux probe skipped),45 frontend tests and the real PG/Milvus/Chromium fake-LLM probe passed. CI now also runs that probe alongside the18 existing SSE integration cases. Historical152 combined integrations, real-model security controls and Linux memory-probe evidence retain their original scope; they were not relabeled as newly rerun. Final exact-head CI is tracked on PR #5. All16 A07 gates have evidence listed with scope/limitations; Phase 7 stays IN_PROGRESS for final acceptance and PR #5 remains draft/unmerged.
+
+## 7. Human acceptance
+
+The user explicitly accepted Phase 7 with the documented limitations on 2026-12-12 and authorized merging PR #5 after final-head CI. See [acceptance record](phase7-acceptance.md). Phase 7 is DONE by that human decision. Earlier IN_PROGRESS/draft statements and immutable bundle snapshots describe the pre-acceptance state; no measurements, human scores, frozen configuration or SPEC requirements changed. Phase 8 is planning only.

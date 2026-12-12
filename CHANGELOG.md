@@ -6,6 +6,8 @@ All notable changes to Enterprise Knowledge Assistant (EKA) are documented here.
 
 ### Phase 7 — Human evaluation and budget accounting
 
+- Recorded explicit user acceptance on 2026-12-12 with the documented limits and authorized PR #5 merge after final-head CI; frozen inputs, measurements and all 210 human ratings remain unchanged.
+
 - Reconciled A07-1–16 evidence without retuning or regrading: clean full-ranking R0–R5 replay, independently recomputed660 positives, real shared-sidecar/Chromium SSE timing (35/35 success), and canonical-versus-PG NUL projection proofs. Exported a separate reproducible supplement; cost estimate $0.010808. Added the offline browser probe to CI.
 
 - Recorded all 210 explicitly user-scored outputs in separate copies and audit logs; preserved the original blinded packets, frozen benchmark and model outputs. Added reproducible per-mode summaries, planned/N/A/error denominators, strict conversation success, previous-turn conditional quality failure and paired cluster bootstrap intervals. All human intervals include zero; no TEST tuning occurred.
