@@ -4,6 +4,12 @@ All notable changes to Enterprise Knowledge Assistant (EKA) are documented here.
 
 ## [Unreleased]
 
+### Phase 7 — Human evaluation and budget accounting
+
+- Recorded all 210 explicitly user-scored outputs in separate copies and audit logs; preserved the original blinded packets, frozen benchmark and model outputs. Added reproducible per-mode summaries, planned/N/A/error denominators, strict conversation success, previous-turn conditional quality failure and paired cluster bootstrap intervals. All human intervals include zero; no TEST tuning occurred.
+- Registered unresolved usage per outbound HTTP attempt, including retries, timeout/cancellation and missing or invalid usage. Preserve known cost plus unresolved reserves through later successful calls and runner completion; persist state changes and distinguish preflight rejection.
+- Exported reviewed scores and provenance in the shareable artifact bundle. Phase 7 remains under final review, unmerged; no additional paid inference was run.
+
 ### Phase 6 — Vietnamese frontend and validated-answer SSE
 
 - Added Vite/React/TypeScript, React Router and TanStack Query with same-origin API proxy, Vietnamese chat/document/admin routes, source drawer, feedback and authenticated RFC5987 downloads.

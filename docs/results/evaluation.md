@@ -72,7 +72,7 @@ Evaluated interleaved with per-query rotation after `5` warm-up queries without 
   - `multi_evidence` (`n=43`): `EvCov@5 = 0.8895`, `AllEv@5 = 0.7907`, `nDCG@5 = 0.8384`
   - `vi_positive` (`n=67`): `EvCov@5 = 0.9142`, `nDCG@5 = 0.8213`
   - `en_positive` (`n=43`): `EvCov@5 = 0.9302`, `nDCG@5 = 0.8506`
-- **Blinded Single-Turn Human Rubric (v4):** `runs/phase7_offline_analysis/blind_single_turn_rubric_v4.jsonl` (`120` randomized blind items, `577` evidence entries hydrated with validated `manifest.jsonl` metadata: `fixture_id`, `document_id`, `version_id`, `title`, `version_number`, `effective_from`, `locator`; internal mapping in `blind_single_turn_key_v4.json`) awaiting human scoring (`A07-9`, `A07-16`). SPEC §12.2 rubric rules: `answer_correctness` uses `0/1/2` (no `N/A`; incorrect abstention on answerable `12` items = `0`); `faithfulness` (referencing `supplied_evidence`) and `citation_support` allow `N/A` ONLY for correct abstentions (`32` items), never for infra failures (`0`); `SCORED` requires non-empty `reviewer`, valid ISO-8601 `reviewed_at`, and all 4 criteria on 100% of items. Old `v1`/`v2`/`v3` files are preserved for auditability.
+- **Blinded Single-Turn Human Rubric (v4):** `runs/phase7_offline_analysis/blind_single_turn_rubric_v4.jsonl` (`120` randomized blind items, `577` evidence entries hydrated with validated `manifest.jsonl` metadata: `fixture_id`, `document_id`, `version_id`, `title`, `version_number`, `effective_from`, `locator`; internal mapping in `blind_single_turn_key_v4.json`) now fully human-scored in separate immutable-source-bound copies (`A07-9`, `A07-16`; see §5). SPEC §12.2 rubric rules: `answer_correctness` uses `0/1/2` (no `N/A`; incorrect abstention on answerable `12` items = `0`); `faithfulness` (referencing `supplied_evidence`) and `citation_support` allow `N/A` ONLY for correct abstentions (`32` items), never for infra failures (`0`); `SCORED` requires non-empty `reviewer`, valid ISO-8601 `reviewed_at`, and all 4 criteria on 100% of items. Old `v1`/`v2`/`v3` files are preserved for auditability.
 - **Provenance & Ranking Caveat:** `phase7_test_retrieval` and `phase7_test_generation` ran prior to `bd96697` with `git_dirty=true`; `retrieval.jsonl` retained `top5_chunks` and per-query `chunk_metrics`/`src_metrics` at `K=1,3,5` (aggregated in `offline_slices_and_context_cov.json`), while full pre-cutoff candidate/source ranking beyond `K=5` was not stored and cannot be independently re-ranked from raw candidates without re-running retrieval.
 
 ### 2.2 Production `ChatService` Multi-Turn `H0` (`15` conversations × `3` turns = `45` turns, `runs/phase7_v2_multi_turn_prod/`)
@@ -87,10 +87,10 @@ Executed via real `ChatService` + `AuthorizationService` on an isolated PostgreS
 - **Failure Propagation (`runs/phase7_offline_analysis/multi_turn_prod_metrics_v2.json`):**
   - `infra_failure_propagation`: `R0 = 0/0`, `R3 = 0/0` (`0` failed turns).
   - `policy_failure_propagation`: `R0 = 1/2` (`0.50`, `1` recovery; consecutive policy failures in `test-mt-09` turns `2 → 3`), `R3 = 0/1` (`0.00`, `1` recovery).
-  - `quality_failure_propagation`: `PENDING_HUMAN_RUBRIC` (cannot be concluded prior to Human Rubric scoring).
+  - Historical v2 metrics predate human scoring. Completed human-based quality propagation is reported below and in [phase7-human-results.md](phase7-human-results.md); the historical artifact is preserved.
 - **Conversation `pattern` Breakdown (`5` each):** `coreference_ellipsis`, `multi_evidence_followup`, `topic_shift_ambiguous` recovered in `multi_turn_prod_metrics_v2.json`.
 - **Estimated Cost (`90` calls):** `$0.059915` USD (token/rate estimate; not an invoice).
-- **Blinded Multi-Turn Human Rubric (v4):** `runs/phase7_v2_multi_turn_prod/blind_multi_turn_rubric_v4.jsonl` (`30` randomized conversations / `90` turns; `433` `actual_supplied_context` `[S1..S5]` entries strictly separated from `262` `inherited_provenance_reference` entries marked `model_visible_at_current_turn=false`, plus `history_qa_sent_to_model`, `citations`, `gold_evidence`, `slice_type`, validated `manifest.jsonl` metadata, and `RUBRIC_RULES_MT_V4`; mapping in `blind_multi_turn_key_v4.json`) awaiting human scoring (`A07-11`). Old `v1`/`v2`/`v3` files are preserved for auditability.
+- **Blinded Multi-Turn Human Rubric (v4):** `runs/phase7_v2_multi_turn_prod/blind_multi_turn_rubric_v4.jsonl` (`30` randomized conversations / `90` turns; `433` `actual_supplied_context` `[S1..S5]` entries strictly separated from `262` `inherited_provenance_reference` entries marked `model_visible_at_current_turn=false`, plus `history_qa_sent_to_model`, `citations`, `gold_evidence`, `slice_type`, validated `manifest.jsonl` metadata, and `RUBRIC_RULES_MT_V4`; mapping in `blind_multi_turn_key_v4.json`) now fully human-scored in a separate copy (`A07-11`; see §5). Old `v1`/`v2`/`v3` files are preserved for auditability.
 - *(Historical/Exploratory only — superseded by `phase7_v2_multi_turn_prod`): `runs/phase7_multi_turn/` used `RAGService` string concatenation (`R0 40/45`, `R3 41/45`, `$0.061984`) and is retained solely for auditability.*
 
 ---
@@ -142,8 +142,42 @@ Executed via `ChatService` in an isolated PG schema + Milvus collection (`1aea88
 
 ---
 
-## 5. Limitations & Open Human Gate
+## 5. Completed Human Rubric, Budget Remediation & Remaining Review
 
-1. **Human Rubric Pending (`A07-9`, `A07-11`, `A07-16`):** Blinded single-turn (`runs/phase7_offline_analysis/blind_single_turn_rubric_v4.jsonl`, `120` items) and multi-turn (`runs/phase7_v2_multi_turn_prod/blind_multi_turn_rubric_v4.jsonl`, `30` conversations / `90` turns) rubrics await user scoring (`reviewer`, `reviewed_at`, and rubric scores remain `null`).
+1. **Human Rubric complete (`A07-9`, `A07-11`, human evidence for `A07-16`):** The user explicitly supplied all 120 single-turn scores and all 90 turns in 30 blinded multi-turn records on 2026-12-12. Original v4 packets remain unscored and immutable; scored copies, attribution timestamps and explicit-confirmation event logs are exported under `runs/phase7_human_review/`. Every score matches its event and the original packet apart from human fields. See [human results](phase7-human-results.md) and [machine summary](phase7-human-summary.json) for complete denominators and paired bootstrap intervals.
 2. **Secondary LLM Judge (`NOT_RUN`):** No non-DeepSeek judge family is configured; per §11 P7.04, `deepseek-chat` is never used to self-grade.
 3. **Shareable Archive & Manifest:** See [docs/results/phase7-review-bundle.tar.gz](phase7-review-bundle.tar.gz), [docs/results/phase7-artifacts-manifest.json](phase7-artifacts-manifest.json), and [docs/results/sec01-sec78-matrix.md](sec01-sec78-matrix.md).
+
+### 5.1 Primary human scores by mode
+
+Ordinal scores are normalized by 2. C/P include every planned output. F/S exclude only correct-abstention N/A: 16/60 per single-turn mode and 9/45 per multi-turn mode. No partial or missing human reviews remain; infrastructure failures are zero.
+
+| Scope | Mode | C | F | S | P | Strict all-planned success |
+|---|---|---:|---:|---:|---:|---:|
+| Single-turn (60/mode; F/S numeric N=44) | R0 | 0.8750 | 0.8295 | 0.8295 | 0.8833 | 51/60 |
+| Single-turn (60/mode; F/S numeric N=44) | R3 | 0.9083 | 0.8636 | 0.8636 | 0.9167 | 52/60 |
+| Multi-turn all turns (45/mode; F/S numeric N=36) | R0 | 0.8889 | 0.8750 | 0.8750 | 0.9111 | 39/45 |
+| Multi-turn all turns (45/mode; F/S numeric N=36) | R3 | 0.9222 | 0.9167 | 0.9167 | 0.9333 | 41/45 |
+| Multi-turn follow-ups (30/mode; F/S numeric N=21) | R0 | 0.8333 | 0.7857 | 0.7857 | 0.8667 | 24/30 |
+| Multi-turn follow-ups (30/mode; F/S numeric N=21) | R3 | 0.8833 | 0.8571 | 0.8571 | 0.9000 | 26/30 |
+
+Strict success is an explicit descriptive measure: C=2, F=2, S=2, P=1, with F/S=N/A accepted only for correct abstention. It adds no SPEC release gate. All-three-turn strict success is R0 10/15 versus R3 11/15. Scores were mode-blinded/randomized, with gold/reference evidence visible and one human rater; no inter-rater agreement can be estimated. R3 has higher point estimates, but **all paired human-metric 95% bootstrap intervals include zero** (B=1000, seed=42; single-turn clusters by fact family, multi-turn by conversation). These results do not establish a statistically conclusive human-quality improvement and were not used for TEST tuning.
+
+### 5.2 Quality failure propagation
+
+Conditional probability of current-turn strict failure given an immediately preceding strict failure, using actual generated history and only transitions 1→2 and 2→3:
+
+| Mode | Repeated failure / previous-failure opportunities | Rate | Recoveries |
+|---|---:|---:|---:|
+| R0 | 1/2 | 0.50 | 1 |
+| R3 | 0/1 | 0.00 | 1 |
+
+R0 repeated failure is `test-mt-09` turns 2→3 (`BLIND-MT-030`); R0 recovery is `test-mt-10` (`BLIND-MT-013`), and R3 recovery is `test-mt-06` (`BLIND-MT-012`). Correctness-only sensitivity (C<2) gives the same counts. Terminal turn-3 failures do not create a denominator. Infrastructure propagation is 0/0 (undefined), not zero percent. Very small conditional denominators are descriptive and do not imply causation.
+
+### 5.3 Budget accounting fix and verification
+
+- Each HTTP attempt, including internal retries, is registered before dispatch. Usable prompt/completion/cache usage resolves only its own exposure. Timeouts, cancellation, missing/incomplete/malformed usage and unknown earlier requests survive subsequent success and normal runner completion.
+- State-change callbacks persist known cost and unresolved-request count immediately. Finalization preserves the known subtotal plus $0.01 per unresolved request; repeated finalization does not duplicate reserves. Preflight rejection creates no outbound charge. Existing records remain readable.
+- Reservations are conservative **estimates**, not provider invoices or proof of actual failed-request billing. The historical estimate remains $0.245628; this remediation and human aggregation made no paid calls. Fixed headroom is an estimated guard, not a mathematically guaranteed maximum provider bill per request.
+- Current verification: `make lint` PASS (126 formatted files, strict mypy 80 source files, frontend typecheck); `ALLOW_EXTERNAL_LLM=false make test` PASS (184 backend tests, 1 opt-in Linux resource-probe skip; 45 frontend tests); frontend production build PASS. Previous 152 integration and 21 Chromium E2E results remain historical evidence and were not rerun in this offline remediation.
+- Phase 7 remains `IN_PROGRESS` for final PR review and acknowledgement of the documented provenance/ranking and in-process latency limitations. No merge, freeze change, retrieval rerun, paid generation or configuration tuning occurred.

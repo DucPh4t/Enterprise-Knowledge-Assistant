@@ -1,5 +1,5 @@
 {
-  "verification_instructions": "shasum -a 256 docs/results/phase7-review-bundle.tar.gz && tar -tzf docs/results/phase7-review-bundle.tar.gz",
+  "verification_instructions": "shasum -a 256 docs/results/phase7-review-bundle.tar.gz; tar -tzf docs/results/phase7-review-bundle.tar.gz; extract into the repo then run backend/.venv/bin/python -m evaluation.summarize_human_review",
   "commits": {
     "phase7_v2_multi_turn_prod": "d3bcedac541a0a508b4b04f4c0478d554b2fd01f",
     "phase7_v2_security_control": "1aea88d",
@@ -14,8 +14,8 @@
   "artifacts": {
     "docs/results/phase7-review-bundle.tar.gz": {
       "exists": true,
-      "size_bytes": 707717,
-      "sha256": "b35a3e33adba6e9c124f199944f9d4d718870917992a3561b3a72cf95d4ddd66",
+      "size_bytes": 1150140,
+      "sha256": "bccae84f1b27f41acf5f17e1881948a3c11a10774b8a8b420c411cc718026c8e",
       "status": "valid"
     },
     "runs/phase7_test_retrieval/manifest.json": {
@@ -185,6 +185,64 @@
       "size_bytes": 4062,
       "sha256": "bcdeed926525f0198cf1058ab69e421208e330d2fa3faa7c5233eadc12073775",
       "status": "valid"
+    },
+    "runs/phase7_human_review/blind_single_turn_rubric_v4_scored.jsonl": {
+      "exists": true,
+      "size_bytes": 1236347,
+      "sha256": "6f4e6ba8c7241b34dab2954e99e6ec74cedb18ca302a0e02a039e985212b407b",
+      "status": "valid"
+    },
+    "runs/phase7_human_review/blind_multi_turn_rubric_v4_scored.jsonl": {
+      "exists": true,
+      "size_bytes": 1499826,
+      "sha256": "0c5f3654fd4df4affa97f58ebc43bc9e700e0d15c921a659d951fb1f2e82d7f2",
+      "status": "valid"
+    },
+    "runs/phase7_human_review/single_turn_v4_review_events.jsonl": {
+      "exists": true,
+      "size_bytes": 16391,
+      "sha256": "7042e38bc01090c9c75274736f4269f2d07601f18e25578628bc8b72a8bbc448",
+      "status": "valid"
+    },
+    "runs/phase7_human_review/multi_turn_v4_review_events.jsonl": {
+      "exists": true,
+      "size_bytes": 12822,
+      "sha256": "3c11901ab5f23dbdb215c2e2cebd7b1008cedfa095e31c0906993c37a9504078",
+      "status": "valid"
+    },
+    "runs/phase7_human_review/progress.json": {
+      "exists": true,
+      "size_bytes": 2130,
+      "sha256": "3f37afa1a3e8facbb875b51821eedb34106abd0fe67b94a8edbe25b8e75c846f",
+      "status": "valid"
+    },
+    "runs/phase7_human_review/summary.json": {
+      "exists": true,
+      "size_bytes": 62774,
+      "sha256": "69754cde61144100335529a61e2a634977be61584dc08e13c8057611a13e2b03",
+      "status": "valid"
+    },
+    "docs/results/phase7-human-results.md": {
+      "exists": true,
+      "size_bytes": 6563,
+      "sha256": "19a3dc90b6459a0ab534e225324d31b09d0e1ab3eb2d9d7dc892088723532b2f",
+      "status": "valid"
+    },
+    "docs/results/phase7-human-summary.json": {
+      "exists": true,
+      "size_bytes": 62774,
+      "sha256": "69754cde61144100335529a61e2a634977be61584dc08e13c8057611a13e2b03",
+      "status": "valid"
     }
+  },
+  "human_review": {
+    "status": "SCORED",
+    "single_turn_items": 120,
+    "multi_turn_conversations": 30,
+    "multi_turn_turns": 90,
+    "source": "Explicit user scores confirmed in this conversation; event logs included in bundle.",
+    "source_packets_preserved": true,
+    "summary_path": "docs/results/phase7-human-summary.json",
+    "phase7_status": "IN_PROGRESS; final PR review, no merge"
   }
 }

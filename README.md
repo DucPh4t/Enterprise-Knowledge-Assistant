@@ -4,7 +4,7 @@ Bilingual (Vietnamese/English) Enterprise RAG assistant for the synthetic organi
 
 ## Current Status
 
-Phases 1–6 are merged (`a7906e7`). Phase 7 automated evaluation (`R0–R5` on 150 frozen TEST queries, 60-query generation, production `ChatService` `H0` 45-turn multi-turn, `SEC19`/`SEC20` canary/malicious-doc probes, `152` integration & `21` E2E security checks, and instrumented `ChatService` latency/RAM) is complete on `codex/phase7-evaluation`; see [docs/STATUS.md](docs/STATUS.md), [docs/results/evaluation.md](docs/results/evaluation.md), and [docs/results/phase7-artifacts-manifest.json](docs/results/phase7-artifacts-manifest.json) (awaiting Human Rubric scoring).
+Phases 1–6 are merged (`a7906e7`). Phase 7 automated evaluation (`R0–R5` on 150 frozen TEST queries, 60-query generation, production `ChatService` `H0` 45-turn multi-turn, `SEC19`/`SEC20` canary/malicious-doc probes, `152` integration & `21` E2E security checks, and instrumented `ChatService` latency/RAM) is complete on `codex/phase7-evaluation`; see [docs/STATUS.md](docs/STATUS.md), [docs/results/evaluation.md](docs/results/evaluation.md), and [docs/results/phase7-artifacts-manifest.json](docs/results/phase7-artifacts-manifest.json) Human Rubric is complete (120 single-turn + 90 multi-turn scores); see [human results and limitations](docs/results/phase7-human-results.md). The branch remains unmerged and under final review.
 
 ## Quickstart (Local Host)
 
