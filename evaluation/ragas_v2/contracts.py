@@ -5,7 +5,13 @@ import json
 import os
 from pathlib import Path
 
-METRICS = ("faithfulness", "answer_relevancy", "context_precision", "context_recall", "correctness")
+METRICS = (
+    "faithfulness",
+    "answer_relevancy",
+    "context_precision",
+    "context_recall",
+    "correctness",
+)
 
 
 def sha(path: Path) -> str:

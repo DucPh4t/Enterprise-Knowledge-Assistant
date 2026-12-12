@@ -57,3 +57,17 @@ def test_unknown_metric_is_not_silently_enabled(v2_root):
     c = inputs.load_dev(v2_root)[0]
     with pytest.raises(ValueError, match="metric"):
         inputs.eligibility(c, "answer_accuracy")
+
+
+def test_principal_fixture_cannot_be_changed_to_expand_acl(v2_root):
+    inputs = module()
+    path = v2_root / "data/benchmark/principals.json"
+    original = path.read_bytes()
+    changed = json.loads(original)
+    changed["employee_eng"]["role"] = "admin"
+    path.write_text(json.dumps(changed))
+    try:
+        with pytest.raises(ValueError, match="principals"):
+            inputs.load_dev(v2_root)
+    finally:
+        path.write_bytes(original)

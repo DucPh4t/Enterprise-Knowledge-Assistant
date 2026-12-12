@@ -13,7 +13,7 @@ from evaluation.ragas_contract import (
 )
 from evaluation.research_ragas_v2 import enrich
 
-from .contracts import METRICS
+from .contracts import METRICS, sha
 
 
 def _authority(root):
@@ -68,14 +68,24 @@ def authorized_contexts(root: Path, q, contexts, principal=None):
 
 
 def load_dev(root: Path, control_path: Path | None = None):
+    lock = json.loads((root / "data/benchmark/benchmark.lock.json").read_text())
+    if sha(root / "data/benchmark/principals.json") != lock["files"]["principals"]:
+        raise ValueError("Frozen principals changed")
     run = root / "runs/phase7_ragas_dev_generation_v1"
     raw = read_rows(run / "ragas_samples.jsonl")
     validate_dev_capture(root, run / "ragas_samples.jsonl", raw)
     questions = {r["id"]: r for r in read_rows(root / "data/benchmark/dev/questions.jsonl")}
+    mapping = {
+        m["question_id"]: m for m in read_rows(root / "data/benchmark/dev/gold_mapping.jsonl")
+    }
     natural = enrich(raw, questions)
     parent = {r["sample_id"]: r for r in natural}
     controls = read_rows(control_path or root / "docs/results/ragas/v2/controls.proposed.jsonl")
-    if len(controls) != 24 or len({c["sample_id"] for c in controls}) != 24:
+    if (
+        len(controls) != 24
+        or {c["sample_id"] for c in controls} != {f"CTRL-{i:03}" for i in range(1, 25)}
+        or any(c.get("cohort") != "synthetic_control" for c in controls)
+    ):
         raise ValueError("Exactly24 unique control proposals required")
     manifest, _ = _authority(root)
     cases = []
@@ -143,6 +153,12 @@ def load_dev(root: Path, control_path: Path | None = None):
                 principal=principal,
                 evaluation_as_of=q["evaluation_as_of"],
                 source_sha256=digest(row),
+                evidence_units=mapping.get(q["id"], {"evidence_units": []})["evidence_units"],
+                context_chunk_ids=[e["chunk_id"] for e in ctx_meta],
+                dev_partition="development"
+                if q["fact_family"]
+                in {"eng-staging-reset", "eng-git-pr-size", "eng-api-pagination"}
+                else "verification_exposed_dev",
                 parent_id=row.get("parent_sample_id"),
                 mutation=row.get("mutation"),
             )

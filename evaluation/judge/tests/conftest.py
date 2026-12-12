@@ -29,4 +29,8 @@ def v2_root(tmp_path_factory):
         root / "docs/results/ragas/v2/controls.proposed.jsonl",
         target / "docs/results/ragas/v2/controls.proposed.jsonl",
     )
+    shutil.copy2(
+        root / "docs/results/ragas/dev-calibration-manifest.json",
+        target / "docs/results/ragas/dev-calibration-manifest.json",
+    )
     return target

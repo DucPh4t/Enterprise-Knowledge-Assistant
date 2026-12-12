@@ -217,9 +217,9 @@ def eligible(row, metric):
     return disposition(row) == "eligible"
 
 
-def estimate_scope(rows):
+def estimate_scope(rows, metrics=None):
     by_metric = {}
-    for name in (*CORE, "answer_accuracy_optional"):
+    for name in metrics or (*CORE, "answer_accuracy_optional"):
         candidates = [r for r in rows if eligible(r, name)]
         prompts = [p for r in candidates for p in metric_prompts(r, name)]
         chars = sum(map(len, prompts))
