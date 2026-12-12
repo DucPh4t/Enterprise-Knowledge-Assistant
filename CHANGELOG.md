@@ -4,6 +4,10 @@ All notable changes to Enterprise Knowledge Assistant (EKA) are documented here.
 
 ## [Unreleased]
 
+### Phase 8 — Planning
+
+- Prepared the SPEC V1.6 deployment/observability/release plan from merged main `01f510c`, including P8.01–P8.06 and A08-1–A08-8, explicit tests and evidence. No Phase 8 implementation or release action has started.
+
 ### Phase 7 — Human evaluation and budget accounting
 
 - Recorded explicit user acceptance on 2026-12-12 with the documented limits and authorized PR #5 merge after final-head CI; frozen inputs, measurements and all 210 human ratings remain unchanged.
