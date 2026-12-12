@@ -1,0 +1,112 @@
+{
+  "status": "DRY_RUN_NOT_SCORED",
+  "judge_config": {
+    "model": "ag/gemini-4-hydrogen-medium",
+    "base_url": "http://127.0.0.1:20128/v1",
+    "ragas_version": "0.4.4",
+    "openai_version": "3.68.0",
+    "instructor_version": "1.18.0",
+    "metrics": [
+      "faithfulness",
+      "factual_correctness"
+    ],
+    "factual_mode": "f1",
+    "atomicity": "low",
+    "coverage": "high",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 2048,
+    "metric_attempts": 2,
+    "sdk_retries": 0,
+    "structured_adapter": "instructor.JSON",
+    "scope": "single_turn_only",
+    "code_sha256": {
+      "evaluation/run_ragas.py": "3790068062af2e22ed7d00992e7ad41a4e783f66c7d008301f797d58756ac425",
+      "evaluation/ragas_contract.py": "6756ae335f66be7e2e85a4f72a5395d0b2e805b28c25a7654f4b89a93a99f1de",
+      "evaluation/ragas_gateway.py": "29a99e7ba4ca093e69420b52f94bf5c000dcced1a5425a7a8ad076cb2b9d5ae8",
+      "evaluation/judge/uv.lock": "7f5b8b7cedc66537f9e4be46f35c583499d243e134048d90d05e467e4e52ed39",
+      "backend/app/generation/context.py": "30558a05ecbc33bbc2f4b2ae291e01a01d79fe988125b44c74c0e85082463f5f"
+    },
+    "metric_package_sha256": {
+      "faithfulness/__init__.py": "034f4b9eaf1cbca69701cbd2a842f3ba2ddb5a668d7bf260552cf45c03d14052",
+      "faithfulness/metric.py": "f3850ad76e173c932dff09464489934f7df7c499a8e43b178cd69f339511965d",
+      "faithfulness/util.py": "255ebb3305934a3c5769ecfd395d5825050a62b3f03f09b5e18647c3f651776d",
+      "factual_correctness/__init__.py": "e32ef7b5592f7a091c5c10e7eac6d9df2a4054c8572e9669a2791c4369049456",
+      "factual_correctness/metric.py": "0bcce5e0df3a5f64f8700b1cbee26f98f1efa47433b3a12beca4a64bffdc5a11",
+      "factual_correctness/util.py": "9b463ce4ccc2215280056f0da330a48a99fdac36314e1b13308aab10d2196931"
+    }
+  },
+  "judge_config_sha256": "17d52d8793e6d11975ac9e34ae62b00d64a920cac7f4d9c70decdef3d6c77665",
+  "dev_plan": {
+    "schema_version": 1,
+    "split": "dev",
+    "modes": [
+      "R0",
+      "R3"
+    ],
+    "planned_outputs": 24,
+    "question_ids": [
+      "dev-001",
+      "dev-002",
+      "dev-009",
+      "dev-010",
+      "dev-019",
+      "dev-020",
+      "dev-026",
+      "dev-027",
+      "dev-033",
+      "dev-037",
+      "dev-038",
+      "dev-047"
+    ],
+    "question_hashes": {
+      "dev-001": "a1d13665777405141733253a6e6ce61ba86f35ca7edab0325bd8c6987e4dbdd8",
+      "dev-002": "66b5e2bda9122adf4beeb9eaf631bcf1bd4e2e7a8c3301477ca2437114c47949",
+      "dev-009": "7462ce7147c2545ddb691c79ddd563e5a6b252f8174efde9eb3952645bafbdde",
+      "dev-010": "1be157ec4c90642d38aaacc4055b3c41f0c6a94db164f17eace610f5ea9d9e69",
+      "dev-019": "d48e58abb05f7c14d66350091962cd84bf2a68abb15328c7cddee326bf409610",
+      "dev-020": "f1d76da8dbcb26615c89561ea56b70adc7cd150b2cca8fa4298e6f6b8532e201",
+      "dev-026": "88b1245e23687ce3ece9475ef2e607ee87d83ffdc88ecd4a1107d69340754722",
+      "dev-027": "8efef24f192210fedc0c6cb788ccf9ecfa888cc9243e937ae4b6a8ebd31d6816",
+      "dev-033": "c84a4230f2e08ca640af572a6f1b0ee2e6ee0db6d95d15730cbe7e05321ca217",
+      "dev-037": "fefe3f7b0041c10a5822b721b5ad58b3de4bf103b3f2aa50630fc21355ecc58c",
+      "dev-038": "45f4f2ce4ebbb2cd9454b8530f6bfd1f238b63197be1963d2ffd30a0ce83e29d",
+      "dev-047": "1aeafac636736c14e88fe9c3a0129c9aee58d69918047d921f878262dca8e236"
+    },
+    "group_counts": {
+      "ordinary_answerable": 8,
+      "version_resolvable": 1,
+      "ordinary_unanswerable": 2,
+      "ambiguous_unresolved": 1
+    },
+    "benchmark_lock_sha256": "8781c462ee2f0b9af310eb2b2828a052a08c3adc76fc853733cc834bb3f176e5",
+    "metrics": [
+      "faithfulness",
+      "factual_correctness"
+    ],
+    "selection": "Frozen DEV metadata only; no TEST-based selection",
+    "human_review_status": "NOT_STARTED",
+    "phase8_status": "NOT_STARTED"
+  },
+  "cost_estimate": {
+    "planned_outputs": 120,
+    "dispositions": {
+      "eligible": 76,
+      "correct_abstention_na": 32,
+      "incorrect_abstention": 12
+    },
+    "native_metric_candidates": 76,
+    "traced_prompt_count": 456,
+    "traced_prompt_characters": 1561821,
+    "rough_input_tokens": [
+      390456,
+      780911
+    ],
+    "prompt_text_sha256": "038f23db40b033a49bb16c5ea6dd1b055d25b8d354c0c1a6cf3f0bb219e4a9b6",
+    "maximum_requests_one_metric_retry": 912,
+    "maximum_completion_tokens_one_metric_retry": 1867776,
+    "actual_invoice_usd": null,
+    "limits": "Prompt-only character heuristic, NOT Gemini tokenizer or OAuth quota conversion. Intermediate claims are placeholders; live claim length/thinking/retries add usage. No scores produced; no inference or telemetry requests made."
+  },
+  "dev_placeholder_note": "DEV estimate uses gold as placeholder only. Real DEV generation + human scores required; never counted as an evaluation."
+}

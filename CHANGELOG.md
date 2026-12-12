@@ -4,6 +4,10 @@ All notable changes to Enterprise Knowledge Assistant (EKA) are documented here.
 
 ## [Unreleased]
 
+### Phase 7 — Optional Ragas supplement
+
+- Prepared isolated pinned Ragas/Gemini judge via9router, DEV-only pilot generation/blind human packet, source/config-verified calibration gate, explicit quota ledger and read-only TEST disagreement reporting. No live calibration or TEST judge result claimed; primary Phase7 acceptance and all210 grades remain unchanged.
+
 ### Phase 7 — Human evaluation and budget accounting
 
 - Recorded explicit user acceptance on 2026-12-12 with the documented limits and authorized PR #5 merge after final-head CI; frozen inputs, measurements and all 210 human ratings remain unchanged.
