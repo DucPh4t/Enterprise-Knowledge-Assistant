@@ -314,19 +314,20 @@ async def _run_async(args: argparse.Namespace) -> int:
         if args.llm == "deepseek":
             aid_cap = attempt_id or ""
 
-            def _on_usage(tr: CostTracker, _u: Any) -> None:
+            def _on_usage(tr: CostTracker) -> None:
                 if aid_cap:
                     ledger.update_attempt(
                         attempt_id=aid_cap,
                         estimated_cost_usd=tr.total_cost_usd,
-                        calls=tr.call_count,
+                        calls=max(tr.call_count, tr.outbound_call_count),
                         status="in_progress",
+                        unknown_usage_calls=tr.unaccounted_call_count,
                     )
 
             tracker = CostTracker(
                 max_cost_usd=min(float(args.max_cost_usd), rem_budget),
                 min_call_headroom_usd=0.002,
-                on_record=_on_usage,
+                on_state_change=_on_usage,
             )
             llm_provider: Any = BudgetGuardedLLM(
                 DeepSeekLLMProvider(
@@ -567,6 +568,7 @@ async def _run_async(args: argparse.Namespace) -> int:
                 scope=f"production ChatService H0 45x{{{args.modes}}}",
                 trackers=[tr] if tr is not None else [],
                 in_flight=bool(getattr(lp, "in_flight", False)),
+                unknown_usage_calls=int(getattr(lp, "unknown_usage_calls", 0)),
                 completed=bool(locals().get("run_completed", False)),
                 error=(
                     None

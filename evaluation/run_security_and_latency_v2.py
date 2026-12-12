@@ -37,7 +37,11 @@ if str(ROOT / "backend") not in sys.path:
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from evaluation.phase7_lib import BudgetLedger, finalize_paid_attempt  # noqa: E402
+from evaluation.phase7_lib import (  # noqa: E402
+    BudgetGuardedLLM,
+    BudgetLedger,
+    finalize_paid_attempt,
+)
 from evaluation.run_retrieval import (  # noqa: E402
     BENCH,
     GRID_ANALYZERS,
@@ -112,15 +116,13 @@ def _host_ram_gb() -> float | None:
         return None
 
 
-class _RecordingLLM:
+class _RecordingLLM(BudgetGuardedLLM):
     """Wraps LLMProvider to record raw_output, call durations (incl. cancel), and summed usage."""
 
     def __init__(self, inner: Any) -> None:
-        self._inner = inner
-        self.model_name = inner.model_name
+        super().__init__(inner)
         self.last_raw_content: str = ""
         self.last_call_ms: float = 0.0
-        self.in_flight: bool = False
         self.attempt_durations_ms: list[float] = []
         self.last_usage: dict[str, Any] = {}
         self.total_usage: dict[str, Any] = {
@@ -144,10 +146,8 @@ class _RecordingLLM:
     async def generate(self, messages: list[LLMMessage], config: GenerationConfig) -> LLMResult:
         t0 = time.perf_counter()
         res: LLMResult | None = None
-        self.in_flight = True
         try:
-            res = await self._inner.generate(messages, config)
-            self.in_flight = False
+            res = await super().generate(messages, config)
             return res
         finally:
             dt = (time.perf_counter() - t0) * 1000.0
@@ -548,21 +548,27 @@ async def _run_async(args: argparse.Namespace) -> int:
         sec_tracker_box: list[CostTracker] = []
         lat_tracker_box: list[CostTracker] = []
 
-        def _flush_cost(_tr: CostTracker, _u: Any) -> None:
+        def _flush_cost(_tr: CostTracker) -> None:
             if aid_cap:
                 total_est = sum(t.total_cost_usd for t in (*sec_tracker_box, *lat_tracker_box))
-                total_calls = sum(t.call_count for t in (*sec_tracker_box, *lat_tracker_box))
+                total_calls = sum(
+                    max(t.call_count, t.outbound_call_count)
+                    for t in (*sec_tracker_box, *lat_tracker_box)
+                )
                 ledger.update_attempt(
                     attempt_id=aid_cap,
                     estimated_cost_usd=total_est,
                     calls=total_calls,
                     status="in_progress",
+                    unknown_usage_calls=sum(
+                        t.unaccounted_call_count for t in (*sec_tracker_box, *lat_tracker_box)
+                    ),
                 )
 
         sec_tracker = CostTracker(
             max_cost_usd=effective_cap,
             min_call_headroom_usd=0.002 if args.llm == "deepseek" else 0.0,
-            on_record=_flush_cost,
+            on_state_change=_flush_cost,
         )
         sec_tracker_box.append(sec_tracker)
 
@@ -747,11 +753,16 @@ async def _run_async(args: argparse.Namespace) -> int:
             s.commit()
 
         # 3. Single-request instrumented ChatService latency (5 warmup + 30 measured R3)
-        lat_cap = max(effective_cap - sec_tracker.total_cost_usd, 0.0)
+        lat_cap = max(
+            effective_cap
+            - sec_tracker.total_cost_usd
+            - sec_tracker.unaccounted_call_count * sec_tracker.unknown_call_reserve_usd,
+            0.0,
+        )
         lat_tracker = CostTracker(
             max_cost_usd=lat_cap,
             min_call_headroom_usd=0.002 if args.llm == "deepseek" else 0.0,
-            on_record=_flush_cost,
+            on_state_change=_flush_cost,
         )
         lat_tracker_box.append(lat_tracker)
         run_completed = False
@@ -954,6 +965,9 @@ async def _run_async(args: argparse.Namespace) -> int:
                 getattr(locals().get("sec_llm"), "in_flight", False)
                 or getattr(locals().get("lat_llm"), "in_flight", False)
             )
+            unresolved_usage = int(
+                getattr(locals().get("sec_llm"), "unknown_usage_calls", 0)
+            ) + int(getattr(locals().get("lat_llm"), "unknown_usage_calls", 0))
             finalize_paid_attempt(
                 ledger=ledger,
                 attempt_id=attempt_id,
@@ -964,6 +978,7 @@ async def _run_async(args: argparse.Namespace) -> int:
                     *locals().get("lat_tracker_box", []),
                 ],
                 in_flight=in_fl,
+                unknown_usage_calls=unresolved_usage,
                 completed=bool(locals().get("run_completed", False)),
                 error=(
                     None

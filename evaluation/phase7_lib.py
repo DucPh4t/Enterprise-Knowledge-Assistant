@@ -77,6 +77,8 @@ class BudgetLedger:
         return float(entry.get("estimated_cost_usd") or 0.0)
 
     def _entry_unknown_reserve(self, entry: dict[str, Any]) -> float:
+        if "unknown_usage_calls" in entry:
+            return int(entry["unknown_usage_calls"]) * self.unknown_attempt_reserve_usd
         if entry.get("status") == "unknown_usage":
             return float(entry.get("unknown_reserve_usd", self.unknown_attempt_reserve_usd))
         return 0.0
@@ -144,6 +146,7 @@ class BudgetLedger:
         calls: int,
         status: str = "in_progress",
         error: str | None = None,
+        unknown_usage_calls: int | None = None,
     ) -> None:
         """Persist incremental cost for an active attempt without touching prior attempts."""
         data = self._read_data()
@@ -157,16 +160,24 @@ class BudgetLedger:
                     else prev_known
                 )
                 entry["calls"] = max(int(entry.get("calls") or 0), calls)
-                entry["status"] = status
+                unresolved = (
+                    unknown_usage_calls
+                    if unknown_usage_calls is not None
+                    else int(
+                        entry.get(
+                            "unknown_usage_calls", int(entry.get("status") == "unknown_usage")
+                        )
+                    )
+                )
+                if status == "unknown_usage" and unknown_usage_calls is None:
+                    unresolved = max(unresolved, 1)
+                if unresolved < 0:
+                    raise ValueError("unknown_usage_calls cannot be negative")
+                entry["unknown_usage_calls"] = unresolved
+                entry["status"] = "unknown_usage" if unresolved else status
                 entry["updated_at"] = datetime.now(UTC).isoformat()
                 entry["estimated_cost_usd"] = round(new_known, 6)
-                if status == "unknown_usage":
-                    # Set once per attempt (never stack duplicate reserve on repeated finalize)
-                    entry["unknown_reserve_usd"] = float(
-                        entry.get("unknown_reserve_usd") or self.unknown_attempt_reserve_usd
-                    )
-                else:
-                    entry["unknown_reserve_usd"] = 0.0
+                entry["unknown_reserve_usd"] = unresolved * self.unknown_attempt_reserve_usd
                 if error is not None:
                     entry["error"] = error
                 break
@@ -183,6 +194,7 @@ class BudgetLedger:
         attempt_id: str | None = None,
         status: str = "completed",
         error: str | None = None,
+        unknown_usage_calls: int | None = None,
     ) -> str:
         """Record or finalize a paid attempt, always preserving prior attempts and known spend."""
         if attempt_id is not None:
@@ -192,18 +204,27 @@ class BudgetLedger:
                 calls=calls,
                 status=status,
                 error=error,
+                unknown_usage_calls=unknown_usage_calls,
             )
             return attempt_id
         new_id = f"{run_id}__{datetime.now(UTC).strftime('%Y%m%dT%H%M%SZ')}_{uuid4().hex[:6]}"
         data = self._read_data()
         entries = list(data.get("entries", []))
         known_cost = round(float(estimated_cost_usd or 0.0), 6)
-        unknown_reserve = self.unknown_attempt_reserve_usd if status == "unknown_usage" else 0.0
+        unresolved = (
+            unknown_usage_calls
+            if unknown_usage_calls is not None
+            else int(status == "unknown_usage")
+        )
+        if unresolved < 0:
+            raise ValueError("unknown_usage_calls cannot be negative")
+        unknown_reserve = unresolved * self.unknown_attempt_reserve_usd
         entry: dict[str, Any] = {
             "attempt_id": new_id,
             "run_id": run_id,
             "scope": scope,
-            "status": status,
+            "status": "unknown_usage" if unresolved else status,
+            "unknown_usage_calls": unresolved,
             "calls": calls,
             "estimated_cost_usd": known_cost,
             "unknown_reserve_usd": unknown_reserve,
@@ -935,19 +956,33 @@ def build_blind_multi_turn_rubric_v2(
 
 
 class BudgetGuardedLLM:
-    """Tracks whether an outbound LLM call is in-flight for accurate interruption accounting."""
+    """Keep unresolved request history independently of the current request's state."""
 
     def __init__(self, inner: Any) -> None:
         self._inner = inner
         self.model_name: str = str(getattr(inner, "model_name", "unknown"))
         self.provider_name: str = str(getattr(inner, "provider_name", "unknown"))
         self.in_flight: bool = False
+        self._unknown_usage_calls = 0
+
+    @property
+    def unknown_usage_calls(self) -> int:
+        tracker = getattr(self._inner, "cost_tracker", None)
+        return max(self._unknown_usage_calls, int(getattr(tracker, "unaccounted_call_count", 0)))
 
     async def generate(self, messages: Any, config: Any) -> Any:
         self.in_flight = True
-        res = await self._inner.generate(messages, config)
-        self.in_flight = False
-        return res
+        try:
+            return await self._inner.generate(messages, config)
+        except BaseException:
+            # Real DeepSeek accounting starts at the HTTP dispatch boundary, so preflight
+            # rejection is distinguishable from an actual request with missing usage.
+            tracker = getattr(self._inner, "cost_tracker", None)
+            if not hasattr(tracker, "unaccounted_call_count"):
+                self._unknown_usage_calls += 1
+            raise
+        finally:
+            self.in_flight = False
 
 
 def finalize_paid_attempt(
@@ -960,16 +995,25 @@ def finalize_paid_attempt(
     in_flight: bool,
     completed: bool,
     error: str | None = None,
+    unknown_usage_calls: int = 0,
 ) -> None:
     """Finalize a paid attempt in finally without losing known spend or stacking reserves."""
     if attempt_id is None:
         return
     known_cost = round(sum(float(getattr(t, "total_cost_usd", 0.0)) for t in trackers), 6)
-    calls = sum(int(getattr(t, "call_count", 0)) for t in trackers)
-    if completed:
-        status = "completed"
-    elif in_flight:
+    calls = sum(
+        max(int(getattr(t, "call_count", 0)), int(getattr(t, "outbound_call_count", 0)))
+        for t in trackers
+    )
+    unresolved = max(
+        unknown_usage_calls,
+        sum(int(getattr(t, "unaccounted_call_count", 0)) for t in trackers),
+        int(in_flight),
+    )
+    if unresolved:
         status = "unknown_usage"
+    elif completed:
+        status = "completed"
     elif calls == 0:
         status = "cancelled_before_call"
     else:
@@ -982,4 +1026,5 @@ def finalize_paid_attempt(
         attempt_id=attempt_id,
         status=status,
         error=error,
+        unknown_usage_calls=unresolved,
     )

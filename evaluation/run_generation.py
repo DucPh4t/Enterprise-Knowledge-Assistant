@@ -129,18 +129,19 @@ async def _run_async(args: argparse.Namespace) -> int:
         attempt_id = ledger.start_attempt(run_id=args.run_id, scope="single-turn generation")
         aid_cap = attempt_id
 
-        def _on_usage(tr: CostTracker, _u: Any) -> None:
+        def _on_usage(tr: CostTracker) -> None:
             ledger.update_attempt(
                 attempt_id=aid_cap,
                 estimated_cost_usd=tr.total_cost_usd,
-                calls=tr.call_count,
+                calls=max(tr.call_count, tr.outbound_call_count),
                 status="in_progress",
+                unknown_usage_calls=tr.unaccounted_call_count,
             )
 
         tracker = CostTracker(
             max_cost_usd=min(float(args.max_cost_usd), rem),
             min_call_headroom_usd=0.002,
-            on_record=_on_usage,
+            on_state_change=_on_usage,
         )
         llm_provider: Any = BudgetGuardedLLM(
             DeepSeekLLMProvider(
@@ -317,6 +318,7 @@ async def _run_async(args: argparse.Namespace) -> int:
             scope="single-turn generation",
             trackers=[tracker],
             in_flight=llm_provider.in_flight,
+            unknown_usage_calls=llm_provider.unknown_usage_calls,
             completed=run_completed,
             error=run_error,
         )

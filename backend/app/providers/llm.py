@@ -59,10 +59,17 @@ class CostTracker:
     history: list[LLMUsage] = field(default_factory=list)
     min_call_headroom_usd: float = 0.0
     on_record: Callable[[CostTracker, LLMUsage], None] | None = None
+    on_state_change: Callable[[CostTracker], None] | None = None
+    outbound_call_count: int = 0
+    unaccounted_call_count: int = 0
+    unknown_call_reserve_usd: float = 0.01
 
     def check_budget_before_call(self) -> None:
-        projected = self.total_cost_usd + max(self.min_call_headroom_usd, 0.0)
-        if self.total_cost_usd >= self.max_cost_usd or (
+        conservative_cost = (
+            self.total_cost_usd + self.unaccounted_call_count * self.unknown_call_reserve_usd
+        )
+        projected = conservative_cost + max(self.min_call_headroom_usd, 0.0)
+        if conservative_cost >= self.max_cost_usd or (
             self.min_call_headroom_usd > 0 and projected > self.max_cost_usd
         ):
             raise ServiceUnavailableError(
@@ -93,6 +100,13 @@ class CostTracker:
         )
         return round(cost, 8)
 
+    def begin_request(self) -> None:
+        """Persist uncertain exposure before each HTTP attempt, including provider retries."""
+        self.outbound_call_count += 1
+        self.unaccounted_call_count += 1
+        if self.on_state_change is not None:
+            self.on_state_change(self)
+
     def record(self, usage: LLMUsage) -> None:
         self.call_count += 1
         self.total_prompt_tokens += usage.prompt_tokens
@@ -101,8 +115,12 @@ class CostTracker:
         self.total_cache_miss_tokens += usage.prompt_cache_miss_tokens
         self.total_cost_usd = round(self.total_cost_usd + usage.estimated_cost_usd, 8)
         self.history.append(usage)
+        if self.unaccounted_call_count:
+            self.unaccounted_call_count -= 1
         if self.on_record is not None:
             self.on_record(self, usage)
+        if self.on_state_change is not None:
+            self.on_state_change(self)
 
 
 class DeepSeekLLMProvider:
@@ -192,11 +210,23 @@ class DeepSeekLLMProvider:
         return payload
 
     def _parse_usage(self, raw_usage: dict[str, Any]) -> LLMUsage:
-        prompt_tokens = int(raw_usage.get("prompt_tokens", 0) or 0)
-        completion_tokens = int(raw_usage.get("completion_tokens", 0) or 0)
-        total_tokens = int(raw_usage.get("total_tokens", prompt_tokens + completion_tokens) or 0)
-        cache_hit = int(raw_usage.get("prompt_cache_hit_tokens", 0) or 0)
-        cache_miss = int(raw_usage.get("prompt_cache_miss_tokens", 0) or 0)
+        def count(name: str, default: int | None = None) -> int:
+            value = raw_usage.get(name, default)
+            if not isinstance(value, int) or isinstance(value, bool) or value < 0:
+                raise ValueError(f"Invalid or missing usage counter: {name}")
+            return value
+
+        prompt_tokens = count("prompt_tokens")
+        completion_tokens = count("completion_tokens")
+        total_tokens = count("total_tokens", prompt_tokens + completion_tokens)
+        if total_tokens != prompt_tokens + completion_tokens:
+            raise ValueError("Inconsistent total token usage")
+        cache_hit = count("prompt_cache_hit_tokens", 0)
+        cache_miss = count("prompt_cache_miss_tokens", prompt_tokens - cache_hit)
+        if cache_hit == 0 and cache_miss == 0:
+            cache_miss = prompt_tokens
+        if cache_hit + cache_miss != prompt_tokens:
+            raise ValueError("Cache token counts do not match prompt usage")
         cost = self._cost_tracker.estimate_usage_cost(
             prompt_tokens=prompt_tokens,
             completion_tokens=completion_tokens,
@@ -234,6 +264,8 @@ class DeepSeekLLMProvider:
             transport=self._transport,
         ) as client:
             for attempt in range(self._max_retries + 1):
+                self._cost_tracker.check_budget_before_call()
+                self._cost_tracker.begin_request()
                 try:
                     response = await client.post(endpoint, headers=headers, json=payload)
                 except httpx.TimeoutException as exc:
@@ -290,6 +322,28 @@ class DeepSeekLLMProvider:
 
                 try:
                     data = response.json()
+                except ValueError as exc:
+                    raise DomainError(
+                        code=DomainErrorCode.GENERATION_INVALID,
+                        message="Phản hồi từ dịch vụ LLM không đúng định dạng mong đợi.",
+                        status_code=502,
+                    ) from exc
+
+                # A successful response without usable usage is not a known zero-cost call.
+                # Account a usable bill even if the choices payload later fails validation.
+                usage = LLMUsage()
+                raw_usage = data.get("usage") if isinstance(data, dict) else None
+                if isinstance(raw_usage, dict):
+                    try:
+                        parsed_usage = self._parse_usage(raw_usage)
+                    except (TypeError, ValueError, OverflowError):
+                        pass
+                    else:
+                        if parsed_usage.prompt_tokens > 0 and parsed_usage.completion_tokens >= 0:
+                            usage = parsed_usage
+                            self._cost_tracker.record(usage)
+
+                try:
                     choices = data["choices"]
                     first_choice = choices[0]
                     content = str(first_choice["message"]["content"])
@@ -301,8 +355,6 @@ class DeepSeekLLMProvider:
                         status_code=502,
                     ) from exc
 
-                usage = self._parse_usage(data.get("usage") or {})
-                self._cost_tracker.record(usage)
                 elapsed_ms = round((time.perf_counter() - started) * 1000.0, 2)
 
                 return LLMResult(

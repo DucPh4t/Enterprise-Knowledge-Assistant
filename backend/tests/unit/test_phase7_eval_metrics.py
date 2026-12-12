@@ -523,6 +523,7 @@ def test_budget_precheck_mock_transport_and_unknown_usage(tmp_path: Path) -> Non
         scope="cancel",
         trackers=[tr_cancel],
         in_flight=guarded.in_flight,
+        unknown_usage_calls=guarded.unknown_usage_calls,
         completed=False,
         error="CancelledError",
     )
