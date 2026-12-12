@@ -128,6 +128,38 @@ def audit_rankings(
     )
 
 
+def audit_latency_observations(
+    observations: list[dict[str, Any]], summary: dict[str, Any]
+) -> dict[str, int]:
+    successful = 0
+    measured = [r for r in observations if r["phase"] == "measured"]
+    for row in observations:
+        if row["status_ok"] != "True":
+            assert row["failure_reason"] and row["done"] == "False"
+            continue
+        assert row["done"] == "True" and not row["error"]
+        times = [
+            float(row[k])
+            for k in (
+                "time_to_first_progress_ms",
+                "time_to_first_visible_answer_ms",
+                "browser_total_ms",
+            )
+        ]
+        assert all(math.isfinite(t) for t in times) and 0 <= times[0] <= times[1] <= times[2]
+        successful += 1
+    assert len(observations) - successful == summary["failure_count"]
+    measured_successful = sum(r["status_ok"] == "True" for r in measured)
+    return dict(
+        planned=len(observations),
+        successful=successful,
+        failed=len(observations) - successful,
+        measured_planned=len(measured),
+        measured_successful=measured_successful,
+        measured_failed=len(measured) - measured_successful,
+    )
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--retrieval", default="runs/phase7_a07_retrieval_provenance_v2")
@@ -232,18 +264,8 @@ def main() -> int:
         assert summary["code_provenance"]["git_dirty"] is False
         assert summary["warmup_queries"] == 5 and summary["measured_queries"] == 30
         assert summary["concurrency"] == 1 and summary["low_memory_429_capacity_verified"]
-        assert summary["failure_count"] == 0 and len(observations) == 35
-        for row in observations:
-            assert row["status_ok"] == "True" and row["done"] == "True" and not row["error"]
-            times = [
-                float(row[k])
-                for k in (
-                    "time_to_first_progress_ms",
-                    "time_to_first_visible_answer_ms",
-                    "browser_total_ms",
-                )
-            ]
-            assert all(math.isfinite(t) for t in times) and 0 <= times[0] <= times[1] <= times[2]
+        assert len(observations) == 35
+        report["latency_denominators"] = audit_latency_observations(observations, summary)
         report["latency"] = summary
     else:
         assert args.allow_pending, "Supplemental latency not finished"

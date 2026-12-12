@@ -944,11 +944,8 @@ async def _run_async(args: argparse.Namespace) -> int:
         cold_rows = [r for r in latency_rows if r["phase"] == "first_after_setup"]
 
         def _pct(col: str, pct: int) -> float | None:
-            return (
-                round(float(np.percentile([r[col] for r in measured], pct)), 1)
-                if measured
-                else None
-            )
+            values = [r[col] for r in measured if isinstance(r.get(col), (int, float))]
+            return round(float(np.percentile(values, pct)), 1) if values else None
 
         if sec_results:
             with (run_dir / "security.jsonl").open("w", encoding="utf-8") as fh:
@@ -1060,14 +1057,19 @@ async def _run_async(args: argparse.Namespace) -> int:
                 else "non_stream_ChatService"
             ),
             "browser_metrics": {
-                key: {"p50_ms": _pct(key, 50), "p95_ms": _pct(key, 95)}
+                key: {
+                    "p50_ms": _pct(key, 50),
+                    "p95_ms": _pct(key, 95),
+                    "valid_n": sum(isinstance(r.get(key), (int, float)) for r in measured),
+                    "planned_n": len(measured),
+                }
                 for key in (
                     "time_to_first_progress_ms",
                     "time_to_first_visible_answer_ms",
                     "browser_total_ms",
                 )
             }
-            if browser_probe and not failure_count
+            if browser_probe
             else None,
             "test_lock_checks": test_lock,
             "artifact_checks": artifact_checks,

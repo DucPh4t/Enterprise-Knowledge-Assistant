@@ -118,3 +118,36 @@ def test_ranking_audit_does_not_trust_output_answerability(tmp_path):
     (tmp_path / "summary.json").write_text("{}")
     with pytest.raises(ValueError, match="Frozen query metadata mismatch"):
         mod.audit_rankings(tmp_path, questions, {})
+
+
+def test_latency_audit_keeps_real_failures_in_planned_denominator():
+    mod = importlib.import_module("evaluation.audit_a07_evidence")
+    assert hasattr(mod, "audit_latency_observations"), "Failed measurements must stay reportable"
+    good = dict(
+        phase="measured",
+        status_ok="True",
+        done="True",
+        error="",
+        time_to_first_progress_ms="1",
+        time_to_first_visible_answer_ms="2",
+        browser_total_ms="3",
+    )
+    bad = dict(
+        phase="measured",
+        status_ok="False",
+        done="False",
+        error="TimeoutError",
+        failure_reason="TimeoutError",
+        time_to_first_progress_ms="",
+        time_to_first_visible_answer_ms="",
+        browser_total_ms="",
+    )
+    counts = mod.audit_latency_observations([good, bad], {"failure_count": 1})
+    assert counts == {
+        "planned": 2,
+        "successful": 1,
+        "failed": 1,
+        "measured_planned": 2,
+        "measured_successful": 1,
+        "measured_failed": 1,
+    }
