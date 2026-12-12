@@ -184,3 +184,47 @@ R0 repeated failure is `test-mt-09` turns 2→3 (`BLIND-MT-030`); R0 recovery is
 - Active runners now atomically reserve a new `runs/<run_id>` directory before benchmark/model setup. Reusing any existing directory or supplying a path traversal ID fails without overwriting published artifacts. Legacy paid runners reject immediately and direct callers to the current runners. Failed setup can leave an empty reserved directory; use a new run ID for the next attempt.
 - Current local verification: `make lint` PASS (127 formatted files, strict mypy 80 source files, frontend typecheck); `ALLOW_EXTERNAL_LLM=false make test` PASS (194 backend tests, 1 opt-in Linux resource-probe skip; 45 frontend tests). Frontend production build previously passed. Previous 152 combined integration results remain historical evidence; CI on `2ebbd47` separately passed SSE security integration and Chromium browser acceptance. See [final review](phase7-final-review.md) for scope and remaining limitations.
 - Phase 7 remains `IN_PROGRESS` for final PR review and acknowledgement of the documented provenance/ranking and in-process latency limitations. No merge, freeze change, retrieval rerun, paid generation or configuration tuning occurred.
+
+
+## 6. A07 evidence reconciliation supplement (2026-12-12)
+
+See the [gate-by-gate matrix](phase7-a07-gate-matrix.md), [read-only machine audit](phase7-a07-supplement.json) and [supplement manifest/bundle instructions](phase7-a07-supplement-manifest.json). This is additional evidence; original output artifacts, frozen configuration and all 210 human ratings remain unchanged. It does not mark Phase 7 DONE or authorize merge.
+
+### 6.1 Exact retrieval replay
+
+Clean commit `70814ed` ran all 150 queries ×R0–R5 without result caches using the same locked configuration. All900 records retain the complete returned ranking, source identities and raw scores. All660 positive chunk/source K=1,3,5 and sufficient-set recomputations passed. All900 top-five outputs match the original artifact; quality aggregates are identical, zero ACL leaks and zero reranker truncations. This closes the independently auditable retrieval-ranking gap; it does not retroactively change the dirty provenance of the old generation run. No TEST tuning occurred.
+
+### 6.2 Shared-sidecar and Chromium SSE timing
+
+Clean commit `e6364e9`, real `deepseek-chat`, CPU float32 shared BGE sidecar (two OMP/MKL threads), production ChatStream/ValidatedChatResponse/frontend SSE parser, loopback HTTP and Chromium. Prevalidated PG fixture principals exclude JWT/login and the full React application from this timing scope. The first answer text is inserted and observed after two animation frames, a browser paint opportunity rather than a physical-display timestamp.
+
+Five excluded warm-up requests (including one first/cold-model request) precede30 measured requests. All35 succeeded, zero failed/unknown-usage requests; concurrency 1, low_memory second-principal429 verified. A fresh sidecar metadata snapshot was `lazy` before the first request and returned the pinned revisions afterward. The first request took23,164.55 ms; N=1 is not a cold-tail estimate or an OS/disk-cache-cold benchmark.
+
+| Measured stage | p50 ms | p95 ms |
+|---|---:|---:|
+| Browser first progress (valid 30/planned 30) | 17.6 | 29.0 |
+| Browser first visible answer (valid 30/planned 30) | 19,599.8 | 25,395.8 |
+| Browser complete stream (valid 30/planned 30) | 19,649.9 | 25,507.1 |
+| Retriever search (inclusive) | 10,520.2 | 13,153.8 |
+| First rerank (subset of search) | 7,412.2 | 9,895.2 |
+| Chat second rerank (exclusive) | 7,442.8 | 9,398.3 |
+| Chat PG hydration (exclusive) | 29.7 | 39.5 |
+| AuthZ (inclusive; nested) | 201.6 | 326.3 |
+| Context build | 0.3 | 0.4 |
+| DeepSeek API | 1,406.1 | 2,315.8 |
+| Other orchestration/transport | 330.2 | 495.0 |
+| Python probe end-to-end | 19,657.7 | 25,512.7 |
+
+Inclusive/subset timers are not added together. Hydration is exclusive to ChatService in this supplement; the old v3 overlap remains only in its historical artifact. The residual also includes delivery checkpoints, HTTP/driver/render overhead. These timings are scoped measurements, not a claimed speed improvement over the differently scoped old run.
+
+Process-tree RSS was sampled after each of35 requests, including evaluation Python, Node/Chromium descendants and the dedicated model sidecar:1,614.6–2,490.5MiB. This is a sampled sum of RSS (shared pages may be counted more than once), not whole-host memory or a continuous peak. A separate five-container EKA memory snapshot is included; it is a point observation, not a container peak. Hardware, package/lock hashes, sidecar metadata and raw samples are exported in the supplement bundle.
+
+### 6.3 NUL/context fidelity and immutable human scores
+
+The old14 direct-context entries refer to six unique frozen chunks containing NULs. The supplement exports complete before/after text, offsets and hashes for each blind ID/turn. The new isolated PG snapshot independently verifies every one of723 stored texts against `frozen_text.replace("\x00", "")`; canonical lineage hashes and actual normalized text hashes are separate. This reconstructs deterministic normalization and does not recover an old provider wire capture or assert that missing PDF glyphs are semantically immaterial. Original packets, scores and review events remain byte-identical; no automated regrading occurred.
+
+### 6.4 Budget and verification
+
+The explicitly approved supplement cap was $0.10; actual token/rate estimate $0.010808, bringing the cumulative estimate to $0.256436 with $0 unknown reserve, within $1.40. This is not an invoice. The append-only budget ledger gained the new attempt; all36 other manifest-listed artifacts retain their hashes, including the original review bundle.
+
+Local lint/typecheck and202 backend tests (one opt-in Linux probe skipped),45 frontend tests and the real PG/Milvus/Chromium fake-LLM probe passed. CI now also runs that probe alongside the18 existing SSE integration cases. Historical152 combined integrations, real-model security controls and Linux memory-probe evidence retain their original scope; they were not relabeled as newly rerun. Final exact-head CI is tracked on PR #5. All16 A07 gates have evidence listed with scope/limitations; Phase 7 stays IN_PROGRESS for final acceptance and PR #5 remains draft/unmerged.

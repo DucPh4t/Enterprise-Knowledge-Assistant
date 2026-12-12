@@ -68,9 +68,10 @@
     },
     "runs/phase7_offline_analysis/budget_ledger.json": {
       "exists": true,
-      "size_bytes": 2016,
-      "sha256": "7a00c86332442cbee252cac1bf06a21db40eda7b1252e4f7a6651e9e56cad608",
-      "status": "valid"
+      "size_bytes": 2652,
+      "sha256": "8e5429fae4ad301ff479a93fa9cc1ae014b2ccf4f50c247c34748da2b452d6bb",
+      "status": "valid_append_only_a07_paid_attempt_added; original snapshot retained in original bundle",
+      "historical_sha256_in_original_bundle": "7a00c86332442cbee252cac1bf06a21db40eda7b1252e4f7a6651e9e56cad608"
     },
     "runs/phase7_offline_analysis/blind_single_turn_rubric_v3.jsonl": {
       "exists": true,
@@ -244,5 +245,14 @@
     "source_packets_preserved": true,
     "summary_path": "docs/results/phase7-human-summary.json",
     "phase7_status": "IN_PROGRESS; final PR review, no merge"
+  },
+  "a07_supplement": {
+    "gate_matrix": "docs/results/phase7-a07-gate-matrix.md",
+    "manifest": "docs/results/phase7-a07-supplement-manifest.json",
+    "machine_audit": "docs/results/phase7-a07-supplement.json",
+    "original_bundle_and_36_immutable_artifacts_unchanged": true,
+    "added_estimated_cost_usd": 0.010808,
+    "cumulative_estimated_usd": 0.256436,
+    "no_merge": true
   }
 }

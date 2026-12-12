@@ -6,6 +6,8 @@ All notable changes to Enterprise Knowledge Assistant (EKA) are documented here.
 
 ### Phase 7 — Human evaluation and budget accounting
 
+- Reconciled A07-1–16 evidence without retuning or regrading: clean full-ranking R0–R5 replay, independently recomputed660 positives, real shared-sidecar/Chromium SSE timing (35/35 success), and canonical-versus-PG NUL projection proofs. Exported a separate reproducible supplement; cost estimate $0.010808. Added the offline browser probe to CI.
+
 - Recorded all 210 explicitly user-scored outputs in separate copies and audit logs; preserved the original blinded packets, frozen benchmark and model outputs. Added reproducible per-mode summaries, planned/N/A/error denominators, strict conversation success, previous-turn conditional quality failure and paired cluster bootstrap intervals. All human intervals include zero; no TEST tuning occurred.
 - Registered unresolved usage per outbound HTTP attempt, including retries, timeout/cancellation and missing or invalid usage. Preserve known cost plus unresolved reserves through later successful calls and runner completion; persist state changes and distinguish preflight rejection.
 - Final PR review: prevent evaluation runners from overwriting existing run directories before setup or paid calls, reject path traversal run IDs and stop deprecated paid runners before setup. Honor the configured per-run cost ceiling alongside the CLI cap and cumulative ledger balance; add offline regression coverage.

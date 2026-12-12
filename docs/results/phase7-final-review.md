@@ -27,3 +27,5 @@ The measured latency is in-process, non-stream `ChatService`, with the historica
 The security matrix maps all 78 IDs to their individual evidence and environments. The full 152-case combined integration result and real-model probes remain historical; this review does not label them newly rerun. The skipped Linux memory probe and secondary judge `NOT_RUN` retain their documented scope/reasons. Budget reserves/headroom remain estimates, not a guaranteed provider bill bound.
 
 No additional code blocker was found after the two fixes. Phase 7 remains `IN_PROGRESS` with the above limitations visible for final acceptance. PR #5 remains draft and unmerged.
+
+Follow-up evidence reconciliation: see [A07 matrix](phase7-a07-gate-matrix.md). The full-ranking and actual SSE/sidecar timing gaps above now have independently audited supplements; original historical limitations remain visible and scores are unchanged.
