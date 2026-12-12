@@ -1,0 +1,11 @@
+{
+  "archive_sha256": "7ccb8c36608aaf96b2575493141c0f4aedcf89ad0ed455926f37e23b3a2a487a",
+  "files": {
+    "runs/phase7_ragas_v2/human_review_001/annotations.jsonl": "434915dd2a6b207c7efdcab547e62c5684a0beb131bfaea033ec00cf1de1c255",
+    "runs/phase7_ragas_v2/human_review_001/receipt.json": "720746d15a481210898e214c6aca1e098e7c5a422ee9f12f9bdf732e9349441e",
+    "runs/phase7_ragas_v2/prepared_v2_human_cf_001/protocol.json": "750f89448e466b10d483c0df384a38ce68bba345b1a93a9dc517244979665c01",
+    "runs/phase7_ragas_v2/prepared_v2_human_cf_001/api_approval.proposed.json": "0f700eb96181414c6b496f15399d0a4668cc167a7f7e5d61d390353b4f599b49"
+  },
+  "api_approved": false,
+  "new_api_requests": 0
+}
