@@ -293,6 +293,7 @@ async def _run_async(args: argparse.Namespace) -> int:
     for rel in (
         "evaluation/run_security_and_latency_v2.py",
         "evaluation/phase7_lib.py",
+        "evaluation/audit_a07_evidence.py",
         "evaluation/browser_latency_probe.py",
         "evaluation/browser_latency_probe.mjs",
         "frontend/src/lib/sse.ts",
@@ -560,6 +561,19 @@ async def _run_async(args: argparse.Namespace) -> int:
         milvus.insert_chunks(all_chunks, all_vecs)
         milvus.load()
         collection_verification = milvus.verify_collection_chunks(all_chunks)
+        from evaluation.audit_a07_evidence import audit_pg_projection
+
+        with sf() as session:
+            pg_projection = audit_pg_projection(
+                {
+                    str(ch.chunk_id): {"text": ch.text, "text_hash": ch.text_hash}
+                    for ch in all_chunks
+                },
+                [
+                    {"chunk_id": str(ch.id), "text": ch.text, "text_hash": ch.text_hash}
+                    for ch in session.scalars(select(Chunk))
+                ],
+            )
 
         base_repo = PgChunkRepository(sf)
         timed_authz = _TimedAuthz(AuthorizationService())
@@ -1045,6 +1059,7 @@ async def _run_async(args: argparse.Namespace) -> int:
             "security_probes": sec_results,
             "code_provenance": code_provenance,
             "collection_verification": collection_verification,
+            "pg_normalization_verification": pg_projection,
             "browser_version": browser_probe.browser_version if browser_probe else None,
             "model_execution": "http_shared_sidecar"
             if getattr(args, "shared_models", False)

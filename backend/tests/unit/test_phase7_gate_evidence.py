@@ -151,3 +151,19 @@ def test_latency_audit_keeps_real_failures_in_planned_denominator():
         "measured_successful": 1,
         "measured_failed": 1,
     }
+
+
+def test_pg_projection_verifies_actual_stored_text_not_only_canonical_hash():
+    import hashlib
+
+    mod = importlib.import_module("evaluation.audit_a07_evidence")
+    assert hasattr(mod, "audit_pg_projection"), "Actual PG normalization proof missing"
+    raw = "policy\x00 text"
+    canonical_hash = hashlib.sha256(raw.encode()).hexdigest()
+    frozen = {"c": {"text": raw, "text_hash": canonical_hash}}
+    stored = [{"chunk_id": "c", "text": "policy text", "text_hash": canonical_hash}]
+    proof = mod.audit_pg_projection(frozen, stored)
+    assert proof["checked"] == 1 and proof["normalized_chunks"] == 1
+    assert proof["changes"][0]["stored_text_sha256"] != canonical_hash
+    with pytest.raises(ValueError, match="PG text differs"):
+        mod.audit_pg_projection(frozen, [{**stored[0], "text": "different policy"}])

@@ -25,6 +25,30 @@ def rows(path: Path) -> list[dict[str, Any]]:
     return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
 
 
+def audit_pg_projection(frozen: dict[str, Any], stored: list[dict[str, Any]]) -> dict[str, Any]:
+    assert len(stored) == len(frozen) and {r["chunk_id"] for r in stored} == set(frozen)
+    changes = []
+    for record in stored:
+        original = frozen[record["chunk_id"]]
+        if record["text"] != original["text"].replace("\x00", ""):
+            raise ValueError("PG text differs from the documented frozen-text projection")
+        assert record["text_hash"] == original["text_hash"]
+        if record["text"] != original["text"]:
+            changes.append(
+                dict(
+                    chunk_id=record["chunk_id"],
+                    canonical_text_sha256=sha(original["text"].encode()),
+                    stored_text_sha256=sha(record["text"].encode()),
+                )
+            )
+    return dict(
+        checked=len(stored),
+        normalized_chunks=len(changes),
+        changes=changes,
+        hash_scope="Seeded text_hash retains frozen canonical lineage; stored text SHA is separate",
+    )
+
+
 def audit_context_normalization(
     packets: list[dict[str, Any]], chunks: dict[str, Any]
 ) -> dict[str, Any]:
@@ -264,6 +288,10 @@ def main() -> int:
         assert summary["code_provenance"]["git_dirty"] is False
         assert summary["warmup_queries"] == 5 and summary["measured_queries"] == 30
         assert summary["concurrency"] == 1 and summary["low_memory_429_capacity_verified"]
+        assert summary["pg_normalization_verification"]["checked"] == len(chunks) == 723
+        assert summary["pg_normalization_verification"]["normalized_chunks"] == sum(
+            "\x00" in ch["text"] for ch in chunks.values()
+        )
         assert len(observations) == 35
         report["latency_denominators"] = audit_latency_observations(observations, summary)
         report["latency"] = summary
