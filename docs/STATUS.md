@@ -16,3 +16,7 @@ Active specification: `ENTERPRISE_RAG_IMPLEMENTATION_SPEC_V1_6.md`
 | Phase 9 | Optional Extensions | TODO | — |
 
 > **Traceability Note:** Historical review packets under `docs/results/human-review-*.md` and `data/benchmark/pending/` are preserved verbatim as audit trail leading to the final frozen snapshot (`corpus_freeze_hash: 04d446a510fe3e2b066eace2d90e3c42b0f67001319d04fc0cee65a82b22fadd`, `review_log: c422393e010aea77284ba6228eda5984e82cda4b04f7f552b4677fbd40cfbbd2`, `279/279` effective `ACCEPT`).
+
+## Optional secondary evaluation follow-up
+
+Ragas/Gemini DEV pilot completed on `codex/phase7-ragas`:24 generated outputs and24 actual user C/F grades;17 native-metric comparable answers. Faithfulness=1.0000/MAE0; FactualCorrectness=0.2453/MAE0.7547 against normalized human C. [Calibration report](results/ragas/dev-calibration-results.md). Technical invalid rate0 does not imply calibration acceptance: concise-reference NLI penalizes source-supported additions; TEST remains locked and `human_review_confirmed=false`.103 Gemini requests within approved caps after explicit reasoning-token reconciliation; DeepSeek generation estimated$0.013607. Fixed separate reasoning accounting and Instructor retry semantics offline; no API rerun after fixes.225 backend tests (1 opt-in skip),45 frontend tests,4 isolated Ragas tests PASS. Phase7 primary acceptance and all210 TEST grades remain unchanged; Phase8 implementation has not started.

@@ -1,0 +1,104 @@
+{
+  "scope": "DEV Ragas pilot with actual user C/F, diagnostic comparison only; no acceptance and no TEST",
+  "human_review_confirmed": false,
+  "frozen_artifacts_unchanged_verified_n": 64,
+  "no_secret_weights_embeddings_or_cache": true,
+  "artifacts": {
+    "runs/phase7_ragas_dev_generation_v1/blind_dev_human.jsonl": {
+      "sha256": "caf99e0b7aceca68606733fafcff5a26a9555e65ec99543fd0b6df5428f4d288",
+      "size_bytes": 176214
+    },
+    "runs/phase7_ragas_dev_generation_v1/blind_dev_human_scored.jsonl": {
+      "sha256": "0a4bd37e548c9619eda34cf1803a6657de4b261bbb06d07f3e6548ee9039e452",
+      "size_bytes": 177390
+    },
+    "runs/phase7_ragas_dev_generation_v1/blind_dev_key.json": {
+      "sha256": "e89dc194fee5909891735599403e3c8d3c6c352a270d938ad2de1df507f39136",
+      "size_bytes": 1730
+    },
+    "runs/phase7_ragas_dev_generation_v1/blind_dev_review.md": {
+      "sha256": "d161980f72421e6b0b849b21e091b4604de98f59ac161086930d15c00d36c7b3",
+      "size_bytes": 176691
+    },
+    "runs/phase7_ragas_dev_generation_v1/dev_human_review_events.jsonl": {
+      "sha256": "1cec2076ff919aab7a4b409ac0abc85dbeb0829d063ab60080d6134f0e3723da",
+      "size_bytes": 10488
+    },
+    "runs/phase7_ragas_dev_generation_v1/generation.jsonl": {
+      "sha256": "fab7a25be8ae5812181cca6d418b366b8bec9ea91fc420976793658e547ee58b",
+      "size_bytes": 69790
+    },
+    "runs/phase7_ragas_dev_generation_v1/generation_summary.json": {
+      "sha256": "4df83853088e9c42bfd3c0bf4a074a3759b32fce314baa84093a1fd07dfb9652",
+      "size_bytes": 3785
+    },
+    "runs/phase7_ragas_dev_generation_v1/human_rubric.jsonl": {
+      "sha256": "353289da39f1eea74bbf501534cf3670fa28743147b0c6410ea16cad8255790d",
+      "size_bytes": 41691
+    },
+    "runs/phase7_ragas_dev_generation_v1/ragas_samples.jsonl": {
+      "sha256": "c76cfc695c89b210a4e2d3ee6bb7571bb43412600fb44866742a95d9f4eec249",
+      "size_bytes": 321785
+    },
+    "runs/phase7_ragas_dev_generation_v1/subset.json": {
+      "sha256": "36cd16d8110d418060552983fbf657cc54968a6c339e95424849a8ff300b24a4",
+      "size_bytes": 1781
+    },
+    "runs/phase7_ragas_dev_judge_v1/all_planned_scores.jsonl": {
+      "sha256": "48d0581596af9bd92030f34652b790f745f1da0ff3fa76963cbd64181f4eeadb",
+      "size_bytes": 7947
+    },
+    "runs/phase7_ragas_dev_judge_v1/calibration_comparison.json": {
+      "sha256": "df9d182d246c110203773096ab0fddcb432a5cf92575830e64a52477572482c5",
+      "size_bytes": 2526
+    },
+    "runs/phase7_ragas_dev_judge_v1/current_postfix_judge_config.json": {
+      "sha256": "f449ed965eeefb39251bf048b68da87f6f80c52c54d9846827530fbde7322b44",
+      "size_bytes": 2033
+    },
+    "runs/phase7_ragas_dev_judge_v1/judge_traces.jsonl": {
+      "sha256": "0e9587c7e3f1259dd36021e4abf0cde48eb944e54556fd7f7148c9cd58b3a0b9",
+      "size_bytes": 723903
+    },
+    "runs/phase7_ragas_dev_judge_v1/manifest.json": {
+      "sha256": "8a4a8ae35291e8003521e7baed7d32e93dfecbdb40c0282449abcbb8d2c8ab84",
+      "size_bytes": 2099
+    },
+    "runs/phase7_ragas_dev_judge_v1/offline_replay_verification.json": {
+      "sha256": "7a3c916b09b89d65e1d2258ca4d9afd6dc0257c88d1de6864e198546e8a5ddbf",
+      "size_bytes": 458
+    },
+    "runs/phase7_ragas_dev_judge_v1/quota_ledger.json": {
+      "sha256": "ec7d62cf8d9651ca5f5b7964b3529ca93b5ff3a7c4d3b71b303a0541b9f7256e",
+      "size_bytes": 47678
+    },
+    "runs/phase7_ragas_dev_judge_v1/scores.jsonl": {
+      "sha256": "48d0581596af9bd92030f34652b790f745f1da0ff3fa76963cbd64181f4eeadb",
+      "size_bytes": 7947
+    },
+    "runs/phase7_ragas_dev_judge_v1/summary.json": {
+      "sha256": "185c5f4ac106a9eb2bb0ed53ca3dc6d7e6733fd4e3f62211604f5bf3ae875cb5",
+      "size_bytes": 4841
+    },
+    "runs/phase7_ragas_dev_judge_v1/usage_reconciliation.json": {
+      "sha256": "9925c74290cb38498a18a26e641c45afe6d544cf9ed18c7a734f1d5e0fe6c750",
+      "size_bytes": 1181
+    },
+    "runs/phase7_ragas/budget_ledger.json": {
+      "sha256": "327d92c1f04afdabbc45dccf5677c22f4018b7c8ae132496904c7560a4152fa9",
+      "size_bytes": 714
+    },
+    "docs/results/ragas/dev-calibration-bundle.tar.gz": {
+      "sha256": "615afa0b8b74a5d0511eaa1af69ba49752d33d99aafb474c47c41ad644c237bd",
+      "size_bytes": 287450
+    },
+    "docs/results/ragas/dev-calibration-results.json": {
+      "sha256": "f66d3c5d7fb8f9a91ad986a6b41160624530cdcd580ec48c05eaf47a583d29d4",
+      "size_bytes": 30680
+    },
+    "docs/results/ragas/dev-calibration-results.md": {
+      "sha256": "94689df846128cf9a3655d08653ff5fbd9c73566ee393ced8c3e01d1a791a521",
+      "size_bytes": 9087
+    }
+  }
+}

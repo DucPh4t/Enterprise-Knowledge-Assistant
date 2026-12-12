@@ -10,6 +10,24 @@ permissions:
   contents: read
 
 jobs:
+  ragas-offline:
+    name: Isolated Ragas native metrics (mock transport only)
+    runs-on: ubuntu-latest
+    env:
+      ALLOW_EXTERNAL_LLM: "false"
+      ALLOW_EXTERNAL_JUDGE: "false"
+      RAGAS_DO_NOT_TRACK: "true"
+      LANGSMITH_TRACING: "false"
+      LANGCHAIN_TRACING_V2: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv python install 3.12
+      - name: Install isolated locked evaluation dependencies
+        run: uv sync --project evaluation/judge --python 3.12 --group dev --frozen
+      - name: Actual Ragas scoring with scripted outputs and mock HTTP
+        run: uv run --project evaluation/judge --frozen pytest evaluation/judge/tests -q
+
   backend-unit:
     name: Backend lint, mypy & model-free unit tests
     runs-on: ubuntu-latest

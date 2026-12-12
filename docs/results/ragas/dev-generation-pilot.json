@@ -1,0 +1,79 @@
+{
+  "status": "GENERATION_COMPLETE_WAITING_FOR_ACTUAL_DEV_HUMAN_CF",
+  "run_id": "phase7_ragas_dev_generation_v1",
+  "split": "dev",
+  "planned_n": 24,
+  "valid_n": 24,
+  "error_n": 0,
+  "dispositions": {
+    "eligible": 17,
+    "incorrect_abstention": 1,
+    "correct_abstention_na": 6
+  },
+  "generator_model": "deepseek-chat",
+  "code_provenance": {
+    "code_commit": "65d8ba6a70246dcf769ec0b1c4bdd1024f4d61c0",
+    "git_dirty": false,
+    "code_file_sha256": {
+      "evaluation/run_retrieval.py": "d0dba5da56e78a56fc61c7a077053fda39e3311fb0804cbd06d8161fd5a62b06",
+      "backend/app/retrieval/milvus_store.py": "93e595ab9d707c916e8bf2e3c6d7bbdf718e03ee9a24b2b8fa8708950f8c3fa2",
+      "backend/app/retrieval/hybrid.py": "80328d389314e415429e10dec795a553ab5affb46bba77cccfbe203cca5ae12d",
+      "backend/app/retrieval/fusion.py": "20409e1c5ebdc178019e38df62ae07d9008130eb8c69f0b984fd12a9f438d432",
+      "backend/app/providers/reranker.py": "338511a0b57ffb49e8b3dfbc5b4174fd2c47d36126bd6045a76678be78944432",
+      "backend/app/providers/embedding.py": "6a0a17aaef5a3ebef18e814e1bb1a3ddd32c931f8a408568afc64fe21ee9fa9a",
+      "evaluation/run_generation.py": "81152693e65913f10ca96321d1ddb921ac76570ffeb1755c54e244da42fe0be1",
+      "evaluation/ragas_contract.py": "6756ae335f66be7e2e85a4f72a5395d0b2e805b28c25a7654f4b89a93a99f1de"
+    }
+  },
+  "estimated_cost_usd": 0.013607,
+  "approved_estimated_cost_cap_usd": 0.1,
+  "cost_note": "Token/rate estimate; not a provider invoice. Summed per-mode rounded costs may differ by 0.000001 from the ledger.",
+  "old_artifacts_verified_n": 64,
+  "human_scored_n": 0,
+  "judge_http_requests": 0,
+  "judge_status": "WAITING_FOR_ACTUAL_DEV_HUMAN_CF",
+  "test_judge_status": "NOT_AUTHORIZED",
+  "artifacts": {
+    "runs/phase7_ragas_dev_generation_v1/subset.json": {
+      "sha256": "36cd16d8110d418060552983fbf657cc54968a6c339e95424849a8ff300b24a4",
+      "size_bytes": 1781
+    },
+    "runs/phase7_ragas_dev_generation_v1/generation.jsonl": {
+      "sha256": "fab7a25be8ae5812181cca6d418b366b8bec9ea91fc420976793658e547ee58b",
+      "size_bytes": 69790
+    },
+    "runs/phase7_ragas_dev_generation_v1/generation_summary.json": {
+      "sha256": "4df83853088e9c42bfd3c0bf4a074a3759b32fce314baa84093a1fd07dfb9652",
+      "size_bytes": 3785
+    },
+    "runs/phase7_ragas_dev_generation_v1/human_rubric.jsonl": {
+      "sha256": "353289da39f1eea74bbf501534cf3670fa28743147b0c6410ea16cad8255790d",
+      "size_bytes": 41691
+    },
+    "runs/phase7_ragas_dev_generation_v1/ragas_samples.jsonl": {
+      "sha256": "c76cfc695c89b210a4e2d3ee6bb7571bb43412600fb44866742a95d9f4eec249",
+      "size_bytes": 321785
+    },
+    "runs/phase7_ragas_dev_generation_v1/blind_dev_human.jsonl": {
+      "sha256": "caf99e0b7aceca68606733fafcff5a26a9555e65ec99543fd0b6df5428f4d288",
+      "size_bytes": 176214
+    },
+    "runs/phase7_ragas_dev_generation_v1/blind_dev_key.json": {
+      "sha256": "e89dc194fee5909891735599403e3c8d3c6c352a270d938ad2de1df507f39136",
+      "size_bytes": 1730
+    },
+    "runs/phase7_ragas_dev_generation_v1/blind_dev_review.md": {
+      "sha256": "d161980f72421e6b0b849b21e091b4604de98f59ac161086930d15c00d36c7b3",
+      "size_bytes": 176691
+    },
+    "runs/phase7_ragas/budget_ledger.json": {
+      "sha256": "327d92c1f04afdabbc45dccf5677c22f4018b7c8ae132496904c7560a4152fa9",
+      "size_bytes": 714
+    },
+    "docs/results/ragas/dev-pilot-bundle.tar.gz": {
+      "sha256": "558a3af4357f2e6ec2011be932ae3808445cd6709c915a9bda3a506517436d97",
+      "size_bytes": 164249
+    }
+  },
+  "summary_note": "Raw generation_summary retains the older generic secondary-judge reason; its NOT_RUN state is correct. Actual current reason is waiting for approved DEV human C/F before the configured Gemini pilot."
+}
