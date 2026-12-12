@@ -1,0 +1,102 @@
+{
+  "ragas_version": "0.4.4",
+  "symbols": [
+    {
+      "symbol": "ragas.metrics.collections.faithfulness.metric.Faithfulness",
+      "installed_relative_path": "metrics/collections/faithfulness/metric.py",
+      "class_start_line": 22,
+      "sha256": "f3850ad76e173c932dff09464489934f7df7c499a8e43b178cd69f339511965d",
+      "constructor_signature": "(llm: 'InstructorBaseRagasLLM', name: str = 'faithfulness', **kwargs)",
+      "ascore_signature": "(self, user_input: str, response: str, retrieved_contexts: List[str]) -> ragas.metrics.result.MetricResult"
+    },
+    {
+      "symbol": "ragas.metrics.collections.answer_relevancy.metric.AnswerRelevancy",
+      "installed_relative_path": "metrics/collections/answer_relevancy/metric.py",
+      "class_start_line": 21,
+      "sha256": "b766cc2520696d05b092f2725e37c7bb61f39510a8655e287b4166c5030309c1",
+      "constructor_signature": "(llm: 'InstructorBaseRagasLLM', embeddings: 'BaseRagasEmbedding', name: str = 'answer_relevancy', strictness: int = 3, **kwargs)",
+      "ascore_signature": "(self, user_input: str, response: str) -> ragas.metrics.result.MetricResult"
+    },
+    {
+      "symbol": "ragas.metrics.collections.context_precision.metric.ContextPrecision",
+      "installed_relative_path": "metrics/collections/context_precision/metric.py",
+      "class_start_line": 261,
+      "sha256": "09567b9d9ad08c33e448618de5685eb89376d40a390eede56db5ecc8e03d138a",
+      "constructor_signature": "(llm: 'InstructorBaseRagasLLM', **kwargs)",
+      "ascore_signature": "(self, user_input: str, reference: str, retrieved_contexts: List[str]) -> ragas.metrics.result.MetricResult"
+    },
+    {
+      "symbol": "ragas.metrics.collections.context_recall.metric.ContextRecall",
+      "installed_relative_path": "metrics/collections/context_recall/metric.py",
+      "class_start_line": 21,
+      "sha256": "31d992eff2a163e4ed109977826386576a669599b2cbd247b49301de62b84358",
+      "constructor_signature": "(llm: 'InstructorBaseRagasLLM', name: str = 'context_recall', **kwargs)",
+      "ascore_signature": "(self, user_input: str, retrieved_contexts: List[str], reference: str) -> ragas.metrics.result.MetricResult"
+    },
+    {
+      "symbol": "ragas.metrics.collections.domain_specific_rubrics.metric.DomainSpecificRubrics",
+      "installed_relative_path": "metrics/collections/domain_specific_rubrics/metric.py",
+      "class_start_line": 21,
+      "sha256": "8831e8a9e347d2587788134e7e7a305ffe4082642f6b51d51c8d98e4a7cee46f",
+      "constructor_signature": "(llm: 'InstructorBaseRagasLLM', rubrics: Optional[Dict[str, str]] = None, with_reference: bool = False, name: str = 'domain_specific_rubrics', **kwargs)",
+      "ascore_signature": "(self, user_input: Optional[str] = None, response: Optional[str] = None, retrieved_contexts: Optional[List[str]] = None, reference_contexts: Optional[List[str]] = None, reference: Optional[str] = None) -> ragas.metrics.result.MetricResult"
+    },
+    {
+      "symbol": "ragas.metrics.collections.instance_specific_rubrics.metric.InstanceSpecificRubrics",
+      "installed_relative_path": "metrics/collections/instance_specific_rubrics/metric.py",
+      "class_start_line": 18,
+      "sha256": "bfc3e2cf4996dfe3cbc7bebeffa9a884bb5e88c43591ca9db6d681e67dd0a55d",
+      "constructor_signature": "(llm: 'InstructorBaseRagasLLM', name: str = 'instance_specific_rubrics', **kwargs)",
+      "ascore_signature": "(self, rubrics: Dict[str, str], user_input: Optional[str] = None, response: Optional[str] = None, retrieved_contexts: Optional[List[str]] = None, reference_contexts: Optional[List[str]] = None, reference: Optional[str] = None) -> ragas.metrics.result.MetricResult"
+    },
+    {
+      "symbol": "ragas.metrics.collections.answer_accuracy.metric.AnswerAccuracy",
+      "installed_relative_path": "metrics/collections/answer_accuracy/metric.py",
+      "class_start_line": 21,
+      "sha256": "9712f02bbaad00e6c4c3034da533605f83b6dfbdf45a8a517cfe4b04f1b67a87",
+      "constructor_signature": "(llm: 'InstructorBaseRagasLLM', name: str = 'answer_accuracy', max_retries: int = 5, **kwargs)",
+      "ascore_signature": "(self, user_input: str, response: str, reference: str) -> ragas.metrics.result.MetricResult"
+    },
+    {
+      "symbol": "ragas.prompt.metrics.base_prompt.BasePrompt",
+      "installed_relative_path": "prompt/metrics/base_prompt.py",
+      "class_start_line": 78,
+      "sha256": "02c9ef85458c89e323bcb24e809d79865e101e073b26c598629d57cad8246c7a",
+      "constructor_signature": "()",
+      "ascore_signature": null
+    },
+    {
+      "symbol": "ragas.embeddings.base.BaseRagasEmbedding",
+      "installed_relative_path": "embeddings/base.py",
+      "class_start_line": 29,
+      "sha256": "885cc2f79e6fa02afbcb94a30a52ad110b6e1ed85fd45fee0c36ee5cc3b4211c",
+      "constructor_signature": "(cache: 't.Optional[CacheInterface]' = None)",
+      "ascore_signature": null
+    }
+  ],
+  "metric_and_prompt_files_sha256": {
+    "faithfulness/__init__.py": "034f4b9eaf1cbca69701cbd2a842f3ba2ddb5a668d7bf260552cf45c03d14052",
+    "faithfulness/metric.py": "f3850ad76e173c932dff09464489934f7df7c499a8e43b178cd69f339511965d",
+    "faithfulness/util.py": "255ebb3305934a3c5769ecfd395d5825050a62b3f03f09b5e18647c3f651776d",
+    "answer_relevancy/__init__.py": "f8909322e6a557489ba31170ee1d46ca9a2ed51a2a05833bb3084bd201f0a86c",
+    "answer_relevancy/metric.py": "b766cc2520696d05b092f2725e37c7bb61f39510a8655e287b4166c5030309c1",
+    "answer_relevancy/util.py": "3cd7847ff91785b4b8f04c5ff8abe5eeee20f94f6d386800a707a630f7a4f50c",
+    "context_precision/__init__.py": "ac9a8f71b9cbb7e9a22cab0046d8ef02defd5496db518bc0dc63fc004b661b47",
+    "context_precision/metric.py": "09567b9d9ad08c33e448618de5685eb89376d40a390eede56db5ecc8e03d138a",
+    "context_precision/util.py": "95356441c02e2d2615b1b33fb56fe01131dbc0b18d5a696188ab17184e0248ef",
+    "context_recall/__init__.py": "b8f1ef54a8a5c434b17980ec40784689f43f4c0e7bc2bdc9c7fc733f127334e3",
+    "context_recall/metric.py": "31d992eff2a163e4ed109977826386576a669599b2cbd247b49301de62b84358",
+    "context_recall/util.py": "a5dacd96561648d5b5d034473c9617d9469533ce455e59f2e6eb4c829650f5ae",
+    "domain_specific_rubrics/__init__.py": "88fef5c3ab313c536c337291449a6ebe31b077e70bec9ae566e3b20c3ce11c2d",
+    "domain_specific_rubrics/metric.py": "8831e8a9e347d2587788134e7e7a305ffe4082642f6b51d51c8d98e4a7cee46f",
+    "domain_specific_rubrics/util.py": "0a219eddaea3b018ee3cbf5f87000d99a7ef24880e68205cd05cc38dd4f8d6da",
+    "instance_specific_rubrics/__init__.py": "0b4b54f2584aaf5924e1ef058cbba61a1937d8b5ef5f2b9e0dea2bde432cc9ae",
+    "instance_specific_rubrics/metric.py": "bfc3e2cf4996dfe3cbc7bebeffa9a884bb5e88c43591ca9db6d681e67dd0a55d",
+    "instance_specific_rubrics/util.py": "49771943373fbf0c91ea01280ead1240e3c4aebc36c7007fa9feaa0bfe144d6f",
+    "answer_accuracy/__init__.py": "93ff9fea38eabc96bd5c8307183e318200b979ce445a1e43a77d06c1f2d44a93",
+    "answer_accuracy/metric.py": "9712f02bbaad00e6c4c3034da533605f83b6dfbdf45a8a517cfe4b04f1b67a87",
+    "answer_accuracy/util.py": "bc073a999c6718d3bf9b473cae94236deff86a01b1603028fafe02017b8def66"
+  },
+  "dependency_lock_sha256": "7f5b8b7cedc66537f9e4be46f35c583499d243e134048d90d05e467e4e52ed39",
+  "research_script_sha256": "e17b10868c36ec6c6d0bcdd7575165841b865f019f606929d537f54c080d99f4"
+}

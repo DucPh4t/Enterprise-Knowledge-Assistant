@@ -64,3 +64,16 @@ The comparison defaults to pending review. Do not set its reviewer/time/confirma
 ## Reproducing the historical diagnostic comparison
 
 V1 generation used clean`65d8ba6`, judge and original comparison used clean`d6b19f5`. Extract `dev-pilot-bundle.tar.gz` then `dev-calibration-bundle.tar.gz` at repo root with the accepted Phase7 source bundles. For the historical `--compare-run` command use v1 code at`d6b19f5`; current code correctly rejects the old judge-config hash after safety fixes. The original comparison is already in the new bundle and explicitly remains unconfirmed. Current-code TEST execution cannot use that old artifact. Do not set human confirmation or regrade references to hide the observed disagreement.
+
+## DEV v2 research only
+
+[Protocol and metric assessment](../../docs/results/ragas/v2/research-and-protocol.md), [pending implementation plan](../../docs/superpowers/plans/2026-12-12-ragas-dev-v2.md). `evaluation/research_ragas_v2.py` only serializes pinned prompt templates for workload estimates and writes proposed controls/rubric/source hashes. It has no live execution option or network client. TEST packets are read for cost inventory only and never sent through metric.ascore. Scripted native metrics in unit tests verify library contracts, not EKA model performance. Controls are explicitly AI-assisted, pending actual human labels; the existing24 human DEV scores and210 TEST scores are unchanged.
+
+```sh
+ALLOW_EXTERNAL_LLM=false ALLOW_EXTERNAL_JUDGE=false \
+  evaluation/judge/.venv/bin/python evaluation/research_ragas_v2.py
+ALLOW_EXTERNAL_LLM=false ALLOW_EXTERNAL_JUDGE=false \
+  evaluation/judge/.venv/bin/pytest evaluation/judge/tests -q
+```
+
+These commands use existing local artifacts/dependencies; no prompt translation, provider request, embedding model loading or TEST performance evaluation. Future inference requires protocol review, real human control annotations and new cumulative quota approval; the old cap is not reset.

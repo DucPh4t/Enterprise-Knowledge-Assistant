@@ -1,0 +1,28 @@
+{
+  "status": "OFFLINE_VERIFIED_RESEARCH_ONLY",
+  "provider_inference_requests": 0,
+  "test_metric_executions": 0,
+  "models_loaded": 0,
+  "isolated_tests": "13 passed; one upstream langchain-community deprecation warning",
+  "backend_tests": "225 passed,1 skipped (opt-in Linux memory probe)",
+  "frontend_tests": "45 passed",
+  "make_lint": "PASS",
+  "explicit_research_ruff_and_format": "PASS",
+  "native_mock_values_are_not_performance_scores": true,
+  "protocol_human_confirmed": false,
+  "rubric_human_confirmed": false,
+  "controls_human_confirmed": false,
+  "prior_unique_artifacts_unchanged": 79,
+  "source_commit_before_research": "9e42d3bc8891c78d904695c06200158452c58f83",
+  "files": {
+    "evaluation/research_ragas_v2.py": "e17b10868c36ec6c6d0bcdd7575165841b865f019f606929d537f54c080d99f4",
+    "evaluation/judge/tests/test_ragas_v2_research.py": "fd93acc10db774c39104436b568c2e08199defe29ca933556ecabcdfe738b7d5",
+    "docs/superpowers/plans/2026-12-12-ragas-dev-v2.md": "36f92f90370188c771ac721581cd10314e1c2a40a29041597412345f9817438b",
+    "docs/results/ragas/v2/controls.proposed.jsonl": "128ccc8669874f4768fb712eb2bf2b097e02538de9cf57f8eb2d6c31ac868e3d",
+    "docs/results/ragas/v2/integrity-snapshot.json": "7190cf1a960f6c3b8aa48313093e1d7cbaeab0c2f840a20542017cbd9efc74ad",
+    "docs/results/ragas/v2/request_token_estimates.json": "309887b4157c70903bf2021138a7bfb0c61080f3c5d80fe0009909e5c147df7c",
+    "docs/results/ragas/v2/research-and-protocol.md": "239827eadf5b495e28079f61256545333db7b439521e881c10b84a3c3403f34d",
+    "docs/results/ragas/v2/rubric.proposed.json": "d066b0cb2c8aada51fd1b207e5a7f502f9daed889b1cbf942b64387bfc424ef8",
+    "docs/results/ragas/v2/source_inventory.json": "fe4100d18e0b10710324f6b52ea30d27f681abcc5708bca02ffd9afdb47b0121"
+  }
+}

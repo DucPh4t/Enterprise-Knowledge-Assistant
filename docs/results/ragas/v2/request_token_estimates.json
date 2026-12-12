@@ -1,0 +1,453 @@
+{
+  "status": "RESEARCH_ONLY_PENDING_PROTOCOL_AND_QUOTA_APPROVAL",
+  "inference_requests_this_research": 0,
+  "usd_spent_this_research": 0,
+  "old_pilot_approved_caps_not_reset": true,
+  "cohorts_never_pooled_for_quality": true,
+  "scopes": {
+    "DEV_natural24": {
+      "status": "PROPOSED_COST_ONLY_NO_INFERENCE",
+      "planned_rows": 24,
+      "performance_scores_produced": false,
+      "metric_ascore_called_on_test": false,
+      "per_metric": {
+        "faithfulness": {
+          "planned_rows": 24,
+          "eligible_rows": 17,
+          "noncomparable_rows": 7,
+          "initial_requests": 34,
+          "max_requests_one_metric_retry": 68,
+          "prompt_characters": 180796,
+          "prompt_utf8_bytes": 186234,
+          "prompt_sha256": "42c5dd4fd22c5b2737b00f3676e3c25f7be4e84f563b0165308e85162d4c6ed4",
+          "rough_prompt_tokens_chars4_to_chars2": [
+            45199,
+            90398
+          ],
+          "gateway_aware_input_tokens_range": [
+            124215,
+            215654
+          ],
+          "estimated_serialized_input_reservation_units_with_envelope_headroom": 254234,
+          "max_reported_or_reserved_output_units_with_one_retry": 139264,
+          "local_embedding_texts_initial": 0
+        },
+        "answer_relevancy": {
+          "planned_rows": 24,
+          "eligible_rows": 17,
+          "noncomparable_rows": 7,
+          "initial_requests": 51,
+          "max_requests_one_metric_retry": 102,
+          "prompt_characters": 109215,
+          "prompt_utf8_bytes": 111060,
+          "prompt_sha256": "862bc0fd99a825a4742aeea6f39ed558b8dcf45e4c5d8fd5c58e30d075284040",
+          "rough_prompt_tokens_chars4_to_chars2": [
+            27304,
+            54608
+          ],
+          "gateway_aware_input_tokens_range": [
+            145828,
+            242492
+          ],
+          "estimated_serialized_input_reservation_units_with_envelope_headroom": 213060,
+          "max_reported_or_reserved_output_units_with_one_retry": 208896,
+          "local_embedding_texts_initial": 68
+        },
+        "context_precision": {
+          "planned_rows": 24,
+          "eligible_rows": 18,
+          "noncomparable_rows": 6,
+          "initial_requests": 90,
+          "max_requests_one_metric_retry": 180,
+          "prompt_characters": 481994,
+          "prompt_utf8_bytes": 489810,
+          "prompt_sha256": "e24df418f50520d1354fc9805d1566409e624d25fd5fa627a34091db8d796246",
+          "rough_prompt_tokens_chars4_to_chars2": [
+            120499,
+            240997
+          ],
+          "gateway_aware_input_tokens_range": [
+            329659,
+            572557
+          ],
+          "estimated_serialized_input_reservation_units_with_envelope_headroom": 669810,
+          "max_reported_or_reserved_output_units_with_one_retry": 368640,
+          "local_embedding_texts_initial": 0
+        },
+        "context_recall": {
+          "planned_rows": 24,
+          "eligible_rows": 18,
+          "noncomparable_rows": 6,
+          "initial_requests": 18,
+          "max_requests_one_metric_retry": 36,
+          "prompt_characters": 194492,
+          "prompt_utf8_bytes": 199572,
+          "prompt_sha256": "eefd7225238c02cacfbac2e7dabeb94cb677d254e17bb0cf131d2fc7a28bf859",
+          "rough_prompt_tokens_chars4_to_chars2": [
+            48623,
+            97246
+          ],
+          "gateway_aware_input_tokens_range": [
+            90455,
+            163558
+          ],
+          "estimated_serialized_input_reservation_units_with_envelope_headroom": 235572,
+          "max_reported_or_reserved_output_units_with_one_retry": 73728,
+          "local_embedding_texts_initial": 0
+        },
+        "rubric_correctness": {
+          "planned_rows": 24,
+          "eligible_rows": 24,
+          "noncomparable_rows": 0,
+          "initial_requests": 24,
+          "max_requests_one_metric_retry": 48,
+          "prompt_characters": 259412,
+          "prompt_utf8_bytes": 268071,
+          "prompt_sha256": "7e0cef7957a33b7b9b05c19f93e4ec16bcea188cc2bc54fb68b89084c2477421",
+          "rough_prompt_tokens_chars4_to_chars2": [
+            64853,
+            129706
+          ],
+          "gateway_aware_input_tokens_range": [
+            120629,
+            218122
+          ],
+          "estimated_serialized_input_reservation_units_with_envelope_headroom": 316071,
+          "max_reported_or_reserved_output_units_with_one_retry": 98304,
+          "local_embedding_texts_initial": 0
+        },
+        "answer_accuracy_optional": {
+          "planned_rows": 24,
+          "eligible_rows": 17,
+          "noncomparable_rows": 7,
+          "initial_requests": 34,
+          "max_requests_one_metric_retry": 68,
+          "prompt_characters": 99312,
+          "prompt_utf8_bytes": 101624,
+          "prompt_sha256": "64ecc76b6ef76084476e2d592c397f11d9812a52be5175df07277e58fb129f94",
+          "rough_prompt_tokens_chars4_to_chars2": [
+            24828,
+            49656
+          ],
+          "gateway_aware_input_tokens_range": [
+            103844,
+            174912
+          ],
+          "estimated_serialized_input_reservation_units_with_envelope_headroom": 169624,
+          "max_reported_or_reserved_output_units_with_one_retry": 139264,
+          "local_embedding_texts_initial": 0
+        }
+      },
+      "initial_requests": 217,
+      "max_requests_one_metric_retry": 434,
+      "core_gateway_aware_input_tokens_range_initial": [
+        810786,
+        1412383
+      ],
+      "core_estimated_input_reservation_units_with_one_retry": 3377494,
+      "core_output_reservation_units_with_one_retry": 888832,
+      "core_observed_v1_output_rate_extrapolation_initial": 194100,
+      "remote_embedding_requests": 0,
+      "additional_generation_requests": 0,
+      "usd_estimate": null,
+      "billing": "Antigravity OAuth quota/USD conversion unknown; no additional DeepSeek generation. Local BGE compute is not a remote API charge.",
+      "limitations": "Exact logical call counts for scripted nonempty paths, not exact live tokens. Native intermediate claim size and vendor instructions/schema/reasoning may vary. Input ranges add observed v1 reported-token residuals2324..3684/call to chars/4..chars/2; empirical planning scenarios, not a known fixed gateway prefix or tokenizer. Retry upper assumes whole-metric retry once, SDK/Instructor retries0; AnswerAccuracy requires max_retries1 per direction and partial-failure validation. Output rate894.47/call is historical extrapolation, not forecast/limit. No cache saving assumed. Translation, rubric revision, repeat stability runs and MT excluded and require separate quotes."
+    },
+    "DEV_controls24_proposed": {
+      "status": "PROPOSED_COST_ONLY_NO_INFERENCE",
+      "planned_rows": 24,
+      "performance_scores_produced": false,
+      "metric_ascore_called_on_test": false,
+      "per_metric": {
+        "faithfulness": {
+          "planned_rows": 24,
+          "eligible_rows": 24,
+          "noncomparable_rows": 0,
+          "initial_requests": 48,
+          "max_requests_one_metric_retry": 96,
+          "prompt_characters": 252007,
+          "prompt_utf8_bytes": 261895,
+          "prompt_sha256": "ca6a40038a1dfcc8305e5df6f7ad2e48f036fc65a7a343d79a8cd7c68df0e36e",
+          "rough_prompt_tokens_chars4_to_chars2": [
+            63002,
+            126004
+          ],
+          "gateway_aware_input_tokens_range": [
+            174554,
+            302836
+          ],
+          "estimated_serialized_input_reservation_units_with_envelope_headroom": 357895,
+          "max_reported_or_reserved_output_units_with_one_retry": 196608,
+          "local_embedding_texts_initial": 0
+        },
+        "answer_relevancy": {
+          "planned_rows": 24,
+          "eligible_rows": 24,
+          "noncomparable_rows": 0,
+          "initial_requests": 72,
+          "max_requests_one_metric_retry": 144,
+          "prompt_characters": 147756,
+          "prompt_utf8_bytes": 149862,
+          "prompt_sha256": "574a7c2947b319bfa979424c5baa7cd4e882af672f0e6ab83c90145b487dc418",
+          "rough_prompt_tokens_chars4_to_chars2": [
+            36939,
+            73878
+          ],
+          "gateway_aware_input_tokens_range": [
+            204267,
+            339126
+          ],
+          "estimated_serialized_input_reservation_units_with_envelope_headroom": 293862,
+          "max_reported_or_reserved_output_units_with_one_retry": 294912,
+          "local_embedding_texts_initial": 96
+        },
+        "context_precision": {
+          "planned_rows": 24,
+          "eligible_rows": 4,
+          "noncomparable_rows": 20,
+          "initial_requests": 20,
+          "max_requests_one_metric_retry": 40,
+          "prompt_characters": 108098,
+          "prompt_utf8_bytes": 108472,
+          "prompt_sha256": "5a1d0c5407af673a3c7a5e678e7c600390b8877e5523031b0afb21f1b6787c32",
+          "rough_prompt_tokens_chars4_to_chars2": [
+            27025,
+            54049
+          ],
+          "gateway_aware_input_tokens_range": [
+            73505,
+            127729
+          ],
+          "estimated_serialized_input_reservation_units_with_envelope_headroom": 148472,
+          "max_reported_or_reserved_output_units_with_one_retry": 81920,
+          "local_embedding_texts_initial": 0
+        },
+        "context_recall": {
+          "planned_rows": 24,
+          "eligible_rows": 4,
+          "noncomparable_rows": 20,
+          "initial_requests": 4,
+          "max_requests_one_metric_retry": 8,
+          "prompt_characters": 44654,
+          "prompt_utf8_bytes": 44948,
+          "prompt_sha256": "dac61a085b9084f9cd8d7eb2dfc5aa78dba94ef3aface36fabb1d8b5192ee0b7",
+          "rough_prompt_tokens_chars4_to_chars2": [
+            11164,
+            22327
+          ],
+          "gateway_aware_input_tokens_range": [
+            20460,
+            37063
+          ],
+          "estimated_serialized_input_reservation_units_with_envelope_headroom": 52948,
+          "max_reported_or_reserved_output_units_with_one_retry": 16384,
+          "local_embedding_texts_initial": 0
+        },
+        "rubric_correctness": {
+          "planned_rows": 24,
+          "eligible_rows": 24,
+          "noncomparable_rows": 0,
+          "initial_requests": 24,
+          "max_requests_one_metric_retry": 48,
+          "prompt_characters": 266672,
+          "prompt_utf8_bytes": 276865,
+          "prompt_sha256": "b5e16a745aa9498721450080c14e439639bea723ba4dcee79f9a459124efc0e4",
+          "rough_prompt_tokens_chars4_to_chars2": [
+            66668,
+            133336
+          ],
+          "gateway_aware_input_tokens_range": [
+            122444,
+            221752
+          ],
+          "estimated_serialized_input_reservation_units_with_envelope_headroom": 324865,
+          "max_reported_or_reserved_output_units_with_one_retry": 98304,
+          "local_embedding_texts_initial": 0
+        },
+        "answer_accuracy_optional": {
+          "planned_rows": 24,
+          "eligible_rows": 24,
+          "noncomparable_rows": 0,
+          "initial_requests": 48,
+          "max_requests_one_metric_retry": 96,
+          "prompt_characters": 136104,
+          "prompt_utf8_bytes": 139000,
+          "prompt_sha256": "a357bca9adf671f12bd74de52cd72b787fc96585c500757780734deccf393ebc",
+          "rough_prompt_tokens_chars4_to_chars2": [
+            34026,
+            68052
+          ],
+          "gateway_aware_input_tokens_range": [
+            145578,
+            244884
+          ],
+          "estimated_serialized_input_reservation_units_with_envelope_headroom": 235000,
+          "max_reported_or_reserved_output_units_with_one_retry": 196608,
+          "local_embedding_texts_initial": 0
+        }
+      },
+      "initial_requests": 168,
+      "max_requests_one_metric_retry": 336,
+      "core_gateway_aware_input_tokens_range_initial": [
+        595230,
+        1028506
+      ],
+      "core_estimated_input_reservation_units_with_one_retry": 2356084,
+      "core_output_reservation_units_with_one_retry": 688128,
+      "core_observed_v1_output_rate_extrapolation_initial": 150271,
+      "remote_embedding_requests": 0,
+      "additional_generation_requests": 0,
+      "usd_estimate": null,
+      "billing": "Antigravity OAuth quota/USD conversion unknown; no additional DeepSeek generation. Local BGE compute is not a remote API charge.",
+      "limitations": "Exact logical call counts for scripted nonempty paths, not exact live tokens. Native intermediate claim size and vendor instructions/schema/reasoning may vary. Input ranges add observed v1 reported-token residuals2324..3684/call to chars/4..chars/2; empirical planning scenarios, not a known fixed gateway prefix or tokenizer. Retry upper assumes whole-metric retry once, SDK/Instructor retries0; AnswerAccuracy requires max_retries1 per direction and partial-failure validation. Output rate894.47/call is historical extrapolation, not forecast/limit. No cache saving assumed. Translation, rubric revision, repeat stability runs and MT excluded and require separate quotes."
+    },
+    "TEST120_cost_only": {
+      "status": "PROPOSED_COST_ONLY_NO_INFERENCE",
+      "planned_rows": 120,
+      "performance_scores_produced": false,
+      "metric_ascore_called_on_test": false,
+      "per_metric": {
+        "faithfulness": {
+          "planned_rows": 120,
+          "eligible_rows": 76,
+          "noncomparable_rows": 44,
+          "initial_requests": 152,
+          "max_requests_one_metric_retry": 304,
+          "prompt_characters": 788149,
+          "prompt_utf8_bytes": 846335,
+          "prompt_sha256": "93f0e05aa507e80c3da72a5b0278b9e2d4895b60fd156badcd50492ef3524332",
+          "rough_prompt_tokens_chars4_to_chars2": [
+            197038,
+            394075
+          ],
+          "gateway_aware_input_tokens_range": [
+            550286,
+            954043
+          ],
+          "estimated_serialized_input_reservation_units_with_envelope_headroom": 1150335,
+          "max_reported_or_reserved_output_units_with_one_retry": 622592,
+          "local_embedding_texts_initial": 0
+        },
+        "answer_relevancy": {
+          "planned_rows": 120,
+          "eligible_rows": 76,
+          "noncomparable_rows": 44,
+          "initial_requests": 228,
+          "max_requests_one_metric_retry": 456,
+          "prompt_characters": 460140,
+          "prompt_utf8_bytes": 470052,
+          "prompt_sha256": "5248e1814781545f052896adccc630127a630bd328dd485f125b3c9217948b0a",
+          "rough_prompt_tokens_chars4_to_chars2": [
+            115035,
+            230070
+          ],
+          "gateway_aware_input_tokens_range": [
+            644907,
+            1070022
+          ],
+          "estimated_serialized_input_reservation_units_with_envelope_headroom": 926052,
+          "max_reported_or_reserved_output_units_with_one_retry": 933888,
+          "local_embedding_texts_initial": 304
+        },
+        "context_precision": {
+          "planned_rows": 120,
+          "eligible_rows": 88,
+          "noncomparable_rows": 32,
+          "initial_requests": 429,
+          "max_requests_one_metric_retry": 858,
+          "prompt_characters": 2295192,
+          "prompt_utf8_bytes": 2376497,
+          "prompt_sha256": "f099e9d8d8e57b824753b6efe7d3ce7137994976cf973a653057623ab603753d",
+          "rough_prompt_tokens_chars4_to_chars2": [
+            573798,
+            1147596
+          ],
+          "gateway_aware_input_tokens_range": [
+            1570794,
+            2728032
+          ],
+          "estimated_serialized_input_reservation_units_with_envelope_headroom": 3234497,
+          "max_reported_or_reserved_output_units_with_one_retry": 1757184,
+          "local_embedding_texts_initial": 0
+        },
+        "context_recall": {
+          "planned_rows": 120,
+          "eligible_rows": 88,
+          "noncomparable_rows": 32,
+          "initial_requests": 88,
+          "max_requests_one_metric_retry": 176,
+          "prompt_characters": 952542,
+          "prompt_utf8_bytes": 1015029,
+          "prompt_sha256": "d4851c808bda5d336395f6bf2582304154d5abb2569fa86faa30b4b9e021e734",
+          "rough_prompt_tokens_chars4_to_chars2": [
+            238136,
+            476271
+          ],
+          "gateway_aware_input_tokens_range": [
+            442648,
+            800463
+          ],
+          "estimated_serialized_input_reservation_units_with_envelope_headroom": 1191029,
+          "max_reported_or_reserved_output_units_with_one_retry": 360448,
+          "local_embedding_texts_initial": 0
+        },
+        "rubric_correctness": {
+          "planned_rows": 120,
+          "eligible_rows": 120,
+          "noncomparable_rows": 0,
+          "initial_requests": 120,
+          "max_requests_one_metric_retry": 240,
+          "prompt_characters": 1297761,
+          "prompt_utf8_bytes": 1388740,
+          "prompt_sha256": "c01261a81a30f4a0784eba0065322f19c85002da1c63ca80c46783c364cb494c",
+          "rough_prompt_tokens_chars4_to_chars2": [
+            324441,
+            648881
+          ],
+          "gateway_aware_input_tokens_range": [
+            603321,
+            1090961
+          ],
+          "estimated_serialized_input_reservation_units_with_envelope_headroom": 1628740,
+          "max_reported_or_reserved_output_units_with_one_retry": 491520,
+          "local_embedding_texts_initial": 0
+        },
+        "answer_accuracy_optional": {
+          "planned_rows": 120,
+          "eligible_rows": 76,
+          "noncomparable_rows": 44,
+          "initial_requests": 152,
+          "max_requests_one_metric_retry": 304,
+          "prompt_characters": 419060,
+          "prompt_utf8_bytes": 433766,
+          "prompt_sha256": "bb2b9150cdd30fdec0301a9c375e58b49e0322c696a4932425790dd40378cca5",
+          "rough_prompt_tokens_chars4_to_chars2": [
+            104765,
+            209530
+          ],
+          "gateway_aware_input_tokens_range": [
+            458013,
+            769498
+          ],
+          "estimated_serialized_input_reservation_units_with_envelope_headroom": 737766,
+          "max_reported_or_reserved_output_units_with_one_retry": 622592,
+          "local_embedding_texts_initial": 0
+        }
+      },
+      "initial_requests": 1017,
+      "max_requests_one_metric_retry": 2034,
+      "core_gateway_aware_input_tokens_range_initial": [
+        3811956,
+        6643521
+      ],
+      "core_estimated_input_reservation_units_with_one_retry": 16261306,
+      "core_output_reservation_units_with_one_retry": 4165632,
+      "core_observed_v1_output_rate_extrapolation_initial": 909672,
+      "remote_embedding_requests": 0,
+      "additional_generation_requests": 0,
+      "usd_estimate": null,
+      "billing": "Antigravity OAuth quota/USD conversion unknown; no additional DeepSeek generation. Local BGE compute is not a remote API charge.",
+      "limitations": "Exact logical call counts for scripted nonempty paths, not exact live tokens. Native intermediate claim size and vendor instructions/schema/reasoning may vary. Input ranges add observed v1 reported-token residuals2324..3684/call to chars/4..chars/2; empirical planning scenarios, not a known fixed gateway prefix or tokenizer. Retry upper assumes whole-metric retry once, SDK/Instructor retries0; AnswerAccuracy requires max_retries1 per direction and partial-failure validation. Output rate894.47/call is historical extrapolation, not forecast/limit. No cache saving assumed. Translation, rubric revision, repeat stability runs and MT excluded and require separate quotes."
+    }
+  }
+}
