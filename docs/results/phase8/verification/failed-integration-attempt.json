@@ -1,0 +1,9 @@
+{
+  "sha256": "f9941295df3878b412ab943ae7f7e78939657443a23c9da112f4935ae76d85ef",
+  "bytes": 155000,
+  "result": "17 failed,137 passed,1 error on long-lived dev dependencies",
+  "retained_local_log": ".superpowers/sdd/2026-12-13-phase8-deployment-observability/security-integration-all.log",
+  "superseding_clean_run": "security-fresh-integration.log",
+  "new_run_result": "155 passed,1 warning in858.86s",
+  "no_failure_suppression": true
+}

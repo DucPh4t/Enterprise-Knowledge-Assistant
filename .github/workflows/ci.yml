@@ -20,8 +20,8 @@ jobs:
       LANGSMITH_TRACING: "false"
       LANGCHAIN_TRACING_V2: "false"
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: astral-sh/setup-uv@e58605a9b6da7c637471fab8847a5e5a6b8df081
       - run: uv python install 3.12
       - name: Install isolated locked evaluation dependencies
         run: uv sync --project evaluation/judge --python 3.12 --group dev --frozen
@@ -38,10 +38,10 @@ jobs:
       STORAGE_ROOT: ./.local/storage/documents
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
 
       - name: Install uv
-        uses: astral-sh/setup-uv@v5
+        uses: astral-sh/setup-uv@e58605a9b6da7c637471fab8847a5e5a6b8df081
         with:
           enable-cache: true
 
@@ -62,57 +62,42 @@ jobs:
           uv run --directory backend ruff check ../evaluation/ragas ../evaluation/run_ragas.py ../evaluation/judge/tests
           uv run --directory backend ruff format --check ../evaluation/ragas ../evaluation/run_ragas.py ../evaluation/judge/tests
 
+      - name: Deployment operations lint and format
+        run: |
+          uv run --directory backend ruff check --config pyproject.toml ../scripts/check_deploy_config.py ../scripts/stack_backup.py ../scripts/deploy_stack.py ../scripts/verify_release.py ../scripts/phase8
+          uv run --directory backend ruff format --check --config pyproject.toml ../scripts/check_deploy_config.py ../scripts/stack_backup.py ../scripts/deploy_stack.py ../scripts/verify_release.py ../scripts/phase8
+
       - name: Mypy strict check (core app)
         run: uv run --directory backend mypy app
 
       - name: Fast model-free unit tests
         run: uv run --directory backend pytest
 
-  frontend-browser:
-    name: Frontend build, unit tests & real-infrastructure Playwright
+  frontend:
+    name: Frontend types, units and build
     runs-on: ubuntu-latest
-    timeout-minutes: 20
-    env:
-      APP_ENV: test
-      ALLOW_EXTERNAL_LLM: "false"
-      ALLOW_EXTERNAL_JUDGE: "false"
-      UV_NO_SYNC: "1"
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
-          enable-cache: true
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "24"
+          node-version: '24'
           cache: npm
           cache-dependency-path: frontend/package-lock.json
-      - name: Install locked dependencies
-        run: |
-          uv python install 3.12
-          uv sync --directory backend --python 3.12 --group dev --group corpus --frozen
-          npm --prefix frontend ci
-      - name: Frontend typecheck, unit tests and build
-        run: |
-          npm --prefix frontend run typecheck
-          npm --prefix frontend test
-          npm --prefix frontend run build
-      - name: Install browser
-        working-directory: frontend
-        run: npx playwright install --with-deps chromium
-      - name: Start disposable infrastructure
-        run: |
-          docker compose -f infra/compose/core.compose.yaml up -d --wait --wait-timeout 180
-          docker compose -f infra/compose/milvus.compose.yaml up -d --wait --wait-timeout 180
-      - name: SSE security and evaluation-probe integration
-        working-directory: backend
-        run: >-
-          uv run pytest -p no:cacheprovider tests/integration/test_phase6_*.py
-          tests/integration/test_phase7_browser_probe.py
-      - name: Playwright browser acceptance
-        run: npm --prefix frontend run e2e
-      - name: Stop infrastructure
-        if: always()
-        run: |
-          docker compose -f infra/compose/milvus.compose.yaml down -v
-          docker compose -f infra/compose/core.compose.yaml down -v
+      - run: npm --prefix frontend ci
+      - run: npm --prefix frontend run typecheck && npm --prefix frontend test && npm --prefix frontend run build
+
+  integration-core:
+    name: Real PG and Redis core integrations
+    runs-on: ubuntu-latest
+    env:
+      ALLOW_EXTERNAL_LLM: 'false'
+      ALLOW_EXTERNAL_JUDGE: 'false'
+      UV_NO_SYNC: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: astral-sh/setup-uv@e58605a9b6da7c637471fab8847a5e5a6b8df081
+      - run: uv sync --directory backend --python 3.12 --group dev --group corpus --frozen
+      - run: docker compose -f infra/compose/core.compose.yaml up -d --wait --wait-timeout 180
+      - run: make test-integration-core
+      - if: always()
+        run: docker compose -f infra/compose/core.compose.yaml down -v

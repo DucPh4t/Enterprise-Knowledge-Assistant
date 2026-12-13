@@ -1,0 +1,175 @@
+[
+  {
+    "name": "eka-p8-live-worker-1",
+    "image_id": "sha256:80216c33f29640103324aeea3f6e410812b0372765e0144685f492d5246cb383",
+    "restart_count": 0,
+    "oom_killed": false,
+    "cpuset": "0,1",
+    "memory_limit_bytes": 805306368,
+    "cgroups": {
+      "memory.current": "588849152\n",
+      "memory.peak": "805306368\n",
+      "memory.events": "low 0\nhigh 0\nmax 62\noom 0\noom_kill 0\noom_group_kill 0\n",
+      "memory.stat": "anon 574509056\nfile 2076672\nkernel 10457088\nkernel_stack 262144\npagetables 2113536\nsec_pagetables 0\npercpu 26976\nsock 0\nvmalloc 16384\nshmem 0\nzswap 0\nzswapped 0\nfile_mapped 1589248\nfile_dirty 0\nfile_writeback 0\nswapcached 2871296\nanon_thp 46137344\nfile_thp 0\nshmem_thp 0\ninactive_anon 236879872\nactive_anon 339173376\ninactive_file 106496\nactive_file 1970176\nunevictable 0\nslab_reclaimable 7228288\nslab_unreclaimable 782328\nslab 8010616\nworkingset_refault_anon 335\nworkingset_refault_file 0\nworkingset_activate_anon 335\nworkingset_activate_file 0\nworkingset_restore_anon 335\nworkingset_restore_file 0\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgscan 169510\npgsteal 34180\npgscan_kswapd 162534\npgscan_direct 6784\npgscan_khugepaged 192\npgsteal_kswapd 30212\npgsteal_direct 3968\npgsteal_khugepaged 0\npgfault 478540\npgmajfault 325\npgrefill 38861\npgactivate 496\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 32\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 226\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\n",
+      "cpu.stat": "usage_usec 23218192\nuser_usec 18855229\nsystem_usec 4362963\nnice_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0\n",
+      "cpu.max": "max 100000\n",
+      "cpuset.cpus.effective": "0-1\n",
+      "memory.max": "805306368\n"
+    }
+  },
+  {
+    "name": "eka-p8-live-reconciler-1",
+    "image_id": "sha256:a868cd9c3f373131b1e0bf5ff600959f932cae0eb9dfdffb83bba69f5f36acb7",
+    "restart_count": 0,
+    "oom_killed": false,
+    "cpuset": "0,1",
+    "memory_limit_bytes": 268435456,
+    "cgroups": {
+      "memory.current": "121810944\n",
+      "memory.peak": "141139968\n",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+      "memory.stat": "anon 110661632\nfile 5066752\nkernel 5009408\nkernel_stack 262144\npagetables 712704\nsec_pagetables 0\npercpu 26976\nsock 0\nvmalloc 16384\nshmem 0\nzswap 0\nzswapped 0\nfile_mapped 3862528\nfile_dirty 0\nfile_writeback 0\nswapcached 1085440\nanon_thp 0\nfile_thp 0\nshmem_thp 0\ninactive_anon 38182912\nactive_anon 73531392\ninactive_file 8192\nactive_file 5058560\nunevictable 0\nslab_reclaimable 3249360\nslab_unreclaimable 712424\nslab 3961784\nworkingset_refault_anon 4\nworkingset_refault_file 12\nworkingset_activate_anon 4\nworkingset_activate_file 6\nworkingset_restore_anon 4\nworkingset_restore_file 0\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgscan 26411\npgsteal 4427\npgscan_kswapd 25131\npgscan_direct 1152\npgscan_khugepaged 128\npgsteal_kswapd 4427\npgsteal_direct 0\npgsteal_khugepaged 0\npgfault 316287\npgmajfault 94\npgrefill 10142\npgactivate 812\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 7\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 2\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\n",
+      "cpu.stat": "usage_usec 12818418\nuser_usec 11292641\nsystem_usec 1525776\nnice_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0\n",
+      "cpu.max": "max 100000\n",
+      "cpuset.cpus.effective": "0-1\n",
+      "memory.max": "268435456\n"
+    }
+  },
+  {
+    "name": "eka-p8-live-web-1",
+    "image_id": "sha256:3455a2ebc89e2bdbedd0e6068dbf2021e608aaac0b36796970e0f64b90c1ce94",
+    "restart_count": 0,
+    "oom_killed": false,
+    "cpuset": "0,1",
+    "memory_limit_bytes": 67108864,
+    "cgroups": {
+      "memory.current": "11882496\n",
+      "memory.peak": "14356480\n",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+      "memory.stat": "anon 3170304\nfile 7471104\nkernel 1433600\nkernel_stack 65536\npagetables 258048\nsec_pagetables 0\npercpu 27360\nsock 0\nvmalloc 16384\nshmem 4096\nzswap 0\nzswapped 0\nfile_mapped 4628480\nfile_dirty 0\nfile_writeback 0\nswapcached 0\nanon_thp 0\nfile_thp 0\nshmem_thp 0\ninactive_anon 847872\nactive_anon 2297856\ninactive_file 770048\nactive_file 6696960\nunevictable 0\nslab_reclaimable 210616\nslab_unreclaimable 453832\nslab 664448\nworkingset_refault_anon 0\nworkingset_refault_file 97\nworkingset_activate_anon 0\nworkingset_activate_file 95\nworkingset_restore_anon 0\nworkingset_restore_file 34\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgscan 573\npgsteal 277\npgscan_kswapd 573\npgscan_direct 0\npgscan_khugepaged 0\npgsteal_kswapd 277\npgsteal_direct 0\npgsteal_khugepaged 0\npgfault 82888\npgmajfault 71\npgrefill 284\npgactivate 14\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 3\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\n",
+      "cpu.stat": "usage_usec 1651208\nuser_usec 1124910\nsystem_usec 526297\nnice_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0\n",
+      "cpu.max": "max 100000\n",
+      "cpuset.cpus.effective": "0-1\n",
+      "memory.max": "67108864\n"
+    }
+  },
+  {
+    "name": "eka-p8-live-model-service-1",
+    "image_id": "sha256:80216c33f29640103324aeea3f6e410812b0372765e0144685f492d5246cb383",
+    "restart_count": 0,
+    "oom_killed": false,
+    "cpuset": "0,1",
+    "memory_limit_bytes": 4294967296,
+    "cgroups": {
+      "memory.current": "3630444544\n",
+      "memory.peak": "3671187456\n",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+      "memory.stat": "anon 1139515392\nfile 2463117312\nkernel 25591808\nkernel_stack 196608\npagetables 8736768\nsec_pagetables 0\npercpu 26976\nsock 0\nvmalloc 16384\nshmem 4096\nzswap 0\nzswapped 0\nfile_mapped 2456440832\nfile_dirty 0\nfile_writeback 0\nswapcached 708608\nanon_thp 79691776\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 1141657600\ninactive_file 1154555904\nactive_file 1308557312\nunevictable 0\nslab_reclaimable 15619776\nslab_unreclaimable 960608\nslab 16580384\nworkingset_refault_anon 0\nworkingset_refault_file 3749\nworkingset_activate_anon 0\nworkingset_activate_file 3516\nworkingset_restore_anon 0\nworkingset_restore_file 3516\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgscan 531678\npgsteal 44048\npgscan_kswapd 528542\npgscan_direct 2624\npgscan_khugepaged 512\npgsteal_kswapd 43895\npgsteal_direct 103\npgsteal_khugepaged 50\npgfault 1324471\npgmajfault 1211\npgrefill 179737\npgactivate 1550\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 825\nthp_collapse_alloc 10\nthp_swpout 0\nthp_swpout_fallback 0\n",
+      "cpu.stat": "usage_usec 56457465\nuser_usec 47557440\nsystem_usec 8900024\nnice_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0\n",
+      "cpu.max": "max 100000\n",
+      "cpuset.cpus.effective": "0-1\n",
+      "memory.max": "4294967296\n"
+    }
+  },
+  {
+    "name": "eka-p8-live-api-1",
+    "image_id": "sha256:a868cd9c3f373131b1e0bf5ff600959f932cae0eb9dfdffb83bba69f5f36acb7",
+    "restart_count": 0,
+    "oom_killed": false,
+    "cpuset": "0,1",
+    "memory_limit_bytes": 536870912,
+    "cgroups": {
+      "memory.current": "165535744\n",
+      "memory.peak": "252395520\n",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+      "memory.stat": "anon 150843392\nfile 7753728\nkernel 5369856\nkernel_stack 376832\npagetables 892928\nsec_pagetables 0\npercpu 26976\nsock 0\nvmalloc 16384\nshmem 0\nzswap 0\nzswapped 0\nfile_mapped 2588672\nfile_dirty 0\nfile_writeback 0\nswapcached 1503232\nanon_thp 0\nfile_thp 0\nshmem_thp 0\ninactive_anon 49242112\nactive_anon 103010304\ninactive_file 0\nactive_file 7753728\nunevictable 0\nslab_reclaimable 3218304\nslab_unreclaimable 812072\nslab 4030376\nworkingset_refault_anon 11\nworkingset_refault_file 542\nworkingset_activate_anon 11\nworkingset_activate_file 498\nworkingset_restore_anon 11\nworkingset_restore_file 425\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgscan 40197\npgsteal 10461\npgscan_kswapd 39045\npgscan_direct 1024\npgscan_khugepaged 128\npgsteal_kswapd 10397\npgsteal_direct 64\npgsteal_khugepaged 0\npgfault 266068\npgmajfault 129\npgrefill 14708\npgactivate 569\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 63\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 15\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\n",
+      "cpu.stat": "usage_usec 10090871\nuser_usec 8658935\nsystem_usec 1431935\nnice_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0\n",
+      "cpu.max": "max 100000\n",
+      "cpuset.cpus.effective": "0-1\n",
+      "memory.max": "536870912\n"
+    }
+  },
+  {
+    "name": "eka-p8-live-milvus-1",
+    "image_id": "sha256:1db6370509d9eb8de6d5d0dfe3c1555810b422301a0830c7fe352a595fa377ed",
+    "restart_count": 0,
+    "oom_killed": false,
+    "cpuset": "0,1",
+    "memory_limit_bytes": 1073741824,
+    "cgroups": {
+      "memory.current": "368189440\n",
+      "memory.peak": "432025600\n",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+      "memory.stat": "anon 289320960\nfile 40513536\nkernel 4124672\nkernel_stack 589824\npagetables 1863680\nsec_pagetables 0\npercpu 27168\nsock 20480\nvmalloc 16384\nshmem 0\nzswap 0\nzswapped 0\nfile_mapped 23580672\nfile_dirty 0\nfile_writeback 0\nswapcached 2482176\nanon_thp 203423744\nfile_thp 0\nshmem_thp 0\ninactive_anon 268828672\nactive_anon 54710272\ninactive_file 8712192\nactive_file 31801344\nunevictable 0\nslab_reclaimable 411072\nslab_unreclaimable 868224\nslab 1279296\nworkingset_refault_anon 22\nworkingset_refault_file 1172\nworkingset_activate_anon 22\nworkingset_activate_file 709\nworkingset_restore_anon 22\nworkingset_restore_file 709\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgscan 102876\npgsteal 29494\npgscan_kswapd 97372\npgscan_direct 4480\npgscan_khugepaged 1024\npgsteal_kswapd 29198\npgsteal_direct 296\npgsteal_khugepaged 0\npgfault 153343\npgmajfault 1552\npgrefill 18937\npgactivate 20249\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 2\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 182\nthp_collapse_alloc 85\nthp_swpout 0\nthp_swpout_fallback 1\n",
+      "cpu.stat": "usage_usec 47862468\nuser_usec 38140093\nsystem_usec 9722374\nnice_usec 12000\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0\n",
+      "cpu.max": "max 100000\n",
+      "cpuset.cpus.effective": "0-1\n",
+      "memory.max": "1073741824\n"
+    }
+  },
+  {
+    "name": "eka-p8-live-postgres-1",
+    "image_id": "sha256:a0aa83bb6b608d6d3471e79745b6be0fd25f09d1ae6a2ad87bb4b0074816ffbf",
+    "restart_count": 0,
+    "oom_killed": false,
+    "cpuset": "0,1",
+    "memory_limit_bytes": 268435456,
+    "cgroups": {
+      "memory.current": "35229696\n",
+      "memory.peak": "107143168\n",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+      "memory.stat": "anon 10579968\nfile 18956288\nkernel 5455872\nkernel_stack 163840\npagetables 1286144\nsec_pagetables 0\npercpu 28512\nsock 0\nvmalloc 16384\nshmem 16728064\nzswap 0\nzswapped 0\nfile_mapped 17055744\nfile_dirty 0\nfile_writeback 0\nswapcached 368640\nanon_thp 0\nfile_thp 0\nshmem_thp 0\ninactive_anon 13500416\nactive_anon 14131200\ninactive_file 532480\nactive_file 1695744\nunevictable 0\nslab_reclaimable 2833536\nslab_unreclaimable 850184\nslab 3683720\nworkingset_refault_anon 154\nworkingset_refault_file 1017\nworkingset_activate_anon 132\nworkingset_activate_file 216\nworkingset_restore_anon 132\nworkingset_restore_file 0\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgscan 22292\npgsteal 17375\npgscan_kswapd 20040\npgscan_direct 2178\npgscan_khugepaged 74\npgsteal_kswapd 15618\npgsteal_direct 1757\npgsteal_khugepaged 0\npgfault 389969\npgmajfault 199\npgrefill 4845\npgactivate 531\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 230\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 5\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\n",
+      "cpu.stat": "usage_usec 5231756\nuser_usec 2531121\nsystem_usec 2700635\nnice_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0\n",
+      "cpu.max": "max 100000\n",
+      "cpuset.cpus.effective": "0-1\n",
+      "memory.max": "268435456\n"
+    }
+  },
+  {
+    "name": "eka-p8-live-redis-1",
+    "image_id": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe",
+    "restart_count": 0,
+    "oom_killed": false,
+    "cpuset": "0,1",
+    "memory_limit_bytes": 134217728,
+    "cgroups": {
+      "memory.current": "12746752\n",
+      "memory.peak": "18239488\n",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+      "memory.stat": "anon 9068544\nfile 2113536\nkernel 1351680\nkernel_stack 114688\npagetables 200704\nsec_pagetables 0\npercpu 26976\nsock 0\nvmalloc 16384\nshmem 0\nzswap 0\nzswapped 0\nfile_mapped 1630208\nfile_dirty 4096\nfile_writeback 0\nswapcached 0\nanon_thp 4194304\nfile_thp 0\nshmem_thp 0\ninactive_anon 3575808\nactive_anon 5799936\ninactive_file 466944\nactive_file 1646592\nunevictable 0\nslab_reclaimable 145608\nslab_unreclaimable 431448\nslab 577056\nworkingset_refault_anon 0\nworkingset_refault_file 89\nworkingset_activate_anon 0\nworkingset_activate_file 89\nworkingset_restore_anon 0\nworkingset_restore_file 85\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgscan 1628\npgsteal 332\npgscan_kswapd 1628\npgscan_direct 0\npgscan_khugepaged 0\npgsteal_kswapd 332\npgsteal_direct 0\npgsteal_khugepaged 0\npgfault 65977\npgmajfault 32\npgrefill 263\npgactivate 525\npgdeactivate 0\npglazyfree 1\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 117\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\n",
+      "cpu.stat": "usage_usec 6879128\nuser_usec 5760695\nsystem_usec 1118432\nnice_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0\n",
+      "cpu.max": "max 100000\n",
+      "cpuset.cpus.effective": "0-1\n",
+      "memory.max": "134217728\n"
+    }
+  },
+  {
+    "name": "eka-p8-live-etcd-1",
+    "image_id": "sha256:d0a641d5fbcc89678c931a61b7de7b8a1cf097149f135c9c73bc81d076a1494b",
+    "restart_count": 0,
+    "oom_killed": false,
+    "cpuset": "0,1",
+    "memory_limit_bytes": 134217728,
+    "cgroups": {
+      "availability": "UNAVAILABLE_NO_PYTHON_OR_SHELL"
+    }
+  },
+  {
+    "name": "eka-p8-live-minio-1",
+    "image_id": "sha256:1dce27c494a16bae114774f1cec295493f3613142713130c2d22dd5696be6ad3",
+    "restart_count": 0,
+    "oom_killed": false,
+    "cpuset": "0,1",
+    "memory_limit_bytes": 402653184,
+    "cgroups": {
+      "memory.current": "160092160\n",
+      "memory.peak": "221503488\n",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+      "memory.stat": "anon 107425792\nfile 43081728\nkernel 2854912\nkernel_stack 163840\npagetables 835584\nsec_pagetables 0\npercpu 26976\nsock 0\nvmalloc 16384\nshmem 0\nzswap 0\nzswapped 0\nfile_mapped 36311040\nfile_dirty 4096\nfile_writeback 0\nswapcached 2392064\nanon_thp 98566144\nfile_thp 0\nshmem_thp 0\ninactive_anon 12582912\nactive_anon 101744640\ninactive_file 31649792\nactive_file 11431936\nunevictable 0\nslab_reclaimable 915456\nslab_unreclaimable 455048\nslab 1370504\nworkingset_refault_anon 0\nworkingset_refault_file 1340\nworkingset_activate_anon 0\nworkingset_activate_file 315\nworkingset_restore_anon 0\nworkingset_restore_file 309\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgscan 62254\npgsteal 18385\npgscan_kswapd 56819\npgscan_direct 4403\npgscan_khugepaged 1032\npgsteal_kswapd 17691\npgsteal_direct 694\npgsteal_khugepaged 0\npgfault 29457\npgmajfault 564\npgrefill 5211\npgactivate 2441\npgdeactivate 0\npglazyfree 33\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 47\nthp_collapse_alloc 9\nthp_swpout 0\nthp_swpout_fallback 3\n",
+      "cpu.stat": "usage_usec 3290676\nuser_usec 2364594\nsystem_usec 926081\nnice_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0\n",
+      "cpu.max": "max 100000\n",
+      "cpuset.cpus.effective": "0-1\n",
+      "memory.max": "402653184\n"
+    }
+  }
+]

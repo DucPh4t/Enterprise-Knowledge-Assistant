@@ -1,0 +1,46 @@
+{
+  "docker_image_ls": [
+    {
+      "Containers": "2",
+      "CreatedAt": "2026-12-13 16:22:55 +0700 +07",
+      "CreatedSince": "50 minutes ago",
+      "Digest": "<none>",
+      "ID": "80216c33f296",
+      "Repository": "eka-models",
+      "SharedSize": "N/A",
+      "Size": "1.78GB",
+      "Tag": "p8-live",
+      "UniqueSize": "N/A"
+    },
+    {
+      "Containers": "2",
+      "CreatedAt": "2026-12-13 16:20:20 +0700 +07",
+      "CreatedSince": "53 minutes ago",
+      "Digest": "<none>",
+      "ID": "a868cd9c3f37",
+      "Repository": "eka-backend",
+      "SharedSize": "N/A",
+      "Size": "539MB",
+      "Tag": "p8-live",
+      "UniqueSize": "N/A"
+    },
+    {
+      "Containers": "2",
+      "CreatedAt": "2026-12-13 12:22:49 +0700 +07",
+      "CreatedSince": "5 hours ago",
+      "Digest": "<none>",
+      "ID": "3455a2ebc89e",
+      "Repository": "eka-web",
+      "SharedSize": "N/A",
+      "Size": "76.6MB",
+      "Tag": "p8-live",
+      "UniqueSize": "N/A"
+    }
+  ],
+  "docker_system_df_v_selected_rows": [
+    "eka-models                                       p8-final                       80216c33f296   50 minutes ago   1.78GB    423.1MB       1.36GB        2",
+    "eka-backend                                      p8-live                        a868cd9c3f37   53 minutes ago   539MB     423.1MB       115.7MB       2",
+    "eka-web                                          p8-audit                       3455a2ebc89e   5 hours ago      76.6MB    0B            76.64MB       2"
+  ],
+  "note": "Docker Engine inspect Size, image-list size and df shared/unique values have different storage-accounting scope; retain raw tool fields, do not sum shared layers as unique disk."
+}

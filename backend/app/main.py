@@ -79,6 +79,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     from app.security.http import AuthOriginMiddleware
 
     app.add_middleware(AuthOriginMiddleware, settings=resolved_settings)
+
+    @app.get("/internal/metrics", include_in_schema=False)
+    async def private_metrics() -> Response:
+        from app.observability.metrics import metrics
+
+        return Response(metrics.render(), media_type="text/plain; version=0.0.4")
+
     app.state.settings = resolved_settings
     app.state.session_factory = create_session_factory(resolved_settings)
     app.dependency_overrides[get_settings] = lambda: resolved_settings

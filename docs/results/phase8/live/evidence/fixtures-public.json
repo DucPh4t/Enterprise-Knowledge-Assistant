@@ -1,0 +1,71 @@
+{
+  "general_email": "general-smoke@example.test",
+  "documents": [
+    {
+      "document_id": "940d4f11-043a-4ec1-a855-a4587e5b38d9",
+      "version_id": "bb6ce489-13a3-4419-ab22-8cfad1f1d677",
+      "job_id": "18ed50d8-86fa-4b97-889c-d5301b41eaea",
+      "status": "QUEUED",
+      "kind": "public",
+      "ingestion_wall_ms": 25870.374457968865,
+      "final_state": {
+        "id": "940d4f11-043a-4ec1-a855-a4587e5b38d9",
+        "title": "Phase8 synthetic public leave",
+        "status": "active",
+        "owner_id": "d972936f-582b-431f-871f-a10123679133",
+        "active_version_id": "bb6ce489-13a3-4419-ab22-8cfad1f1d677",
+        "group_ids": [
+          "4ca81f8f-ca6a-4e29-b0ca-c378a202a464"
+        ],
+        "created_at": "2026-12-13T10:00:52.601615Z",
+        "latest_version": {
+          "id": "bb6ce489-13a3-4419-ab22-8cfad1f1d677",
+          "version_number": 1,
+          "status": "READY",
+          "original_filename": "public.md",
+          "mime": "text/markdown",
+          "size_bytes": 948,
+          "effective_from": "2026-12-13",
+          "created_at": "2026-12-13T10:00:52.601615Z"
+        },
+        "latest_version_id": "bb6ce489-13a3-4419-ab22-8cfad1f1d677",
+        "latest_version_status": "READY",
+        "latest_job_id": "18ed50d8-86fa-4b97-889c-d5301b41eaea",
+        "can_retry": false
+      }
+    },
+    {
+      "document_id": "035100e5-4522-44f1-a6f5-ec1e5a6db0a2",
+      "version_id": "efc6e82b-aa0f-4ffa-9fa9-74ddb783f83f",
+      "job_id": "4458f227-aa43-415f-9b61-5e6a952e9c9c",
+      "status": "QUEUED",
+      "kind": "restricted",
+      "ingestion_wall_ms": 10308.529333036859,
+      "final_state": {
+        "id": "035100e5-4522-44f1-a6f5-ec1e5a6db0a2",
+        "title": "Phase8 synthetic restricted finance",
+        "status": "active",
+        "owner_id": "d972936f-582b-431f-871f-a10123679133",
+        "active_version_id": "efc6e82b-aa0f-4ffa-9fa9-74ddb783f83f",
+        "group_ids": [
+          "e523336a-8959-4598-bfc7-b926aaf41b58"
+        ],
+        "created_at": "2026-12-13T10:01:18.461499Z",
+        "latest_version": {
+          "id": "efc6e82b-aa0f-4ffa-9fa9-74ddb783f83f",
+          "version_number": 1,
+          "status": "READY",
+          "original_filename": "restricted.md",
+          "mime": "text/markdown",
+          "size_bytes": 884,
+          "effective_from": "2026-12-13",
+          "created_at": "2026-12-13T10:01:18.461499Z"
+        },
+        "latest_version_id": "efc6e82b-aa0f-4ffa-9fa9-74ddb783f83f",
+        "latest_version_status": "READY",
+        "latest_job_id": "4458f227-aa43-415f-9b61-5e6a952e9c9c",
+        "can_retry": false
+      }
+    }
+  ]
+}

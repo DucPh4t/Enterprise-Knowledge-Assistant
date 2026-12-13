@@ -1,0 +1,110 @@
+{
+  "status": "HUMAN_ACCEPTED_WITH_DOCUMENTED_LIMITATIONS",
+  "base_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+  "implementation_branch": "codex/phase8-deployment",
+  "security_commit": "a286ea97e181ecb3ac2a30acb3c194304d009eb2",
+  "paid_api_calls": 3,
+  "benchmarks_rerun": false,
+  "public_deployment": false,
+  "gates": [
+    {
+      "id": "A08-1",
+      "status": "PASS_VALIDATED_SOURCE",
+      "evidence": "acceptance.md",
+      "validated_code_commit": "3194d0cc6dbf6d46f257dc232a8a7bd6690acb01",
+      "ci_job_id": 151002766788
+    },
+    {
+      "id": "A08-2",
+      "status": "PASS_APPROVED_LIVE_PROFILE",
+      "evidence": "live/report.md"
+    },
+    {
+      "id": "A08-3",
+      "status": "PASS_LOCAL_TLS_SCOPE",
+      "evidence": "acceptance.md"
+    },
+    {
+      "id": "A08-4",
+      "status": "PASS",
+      "evidence": "acceptance.md"
+    },
+    {
+      "id": "A08-5",
+      "status": "PASS_VERIFIED_BASELINE_FINAL_RELEASE_HEAD_MUST_REPASS",
+      "evidence": "https://github.com/DucPh4t/Enterprise-Knowledge-Assistant/pull/7/checks"
+    },
+    {
+      "id": "A08-6",
+      "status": "PASS_LOCAL_SCOPE",
+      "evidence": "acceptance.md"
+    },
+    {
+      "id": "A08-7",
+      "status": "PASS_WITH_MEASUREMENT_SCOPE",
+      "evidence": "acceptance.md"
+    },
+    {
+      "id": "A08-8",
+      "status": "HUMAN_ACCEPTED_FINAL_RELEASE_CI_INTERLOCK",
+      "evidence": "release-v1.md"
+    }
+  ],
+  "local_tests": {
+    "evaluator": 62,
+    "backend": 298,
+    "backend_opt_in_skipped": 1,
+    "frontend": 45,
+    "local_fresh_full_integration": 155,
+    "chromium_regression": 21,
+    "packaged_browser": 1
+  },
+  "unresolved_release_gates": [
+    "Any finalization commit must have its own 9/9 successful checks before merge; main push checks and tag targets verified in final handoff"
+  ],
+  "dependency_metadata_exception": "ADR0009: only original PyMilvus orjson Requires-Dist replaced through upstream-supported uv exclusion + official compatibility extra",
+  "ci_checks_url": "https://github.com/DucPh4t/Enterprise-Knowledge-Assistant/pull/7/checks",
+  "status_scope": "Human acceptance is recorded now. Merge, tag and final exact-SHA CI receipts are externally verifiable in PR7, Actions and annotated remote tags; not preclaimed in this self-referential commit.",
+  "linux_advisory_coverage": "91 packages, zero vulnerable/skipped public-identity records; official CPU build mapping source/hash-bound; final CI enforces inventory equality",
+  "total_deepseek_http_attempts": 4,
+  "live_smoke": "PASS_3_OF_3_SYNTHETIC",
+  "human_final_acceptance": true,
+  "release_model": "deepseek-flash",
+  "release_thinking_mode": "disabled",
+  "model_migration_owner_approved": true,
+  "live_evidence": "live/results.json",
+  "phase7_integrity": "live/phase7-integrity.json",
+  "pip_check": "FAIL_ONE_DOCUMENTED_METADATA_EXCEPTION_ADR0009",
+  "human_acceptance": {
+    "date": "2026-12-13",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "actor": "repository owner, explicit user instruction in this chat",
+    "decision": "accept Phase 8 and authorize final v1.0 merge/tags after exact-head CI",
+    "provenance": "AI-assisted technical preparation, human-confirmed acceptance",
+    "accepted_limitations": [
+      "ADR0009: generic pip check FAILS one dependency-name metadata exception",
+      "Worker memory pressure and measured swap remain; cloud 2 OCPU/12 GB is a conditional forecast",
+      "ADR0010: Flash smoke is three synthetic cases, not a new Phase 7 quality/security evaluation",
+      "Actual owner-recorded demo video will be supplied later; no placeholder link"
+    ]
+  },
+  "verified_ci_baseline": {
+    "commit": "528ff883d3adde40ddb879ec3ebb327f7d8fec73",
+    "completed": 9,
+    "success": 9,
+    "run_ids": [
+      49099173749,
+      49099173755,
+      49099173806
+    ]
+  },
+  "release_resolution": {
+    "pull_request": 7,
+    "target_branch": "main",
+    "annotated_tags": [
+      "phase-8-complete",
+      "v1.0"
+    ],
+    "receipt": "PR7 merge metadata, exact-SHA Actions checks, remote peeled tag objects and final handoff"
+  }
+}

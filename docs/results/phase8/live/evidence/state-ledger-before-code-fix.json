@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "approved_max_all_deepseek_http_attempts": 5,
+  "approved_max_usd": "0.10",
+  "attempts": [
+    {
+      "id": 1,
+      "operation": "GET /models",
+      "status": "completed",
+      "upper_cost_usd": "0",
+      "reserved_at": 1797155288.784402,
+      "http_status": 200,
+      "result": {
+        "http_status": 200,
+        "model_ids": [
+          "deepseek-flash",
+          "deepseek-v4-pro"
+        ],
+        "generation_requests": 0,
+        "key_recorded": false,
+        "latency_ms": 594.843
+      }
+    }
+  ],
+  "scope": "Phase8 synthetic deployed smoke only; no Luna/benchmark",
+  "fingerprint": "ddb901c5460a400631ba2dbd6821c1cfc5a7e5717ba0c0b72a5c670df45f5cb7"
+}

@@ -1,0 +1,163 @@
+{
+  "checked_date": "2026-12-13",
+  "packages": [
+    {
+      "package": "pymilvus",
+      "version": "3.0.4",
+      "requires_dist": [
+        "cachetools>=5.0.0",
+        "dnspython>=2.0.0",
+        "grpcio!=1.68.0,!=1.68.1,!=1.69.0,!=1.70.0,!=1.70.1,!=1.71.0,!=1.72.1,!=1.73.0,>=1.66.2; python_version < \"3.14\"",
+        "grpcio>=1.75.1; python_version >= \"3.14\"",
+        "orjson>=3.10.15",
+        "pandas>=1.2.4",
+        "protobuf>=5.27.2",
+        "python-dotenv<2.0.0,>=1.0.1",
+        "requests>=2.20.0",
+        "xxhash>=3.0.0; extra == \"bloom-filter\"",
+        "azure-storage-blob; extra == \"bulk-writer\"",
+        "minio>=7.0.0; extra == \"bulk-writer\"",
+        "ml-dtypes; extra == \"bulk-writer\"",
+        "pyarrow>=12.0.0; extra == \"bulk-writer\"",
+        "requests; extra == \"bulk-writer\"",
+        "urllib3; extra == \"bulk-writer\"",
+        "milvus-lite>=2.4.0; sys_platform != \"win32\" and extra == \"milvus-lite\"",
+        "setuptools<82; python_version < \"3.10\" and extra == \"milvus-lite\"",
+        "pymilvus-model>=0.3.0; extra == \"model\""
+      ],
+      "python": ">=3.9",
+      "license": null,
+      "metadata_sha256": "bdcdfb57b6fc35aed3093c624f0e99ba689d60b40bc4ee9c541105f8a6388f55",
+      "linux_cp312_wheels": []
+    },
+    {
+      "package": "pymilvus",
+      "version": "2.6.16",
+      "requires_dist": [
+        "cachetools>=5.0.0",
+        "grpcio!=1.68.0,!=1.68.1,!=1.69.0,!=1.70.0,!=1.70.1,!=1.71.0,!=1.72.1,!=1.73.0,>=1.66.2; python_version < \"3.14\"",
+        "grpcio>=1.75.1; python_version >= \"3.14\"",
+        "numpy<1.25.0; python_version <= \"3.8\"",
+        "orjson>=3.10.15",
+        "pandas>=1.2.4",
+        "protobuf>=5.27.2",
+        "python-dotenv<2.0.0,>=1.0.1",
+        "requests>=2.20.0",
+        "azure-storage-blob; extra == \"bulk-writer\"",
+        "minio>=7.0.0; extra == \"bulk-writer\"",
+        "pyarrow>=12.0.0; extra == \"bulk-writer\"",
+        "requests; extra == \"bulk-writer\"",
+        "urllib3; extra == \"bulk-writer\"",
+        "milvus-lite>=2.4.0; sys_platform != \"win32\" and extra == \"milvus-lite\"",
+        "pymilvus-model>=0.3.0; extra == \"model\""
+      ],
+      "python": ">=3.8",
+      "license": null,
+      "metadata_sha256": "dddb8266da867f5acadbe516d8e7a7c2096250930e90c9562636c9ee5b4a3e99",
+      "linux_cp312_wheels": []
+    },
+    {
+      "package": "pymilvus",
+      "version": "2.6.17",
+      "requires_dist": [
+        "cachetools>=5.0.0",
+        "grpcio!=1.68.0,!=1.68.1,!=1.69.0,!=1.70.0,!=1.70.1,!=1.71.0,!=1.72.1,!=1.73.0,>=1.66.2; python_version < \"3.14\"",
+        "grpcio>=1.75.1; python_version >= \"3.14\"",
+        "numpy<1.25.0; python_version <= \"3.8\"",
+        "orjson>=3.10.15",
+        "pandas>=1.2.4",
+        "protobuf>=5.27.2",
+        "python-dotenv<2.0.0,>=1.0.1",
+        "requests>=2.20.0",
+        "azure-storage-blob; extra == \"bulk-writer\"",
+        "minio>=7.0.0; extra == \"bulk-writer\"",
+        "ml-dtypes; extra == \"bulk-writer\"",
+        "pyarrow>=12.0.0; extra == \"bulk-writer\"",
+        "requests; extra == \"bulk-writer\"",
+        "urllib3; extra == \"bulk-writer\"",
+        "milvus-lite>=2.4.0; sys_platform != \"win32\" and extra == \"milvus-lite\"",
+        "pymilvus-model>=0.3.0; extra == \"model\""
+      ],
+      "python": ">=3.8",
+      "license": null,
+      "metadata_sha256": "c13a2f185ed822b000e5a9e0e358a43f76d41ebd6b5efa824673a16b704d04d1",
+      "linux_cp312_wheels": []
+    },
+    {
+      "package": "pymilvus",
+      "version": "2.6.18",
+      "requires_dist": [
+        "cachetools>=5.0.0",
+        "grpcio!=1.68.0,!=1.68.1,!=1.69.0,!=1.70.0,!=1.70.1,!=1.71.0,!=1.72.1,!=1.73.0,>=1.66.2; python_version < \"3.14\"",
+        "grpcio>=1.75.1; python_version >= \"3.14\"",
+        "numpy<1.25.0; python_version <= \"3.8\"",
+        "orjson>=3.10.15",
+        "pandas>=1.2.4",
+        "protobuf>=5.27.2",
+        "python-dotenv<2.0.0,>=1.0.1",
+        "requests>=2.20.0",
+        "azure-storage-blob; extra == \"bulk-writer\"",
+        "minio>=7.0.0; extra == \"bulk-writer\"",
+        "ml-dtypes; extra == \"bulk-writer\"",
+        "pyarrow>=12.0.0; extra == \"bulk-writer\"",
+        "requests; extra == \"bulk-writer\"",
+        "urllib3; extra == \"bulk-writer\"",
+        "milvus-lite>=2.4.0; sys_platform != \"win32\" and extra == \"milvus-lite\"",
+        "pymilvus-model>=0.3.0; extra == \"model\""
+      ],
+      "python": ">=3.8",
+      "license": null,
+      "metadata_sha256": "336823f243b27a55abd2c3401acf42e89eb869989fdb0cfe2e85cffa1aa03b80",
+      "linux_cp312_wheels": []
+    },
+    {
+      "package": "orjson",
+      "version": "3.13.0",
+      "requires_dist": null,
+      "python": ">=3.10",
+      "license": "MPL-2.0 AND (Apache-2.0 OR MIT)",
+      "metadata_sha256": "8a40378d0f35ef0a2256e932b892dc02c6d12043e0a89b833accf663bd9506de",
+      "linux_cp312_wheels": [
+        {
+          "filename": "orjson-3.13.0-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+          "sha256": "ae1d895cf7bbfd50ef34bb63bb727b14514f259f3e3f8dd010783bd38e864c6e"
+        },
+        {
+          "filename": "orjson-3.13.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "bceadfd314bd238f584fc229a4bbaf0e573597e7a026dec5429fbf29fd66c641"
+        }
+      ]
+    },
+    {
+      "package": "meteorjson",
+      "version": "3.13.0",
+      "requires_dist": [
+        "meteorjson-orjson~=0.1.0; extra == \"orjson\""
+      ],
+      "python": ">=3.10",
+      "license": "MPL-2.0 AND (Apache-2.0 OR MIT)",
+      "metadata_sha256": "4cf0f4bb0edd872a452ad32d980f2ca8cc5ba06e2ca3e3802d6de96dabd4bd39",
+      "linux_cp312_wheels": [
+        {
+          "filename": "meteorjson-3.13.0-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+          "sha256": "5cb4b32a622e6f07a97792dfc81bc7cc8a1cbb2dfb71da63d9ddf396ea81e16c"
+        },
+        {
+          "filename": "meteorjson-3.13.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+          "sha256": "2cebda4463266ab9fa4cb7d6131412c4d3f3e99575a324b26e14648a8c7f196d"
+        }
+      ]
+    },
+    {
+      "package": "meteorjson-orjson",
+      "version": "0.1.0",
+      "requires_dist": [
+        "meteorjson<4,>=3.12"
+      ],
+      "python": ">=3.10",
+      "license": "MPL-2.0",
+      "metadata_sha256": "f9c3c2eed7468e37de1a3ef50d3aa46f9bf120a7dccbe9b755095c103fcf7303",
+      "linux_cp312_wheels": []
+    }
+  ]
+}

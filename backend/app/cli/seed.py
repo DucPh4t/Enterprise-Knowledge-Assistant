@@ -88,7 +88,13 @@ def seed_groups_and_users(session_factory: object) -> dict[str, UUID]:
     return group_ids
 
 
-def main(*, use_fake_embedder: bool = False, max_docs: int | None = None) -> int:
+def main(
+    *, use_fake_embedder: bool = False, max_docs: int | None = None, require_manifest: bool = False
+) -> int:
+    manifest_path = REPO_ROOT / "data" / "synthetic" / "generated" / "manifest.jsonl"
+    if require_manifest and not manifest_path.is_file():
+        print("Frozen rendered manifest required; no database mutation performed.")
+        return 2
     settings = get_settings()
     sf = get_session_factory()
     group_ids = seed_groups_and_users(sf)
@@ -201,4 +207,16 @@ def main(*, use_fake_embedder: bool = False, max_docs: int | None = None) -> int
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    import argparse
+
+    from app.core.deploy_test import fake_deploy_models
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--require-manifest", action="store_true")
+    args = parser.parse_args()
+    raise SystemExit(
+        main(
+            require_manifest=args.require_manifest,
+            use_fake_embedder=fake_deploy_models(get_settings()),
+        )
+    )

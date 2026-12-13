@@ -1,0 +1,102 @@
+[
+  {
+    "name": "eka-p8-live-worker-1",
+    "image_id": "sha256:80216c33f29640103324aeea3f6e410812b0372765e0144685f492d5246cb383",
+    "started_at": "2026-12-13T09:58:39.854095055Z",
+    "restart_count": 0,
+    "cpuset": "0,1",
+    "memory_limit_bytes": 805306368,
+    "nano_cpus": 0,
+    "oom_killed": false
+  },
+  {
+    "name": "eka-p8-live-reconciler-1",
+    "image_id": "sha256:a868cd9c3f373131b1e0bf5ff600959f932cae0eb9dfdffb83bba69f5f36acb7",
+    "started_at": "2026-12-13T09:58:39.853886347Z",
+    "restart_count": 0,
+    "cpuset": "0,1",
+    "memory_limit_bytes": 268435456,
+    "nano_cpus": 0,
+    "oom_killed": false
+  },
+  {
+    "name": "eka-p8-live-web-1",
+    "image_id": "sha256:3455a2ebc89e2bdbedd0e6068dbf2021e608aaac0b36796970e0f64b90c1ce94",
+    "started_at": "2026-12-13T09:58:11.755917292Z",
+    "restart_count": 0,
+    "cpuset": "0,1",
+    "memory_limit_bytes": 67108864,
+    "nano_cpus": 0,
+    "oom_killed": false
+  },
+  {
+    "name": "eka-p8-live-model-service-1",
+    "image_id": "sha256:80216c33f29640103324aeea3f6e410812b0372765e0144685f492d5246cb383",
+    "started_at": "2026-12-13T09:56:35.272652969Z",
+    "restart_count": 0,
+    "cpuset": "0,1",
+    "memory_limit_bytes": 4294967296,
+    "nano_cpus": 0,
+    "oom_killed": false
+  },
+  {
+    "name": "eka-p8-live-api-1",
+    "image_id": "sha256:a868cd9c3f373131b1e0bf5ff600959f932cae0eb9dfdffb83bba69f5f36acb7",
+    "started_at": "2026-12-13T09:58:00.651307967Z",
+    "restart_count": 0,
+    "cpuset": "0,1",
+    "memory_limit_bytes": 536870912,
+    "nano_cpus": 0,
+    "oom_killed": false
+  },
+  {
+    "name": "eka-p8-live-milvus-1",
+    "image_id": "sha256:1db6370509d9eb8de6d5d0dfe3c1555810b422301a0830c7fe352a595fa377ed",
+    "started_at": "2026-12-13T09:56:35.269364469Z",
+    "restart_count": 0,
+    "cpuset": "0,1",
+    "memory_limit_bytes": 1073741824,
+    "nano_cpus": 0,
+    "oom_killed": false
+  },
+  {
+    "name": "eka-p8-live-postgres-1",
+    "image_id": "sha256:a0aa83bb6b608d6d3471e79745b6be0fd25f09d1ae6a2ad87bb4b0074816ffbf",
+    "started_at": "2026-12-13T09:56:08.099040471Z",
+    "restart_count": 0,
+    "cpuset": "0,1",
+    "memory_limit_bytes": 268435456,
+    "nano_cpus": 0,
+    "oom_killed": false
+  },
+  {
+    "name": "eka-p8-live-redis-1",
+    "image_id": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe",
+    "started_at": "2026-12-13T09:56:08.102197846Z",
+    "restart_count": 0,
+    "cpuset": "0,1",
+    "memory_limit_bytes": 134217728,
+    "nano_cpus": 0,
+    "oom_killed": false
+  },
+  {
+    "name": "eka-p8-live-etcd-1",
+    "image_id": "sha256:d0a641d5fbcc89678c931a61b7de7b8a1cf097149f135c9c73bc81d076a1494b",
+    "started_at": "2026-12-13T09:56:08.103121179Z",
+    "restart_count": 0,
+    "cpuset": "0,1",
+    "memory_limit_bytes": 134217728,
+    "nano_cpus": 0,
+    "oom_killed": false
+  },
+  {
+    "name": "eka-p8-live-minio-1",
+    "image_id": "sha256:1dce27c494a16bae114774f1cec295493f3613142713130c2d22dd5696be6ad3",
+    "started_at": "2026-12-13T09:56:08.101252387Z",
+    "restart_count": 0,
+    "cpuset": "0,1",
+    "memory_limit_bytes": 402653184,
+    "nano_cpus": 0,
+    "oom_killed": false
+  }
+]

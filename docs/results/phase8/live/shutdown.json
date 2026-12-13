@@ -1,0 +1,9 @@
+{
+  "status": "STOPPED_AFTER_CAPTURE",
+  "containers_stopped": 10,
+  "volumes_deleted": false,
+  "provider_egress_was_closed_before_shutdown": true,
+  "additional_provider_calls": 0,
+  "epoch": 1797157809.4267242,
+  "scope": "Only disposable eka-p8-live namespace; unrelated/development containers untouched"
+}

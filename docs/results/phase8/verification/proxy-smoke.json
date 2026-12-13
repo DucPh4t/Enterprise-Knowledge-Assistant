@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "profile": "fake-LLM/fake-local-models; real packaged HTTP/auth/PG/Milvus/worker",
+  "origin": "http://localhost:18080",
+  "document_id": "f59c9bc8-775c-4728-829e-e69d4d7326cf",
+  "version_id": "b5452337-f8d3-43e3-91c5-675877f659c2",
+  "stream_events": [
+    "meta",
+    "progress",
+    "progress",
+    "delta",
+    "citations",
+    "done"
+  ],
+  "private_metrics_denied": true,
+  "refresh_logout": true,
+  "paid_api_calls": 0,
+  "benchmark_run": false
+}

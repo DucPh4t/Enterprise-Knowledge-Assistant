@@ -163,7 +163,7 @@ class Reconciler:
                 cleaned += 1
         return cleaned
 
-    def find_unknown_milvus_generations(self) -> list[UUID]:
+    def find_unknown_milvus_generations(self, *, strict: bool = False) -> list[UUID]:
         """Identify Milvus index_generation_ids absent from PG index_generations (§6.1.3)."""
         if self._milvus is None:
             return []
@@ -174,9 +174,14 @@ class Reconciler:
                 filter="",
                 output_fields=["index_generation_id"],
                 limit=10000,
+                timeout=self._milvus._cfg.timeout_seconds,
             )
         except Exception:
+            if strict:
+                raise
             return []
+        if strict and len(rows) >= 10000:
+            raise RuntimeError("Unknown-generation scan incomplete at bounded limit")
         milvus_gids = {UUID(str(r["index_generation_id"])) for r in rows}
         if not milvus_gids:
             return []
@@ -272,9 +277,19 @@ def main() -> int:
         )
     )
     rec = Reconciler(session_factory=sf, storage=storage, milvus=milvus, settings=settings)
+    from app.observability.collector import collect_snapshot
+    from app.observability.metrics import metrics, start_private_listener
+
+    start_private_listener(role="reconciler")
     while True:
         rec.run_cycle()
-        time.sleep(60)
+        metrics.loop.set(time.time())
+        try:
+            unknown = len(rec.find_unknown_milvus_generations(strict=True))
+            metrics.publish_snapshot(collect_snapshot(sf, unknown_generations=unknown))
+        except Exception:
+            metrics.collect_failed()
+        time.sleep(settings.reconcile_interval_seconds)
     return 0
 
 

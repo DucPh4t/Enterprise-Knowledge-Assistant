@@ -1,0 +1,17 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_ test_deployed_pillow_uses_official_fixed_release_and_basic_codec_is_compatible _
+
+    def test_deployed_pillow_uses_official_fixed_release_and_basic_codec_is_compatible():
+        import io
+        from PIL import Image
+    
+>       assert importlib.metadata.version("pillow") == "13.0.0"
+E       AssertionError: assert '12.3.0' == '13.0.0'
+E         
+E         - 13.0.0
+E         + 12.3.0
+
+backend/tests/unit/test_dependency_security.py:128: AssertionError
+=========================== short test summary info ============================
+FAILED backend/tests/unit/test_dependency_security.py::test_deployed_pillow_uses_official_fixed_release_and_basic_codec_is_compatible

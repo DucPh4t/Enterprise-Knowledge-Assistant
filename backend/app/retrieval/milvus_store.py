@@ -86,7 +86,7 @@ class MilvusStore:
         """Idempotent create (A03-8: never drops). Returns True if newly created."""
         if self._client.has_collection(self._cfg.collection, timeout=self._cfg.timeout_seconds):
             return False
-        analyzer = self._cfg.analyzer_params or ANALYZER_STANDARD
+        analyzer = self._cfg.analyzer_params or ANALYZER_ASCIIFOLDING
         schema = self._client.create_schema(auto_id=False, enable_dynamic_field=False)
         schema.add_field("vector_id", DataType.VARCHAR, is_primary=True, max_length=36)
         schema.add_field("chunk_id", DataType.VARCHAR, max_length=36)

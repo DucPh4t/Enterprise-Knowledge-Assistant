@@ -1,0 +1,791 @@
+{
+  "scope": "Docker stats working set (cache excluded), sampled peaks; not guaranteed instantaneous peak",
+  "cpu_definition": "100 percent is one virtual CPU; 200 percent is two",
+  "samples": 3560,
+  "phases": {
+    "boundary_chat_acl-denied_to_chat_closed-egress": {
+      "sample_count": 1,
+      "sampled_stack_peak_memory_bytes": 3558560755,
+      "stack_memory_mean_bytes": 3558560755,
+      "stack_cpu_mean_percent_one_core_100": 76.28999999999999,
+      "stack_cpu_max_percent_one_core_100": 76.28999999999999,
+      "containers": {
+        "eka-p8-live-api-1": {
+          "sampled_peak_memory_bytes": 164311859,
+          "mean_cpu_percent": 43.79
+        },
+        "eka-p8-live-etcd-1": {
+          "sampled_peak_memory_bytes": 22292725,
+          "mean_cpu_percent": 0.5
+        },
+        "eka-p8-live-milvus-1": {
+          "sampled_peak_memory_bytes": 343198924,
+          "mean_cpu_percent": 3.9
+        },
+        "eka-p8-live-minio-1": {
+          "sampled_peak_memory_bytes": 124885401,
+          "mean_cpu_percent": 0.0
+        },
+        "eka-p8-live-model-service-1": {
+          "sampled_peak_memory_bytes": 2112050167,
+          "mean_cpu_percent": 20.04
+        },
+        "eka-p8-live-postgres-1": {
+          "sampled_peak_memory_bytes": 33931919,
+          "mean_cpu_percent": 3.96
+        },
+        "eka-p8-live-reconciler-1": {
+          "sampled_peak_memory_bytes": 119957094,
+          "mean_cpu_percent": 0.05
+        },
+        "eka-p8-live-redis-1": {
+          "sampled_peak_memory_bytes": 11555307,
+          "mean_cpu_percent": 0.58
+        },
+        "eka-p8-live-web-1": {
+          "sampled_peak_memory_bytes": 10653532,
+          "mean_cpu_percent": 2.61
+        },
+        "eka-p8-live-worker-1": {
+          "sampled_peak_memory_bytes": 615723827,
+          "mean_cpu_percent": 0.86
+        }
+      }
+    },
+    "boundary_chat_answerable_to_chat_unanswerable": {
+      "sample_count": 1,
+      "sampled_stack_peak_memory_bytes": 3537912198,
+      "stack_memory_mean_bytes": 3537912198,
+      "stack_cpu_mean_percent_one_core_100": 160.28,
+      "stack_cpu_max_percent_one_core_100": 160.28,
+      "containers": {
+        "eka-p8-live-api-1": {
+          "sampled_peak_memory_bytes": 164102144,
+          "mean_cpu_percent": 7.37
+        },
+        "eka-p8-live-etcd-1": {
+          "sampled_peak_memory_bytes": 20751319,
+          "mean_cpu_percent": 0.34
+        },
+        "eka-p8-live-milvus-1": {
+          "sampled_peak_memory_bytes": 301780172,
+          "mean_cpu_percent": 3.56
+        },
+        "eka-p8-live-minio-1": {
+          "sampled_peak_memory_bytes": 120586240,
+          "mean_cpu_percent": 0.03
+        },
+        "eka-p8-live-model-service-1": {
+          "sampled_peak_memory_bytes": 2108828942,
+          "mean_cpu_percent": 145.2
+        },
+        "eka-p8-live-postgres-1": {
+          "sampled_peak_memory_bytes": 34676408,
+          "mean_cpu_percent": 0.85
+        },
+        "eka-p8-live-reconciler-1": {
+          "sampled_peak_memory_bytes": 122893107,
+          "mean_cpu_percent": 0.11
+        },
+        "eka-p8-live-redis-1": {
+          "sampled_peak_memory_bytes": 11660165,
+          "mean_cpu_percent": 0.33
+        },
+        "eka-p8-live-web-1": {
+          "sampled_peak_memory_bytes": 10590617,
+          "mean_cpu_percent": 0.03
+        },
+        "eka-p8-live-worker-1": {
+          "sampled_peak_memory_bytes": 642043084,
+          "mean_cpu_percent": 2.46
+        }
+      }
+    },
+    "boundary_chat_closed-egress_to_idle_warm": {
+      "sample_count": 1,
+      "sampled_stack_peak_memory_bytes": 3544237207,
+      "stack_memory_mean_bytes": 3544237207,
+      "stack_cpu_mean_percent_one_core_100": 46.309999999999995,
+      "stack_cpu_max_percent_one_core_100": 46.309999999999995,
+      "containers": {
+        "eka-p8-live-api-1": {
+          "sampled_peak_memory_bytes": 164416716,
+          "mean_cpu_percent": 6.8
+        },
+        "eka-p8-live-etcd-1": {
+          "sampled_peak_memory_bytes": 22292725,
+          "mean_cpu_percent": 0.52
+        },
+        "eka-p8-live-milvus-1": {
+          "sampled_peak_memory_bytes": 345191219,
+          "mean_cpu_percent": 5.3
+        },
+        "eka-p8-live-minio-1": {
+          "sampled_peak_memory_bytes": 124885401,
+          "mean_cpu_percent": 0.01
+        },
+        "eka-p8-live-model-service-1": {
+          "sampled_peak_memory_bytes": 2095944040,
+          "mean_cpu_percent": 14.86
+        },
+        "eka-p8-live-postgres-1": {
+          "sampled_peak_memory_bytes": 33931919,
+          "mean_cpu_percent": 0.49
+        },
+        "eka-p8-live-reconciler-1": {
+          "sampled_peak_memory_bytes": 119957094,
+          "mean_cpu_percent": 0.39
+        },
+        "eka-p8-live-redis-1": {
+          "sampled_peak_memory_bytes": 11293163,
+          "mean_cpu_percent": 0.61
+        },
+        "eka-p8-live-web-1": {
+          "sampled_peak_memory_bytes": 10601103,
+          "mean_cpu_percent": 0.11
+        },
+        "eka-p8-live-worker-1": {
+          "sampled_peak_memory_bytes": 615723827,
+          "mean_cpu_percent": 17.22
+        }
+      }
+    },
+    "boundary_idle_cold_to_ingestion_public": {
+      "sample_count": 1,
+      "sampled_stack_peak_memory_bytes": 1572698319,
+      "stack_memory_mean_bytes": 1572698319,
+      "stack_cpu_mean_percent_one_core_100": 8.87,
+      "stack_cpu_max_percent_one_core_100": 8.87,
+      "containers": {
+        "eka-p8-live-api-1": {
+          "sampled_peak_memory_bytes": 164521574,
+          "mean_cpu_percent": 2.15
+        },
+        "eka-p8-live-etcd-1": {
+          "sampled_peak_memory_bytes": 20688404,
+          "mean_cpu_percent": 0.55
+        },
+        "eka-p8-live-milvus-1": {
+          "sampled_peak_memory_bytes": 331769446,
+          "mean_cpu_percent": 4.27
+        },
+        "eka-p8-live-minio-1": {
+          "sampled_peak_memory_bytes": 159278694,
+          "mean_cpu_percent": 0.09
+        },
+        "eka-p8-live-model-service-1": {
+          "sampled_peak_memory_bytes": 60083404,
+          "mean_cpu_percent": 0.24
+        },
+        "eka-p8-live-postgres-1": {
+          "sampled_peak_memory_bytes": 49115299,
+          "mean_cpu_percent": 0.47
+        },
+        "eka-p8-live-reconciler-1": {
+          "sampled_peak_memory_bytes": 121215385,
+          "mean_cpu_percent": 0.11
+        },
+        "eka-p8-live-redis-1": {
+          "sampled_peak_memory_bytes": 12813598,
+          "mean_cpu_percent": 0.82
+        },
+        "eka-p8-live-web-1": {
+          "sampled_peak_memory_bytes": 4877975,
+          "mean_cpu_percent": 0.08
+        },
+        "eka-p8-live-worker-1": {
+          "sampled_peak_memory_bytes": 648334540,
+          "mean_cpu_percent": 0.09
+        }
+      }
+    },
+    "boundary_ingestion_restricted_to_idle_embed_loaded": {
+      "sample_count": 1,
+      "sampled_stack_peak_memory_bytes": 3693902556,
+      "stack_memory_mean_bytes": 3693902556,
+      "stack_cpu_mean_percent_one_core_100": 7.539999999999999,
+      "stack_cpu_max_percent_one_core_100": 7.539999999999999,
+      "containers": {
+        "eka-p8-live-api-1": {
+          "sampled_peak_memory_bytes": 166409011,
+          "mean_cpu_percent": 0.2
+        },
+        "eka-p8-live-etcd-1": {
+          "sampled_peak_memory_bytes": 20615004,
+          "mean_cpu_percent": 0.71
+        },
+        "eka-p8-live-milvus-1": {
+          "sampled_peak_memory_bytes": 406847488,
+          "mean_cpu_percent": 4.43
+        },
+        "eka-p8-live-minio-1": {
+          "sampled_peak_memory_bytes": 161061273,
+          "mean_cpu_percent": 0.08
+        },
+        "eka-p8-live-model-service-1": {
+          "sampled_peak_memory_bytes": 2100239007,
+          "mean_cpu_percent": 0.29
+        },
+        "eka-p8-live-postgres-1": {
+          "sampled_peak_memory_bytes": 50174361,
+          "mean_cpu_percent": 0.0
+        },
+        "eka-p8-live-reconciler-1": {
+          "sampled_peak_memory_bytes": 121425100,
+          "mean_cpu_percent": 0.1
+        },
+        "eka-p8-live-redis-1": {
+          "sampled_peak_memory_bytes": 12551454,
+          "mean_cpu_percent": 1.63
+        },
+        "eka-p8-live-web-1": {
+          "sampled_peak_memory_bytes": 4882169,
+          "mean_cpu_percent": 0.0
+        },
+        "eka-p8-live-worker-1": {
+          "sampled_peak_memory_bytes": 649697689,
+          "mean_cpu_percent": 0.1
+        }
+      }
+    },
+    "boundary_review_pre_egress_to_chat_answerable": {
+      "sample_count": 1,
+      "sampled_stack_peak_memory_bytes": 3802558099,
+      "stack_memory_mean_bytes": 3802558099,
+      "stack_cpu_mean_percent_one_core_100": 125.06,
+      "stack_cpu_max_percent_one_core_100": 125.06,
+      "containers": {
+        "eka-p8-live-api-1": {
+          "sampled_peak_memory_bytes": 160222412,
+          "mean_cpu_percent": 9.98
+        },
+        "eka-p8-live-etcd-1": {
+          "sampled_peak_memory_bytes": 21569208,
+          "mean_cpu_percent": 0.23
+        },
+        "eka-p8-live-milvus-1": {
+          "sampled_peak_memory_bytes": 399402598,
+          "mean_cpu_percent": 4.65
+        },
+        "eka-p8-live-minio-1": {
+          "sampled_peak_memory_bytes": 162424422,
+          "mean_cpu_percent": 0.28
+        },
+        "eka-p8-live-model-service-1": {
+          "sampled_peak_memory_bytes": 2218350608,
+          "mean_cpu_percent": 104.96
+        },
+        "eka-p8-live-postgres-1": {
+          "sampled_peak_memory_bytes": 50342133,
+          "mean_cpu_percent": 4.42
+        },
+        "eka-p8-live-reconciler-1": {
+          "sampled_peak_memory_bytes": 122159104,
+          "mean_cpu_percent": 0.03
+        },
+        "eka-p8-live-redis-1": {
+          "sampled_peak_memory_bytes": 12561940,
+          "mean_cpu_percent": 0.27
+        },
+        "eka-p8-live-web-1": {
+          "sampled_peak_memory_bytes": 4989124,
+          "mean_cpu_percent": 0.06
+        },
+        "eka-p8-live-worker-1": {
+          "sampled_peak_memory_bytes": 650536550,
+          "mean_cpu_percent": 0.18
+        }
+      }
+    },
+    "chat_acl-denied": {
+      "sample_count": 17,
+      "sampled_stack_peak_memory_bytes": 3585324609,
+      "stack_memory_mean_bytes": 3563753056.7647057,
+      "stack_cpu_mean_percent_one_core_100": 23.970000000000002,
+      "stack_cpu_max_percent_one_core_100": 193.42000000000002,
+      "containers": {
+        "eka-p8-live-api-1": {
+          "sampled_peak_memory_bytes": 178153062,
+          "mean_cpu_percent": 1.6852941176470588
+        },
+        "eka-p8-live-etcd-1": {
+          "sampled_peak_memory_bytes": 22554869,
+          "mean_cpu_percent": 0.9211764705882353
+        },
+        "eka-p8-live-milvus-1": {
+          "sampled_peak_memory_bytes": 343094067,
+          "mean_cpu_percent": 5.135882352941176
+        },
+        "eka-p8-live-minio-1": {
+          "sampled_peak_memory_bytes": 126982553,
+          "mean_cpu_percent": 0.14882352941176472
+        },
+        "eka-p8-live-model-service-1": {
+          "sampled_peak_memory_bytes": 2123861327,
+          "mean_cpu_percent": 12.717647058823529
+        },
+        "eka-p8-live-postgres-1": {
+          "sampled_peak_memory_bytes": 34697379,
+          "mean_cpu_percent": 0.17176470588235293
+        },
+        "eka-p8-live-reconciler-1": {
+          "sampled_peak_memory_bytes": 123417395,
+          "mean_cpu_percent": 1.4176470588235293
+        },
+        "eka-p8-live-redis-1": {
+          "sampled_peak_memory_bytes": 11922309,
+          "mean_cpu_percent": 0.6276470588235294
+        },
+        "eka-p8-live-web-1": {
+          "sampled_peak_memory_bytes": 10643046,
+          "mean_cpu_percent": 0.00411764705882353
+        },
+        "eka-p8-live-worker-1": {
+          "sampled_peak_memory_bytes": 629879603,
+          "mean_cpu_percent": 1.1400000000000001
+        }
+      }
+    },
+    "chat_answerable": {
+      "sample_count": 10,
+      "sampled_stack_peak_memory_bytes": 4822990319,
+      "stack_memory_mean_bytes": 3555840644.1,
+      "stack_cpu_mean_percent_one_core_100": 53.77400000000001,
+      "stack_cpu_max_percent_one_core_100": 169.07000000000005,
+      "containers": {
+        "eka-p8-live-api-1": {
+          "sampled_peak_memory_bytes": 163158425,
+          "mean_cpu_percent": 3.509
+        },
+        "eka-p8-live-etcd-1": {
+          "sampled_peak_memory_bytes": 36836474,
+          "mean_cpu_percent": 1.3379999999999999
+        },
+        "eka-p8-live-milvus-1": {
+          "sampled_peak_memory_bytes": 373502771,
+          "mean_cpu_percent": 4.822
+        },
+        "eka-p8-live-minio-1": {
+          "sampled_peak_memory_bytes": 167562444,
+          "mean_cpu_percent": 0.185
+        },
+        "eka-p8-live-model-service-1": {
+          "sampled_peak_memory_bytes": 3283502497,
+          "mean_cpu_percent": 37.13
+        },
+        "eka-p8-live-postgres-1": {
+          "sampled_peak_memory_bytes": 49419386,
+          "mean_cpu_percent": 1.196
+        },
+        "eka-p8-live-reconciler-1": {
+          "sampled_peak_memory_bytes": 132854579,
+          "mean_cpu_percent": 2.148
+        },
+        "eka-p8-live-redis-1": {
+          "sampled_peak_memory_bytes": 11324620,
+          "mean_cpu_percent": 0.706
+        },
+        "eka-p8-live-web-1": {
+          "sampled_peak_memory_bytes": 10559160,
+          "mean_cpu_percent": 0.012
+        },
+        "eka-p8-live-worker-1": {
+          "sampled_peak_memory_bytes": 645503385,
+          "mean_cpu_percent": 2.728
+        }
+      }
+    },
+    "chat_closed-egress": {
+      "sample_count": 1,
+      "sampled_stack_peak_memory_bytes": 3560290906,
+      "stack_memory_mean_bytes": 3560290906,
+      "stack_cpu_mean_percent_one_core_100": 193.46000000000004,
+      "stack_cpu_max_percent_one_core_100": 193.46000000000004,
+      "containers": {
+        "eka-p8-live-api-1": {
+          "sampled_peak_memory_bytes": 164311859,
+          "mean_cpu_percent": 17.61
+        },
+        "eka-p8-live-etcd-1": {
+          "sampled_peak_memory_bytes": 22292725,
+          "mean_cpu_percent": 0.31
+        },
+        "eka-p8-live-milvus-1": {
+          "sampled_peak_memory_bytes": 345191219,
+          "mean_cpu_percent": 1.89
+        },
+        "eka-p8-live-minio-1": {
+          "sampled_peak_memory_bytes": 124885401,
+          "mean_cpu_percent": 0.0
+        },
+        "eka-p8-live-model-service-1": {
+          "sampled_peak_memory_bytes": 2112050167,
+          "mean_cpu_percent": 171.02
+        },
+        "eka-p8-live-postgres-1": {
+          "sampled_peak_memory_bytes": 33942405,
+          "mean_cpu_percent": 1.08
+        },
+        "eka-p8-live-reconciler-1": {
+          "sampled_peak_memory_bytes": 119957094,
+          "mean_cpu_percent": 0.02
+        },
+        "eka-p8-live-redis-1": {
+          "sampled_peak_memory_bytes": 11293163,
+          "mean_cpu_percent": 1.02
+        },
+        "eka-p8-live-web-1": {
+          "sampled_peak_memory_bytes": 10643046,
+          "mean_cpu_percent": 0.0
+        },
+        "eka-p8-live-worker-1": {
+          "sampled_peak_memory_bytes": 615723827,
+          "mean_cpu_percent": 0.51
+        }
+      }
+    },
+    "chat_unanswerable": {
+      "sample_count": 12,
+      "sampled_stack_peak_memory_bytes": 3549939364,
+      "stack_memory_mean_bytes": 3546681787.6666665,
+      "stack_cpu_mean_percent_one_core_100": 30.380000000000003,
+      "stack_cpu_max_percent_one_core_100": 191.56,
+      "containers": {
+        "eka-p8-live-api-1": {
+          "sampled_peak_memory_bytes": 166828441,
+          "mean_cpu_percent": 2.6708333333333334
+        },
+        "eka-p8-live-etcd-1": {
+          "sampled_peak_memory_bytes": 22166896,
+          "mean_cpu_percent": 0.9508333333333333
+        },
+        "eka-p8-live-milvus-1": {
+          "sampled_peak_memory_bytes": 310063923,
+          "mean_cpu_percent": 5.941666666666666
+        },
+        "eka-p8-live-minio-1": {
+          "sampled_peak_memory_bytes": 126667980,
+          "mean_cpu_percent": 0.045
+        },
+        "eka-p8-live-model-service-1": {
+          "sampled_peak_memory_bytes": 2108828942,
+          "mean_cpu_percent": 16.9375
+        },
+        "eka-p8-live-postgres-1": {
+          "sampled_peak_memory_bytes": 34697379,
+          "mean_cpu_percent": 0.4925
+        },
+        "eka-p8-live-reconciler-1": {
+          "sampled_peak_memory_bytes": 123312537,
+          "mean_cpu_percent": 1.4841666666666666
+        },
+        "eka-p8-live-redis-1": {
+          "sampled_peak_memory_bytes": 11922309,
+          "mean_cpu_percent": 0.9308333333333334
+        },
+        "eka-p8-live-web-1": {
+          "sampled_peak_memory_bytes": 10611589,
+          "mean_cpu_percent": 0.4275
+        },
+        "eka-p8-live-worker-1": {
+          "sampled_peak_memory_bytes": 642043084,
+          "mean_cpu_percent": 0.49916666666666665
+        }
+      }
+    },
+    "idle_cold": {
+      "sample_count": 43,
+      "sampled_stack_peak_memory_bytes": 1577772379,
+      "stack_memory_mean_bytes": 1566430104.0697675,
+      "stack_cpu_mean_percent_one_core_100": 13.183023255813954,
+      "stack_cpu_max_percent_one_core_100": 30.610000000000003,
+      "containers": {
+        "eka-p8-live-api-1": {
+          "sampled_peak_memory_bytes": 164311859,
+          "mean_cpu_percent": 1.8209302325581396
+        },
+        "eka-p8-live-etcd-1": {
+          "sampled_peak_memory_bytes": 20688404,
+          "mean_cpu_percent": 0.81
+        },
+        "eka-p8-live-milvus-1": {
+          "sampled_peak_memory_bytes": 331769446,
+          "mean_cpu_percent": 4.937906976744186
+        },
+        "eka-p8-live-minio-1": {
+          "sampled_peak_memory_bytes": 159278694,
+          "mean_cpu_percent": 0.25953488372093025
+        },
+        "eka-p8-live-model-service-1": {
+          "sampled_peak_memory_bytes": 71103938,
+          "mean_cpu_percent": 1.2006976744186046
+        },
+        "eka-p8-live-postgres-1": {
+          "sampled_peak_memory_bytes": 48538583,
+          "mean_cpu_percent": 0.33674418604651163
+        },
+        "eka-p8-live-reconciler-1": {
+          "sampled_peak_memory_bytes": 130337996,
+          "mean_cpu_percent": 1.0472093023255813
+        },
+        "eka-p8-live-redis-1": {
+          "sampled_peak_memory_bytes": 12551454,
+          "mean_cpu_percent": 0.7227906976744186
+        },
+        "eka-p8-live-web-1": {
+          "sampled_peak_memory_bytes": 5034213,
+          "mean_cpu_percent": 0.22209302325581395
+        },
+        "eka-p8-live-worker-1": {
+          "sampled_peak_memory_bytes": 648858828,
+          "mean_cpu_percent": 1.8251162790697675
+        }
+      }
+    },
+    "idle_embed_loaded": {
+      "sample_count": 164,
+      "sampled_stack_peak_memory_bytes": 3720417899,
+      "stack_memory_mean_bytes": 3701011109.256098,
+      "stack_cpu_mean_percent_one_core_100": 13.497865853658537,
+      "stack_cpu_max_percent_one_core_100": 70.04,
+      "containers": {
+        "eka-p8-live-api-1": {
+          "sampled_peak_memory_bytes": 169345024,
+          "mean_cpu_percent": 1.5509146341463416
+        },
+        "eka-p8-live-etcd-1": {
+          "sampled_peak_memory_bytes": 21663580,
+          "mean_cpu_percent": 0.8292073170731707
+        },
+        "eka-p8-live-milvus-1": {
+          "sampled_peak_memory_bytes": 428972441,
+          "mean_cpu_percent": 5.526585365853658
+        },
+        "eka-p8-live-minio-1": {
+          "sampled_peak_memory_bytes": 162634137,
+          "mean_cpu_percent": 0.17621951219512194
+        },
+        "eka-p8-live-model-service-1": {
+          "sampled_peak_memory_bytes": 2101312749,
+          "mean_cpu_percent": 1.4525609756097562
+        },
+        "eka-p8-live-postgres-1": {
+          "sampled_peak_memory_bytes": 50436505,
+          "mean_cpu_percent": 0.3221951219512195
+        },
+        "eka-p8-live-reconciler-1": {
+          "sampled_peak_memory_bytes": 122159104,
+          "mean_cpu_percent": 1.2614634146341464
+        },
+        "eka-p8-live-redis-1": {
+          "sampled_peak_memory_bytes": 12824084,
+          "mean_cpu_percent": 0.743109756097561
+        },
+        "eka-p8-live-web-1": {
+          "sampled_peak_memory_bytes": 4959764,
+          "mean_cpu_percent": 0.13658536585365855
+        },
+        "eka-p8-live-worker-1": {
+          "sampled_peak_memory_bytes": 661441740,
+          "mean_cpu_percent": 1.4990243902439024
+        }
+      }
+    },
+    "idle_warm": {
+      "sample_count": 44,
+      "sampled_stack_peak_memory_bytes": 3877527089,
+      "stack_memory_mean_bytes": 3746677387.181818,
+      "stack_cpu_mean_percent_one_core_100": 13.746363636363636,
+      "stack_cpu_max_percent_one_core_100": 62.36999999999999,
+      "containers": {
+        "eka-p8-live-api-1": {
+          "sampled_peak_memory_bytes": 166094438,
+          "mean_cpu_percent": 1.2479545454545453
+        },
+        "eka-p8-live-etcd-1": {
+          "sampled_peak_memory_bytes": 22586327,
+          "mean_cpu_percent": 0.9956818181818182
+        },
+        "eka-p8-live-milvus-1": {
+          "sampled_peak_memory_bytes": 352006963,
+          "mean_cpu_percent": 6.034090909090909
+        },
+        "eka-p8-live-minio-1": {
+          "sampled_peak_memory_bytes": 124885401,
+          "mean_cpu_percent": 0.3015909090909091
+        },
+        "eka-p8-live-model-service-1": {
+          "sampled_peak_memory_bytes": 2466384969,
+          "mean_cpu_percent": 1.2031818181818181
+        },
+        "eka-p8-live-postgres-1": {
+          "sampled_peak_memory_bytes": 34424750,
+          "mean_cpu_percent": 0.33590909090909093
+        },
+        "eka-p8-live-reconciler-1": {
+          "sampled_peak_memory_bytes": 120061952,
+          "mean_cpu_percent": 1.0609090909090908
+        },
+        "eka-p8-live-redis-1": {
+          "sampled_peak_memory_bytes": 11555307,
+          "mean_cpu_percent": 0.75
+        },
+        "eka-p8-live-web-1": {
+          "sampled_peak_memory_bytes": 12173967,
+          "mean_cpu_percent": 0.2059090909090909
+        },
+        "eka-p8-live-worker-1": {
+          "sampled_peak_memory_bytes": 626104729,
+          "mean_cpu_percent": 1.6111363636363636
+        }
+      }
+    },
+    "ingestion_public": {
+      "sample_count": 12,
+      "sampled_stack_peak_memory_bytes": 3622735703,
+      "stack_memory_mean_bytes": 2695598086.25,
+      "stack_cpu_mean_percent_one_core_100": 80.35083333333333,
+      "stack_cpu_max_percent_one_core_100": 140.52999999999997,
+      "containers": {
+        "eka-p8-live-api-1": {
+          "sampled_peak_memory_bytes": 164626432,
+          "mean_cpu_percent": 5.395833333333333
+        },
+        "eka-p8-live-etcd-1": {
+          "sampled_peak_memory_bytes": 20698890,
+          "mean_cpu_percent": 0.66
+        },
+        "eka-p8-live-milvus-1": {
+          "sampled_peak_memory_bytes": 353160396,
+          "mean_cpu_percent": 4.091666666666667
+        },
+        "eka-p8-live-minio-1": {
+          "sampled_peak_memory_bytes": 159488409,
+          "mean_cpu_percent": 0.6658333333333333
+        },
+        "eka-p8-live-model-service-1": {
+          "sampled_peak_memory_bytes": 2087354105,
+          "mean_cpu_percent": 62.965833333333336
+        },
+        "eka-p8-live-postgres-1": {
+          "sampled_peak_memory_bytes": 49765416,
+          "mean_cpu_percent": 1.1033333333333333
+        },
+        "eka-p8-live-reconciler-1": {
+          "sampled_peak_memory_bytes": 121320243,
+          "mean_cpu_percent": 1.64
+        },
+        "eka-p8-live-redis-1": {
+          "sampled_peak_memory_bytes": 12813598,
+          "mean_cpu_percent": 0.6391666666666667
+        },
+        "eka-p8-live-web-1": {
+          "sampled_peak_memory_bytes": 4894752,
+          "mean_cpu_percent": 0.2375
+        },
+        "eka-p8-live-worker-1": {
+          "sampled_peak_memory_bytes": 649068544,
+          "mean_cpu_percent": 2.9516666666666667
+        }
+      }
+    },
+    "ingestion_restricted": {
+      "sample_count": 22,
+      "sampled_stack_peak_memory_bytes": 3689484905,
+      "stack_memory_mean_bytes": 3655847683.318182,
+      "stack_cpu_mean_percent_one_core_100": 21.341363636363635,
+      "stack_cpu_max_percent_one_core_100": 138.83999999999997,
+      "containers": {
+        "eka-p8-live-api-1": {
+          "sampled_peak_memory_bytes": 164941004,
+          "mean_cpu_percent": 1.91
+        },
+        "eka-p8-live-etcd-1": {
+          "sampled_peak_memory_bytes": 20866662,
+          "mean_cpu_percent": 0.905
+        },
+        "eka-p8-live-milvus-1": {
+          "sampled_peak_memory_bytes": 404121190,
+          "mean_cpu_percent": 5.588636363636364
+        },
+        "eka-p8-live-minio-1": {
+          "sampled_peak_memory_bytes": 161061273,
+          "mean_cpu_percent": 0.23136363636363635
+        },
+        "eka-p8-live-model-service-1": {
+          "sampled_peak_memory_bytes": 2100239007,
+          "mean_cpu_percent": 7.173636363636363
+        },
+        "eka-p8-live-postgres-1": {
+          "sampled_peak_memory_bytes": 50184847,
+          "mean_cpu_percent": 0.7327272727272728
+        },
+        "eka-p8-live-reconciler-1": {
+          "sampled_peak_memory_bytes": 121425100,
+          "mean_cpu_percent": 1.375
+        },
+        "eka-p8-live-redis-1": {
+          "sampled_peak_memory_bytes": 12813598,
+          "mean_cpu_percent": 0.6777272727272727
+        },
+        "eka-p8-live-web-1": {
+          "sampled_peak_memory_bytes": 4894752,
+          "mean_cpu_percent": 0.13863636363636364
+        },
+        "eka-p8-live-worker-1": {
+          "sampled_peak_memory_bytes": 669306060,
+          "mean_cpu_percent": 2.608636363636364
+        }
+      }
+    },
+    "review_pre_egress": {
+      "sample_count": 25,
+      "sampled_stack_peak_memory_bytes": 3691739344,
+      "stack_memory_mean_bytes": 3673503601.12,
+      "stack_cpu_mean_percent_one_core_100": 18.0364,
+      "stack_cpu_max_percent_one_core_100": 104.18,
+      "containers": {
+        "eka-p8-live-api-1": {
+          "sampled_peak_memory_bytes": 167143014,
+          "mean_cpu_percent": 6.4336
+        },
+        "eka-p8-live-etcd-1": {
+          "sampled_peak_memory_bytes": 21831352,
+          "mean_cpu_percent": 0.866
+        },
+        "eka-p8-live-milvus-1": {
+          "sampled_peak_memory_bytes": 399088025,
+          "mean_cpu_percent": 5.408
+        },
+        "eka-p8-live-minio-1": {
+          "sampled_peak_memory_bytes": 162424422,
+          "mean_cpu_percent": 0.154
+        },
+        "eka-p8-live-model-service-1": {
+          "sampled_peak_memory_bytes": 2115271393,
+          "mean_cpu_percent": 1.6212
+        },
+        "eka-p8-live-postgres-1": {
+          "sampled_peak_memory_bytes": 50205818,
+          "mean_cpu_percent": 0.0604
+        },
+        "eka-p8-live-reconciler-1": {
+          "sampled_peak_memory_bytes": 131910860,
+          "mean_cpu_percent": 1.1064
+        },
+        "eka-p8-live-redis-1": {
+          "sampled_peak_memory_bytes": 12824084,
+          "mean_cpu_percent": 0.6896
+        },
+        "eka-p8-live-web-1": {
+          "sampled_peak_memory_bytes": 4956618,
+          "mean_cpu_percent": 0.2016
+        },
+        "eka-p8-live-worker-1": {
+          "sampled_peak_memory_bytes": 650536550,
+          "mean_cpu_percent": 1.4956
+        }
+      }
+    }
+  }
+}

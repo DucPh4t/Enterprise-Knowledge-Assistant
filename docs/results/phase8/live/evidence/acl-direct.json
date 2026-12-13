@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "http_statuses": {
+    "general": 404,
+    "general/download": 404,
+    "admin": 200,
+    "admin/download": 200
+  }
+}

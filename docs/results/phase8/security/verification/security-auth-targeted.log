@@ -1,0 +1,11 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/backend/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 18 items / 17 deselected / 1 selected
+
+backend/tests/integration/test_phase5_upload_session.py::test_lifecycle_rechecks_session_after_blocked_lock_before_any_mutation[replay-document] PASSED [100%]
+
+======================= 1 passed, 17 deselected in 0.66s =======================

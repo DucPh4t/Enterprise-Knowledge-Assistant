@@ -1,0 +1,37 @@
+# HELP ingestion_oldest_queued_age_seconds Age of oldest due queued job
+# TYPE ingestion_oldest_queued_age_seconds gauge
+ingestion_oldest_queued_age_seconds 0.0
+# HELP ingestion_jobs Running or stale-lease jobs
+# TYPE ingestion_jobs gauge
+ingestion_jobs{state="running"} 0.0
+ingestion_jobs{state="stale_lease"} 0.0
+# HELP generation_cleanup_backlog Abandoned generations awaiting final sweep
+# TYPE generation_cleanup_backlog gauge
+generation_cleanup_backlog 0.0
+# HELP unknown_generation_count Unrecognized Milvus generations; cached reconciler scan
+# TYPE unknown_generation_count gauge
+unknown_generation_count 0.0
+# HELP pending_chat_age_seconds Oldest pending assistant age
+# TYPE pending_chat_age_seconds gauge
+pending_chat_age_seconds 0.0
+# HELP operational_collection_success Last operational collection succeeded
+# TYPE operational_collection_success gauge
+operational_collection_success 1.0
+# HELP operational_collection_timestamp_seconds Last successful DB and index collection
+# TYPE operational_collection_timestamp_seconds gauge
+operational_collection_timestamp_seconds 1.797140779524934e+09
+# HELP model_service_queue_depth Waiting model requests by lane
+# TYPE model_service_queue_depth gauge
+# HELP db_deadlock_retries_total Actual bounded deadlock/serialization retries
+# TYPE db_deadlock_retries_total counter
+db_deadlock_retries_total 0.0
+# HELP db_deadlock_retries_created Actual bounded deadlock/serialization retries
+# TYPE db_deadlock_retries_created gauge
+db_deadlock_retries_created 1.7971399987750971e+09
+# HELP worker_last_poll_success_timestamp_seconds Worker loop last successful poll, including idle
+# TYPE worker_last_poll_success_timestamp_seconds gauge
+worker_last_poll_success_timestamp_seconds 0.0
+# HELP service_last_cycle_success_timestamp_seconds Last completed process loop cycle
+# TYPE service_last_cycle_success_timestamp_seconds gauge
+service_last_cycle_success_timestamp_seconds 1.797140779500609e+09
+

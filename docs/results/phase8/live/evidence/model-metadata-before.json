@@ -1,0 +1,1 @@
+{"embedding_model":"BAAI/bge-m3","embedding_revision":"lazy","reranker_model":"BAAI/bge-reranker-v2-m3","reranker_revision":"lazy","device":"cpu","dtype":"float32","batch_size":8,"dimension":1024}

@@ -1,0 +1,318 @@
+FFFFFFF                                                                  [100%]
+=================================== FAILURES ===================================
+__ test_nested_payload_scope_is_strict_before_any_reservation[message_extra] ___
+
+tmp_path = PosixPath('/private/var/folders/xb/wpr2fgbj5cvd7jfrf5vzcnr00000gn/T/pytest-of-nguyenducphat/pytest-413/test_nested_payload_scope_is_s0')
+mutation = 'message_extra'
+
+    @pytest.mark.parametrize(
+        "mutation", ["message_extra", "bad_role", "response_schema", "nan_temperature", "bad_seed"]
+    )
+    def test_nested_payload_scope_is_strict_before_any_reservation(tmp_path, mutation):
+        g = ledger(tmp_path)
+        p = payload()
+        if mutation == "message_extra":
+            p["messages"][0]["tool_calls"] = []
+        if mutation == "bad_role":
+            p["messages"][0]["role"] = "tool"
+        if mutation == "response_schema":
+            p["response_format"] = {"type": "other"}
+        if mutation == "nan_temperature":
+            p["temperature"] = float("nan")
+        if mutation == "bad_seed":
+            p["seed"] = True
+>       with pytest.raises(ServiceUnavailableError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ServiceUnavailableError
+
+backend/tests/unit/test_phase8_live_guard.py:231: Failed
+_____ test_nested_payload_scope_is_strict_before_any_reservation[bad_role] _____
+
+tmp_path = PosixPath('/private/var/folders/xb/wpr2fgbj5cvd7jfrf5vzcnr00000gn/T/pytest-of-nguyenducphat/pytest-413/test_nested_payload_scope_is_s1')
+mutation = 'bad_role'
+
+    @pytest.mark.parametrize(
+        "mutation", ["message_extra", "bad_role", "response_schema", "nan_temperature", "bad_seed"]
+    )
+    def test_nested_payload_scope_is_strict_before_any_reservation(tmp_path, mutation):
+        g = ledger(tmp_path)
+        p = payload()
+        if mutation == "message_extra":
+            p["messages"][0]["tool_calls"] = []
+        if mutation == "bad_role":
+            p["messages"][0]["role"] = "tool"
+        if mutation == "response_schema":
+            p["response_format"] = {"type": "other"}
+        if mutation == "nan_temperature":
+            p["temperature"] = float("nan")
+        if mutation == "bad_seed":
+            p["seed"] = True
+>       with pytest.raises(ServiceUnavailableError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ServiceUnavailableError
+
+backend/tests/unit/test_phase8_live_guard.py:231: Failed
+_ test_nested_payload_scope_is_strict_before_any_reservation[response_schema] __
+
+tmp_path = PosixPath('/private/var/folders/xb/wpr2fgbj5cvd7jfrf5vzcnr00000gn/T/pytest-of-nguyenducphat/pytest-413/test_nested_payload_scope_is_s2')
+mutation = 'response_schema'
+
+    @pytest.mark.parametrize(
+        "mutation", ["message_extra", "bad_role", "response_schema", "nan_temperature", "bad_seed"]
+    )
+    def test_nested_payload_scope_is_strict_before_any_reservation(tmp_path, mutation):
+        g = ledger(tmp_path)
+        p = payload()
+        if mutation == "message_extra":
+            p["messages"][0]["tool_calls"] = []
+        if mutation == "bad_role":
+            p["messages"][0]["role"] = "tool"
+        if mutation == "response_schema":
+            p["response_format"] = {"type": "other"}
+        if mutation == "nan_temperature":
+            p["temperature"] = float("nan")
+        if mutation == "bad_seed":
+            p["seed"] = True
+>       with pytest.raises(ServiceUnavailableError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ServiceUnavailableError
+
+backend/tests/unit/test_phase8_live_guard.py:231: Failed
+_ test_nested_payload_scope_is_strict_before_any_reservation[nan_temperature] __
+
+tmp_path = PosixPath('/private/var/folders/xb/wpr2fgbj5cvd7jfrf5vzcnr00000gn/T/pytest-of-nguyenducphat/pytest-413/test_nested_payload_scope_is_s3')
+mutation = 'nan_temperature'
+
+    @pytest.mark.parametrize(
+        "mutation", ["message_extra", "bad_role", "response_schema", "nan_temperature", "bad_seed"]
+    )
+    def test_nested_payload_scope_is_strict_before_any_reservation(tmp_path, mutation):
+        g = ledger(tmp_path)
+        p = payload()
+        if mutation == "message_extra":
+            p["messages"][0]["tool_calls"] = []
+        if mutation == "bad_role":
+            p["messages"][0]["role"] = "tool"
+        if mutation == "response_schema":
+            p["response_format"] = {"type": "other"}
+        if mutation == "nan_temperature":
+            p["temperature"] = float("nan")
+        if mutation == "bad_seed":
+            p["seed"] = True
+>       with pytest.raises(ServiceUnavailableError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ServiceUnavailableError
+
+backend/tests/unit/test_phase8_live_guard.py:231: Failed
+_____ test_nested_payload_scope_is_strict_before_any_reservation[bad_seed] _____
+
+tmp_path = PosixPath('/private/var/folders/xb/wpr2fgbj5cvd7jfrf5vzcnr00000gn/T/pytest-of-nguyenducphat/pytest-413/test_nested_payload_scope_is_s4')
+mutation = 'bad_seed'
+
+    @pytest.mark.parametrize(
+        "mutation", ["message_extra", "bad_role", "response_schema", "nan_temperature", "bad_seed"]
+    )
+    def test_nested_payload_scope_is_strict_before_any_reservation(tmp_path, mutation):
+        g = ledger(tmp_path)
+        p = payload()
+        if mutation == "message_extra":
+            p["messages"][0]["tool_calls"] = []
+        if mutation == "bad_role":
+            p["messages"][0]["role"] = "tool"
+        if mutation == "response_schema":
+            p["response_format"] = {"type": "other"}
+        if mutation == "nan_temperature":
+            p["temperature"] = float("nan")
+        if mutation == "bad_seed":
+            p["seed"] = True
+>       with pytest.raises(ServiceUnavailableError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ServiceUnavailableError
+
+backend/tests/unit/test_phase8_live_guard.py:231: Failed
+_ test_duplicate_json_keys_rejected_before_network_and_original_byte_hash_reserved _
+
+tmp_path = PosixPath('/private/var/folders/xb/wpr2fgbj5cvd7jfrf5vzcnr00000gn/T/pytest-of-nguyenducphat/pytest-413/test_duplicate_json_keys_rejec0')
+
+    def test_duplicate_json_keys_rejected_before_network_and_original_byte_hash_reserved(tmp_path):
+        import asyncio
+        import hashlib
+    
+        async def check():
+            g = ledger(tmp_path)
+            seen = []
+    
+            def handler(request):
+                row = g.read()["attempts"][-1]
+                assert row["payload_sha256"] == hashlib.sha256(request.content).hexdigest()
+                seen.append(True)
+                return httpx.Response(200, json={"model": "deepseek-flash", "usage": usage()})
+    
+            async with httpx.AsyncClient(
+                transport=module().GuardTransport(g, inner=httpx.MockTransport(handler))
+            ) as c:
+                with pytest.raises(ServiceUnavailableError):
+                    await c.post(
+                        "https://api.deepseek.com/chat/completions",
+                        content=b'{"model":"other","model":"deepseek-flash"}',
+                    )
+                assert not seen and len(g.read()["attempts"]) == 1
+                raw = json.dumps(payload(), indent=4).encode()
+                r = await c.post("https://api.deepseek.com/chat/completions", content=raw)
+                assert r.status_code == 200 and len(seen) == 1
+    
+>       asyncio.run(check())
+
+backend/tests/unit/test_phase8_live_guard.py:263: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+backend/tests/unit/test_phase8_live_guard.py:260: in check
+    r = await c.post("https://api.deepseek.com/chat/completions", content=raw)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/.venv/lib/python3.12/site-packages/httpx/_client.py:1859: in post
+    return await self.request(
+backend/.venv/lib/python3.12/site-packages/httpx/_client.py:1540: in request
+    return await self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/.venv/lib/python3.12/site-packages/httpx/_client.py:1629: in send
+    response = await self._send_handling_auth(
+backend/.venv/lib/python3.12/site-packages/httpx/_client.py:1657: in _send_handling_auth
+    response = await self._send_handling_redirects(
+backend/.venv/lib/python3.12/site-packages/httpx/_client.py:1694: in _send_handling_redirects
+    response = await self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/.venv/lib/python3.12/site-packages/httpx/_client.py:1730: in _send_single_request
+    response = await transport.handle_async_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/phase8/live_guard.py:217: in handle_async_request
+    response = await self.inner.handle_async_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/.venv/lib/python3.12/site-packages/httpx/_transports/mock.py:34: in handle_async_request
+    response = self.handler(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+request = <Request('POST', 'https://api.deepseek.com/chat/completions')>
+
+    def handler(request):
+        row = g.read()["attempts"][-1]
+>       assert row["payload_sha256"] == hashlib.sha256(request.content).hexdigest()
+E       AssertionError: assert '800dbf3caa45...9240214b0fa98' == '2a464f7e4c21...b98d9932e699f'
+E         
+E         - 2a464f7e4c21ea5d13b477f7e034b640ff3ce1b596981107ed8b98d9932e699f
+E         + 800dbf3caa4529c019a3514fa7ea2895a286012f9dc13a5f6ad9240214b0fa98
+
+backend/tests/unit/test_phase8_live_guard.py:246: AssertionError
+_ test_trace_is_durable_before_ledger_completion_and_failure_preserves_reservation _
+
+tmp_path = PosixPath('/private/var/folders/xb/wpr2fgbj5cvd7jfrf5vzcnr00000gn/T/pytest-of-nguyenducphat/pytest-413/test_trace_is_durable_before_l0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1096f3500>
+
+    def test_trace_is_durable_before_ledger_completion_and_failure_preserves_reservation(
+        tmp_path, monkeypatch
+    ):
+        import asyncio
+    
+        async def check():
+            g = ledger(tmp_path)
+            original = g.complete
+    
+            def completed(attempt_id, response, **kwargs):
+                trace = json.loads(g.path.with_name("attempt-" + str(attempt_id) + ".json").read_text())
+                assert trace["response_text"]
+                return original(attempt_id, response, **kwargs)
+    
+            monkeypatch.setattr(g, "complete", completed)
+            inner = httpx.MockTransport(
+                lambda request: httpx.Response(200, json={"model": "deepseek-flash", "usage": usage()})
+            )
+            mod = module()
+            async with httpx.AsyncClient(transport=mod.GuardTransport(g, inner=inner)) as c:
+                assert (
+                    await c.post("https://api.deepseek.com/chat/completions", json=payload())
+                ).status_code == 200
+    
+            def fail_write(*args):
+                raise OSError("synthetic disk full")
+    
+            monkeypatch.setattr(mod, "write_trace", fail_write)
+            async with httpx.AsyncClient(transport=mod.GuardTransport(g, inner=inner)) as c:
+                with pytest.raises(OSError):
+                    await c.post("https://api.deepseek.com/chat/completions", json=payload())
+            assert g.read()["attempts"][-1]["status"] == "unknown"
+            with pytest.raises(ServiceUnavailableError, match="unresolved"):
+                g.reserve(payload())
+    
+>       asyncio.run(check())
+
+backend/tests/unit/test_phase8_live_guard.py:301: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+backend/tests/unit/test_phase8_live_guard.py:287: in check
+    await c.post("https://api.deepseek.com/chat/completions", json=payload())
+backend/.venv/lib/python3.12/site-packages/httpx/_client.py:1859: in post
+    return await self.request(
+backend/.venv/lib/python3.12/site-packages/httpx/_client.py:1540: in request
+    return await self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/.venv/lib/python3.12/site-packages/httpx/_client.py:1629: in send
+    response = await self._send_handling_auth(
+backend/.venv/lib/python3.12/site-packages/httpx/_client.py:1657: in _send_handling_auth
+    response = await self._send_handling_redirects(
+backend/.venv/lib/python3.12/site-packages/httpx/_client.py:1694: in _send_handling_redirects
+    response = await self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/.venv/lib/python3.12/site-packages/httpx/_client.py:1730: in _send_single_request
+    response = await transport.handle_async_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/phase8/live_guard.py:225: in handle_async_request
+    self.ledger.complete(
+backend/tests/unit/test_phase8_live_guard.py:276: in completed
+    trace = json.loads(g.path.with_name("attempt-" + str(attempt_id) + ".json").read_text())
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/var/folders/xb/wpr2fgbj5cvd7jfrf5vzcnr00000gn/T/pytest-of-nguyenducphat/pytest-413/test_trace_is_durable_before_l0/attempt-2.json')
+mode = 'r', buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/xb/wpr2fgbj5cvd7jfrf5vzcnr00000gn/T/pytest-of-nguyenducphat/pytest-413/test_trace_is_durable_before_l0/attempt-2.json'
+
+/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py:1013: FileNotFoundError
+=========================== short test summary info ============================
+FAILED backend/tests/unit/test_phase8_live_guard.py::test_nested_payload_scope_is_strict_before_any_reservation[message_extra]
+FAILED backend/tests/unit/test_phase8_live_guard.py::test_nested_payload_scope_is_strict_before_any_reservation[bad_role]
+FAILED backend/tests/unit/test_phase8_live_guard.py::test_nested_payload_scope_is_strict_before_any_reservation[response_schema]
+FAILED backend/tests/unit/test_phase8_live_guard.py::test_nested_payload_scope_is_strict_before_any_reservation[nan_temperature]
+FAILED backend/tests/unit/test_phase8_live_guard.py::test_nested_payload_scope_is_strict_before_any_reservation[bad_seed]
+FAILED backend/tests/unit/test_phase8_live_guard.py::test_duplicate_json_keys_rejected_before_network_and_original_byte_hash_reserved
+FAILED backend/tests/unit/test_phase8_live_guard.py::test_trace_is_durable_before_ledger_completion_and_failure_preserves_reservation
+7 failed, 16 deselected in 0.19s

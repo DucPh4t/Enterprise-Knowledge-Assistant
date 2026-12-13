@@ -1,0 +1,47 @@
+{
+  "protocol": "docs/results/phase8/live/protocol.md",
+  "approved_model": "deepseek-flash",
+  "approved_http_attempts": 5,
+  "approved_usd": "0.10",
+  "synthetic_only": true,
+  "code_commit": "f232e70fd268fa2186040152589a8fa77ae879b9",
+  "guard_sha256": "6f42b35ff0e3a82bdbae2dc8859e90a35259c7b2d71588d4d4d98ab62905421f",
+  "runtime_contract": {
+    "llm_provider": "deepseek",
+    "llm_model": "deepseek-flash",
+    "llm_base_url": "https://api.deepseek.com",
+    "max_output_tokens": 512,
+    "dense_top_k": 30,
+    "sparse_top_k": 30,
+    "fusion_top_k": 20,
+    "rrf_k": 60,
+    "context_top_k": 5,
+    "context_token_budget": 3000,
+    "model_service_url": "http://model-service:8001"
+  },
+  "measurement": {
+    "cpuset": "0,1",
+    "service_caps": {
+      "api": "512m",
+      "worker": "768m",
+      "reconciler": "256m",
+      "model-service": "4g",
+      "postgres": "256m",
+      "redis": "128m",
+      "milvus": "1g",
+      "etcd": "128m",
+      "minio": "384m",
+      "web": "64m"
+    },
+    "host": "macOS ARM64 Docker Desktop Linux VM; not actual cloud 2OCPU/12GB"
+  },
+  "images": {
+    "eka-backend:p8-live": "sha256:a868cd9c3f373131b1e0bf5ff600959f932cae0eb9dfdffb83bba69f5f36acb7",
+    "eka-models:p8-live": "sha256:80216c33f29640103324aeea3f6e410812b0372765e0144685f492d5246cb383",
+    "eka-web:p8-live": "sha256:3455a2ebc89e2bdbedd0e6068dbf2021e608aaac0b36796970e0f64b90c1ce94"
+  },
+  "previous_execution_sha256": "0648d5e8dabcce896cef694ee4138775cf8344ed3cb1616887c69f5b5030551f",
+  "fixture_contract_sha256": "25c55e79378945af315f30f1aaefbdf7e70f8cc64e34253455885c32083ed3fe",
+  "runtime_source_binding_sha256": "3758cea69f2e2a518a1f1373c0cfdc5b02ccb1a76a6832b248009e70136f1562",
+  "case_harness_sha256": "d109e55d832545ba79383e4ba1a681e73a35038cd3c03a8b97d777ba835a7a54"
+}

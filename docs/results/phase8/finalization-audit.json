@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "scope": "finalization offline audit; remote exact-head CI remains external",
+  "verification": {
+    "status": "PASS",
+    "scope": "offline regression, not full A08 release acceptance",
+    "checked_at": "2026-12-13T16:30:52.423792+00:00",
+    "checks": [
+      {
+        "id": "lint",
+        "status": "PASS",
+        "evidence": "lint.log"
+      },
+      {
+        "id": "units",
+        "status": "PASS",
+        "evidence": "units.log"
+      },
+      {
+        "id": "build",
+        "status": "PASS",
+        "evidence": "build.log"
+      },
+      {
+        "id": "captured-evaluation",
+        "status": "PASS",
+        "evidence": "captured-evaluation.log"
+      },
+      {
+        "id": "captured-live-smoke",
+        "status": "PASS",
+        "evidence": "captured-live-smoke.log"
+      }
+    ],
+    "paid_api_calls": 0,
+    "benchmarks_rerun": false,
+    "live_deepseek_execution": "NOT_RUN_BY_THIS_OFFLINE_COMMAND",
+    "captured_live_deepseek_evidence": "VALIDATED",
+    "v1_tag": "Not performed by verification command; owner separately authorized Git release operations"
+  },
+  "secret_scan": {
+    "raw_findings": 78,
+    "unresolved": 0,
+    "suppressed": 0
+  },
+  "links": {
+    "markdown_files": 158,
+    "local_links": 1595,
+    "active_missing": 0,
+    "historical_absolute_references_preserved": 1360
+  },
+  "evidence_manifests": {
+    "raw": 55,
+    "delivery": 75,
+    "status": "UNCHANGED_VERIFIED"
+  },
+  "protected_phase7_or_production_source_changes": 0,
+  "inference_api_calls": 0,
+  "benchmarks_rerun": false
+}

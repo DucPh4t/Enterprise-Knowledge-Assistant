@@ -1,0 +1,461 @@
+FFFFFFFFFFFFFF                                                           [100%]
+=================================== FAILURES ===================================
+_ test_reservation_is_durable_before_transport_and_success_preserves_metadata_attempt _
+
+tmp_path = PosixPath('/private/var/folders/xb/wpr2fgbj5cvd7jfrf5vzcnr00000gn/T/pytest-of-nguyenducphat/pytest-406/test_reservation_is_durable_be0')
+
+    def test_reservation_is_durable_before_transport_and_success_preserves_metadata_attempt(tmp_path):
+>       g = ledger(tmp_path)
+            ^^^^^^^^^^^^^^^^
+
+backend/tests/unit/test_phase8_live_guard.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+backend/tests/unit/test_phase8_live_guard.py:30: in ledger
+    return module().Ledger(p, "fixed-fingerprint")
+           ^^^^^^^^
+backend/tests/unit/test_phase8_live_guard.py:16: in module
+    spec.loader.exec_module(mod)
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x10d736060>
+path = '/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/scripts/phase8/live_guard.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/scripts/phase8/live_guard.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+______ test_fifth_total_attempt_is_final_and_restarts_do_not_reset_budget ______
+
+tmp_path = PosixPath('/private/var/folders/xb/wpr2fgbj5cvd7jfrf5vzcnr00000gn/T/pytest-of-nguyenducphat/pytest-406/test_fifth_total_attempt_is_fi0')
+
+    def test_fifth_total_attempt_is_final_and_restarts_do_not_reset_budget(tmp_path):
+>       g = ledger(tmp_path)
+            ^^^^^^^^^^^^^^^^
+
+backend/tests/unit/test_phase8_live_guard.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+backend/tests/unit/test_phase8_live_guard.py:30: in ledger
+    return module().Ledger(p, "fixed-fingerprint")
+           ^^^^^^^^
+backend/tests/unit/test_phase8_live_guard.py:16: in module
+    spec.loader.exec_module(mod)
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x10d755310>
+path = '/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/scripts/phase8/live_guard.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/scripts/phase8/live_guard.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+________ test_different_fingerprint_and_unresolved_inflight_stop_resume ________
+
+tmp_path = PosixPath('/private/var/folders/xb/wpr2fgbj5cvd7jfrf5vzcnr00000gn/T/pytest-of-nguyenducphat/pytest-406/test_different_fingerprint_and0')
+
+    def test_different_fingerprint_and_unresolved_inflight_stop_resume(tmp_path):
+>       g = ledger(tmp_path)
+            ^^^^^^^^^^^^^^^^
+
+backend/tests/unit/test_phase8_live_guard.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+backend/tests/unit/test_phase8_live_guard.py:30: in ledger
+    return module().Ledger(p, "fixed-fingerprint")
+           ^^^^^^^^
+backend/tests/unit/test_phase8_live_guard.py:16: in module
+    spec.loader.exec_module(mod)
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x10d755640>
+path = '/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/scripts/phase8/live_guard.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/scripts/phase8/live_guard.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_________ test_wrong_scope_is_rejected_before_reservation[model-other] _________
+
+tmp_path = PosixPath('/private/var/folders/xb/wpr2fgbj5cvd7jfrf5vzcnr00000gn/T/pytest-of-nguyenducphat/pytest-406/test_wrong_scope_is_rejected_b0')
+field = 'model', value = 'other'
+
+    @pytest.mark.parametrize("field,value", [("model", "other"), ("max_tokens", 513), ("max_tokens", True),
+                                             ("stream", True), ("thinking", {"type": "enabled"})])
+    def test_wrong_scope_is_rejected_before_reservation(tmp_path, field, value):
+>       g = ledger(tmp_path)
+            ^^^^^^^^^^^^^^^^
+
+backend/tests/unit/test_phase8_live_guard.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+backend/tests/unit/test_phase8_live_guard.py:30: in ledger
+    return module().Ledger(p, "fixed-fingerprint")
+           ^^^^^^^^
+backend/tests/unit/test_phase8_live_guard.py:16: in module
+    spec.loader.exec_module(mod)
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x10d7544d0>
+path = '/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/scripts/phase8/live_guard.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/scripts/phase8/live_guard.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_______ test_wrong_scope_is_rejected_before_reservation[max_tokens-513] ________
+
+tmp_path = PosixPath('/private/var/folders/xb/wpr2fgbj5cvd7jfrf5vzcnr00000gn/T/pytest-of-nguyenducphat/pytest-406/test_wrong_scope_is_rejected_b1')
+field = 'max_tokens', value = 513
+
+    @pytest.mark.parametrize("field,value", [("model", "other"), ("max_tokens", 513), ("max_tokens", True),
+                                             ("stream", True), ("thinking", {"type": "enabled"})])
+    def test_wrong_scope_is_rejected_before_reservation(tmp_path, field, value):
+>       g = ledger(tmp_path)
+            ^^^^^^^^^^^^^^^^
+
+backend/tests/unit/test_phase8_live_guard.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+backend/tests/unit/test_phase8_live_guard.py:30: in ledger
+    return module().Ledger(p, "fixed-fingerprint")
+           ^^^^^^^^
+backend/tests/unit/test_phase8_live_guard.py:16: in module
+    spec.loader.exec_module(mod)
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x10d7552e0>
+path = '/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/scripts/phase8/live_guard.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/scripts/phase8/live_guard.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_______ test_wrong_scope_is_rejected_before_reservation[max_tokens-True] _______
+
+tmp_path = PosixPath('/private/var/folders/xb/wpr2fgbj5cvd7jfrf5vzcnr00000gn/T/pytest-of-nguyenducphat/pytest-406/test_wrong_scope_is_rejected_b2')
+field = 'max_tokens', value = True
+
+    @pytest.mark.parametrize("field,value", [("model", "other"), ("max_tokens", 513), ("max_tokens", True),
+                                             ("stream", True), ("thinking", {"type": "enabled"})])
+    def test_wrong_scope_is_rejected_before_reservation(tmp_path, field, value):
+>       g = ledger(tmp_path)
+            ^^^^^^^^^^^^^^^^
+
+backend/tests/unit/test_phase8_live_guard.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+backend/tests/unit/test_phase8_live_guard.py:30: in ledger
+    return module().Ledger(p, "fixed-fingerprint")
+           ^^^^^^^^
+backend/tests/unit/test_phase8_live_guard.py:16: in module
+    spec.loader.exec_module(mod)
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x10d756a50>
+path = '/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/scripts/phase8/live_guard.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/scripts/phase8/live_guard.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_________ test_wrong_scope_is_rejected_before_reservation[stream-True] _________
+
+tmp_path = PosixPath('/private/var/folders/xb/wpr2fgbj5cvd7jfrf5vzcnr00000gn/T/pytest-of-nguyenducphat/pytest-406/test_wrong_scope_is_rejected_b3')
+field = 'stream', value = True
+
+    @pytest.mark.parametrize("field,value", [("model", "other"), ("max_tokens", 513), ("max_tokens", True),
+                                             ("stream", True), ("thinking", {"type": "enabled"})])
+    def test_wrong_scope_is_rejected_before_reservation(tmp_path, field, value):
+>       g = ledger(tmp_path)
+            ^^^^^^^^^^^^^^^^
+
+backend/tests/unit/test_phase8_live_guard.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+backend/tests/unit/test_phase8_live_guard.py:30: in ledger
+    return module().Ledger(p, "fixed-fingerprint")
+           ^^^^^^^^
+backend/tests/unit/test_phase8_live_guard.py:16: in module
+    spec.loader.exec_module(mod)
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x10d757fe0>
+path = '/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/scripts/phase8/live_guard.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/scripts/phase8/live_guard.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_______ test_wrong_scope_is_rejected_before_reservation[thinking-value4] _______
+
+tmp_path = PosixPath('/private/var/folders/xb/wpr2fgbj5cvd7jfrf5vzcnr00000gn/T/pytest-of-nguyenducphat/pytest-406/test_wrong_scope_is_rejected_b4')
+field = 'thinking', value = {'type': 'enabled'}
+
+    @pytest.mark.parametrize("field,value", [("model", "other"), ("max_tokens", 513), ("max_tokens", True),
+                                             ("stream", True), ("thinking", {"type": "enabled"})])
+    def test_wrong_scope_is_rejected_before_reservation(tmp_path, field, value):
+>       g = ledger(tmp_path)
+            ^^^^^^^^^^^^^^^^
+
+backend/tests/unit/test_phase8_live_guard.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+backend/tests/unit/test_phase8_live_guard.py:30: in ledger
+    return module().Ledger(p, "fixed-fingerprint")
+           ^^^^^^^^
+backend/tests/unit/test_phase8_live_guard.py:16: in module
+    spec.loader.exec_module(mod)
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x10d7af0e0>
+path = '/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/scripts/phase8/live_guard.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/scripts/phase8/live_guard.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_______________ test_large_input_and_cost_cap_fail_before_egress _______________
+
+tmp_path = PosixPath('/private/var/folders/xb/wpr2fgbj5cvd7jfrf5vzcnr00000gn/T/pytest-of-nguyenducphat/pytest-406/test_large_input_and_cost_cap_0')
+
+    def test_large_input_and_cost_cap_fail_before_egress(tmp_path):
+>       g = ledger(tmp_path)
+            ^^^^^^^^^^^^^^^^
+
+backend/tests/unit/test_phase8_live_guard.py:78: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+backend/tests/unit/test_phase8_live_guard.py:30: in ledger
+    return module().Ledger(p, "fixed-fingerprint")
+           ^^^^^^^^
+backend/tests/unit/test_phase8_live_guard.py:16: in module
+    spec.loader.exec_module(mod)
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x10d7ade20>
+path = '/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/scripts/phase8/live_guard.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/scripts/phase8/live_guard.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_______ test_unknown_usage_or_response_model_stops_future_calls[missing] _______
+
+tmp_path = PosixPath('/private/var/folders/xb/wpr2fgbj5cvd7jfrf5vzcnr00000gn/T/pytest-of-nguyenducphat/pytest-406/test_unknown_usage_or_response0')
+kind = 'missing'
+
+    @pytest.mark.parametrize("kind", ["missing", "invalid", "exceeds", "wrong_model"])
+    def test_unknown_usage_or_response_model_stops_future_calls(tmp_path, kind):
+>       g = ledger(tmp_path); a = g.reserve(payload())
+            ^^^^^^^^^^^^^^^^
+
+backend/tests/unit/test_phase8_live_guard.py:88: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+backend/tests/unit/test_phase8_live_guard.py:30: in ledger
+    return module().Ledger(p, "fixed-fingerprint")
+           ^^^^^^^^
+backend/tests/unit/test_phase8_live_guard.py:16: in module
+    spec.loader.exec_module(mod)
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x10d7ad820>
+path = '/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/scripts/phase8/live_guard.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/scripts/phase8/live_guard.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_______ test_unknown_usage_or_response_model_stops_future_calls[invalid] _______
+
+tmp_path = PosixPath('/private/var/folders/xb/wpr2fgbj5cvd7jfrf5vzcnr00000gn/T/pytest-of-nguyenducphat/pytest-406/test_unknown_usage_or_response1')
+kind = 'invalid'
+
+    @pytest.mark.parametrize("kind", ["missing", "invalid", "exceeds", "wrong_model"])
+    def test_unknown_usage_or_response_model_stops_future_calls(tmp_path, kind):
+>       g = ledger(tmp_path); a = g.reserve(payload())
+            ^^^^^^^^^^^^^^^^
+
+backend/tests/unit/test_phase8_live_guard.py:88: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+backend/tests/unit/test_phase8_live_guard.py:30: in ledger
+    return module().Ledger(p, "fixed-fingerprint")
+           ^^^^^^^^
+backend/tests/unit/test_phase8_live_guard.py:16: in module
+    spec.loader.exec_module(mod)
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x10d7aea20>
+path = '/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/scripts/phase8/live_guard.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/scripts/phase8/live_guard.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_______ test_unknown_usage_or_response_model_stops_future_calls[exceeds] _______
+
+tmp_path = PosixPath('/private/var/folders/xb/wpr2fgbj5cvd7jfrf5vzcnr00000gn/T/pytest-of-nguyenducphat/pytest-406/test_unknown_usage_or_response2')
+kind = 'exceeds'
+
+    @pytest.mark.parametrize("kind", ["missing", "invalid", "exceeds", "wrong_model"])
+    def test_unknown_usage_or_response_model_stops_future_calls(tmp_path, kind):
+>       g = ledger(tmp_path); a = g.reserve(payload())
+            ^^^^^^^^^^^^^^^^
+
+backend/tests/unit/test_phase8_live_guard.py:88: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+backend/tests/unit/test_phase8_live_guard.py:30: in ledger
+    return module().Ledger(p, "fixed-fingerprint")
+           ^^^^^^^^
+backend/tests/unit/test_phase8_live_guard.py:16: in module
+    spec.loader.exec_module(mod)
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x10d7affe0>
+path = '/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/scripts/phase8/live_guard.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/scripts/phase8/live_guard.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_____ test_unknown_usage_or_response_model_stops_future_calls[wrong_model] _____
+
+tmp_path = PosixPath('/private/var/folders/xb/wpr2fgbj5cvd7jfrf5vzcnr00000gn/T/pytest-of-nguyenducphat/pytest-406/test_unknown_usage_or_response3')
+kind = 'wrong_model'
+
+    @pytest.mark.parametrize("kind", ["missing", "invalid", "exceeds", "wrong_model"])
+    def test_unknown_usage_or_response_model_stops_future_calls(tmp_path, kind):
+>       g = ledger(tmp_path); a = g.reserve(payload())
+            ^^^^^^^^^^^^^^^^
+
+backend/tests/unit/test_phase8_live_guard.py:88: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+backend/tests/unit/test_phase8_live_guard.py:30: in ledger
+    return module().Ledger(p, "fixed-fingerprint")
+           ^^^^^^^^
+backend/tests/unit/test_phase8_live_guard.py:16: in module
+    spec.loader.exec_module(mod)
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x10d7de420>
+path = '/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/scripts/phase8/live_guard.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/scripts/phase8/live_guard.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_ test_actual_http_boundary_counts_429_and_denies_other_host_before_transport __
+
+tmp_path = PosixPath('/private/var/folders/xb/wpr2fgbj5cvd7jfrf5vzcnr00000gn/T/pytest-of-nguyenducphat/pytest-406/test_actual_http_boundary_coun0')
+
+    def test_actual_http_boundary_counts_429_and_denies_other_host_before_transport(tmp_path):
+        import asyncio
+        async def check():
+            g = ledger(tmp_path); seen = []
+            def handler(request):
+                assert g.read()["attempts"][-1]["status"] == "reserved"
+                seen.append(request.url.host)
+                return httpx.Response(429, json={"error": "synthetic control"})
+            tr = module().GuardTransport(g, inner=httpx.MockTransport(handler))
+            async with httpx.AsyncClient(transport=tr) as client:
+                with pytest.raises(Exception):
+                    await client.post("https://example.invalid/chat/completions", json=payload())
+                assert seen == []
+                response = await client.post("https://api.deepseek.com/chat/completions", json=payload())
+                assert response.status_code == 429 and len(seen) == 1
+                with pytest.raises(Exception, match="unresolved"):
+                    await client.post("https://api.deepseek.com/chat/completions", json=payload())
+            assert len(g.read()["attempts"]) == 2
+>       asyncio.run(check())
+
+backend/tests/unit/test_phase8_live_guard.py:117: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+backend/tests/unit/test_phase8_live_guard.py:102: in check
+    g = ledger(tmp_path); seen = []
+        ^^^^^^^^^^^^^^^^
+backend/tests/unit/test_phase8_live_guard.py:30: in ledger
+    return module().Ledger(p, "fixed-fingerprint")
+           ^^^^^^^^
+backend/tests/unit/test_phase8_live_guard.py:16: in module
+    spec.loader.exec_module(mod)
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x10d7def30>
+path = '/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/scripts/phase8/live_guard.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/scripts/phase8/live_guard.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+=========================== short test summary info ============================
+FAILED backend/tests/unit/test_phase8_live_guard.py::test_reservation_is_durable_before_transport_and_success_preserves_metadata_attempt
+FAILED backend/tests/unit/test_phase8_live_guard.py::test_fifth_total_attempt_is_final_and_restarts_do_not_reset_budget
+FAILED backend/tests/unit/test_phase8_live_guard.py::test_different_fingerprint_and_unresolved_inflight_stop_resume
+FAILED backend/tests/unit/test_phase8_live_guard.py::test_wrong_scope_is_rejected_before_reservation[model-other]
+FAILED backend/tests/unit/test_phase8_live_guard.py::test_wrong_scope_is_rejected_before_reservation[max_tokens-513]
+FAILED backend/tests/unit/test_phase8_live_guard.py::test_wrong_scope_is_rejected_before_reservation[max_tokens-True]
+FAILED backend/tests/unit/test_phase8_live_guard.py::test_wrong_scope_is_rejected_before_reservation[stream-True]
+FAILED backend/tests/unit/test_phase8_live_guard.py::test_wrong_scope_is_rejected_before_reservation[thinking-value4]
+FAILED backend/tests/unit/test_phase8_live_guard.py::test_large_input_and_cost_cap_fail_before_egress
+FAILED backend/tests/unit/test_phase8_live_guard.py::test_unknown_usage_or_response_model_stops_future_calls[missing]
+FAILED backend/tests/unit/test_phase8_live_guard.py::test_unknown_usage_or_response_model_stops_future_calls[invalid]
+FAILED backend/tests/unit/test_phase8_live_guard.py::test_unknown_usage_or_response_model_stops_future_calls[exceeds]
+FAILED backend/tests/unit/test_phase8_live_guard.py::test_unknown_usage_or_response_model_stops_future_calls[wrong_model]
+FAILED backend/tests/unit/test_phase8_live_guard.py::test_actual_http_boundary_counts_429_and_denies_other_host_before_transport
+14 failed in 0.11s

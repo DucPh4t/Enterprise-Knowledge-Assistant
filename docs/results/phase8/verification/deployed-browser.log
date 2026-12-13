@@ -1,0 +1,12 @@
+
+> eka-frontend@0.1.0 e2e:deploy
+> playwright test --config playwright.deploy.config.ts
+
+
+Running 1 test using 1 worker
+
+(node:8693) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 e2e/deployment.spec.ts:3:1 › packaged SPA authenticates and receives validated cited SSE through Nginx (1.3s)
+
+  1 passed (1.8s)

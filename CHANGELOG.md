@@ -2,7 +2,54 @@
 
 All notable changes to Enterprise Knowledge Assistant (EKA) are documented here.
 
-## [Unreleased]
+## [1.0] — 2026-12-13
+
+- Owner explicitly accepted Phase8 and Phase0–8 completion, including ADR0009,
+  ADR0010, worker memory pressure/swap and conditional cloud feasibility limits.
+- Final release requires nine successful checks on the exact finalization head;
+  PR7 merge/main synchronization and annotated phase-8-complete/v1.0 tags are
+  authorized. Actual receipts are published in the PR/Actions/tags and handoff.
+- Added architecture and safe start/login/manual-demo guidance. The owner will
+  record the real portfolio video later; no placeholder link or fabricated video.
+- Preserve all Phase7 measurements, annotations and historical execution evidence.
+  No inference calls, benchmark reruns, public cloud deployment or Phase9.
+
+The sections below are chronological implementation records and retain the scope
+and pending/complete state at the time each change was made.
+
+
+### Phase 8 — Approved final live verification and release model selection
+
+- Completed3synthetic real DeepSeek Flash cases through deployed real BGE/Milvus/R3,
+  ACL, validated SSE and exact citations.4/5totalHTTPattempts includingmetadata,
+  0retries; per-attempt durable reservations; estimated off-peakUSD0.000207372.
+  Egress closed and tested without another provider call. No Luna/Phase7 rerun.
+- Owner approved explicit release model/thinking env after current API metadata;
+  optional provider thinking setting preserves historical absent/default payload.
+  Exact payload equality to all3captured actual requests verified offline. ADR0010.
+- Recorded ten native LinuxARM64 services on shared two-vCPU affinity: warm idle
+  3.49GiB, sampled retrieval/rerank peak4.49GiB, with swap and worker pressure disclosed.
+  Cloud2OCPU/12GB assessment is conditional, not a measured cloud result.
+- Preserved original282/627archive bindings and231raw Phase7 files; no regrading,
+  threshold/config retuning, merge, tag or public deploy. Final CI/owner review separate.
+
+### Phase 8 — Private deployment, operations and security remediation
+
+- Added nonroot multi-stage images, private deployment Compose, same-origin
+  Nginx/SSE/TLS boundaries, explicit migrations/bootstrap and cached model service.
+- Added closed-label private metrics, failure/staleness alerts, bounded DB-only
+  deadlock retry and isolated backup/restore with ACL/binary/index verification.
+- Added clean packaged browser/restore CI, native Linux amd64/arm64 SDK checks,
+  full dependency-group audit and exact-source secret-finding classification.
+- Removed the vulnerable orjson distribution using the reviewed upstream
+  meteorjson compatibility extra; retained PyMilvus/Milvus and retrieval contracts.
+  Upgraded deployed Pillow to its official security-fixed release. The original
+  PyMilvus dependency-name metadata exception remains explicit in ADR0009.
+- Closed a Linux CPU audit coverage gap: official source/hash-bound advisory identity
+  lookup and strict exact-package/zero-skip validation; retain original incomplete scan.
+- Preserved frozen corpus/benchmark, annotations, raw evidence and Phase7 results.
+  No inference API or benchmark rerun. User selected MIT. Implementation awaits
+  final CI/owner review; live smoke, merge, tag and public deployment are not done.
 
 ### Phase 7 — Final evaluation and canonical evaluator
 

@@ -1,0 +1,27 @@
+rule_files: [/etc/prometheus/alerts.yml]
+evaluation_interval: 1m
+tests:
+  - interval: 1m
+    input_series:
+      - series: 'ingestion_oldest_queued_age_seconds{job="reconciler"}'
+        values: '400 400 400 400 400 400'
+      - series: 'worker_last_poll_success_timestamp_seconds{job="worker"}'
+        values: '0 0 0 0 0 0'
+    alert_rule_test:
+      - eval_time: 5m
+        alertname: IngestionWorkerStalled
+        exp_alerts:
+          - exp_labels: {job: reconciler, severity: warning}
+            exp_annotations: {summary: 'Due ingestion queue stalled without worker polling'}
+  - interval: 1m
+    input_series:
+      - series: 'unknown_generation_count{job="reconciler"}'
+        values: '0 1 1'
+    alert_rule_test:
+      - eval_time: 0m
+        alertname: UnknownGeneration
+        exp_alerts: []
+      - eval_time: 2m
+        alertname: UnknownGeneration
+        exp_alerts:
+          - exp_labels: {job: reconciler, severity: warning}

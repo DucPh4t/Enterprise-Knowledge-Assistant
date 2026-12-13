@@ -12,8 +12,8 @@ Active specification: `ENTERPRISE_RAG_IMPLEMENTATION_SPEC_V1_6.md`
 | Phase 5 | Authentication, Multi-Tab Refresh, Admin Routes & Security Suite | DONE — final SPEC review fixed four issues; lint, `146` unit tests (`1` opt-in resource-probe skip), `133` combined integrations and `15` affected-file integrations PASS (134 distinct integration cases covered); [PR #3](https://github.com/DucPh4t/Enterprise-Knowledge-Assistant/pull/3) merged into main at `147feac` after exact-head CI PASS | [Phase 5 report](implementation/phase-5.md) |
 | Phase 6 | Frontend, Multi-Tab Auth UX & Validated SSE | DONE — [PR #4](https://github.com/DucPh4t/Enterprise-Knowledge-Assistant/pull/4) merged into `main` at `a7906e7` after final review, lint/typecheck/build, `148` backend unit (`1` opt-in skip), `45` frontend unit, `18` SSE integration, and `21` Chromium E2E checks PASS | [Phase 6 report](implementation/phase-6.md) |
 | Phase 7 | Evaluation, Ablation, Human Rubric, Security & Latency | DONE — user explicitly accepted Phase 7 on 2026-12-12 with documented limitations; 210/210 human scores preserved. A07-1–16 evidence reconciled with explicit scope: clean full-ranking replay (900 records,660 positive recomputations,0 output changes/leaks) and shared-sidecar Chromium/SSE latency (35/35 success; first-visible p50/p95 19,599.8/25,395.8 ms). Six NUL-normalized chunks/14 old packet entries traced;202 backend tests (1 opt-in skip),45 frontend tests PASS. Added estimated API cost $0.010808; cumulative $0.256436. PR #5 merge authorized; final-head CI required before merge. | [Acceptance](results/phase7-acceptance.md) · [A07 gates](results/phase7-a07-gate-matrix.md) · [Evaluation](results/evaluation.md) · [Human results](results/phase7-human-results.md) · [Supplement](results/phase7-a07-supplement-manifest.json) · [Final acceptance/cleanup](results/phase7-final/acceptance-report.md) |
-| Phase 8 | Deployment, Observability & Portfolio Release | TODO | — |
-| Phase 9 | Optional Extensions | TODO | — |
+| Phase 8 | Deployment, Observability & Portfolio Release | DONE — explicitly human-accepted on2026-12-13 with ADR0009/0010 and measured memory/swap/model limitations. A08-1–8 reconciled; baseline528ff88 CI9/9PASS. Release finalization must independently pass exact-head CI before authorized PR7 merge/tags; remote receipts in release handoff. Actual portfolio video deferred to owner. | [Acceptance](results/phase8/acceptance.md) · [v1.0 record](results/phase8/release-v1.md) · [Implementation](implementation/phase-8.md) |
+| Phase 9 | Optional Extensions | OUT OF SCOPE — not authorized for v1.0 | — |
 
 > **Traceability Note:** Historical review packets under `docs/results/human-review-*.md` and `data/benchmark/pending/` are preserved verbatim as audit trail leading to the final frozen snapshot (`corpus_freeze_hash: 04d446a510fe3e2b066eace2d90e3c42b0f67001319d04fc0cee65a82b22fadd`, `review_log: c422393e010aea77284ba6228eda5984e82cda4b04f7f552b4677fbd40cfbbd2`, `279/279` effective `ACCEPT`).
 
@@ -31,11 +31,12 @@ generation-quality gain claimed.
 [immutable history/migration](archive/README.md). Single canonical implementation
 `evaluation/ragas` and entrypoint `evaluation/run_ragas.py`; obsolete entrypoints
 and unsupported judge choices retired after verified archive. No API or
-experiment rerun during finalization. Current changes await pre-merge review;
-Phase8 remains TODO.
+experiment rerun during finalization. Phase7 finalization merged through PR #6 at `646f140`; Phase8 is tracked separately
+above. Original historical acceptance reports retain their original timestamps.
 
 Pre-merge audit: external627-file history archive is not tracked; official evaluator
 uses standalone hash-pinned captures. Exhaustive87/225 test reconciliation and
 restored safety coverage:62 evaluator cases and215 backend passes +1 opt-in skip.
-See [pre-merge evidence](results/phase7-premerge/README.md). Remote CI at the final SHA is required before merge;
-no additional inference or experiment and no Phase8 work is authorized.
+See [pre-merge evidence](results/phase7-premerge/README.md). Phase7 PR #6 was merged
+after owner acceptance; Phase8 is separately authorized without paid inference or
+benchmark reruns. Release gates remain explicit in the Phase8 report.

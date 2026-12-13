@@ -1,0 +1,89 @@
+{
+  "scope": "Read-only file logical byte sizes, not allocated filesystem blocks; model snapshots symlinks not double-counted",
+  "bytes_by_volume_or_model_cache": {
+    "eka-p8-live_model-cache": 0,
+    "eka-p8-live_documents": 1832,
+    "eka-p8-live_pg-data": 49913565,
+    "eka-p8-live_minio-data": 334868,
+    "eka-p8-live_redis-data": 5854,
+    "models--BAAI--bge-reranker-v2-m3": 67078789,
+    "eka-p8-live_etcd-data": 144801792,
+    "models--BAAI--bge-m3": 335226560,
+    "eka-p8-live_milvus-data": 13404,
+    "eka-p8-live_smoke-state": 20695
+  },
+  "stack_volume_bytes": 195092010,
+  "initial_model_bytes_excluding_symlinks_invalid_for_capacity": 402305349,
+  "note": "Initial model-dir walk skipped blob symlinks into shared cache and understated required storage. Corrected model total follows referenced files and deduplicates target inode, counting each physical logical file once. Legacy incomplete files included, no download occurred during run.",
+  "model_cache_inventory": [
+    {
+      "model_cache": "models--BAAI--bge-m3",
+      "referenced_unique_file_bytes": 4899604005,
+      "additional_unique_bytes_across_both_models": 4899604005,
+      "logical_paths_before_dedup": 9464000084,
+      "old_incomplete_file_bytes": 335207846,
+      "largest_files": [
+        {
+          "bytes": 2271145830,
+          "example_path": "models--BAAI--bge-m3/blobs/b5e0ce3470abf5ef3831aa1bd5553b486803e83251590ab7ff35a117cf6aad38",
+          "resolved_path_within_hub": true
+        },
+        {
+          "bytes": 2271064456,
+          "example_path": "models--BAAI--bge-m3/blobs/993b2248881724788dcab8c644a91dfd63584b6e5604ff2037cb5541e1e38e7e",
+          "resolved_path_within_hub": true
+        },
+        {
+          "bytes": 335207846,
+          "example_path": "models--BAAI--bge-m3/blobs/993b2248881724788dcab8c644a91dfd63584b6e5604ff2037cb5541e1e38e7e.84418449.incomplete",
+          "resolved_path_within_hub": true
+        },
+        {
+          "bytes": 17098108,
+          "example_path": "models--BAAI--bge-m3/blobs/21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+          "resolved_path_within_hub": true
+        },
+        {
+          "bytes": 5069051,
+          "example_path": "models--BAAI--bge-m3/blobs/cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+          "resolved_path_within_hub": true
+        }
+      ]
+    },
+    {
+      "model_cache": "models--BAAI--bge-reranker-v2-m3",
+      "referenced_unique_file_bytes": 2360317965,
+      "additional_unique_bytes_across_both_models": 2355248914,
+      "logical_paths_before_dedup": 4653560073,
+      "old_incomplete_file_bytes": 67075817,
+      "largest_files": [
+        {
+          "bytes": 2271071852,
+          "example_path": "models--BAAI--bge-reranker-v2-m3/blobs/d9e3e081faff1eefb84019509b2f5558fd74c1a05a2c7db22f74174fcedb5286",
+          "resolved_path_within_hub": true
+        },
+        {
+          "bytes": 67075817,
+          "example_path": "models--BAAI--bge-reranker-v2-m3/blobs/d9e3e081faff1eefb84019509b2f5558fd74c1a05a2c7db22f74174fcedb5286.51f6db62.incomplete",
+          "resolved_path_within_hub": true
+        },
+        {
+          "bytes": 17098273,
+          "example_path": "models--BAAI--bge-reranker-v2-m3/blobs/69564b696052886ed0ac63fa393e928384e0f8caada38c1f4864a9bfbf379c15",
+          "resolved_path_within_hub": true
+        },
+        {
+          "bytes": 5069051,
+          "example_path": "models--BAAI--bge-reranker-v2-m3/blobs/cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+          "resolved_path_within_hub": true
+        },
+        {
+          "bytes": 1173,
+          "example_path": "models--BAAI--bge-reranker-v2-m3/blobs/328a00a9a560aadcf2a3064f917517359eb3cc26",
+          "resolved_path_within_hub": true
+        }
+      ]
+    }
+  ],
+  "two_model_cache_referenced_unique_bytes": 7254852919
+}

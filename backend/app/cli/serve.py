@@ -6,13 +6,15 @@ from app.core.config import Settings, get_settings
 from app.main import create_app
 
 
-def create_server(settings: Settings | None = None) -> uvicorn.Server:
+def create_server(
+    settings: Settings | None = None, *, host: str = "127.0.0.1", port: int = 8000
+) -> uvicorn.Server:
     resolved = settings if settings is not None else get_settings()
     return uvicorn.Server(
         uvicorn.Config(
             create_app(resolved),
-            host="127.0.0.1",
-            port=8000,
+            host=host,
+            port=port,
             workers=1,
             proxy_headers=bool(resolved.trusted_proxies_list),
             forwarded_allow_ips=resolved.trusted_proxies_list,
@@ -33,4 +35,10 @@ def create_server(settings: Settings | None = None) -> uvicorn.Server:
 
 
 if __name__ == "__main__":
-    create_server().run()
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--host", default="127.0.0.1")
+    parser.add_argument("--port", type=int, default=8000)
+    args = parser.parse_args()
+    create_server(host=args.host, port=args.port).run()

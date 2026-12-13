@@ -24,3 +24,7 @@ This records that actual human acceptance; it does not fabricate scores, annotat
 5. API usage/reserve estimates are not guaranteed provider-bill bounds. No additional paid run is authorized by acceptance or Phase 8 planning.
 
 Original audit bundles and matrix snapshots intentionally retain their pre-acceptance wording. This acceptance record and current `docs/STATUS.md` supersede only their workflow status, not their measured evidence or limitations.
+
+## Integration outcome
+
+PR #5 merged using a merge commit `01f510c87a7ecbe8aa962d9026dfcf2e9f9a9074` after both CI jobs passed on the exact acceptance head `12351bc7f89156a319ca3d047e459144fb77d932` ([run 48967265620](https://github.com/DucPh4t/Enterprise-Knowledge-Assistant/actions/runs/48967265620)). Local `main` was fast-forwarded to the same `origin/main` SHA; post-merge unit verification passed202 backend tests (one opt-in Linux probe skipped) and45 frontend tests. Phase 8 planning is on `codex/phase8-deployment`; no implementation, extra inference or release tag was performed.

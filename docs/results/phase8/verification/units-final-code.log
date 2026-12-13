@@ -1,0 +1,31 @@
+ALLOW_EXTERNAL_LLM=false ALLOW_EXTERNAL_JUDGE=false RAGAS_DO_NOT_TRACK=true "/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/evaluation/judge/.venv/bin/pytest" evaluation/judge/tests -q
+..............................................................           [100%]
+=============================== warnings summary ===============================
+evaluation/judge/.venv/lib/python3.12/site-packages/ragas/llms/base.py:32
+  /Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/evaluation/judge/.venv/lib/python3.12/site-packages/ragas/llms/base.py:32: DeprecationWarning: `langchain-community` is being sunset and is no longer actively maintained. See https://github.com/langchain-ai/langchain-community/issues/674 for details and migration guidance toward standalone integration packages.
+    from langchain_community.chat_models.vertexai import ChatVertexAI
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+62 passed, 1 warning in 16.08s
+ALLOW_EXTERNAL_LLM=false uv run --directory "/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/backend" pytest
+........................................................................ [ 30%]
+.................................s...................................... [ 61%]
+........................................................................ [ 92%]
+.................                                                        [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/unit/test_parser_isolation_acceptance.py:17: Opt-in Linux memory probe; use pinned verify_parser_isolation_linux.py
+232 passed, 1 skipped in 7.37s
+npm --prefix "/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/frontend" test
+
+> eka-frontend@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.12 /Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/frontend
+
+
+ Test Files  5 passed (5)
+      Tests  45 passed (45)
+   Start at  12:46:05
+   Duration  1.59s (transform 176ms, setup 0ms, import 242ms, tests 1.46s, environment 0ms)
+
