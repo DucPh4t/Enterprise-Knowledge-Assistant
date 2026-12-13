@@ -1,0 +1,96 @@
+{
+  "context_recall": {
+    "R0": {
+      "completed_n": 60,
+      "conditional_mean": 0.856060606060606,
+      "eligible_n": 44,
+      "invalid_n": 0,
+      "invalid_rate": 0.0,
+      "noncomparable_n": 16,
+      "noncomparable_reasons": {
+        "no_reference_abstention": 16
+      },
+      "planned_n": 60,
+      "status": "TECHNICALLY_VALID",
+      "uncompleted_n": 0,
+      "valid_n": 44
+    },
+    "R3": {
+      "completed_n": 60,
+      "conditional_mean": 0.875,
+      "eligible_n": 44,
+      "invalid_n": 0,
+      "invalid_rate": 0.0,
+      "noncomparable_n": 16,
+      "noncomparable_reasons": {
+        "no_reference_abstention": 16
+      },
+      "planned_n": 60,
+      "status": "TECHNICALLY_VALID",
+      "uncompleted_n": 0,
+      "valid_n": 44
+    }
+  },
+  "correctness": {
+    "R0": {
+      "completed_n": 60,
+      "conditional_mean": 0.875,
+      "eligible_n": 60,
+      "invalid_n": 0,
+      "invalid_rate": 0.0,
+      "noncomparable_n": 0,
+      "noncomparable_reasons": {},
+      "planned_n": 60,
+      "status": "TECHNICALLY_VALID",
+      "uncompleted_n": 0,
+      "valid_n": 60
+    },
+    "R3": {
+      "completed_n": 60,
+      "conditional_mean": 0.9083333333333333,
+      "eligible_n": 60,
+      "invalid_n": 0,
+      "invalid_rate": 0.0,
+      "noncomparable_n": 0,
+      "noncomparable_reasons": {},
+      "planned_n": 60,
+      "status": "TECHNICALLY_VALID",
+      "uncompleted_n": 0,
+      "valid_n": 60
+    }
+  },
+  "faithfulness": {
+    "R0": {
+      "completed_n": 60,
+      "conditional_mean": 0.972972972972973,
+      "eligible_n": 37,
+      "invalid_n": 0,
+      "invalid_rate": 0.0,
+      "noncomparable_n": 23,
+      "noncomparable_reasons": {
+        "correct_abstention_na": 16,
+        "incorrect_abstention": 7
+      },
+      "planned_n": 60,
+      "status": "TECHNICALLY_VALID",
+      "uncompleted_n": 0,
+      "valid_n": 37
+    },
+    "R3": {
+      "completed_n": 60,
+      "conditional_mean": 0.9811355311355311,
+      "eligible_n": 39,
+      "invalid_n": 0,
+      "invalid_rate": 0.0,
+      "noncomparable_n": 21,
+      "noncomparable_reasons": {
+        "correct_abstention_na": 16,
+        "incorrect_abstention": 5
+      },
+      "planned_n": 60,
+      "status": "TECHNICALLY_VALID",
+      "uncompleted_n": 0,
+      "valid_n": 39
+    }
+  }
+}

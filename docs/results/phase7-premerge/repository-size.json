@@ -1,0 +1,66 @@
+{
+  "comparison": "Git tree at f898f92 before cleanup vs staged candidate; existing Git history retained",
+  "before": {
+    "files": 501,
+    "bytes": 19627150
+  },
+  "after": {
+    "files": 485,
+    "bytes": 19632893
+  },
+  "external_archive_bytes": 17717818,
+  "external_archive_tracked": false,
+  "official_compressed_source_bytes": 2031127,
+  "largest_active_blobs": [
+    {
+      "path": "docs/results/ragas/test/cases.json",
+      "bytes": 1930692
+    },
+    {
+      "path": "docs/results/phase7-a07-supplement-bundle.tar.gz",
+      "bytes": 1870038
+    },
+    {
+      "path": "docs/results/human-review-packet.md",
+      "bytes": 1176095
+    },
+    {
+      "path": "docs/results/phase7-review-bundle.tar.gz",
+      "bytes": 1150140
+    },
+    {
+      "path": "docs/results/ragas/dev/cases.json",
+      "bytes": 713263
+    },
+    {
+      "path": "docs/results/ragas/sources/official-test-traces.jsonl.gz",
+      "bytes": 684672
+    },
+    {
+      "path": "docs/results/ragas/test/optional-recall-coverage-review.json",
+      "bytes": 613735
+    },
+    {
+      "path": "scripts/assets/fonts/NotoSans-Bold.ttf",
+      "bytes": 575740
+    },
+    {
+      "path": "scripts/assets/fonts/NotoSans-Regular.ttf",
+      "bytes": 569208
+    },
+    {
+      "path": "docs/archive/phase7-migration-manifest.json",
+      "bytes": 345285
+    },
+    {
+      "path": "docs/results/ragas/dev/observations.json",
+      "bytes": 328021
+    },
+    {
+      "path": "docs/results/ragas/dev/calibration-report.json",
+      "bytes": 300080
+    }
+  ],
+  "git_object_bytes_before": 41299968,
+  "note": "Git object database is not reduced by deleting historical blobs; no history rewrite performed."
+}

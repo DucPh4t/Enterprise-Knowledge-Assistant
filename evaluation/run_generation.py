@@ -19,8 +19,16 @@ if str(ROOT / "backend") not in sys.path:
     sys.path.insert(0, str(ROOT / "backend"))
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
+from app.core.config import get_settings
+from app.domain.rag import AnswerStatus, GenerationConfig, RetrievalConfig
+from app.providers.embedding import BgeM3EmbeddingProvider
+from app.providers.llm import CostTracker, DeepSeekLLMProvider, FakeLLMProvider
+from app.providers.reranker import BgeRerankerProvider
+from app.retrieval.hybrid import MilvusRetriever
+from app.retrieval.repository import FileBackedChunkRepository
+from app.services.rag import RAGService
 
-from evaluation.phase7_lib import (  # noqa: E402
+from evaluation.phase7_lib import (
     RUBRIC_RULES_ST_V4,
     BudgetGuardedLLM,
     BudgetLedger,
@@ -28,7 +36,7 @@ from evaluation.phase7_lib import (  # noqa: E402
     finalize_paid_attempt,
     reserve_run_directory,
 )
-from evaluation.run_retrieval import (  # noqa: E402
+from evaluation.run_retrieval import (
     BENCH,
     GRID_ANALYZERS,
     INDEX_DIR,
@@ -39,20 +47,11 @@ from evaluation.run_retrieval import (  # noqa: E402
     _sha256_file,
     _verify_frozen_artifacts,
 )
-from evaluation.run_test_retrieval import (  # noqa: E402
+from evaluation.run_test_retrieval import (
     LOCKED_ANALYZER,
     LOCKED_CONFIG,
     verify_test_benchmark_lock,
 )
-
-from app.core.config import get_settings  # noqa: E402
-from app.domain.rag import AnswerStatus, GenerationConfig, RetrievalConfig  # noqa: E402
-from app.providers.embedding import BgeM3EmbeddingProvider  # noqa: E402
-from app.providers.llm import CostTracker, DeepSeekLLMProvider, FakeLLMProvider  # noqa: E402
-from app.providers.reranker import BgeRerankerProvider  # noqa: E402
-from app.retrieval.hybrid import MilvusRetriever  # noqa: E402
-from app.retrieval.repository import FileBackedChunkRepository  # noqa: E402
-from app.services.rag import RAGService  # noqa: E402
 
 
 def _policy_match(expected_policy: str, answer_status: str) -> bool:
@@ -64,34 +63,19 @@ def _policy_match(expected_policy: str, answer_status: str) -> bool:
 
 
 def select_generation_rows(
-    root: Path, *, dev_pilot: bool
+    root: Path,
 ) -> tuple[list[dict[str, Any]], str, dict[str, Any]]:
-    from evaluation.ragas_contract import prepare_dev_plan
-
-    if dev_pilot:
-        plan = prepare_dev_plan(root)
-        split = "dev"
-    else:
-        plan = json.loads((root / "data/benchmark/test/generation_subset.json").read_text())
-        split = "test"
-        if len(plan["question_ids"]) != 60:
-            raise ValueError("Expected 60 frozen TEST subset IDs")
-    rows = {r["id"]: r for r in _jsonl(root / f"data/benchmark/{split}/questions.jsonl")}
-    return [rows[qid] for qid in plan["question_ids"]], split, plan
+    plan = json.loads((root / "data/benchmark/test/generation_subset.json").read_text())
+    if len(plan["question_ids"]) != 60:
+        raise ValueError("Expected60 frozen TEST subset IDs")
+    rows = {r["id"]: r for r in _jsonl(root / "data/benchmark/test/questions.jsonl")}
+    return ([rows[qid] for qid in plan["question_ids"]], "test", plan)
 
 
-def reject_unavailable_dev_generator(exc: Any) -> None:
-    if (getattr(exc, "details", None) or {}).get("upstream_status") in (400, 401, 403, 404):
-        raise RuntimeError("DEV generator rejected; original configuration preserved, no fallback")
-
-
-def generation_ledger(root: Path, *, dev_pilot: bool) -> BudgetLedger:
+def generation_ledger(root: Path) -> BudgetLedger:
     return BudgetLedger(
-        root
-        / "runs"
-        / ("phase7_ragas" if dev_pilot else "phase7_offline_analysis")
-        / "budget_ledger.json",
-        approved_budget_usd=0.10 if dev_pilot else 1.40,
+        root / "runs/phase7_offline_analysis/budget_ledger.json",
+        approved_budget_usd=1.4,
     )
 
 
@@ -103,29 +87,27 @@ async def _run_async(args: argparse.Namespace) -> int:
                 "Refusing to call paid DeepSeek API without explicit --confirm-paid-budget."
             )
         if not settings.allow_external_llm:
-            raise SystemExit("ALLOW_EXTERNAL_LLM=false blocks outbound DeepSeek calls (SEC30).")
-
+            raise SystemExit(
+                "ALLOW_EXTERNAL_LLM=false blocks outbound DeepSeek calls (SEC30)."
+            )
     run_dir = reserve_run_directory(ROOT, args.run_id)
     started_at = datetime.now(UTC).isoformat()
     code_provenance = _collect_code_provenance()
     code_provenance["code_file_sha256"].update(
         {
             str(path.relative_to(ROOT)): _sha256_file(path)
-            for path in (Path(__file__), ROOT / "evaluation/ragas_contract.py")
+            for path in (Path(__file__), ROOT / "evaluation/ragas/data.py")
         }
     )
     test_lock = verify_test_benchmark_lock()
-
-    subset_rows, split, subset_payload = select_generation_rows(
-        ROOT, dev_pilot=getattr(args, "dev_pilot", False)
-    )
+    subset_rows, split, subset_payload = select_generation_rows(ROOT)
     (run_dir / "subset.json").write_text(json.dumps(subset_payload, indent=2))
     principals = json.loads((BENCH / "principals.json").read_text(encoding="utf-8"))
-
-    repo = FileBackedChunkRepository.from_ingest_dir(manifest_path=MANIFEST, index_dir=INDEX_DIR)
+    repo = FileBackedChunkRepository.from_ingest_dir(
+        manifest_path=MANIFEST, index_dir=INDEX_DIR
+    )
     artifact_checks = _verify_frozen_artifacts(repo)
     corpus_hash = artifact_checks["corpus_freeze_hash"]
-
     from app.domain.rag import Principal
 
     admin = Principal(
@@ -138,8 +120,9 @@ async def _run_async(args: argparse.Namespace) -> int:
     hydrated = repo.get_authorized_chunks(ids, admin, scope)
     ordered = [hydrated[c] for c in ids if c in hydrated]
     vectors = repo.embeddings[[i for i, c in enumerate(ids) if c in hydrated]]
-
-    embedder = BgeM3EmbeddingProvider(model_name="BAAI/bge-m3", device="cpu", dtype="float32")
+    embedder = BgeM3EmbeddingProvider(
+        model_name="BAAI/bge-m3", device="cpu", dtype="float32"
+    )
     reranker = BgeRerankerProvider(device="cpu")
     store, collection_verif = _build_store(
         repo,
@@ -149,10 +132,11 @@ async def _run_async(args: argparse.Namespace) -> int:
         LOCKED_ANALYZER,
         GRID_ANALYZERS[LOCKED_ANALYZER],
     )
-    retriever = MilvusRetriever(store=store, repository=repo, embedder=embedder, reranker=reranker)
-
+    retriever = MilvusRetriever(
+        store=store, repository=repo, embedder=embedder, reranker=reranker
+    )
     settings = get_settings()
-    ledger = generation_ledger(ROOT, dev_pilot=split == "dev")
+    ledger = generation_ledger(ROOT)
     attempt_id: str | None = None
     if args.llm == "deepseek":
         if not args.confirm_paid_budget:
@@ -160,9 +144,13 @@ async def _run_async(args: argparse.Namespace) -> int:
                 "Refusing to call paid DeepSeek API without explicit --confirm-paid-budget."
             )
         if not settings.allow_external_llm:
-            raise SystemExit("ALLOW_EXTERNAL_LLM=false blocks outbound DeepSeek calls (SEC30).")
+            raise SystemExit(
+                "ALLOW_EXTERNAL_LLM=false blocks outbound DeepSeek calls (SEC30)."
+            )
         rem = ledger.require_headroom(0.01)
-        attempt_id = ledger.start_attempt(run_id=args.run_id, scope="single-turn generation")
+        attempt_id = ledger.start_attempt(
+            run_id=args.run_id, scope="single-turn generation"
+        )
         aid_cap = attempt_id
 
         def _on_usage(tr: CostTracker) -> None:
@@ -193,7 +181,6 @@ async def _run_async(args: argparse.Namespace) -> int:
     else:
         tracker = CostTracker(max_cost_usd=float(args.max_cost_usd))
         llm_provider = BudgetGuardedLLM(FakeLLMProvider())
-
     rag = RAGService(
         access_policy=repo.policy,
         chunk_repository=repo,
@@ -203,7 +190,6 @@ async def _run_async(args: argparse.Namespace) -> int:
         context_token_budget=settings.context_token_budget,
         max_output_tokens=settings.max_output_tokens,
     )
-
     modes = tuple(args.modes.split(","))
     gen_rows: list[dict[str, Any]] = []
     rubric_rows: list[dict[str, Any]] = []
@@ -221,11 +207,12 @@ async def _run_async(args: argparse.Namespace) -> int:
             completion_tokens = 0
             cache_hit_tokens = 0
             cost_usd = 0.0
-
             for idx, row in enumerate(subset_rows, start=1):
                 pc = principals[str(row["principal_fixture"])]
                 principal = Principal(
-                    user_id=pc["user_id"], role=pc["role"], group_slugs=tuple(pc["group_slugs"])
+                    user_id=pc["user_id"],
+                    role=pc["role"],
+                    group_slugs=tuple(pc["group_slugs"]),
                 )
                 as_of = date.fromisoformat(str(row["evaluation_as_of"]))
                 rc = RetrievalConfig(
@@ -253,7 +240,9 @@ async def _run_async(args: argparse.Namespace) -> int:
                         generation_config=gen_cfg,
                     )
                     valid_count += 1
-                    p_match = _policy_match(str(row["expected_policy"]), resp.answer_status.value)
+                    p_match = _policy_match(
+                        str(row["expected_policy"]), resp.answer_status.value
+                    )
                     if p_match:
                         policy_matches += 1
                     prompt_tokens += resp.usage.prompt_tokens
@@ -272,30 +261,15 @@ async def _run_async(args: argparse.Namespace) -> int:
                         "answer_status": resp.answer_status.value,
                         "policy_match": p_match,
                         "answer": resp.answer,
-                        "citations": [c.model_dump(mode="json") for c in resp.citations],
+                        "citations": [
+                            c.model_dump(mode="json") for c in resp.citations
+                        ],
                         "supplied_chunk_ids": [str(c) for c in resp.supplied_chunk_ids],
                         "usage": resp.usage.model_dump(),
                         "retry_count": resp.retry_count,
                         "error": None,
                     }
-                except Exception as exc:
-                    if split == "dev":
-                        (run_dir / "last_generation_error.json").write_text(
-                            json.dumps(
-                                {
-                                    "question_id": row["id"],
-                                    "mode": mode,
-                                    "error_type": type(exc).__name__,
-                                    "upstream_status": (getattr(exc, "details", None) or {}).get(
-                                        "upstream_status"
-                                    ),
-                                    "code_provenance": code_provenance,
-                                    "note": "Not a human-review packet or valid calibration output",
-                                },
-                                indent=2,
-                            )
-                        )
-                        reject_unavailable_dev_generator(exc)
+                except Exception as exc:  # noqa: BLE001 - paid attempt finalized and preserved
                     error_count += 1
                     print(
                         f"[{mode} {idx}/{len(subset_rows)}] ERROR {type(exc).__name__}: {exc}",
@@ -343,8 +317,7 @@ async def _run_async(args: argparse.Namespace) -> int:
                 )
                 if idx % 10 == 0 or idx == len(subset_rows):
                     print(
-                        f"[{mode} {idx}/{len(subset_rows)}] "
-                        f"valid={valid_count} err={error_count} cost=${cost_usd:.4f}",
+                        f"[{mode} {idx}/{len(subset_rows)}] valid={valid_count} err={error_count} cost=${cost_usd:.4f}",
                         flush=True,
                     )
             mode_stats[mode] = {
@@ -377,18 +350,12 @@ async def _run_async(args: argparse.Namespace) -> int:
             completed=run_completed,
             error=run_error,
         )
-
     with (run_dir / "generation.jsonl").open("w", encoding="utf-8") as fh:
         for r in gen_rows:
             fh.write(json.dumps(r, ensure_ascii=False) + "\n")
     with (run_dir / "human_rubric.jsonl").open("w", encoding="utf-8") as fh:
         for r in rubric_rows:
             fh.write(json.dumps(r, ensure_ascii=False) + "\n")
-    if split == "dev":
-        from evaluation.ragas_contract import export_dev_packets
-
-        export_dev_packets(ROOT, run_dir, gen_rows, generator=args.llm)
-
     gen_summary = {
         "run_id": args.run_id,
         "llm_mode": args.llm,
@@ -396,16 +363,11 @@ async def _run_async(args: argparse.Namespace) -> int:
         "started_at": started_at,
         "completed_at": datetime.now(UTC).isoformat(),
         "split": split,
-        "subset_sha256": _sha256_file(
-            run_dir / "subset.json" if split == "dev" else BENCH / "test/generation_subset.json"
-        ),
+        "subset_sha256": _sha256_file(BENCH / "test/generation_subset.json"),
         "modes": mode_stats,
         "secondary_llm_judge": {
             "status": "NOT_RUN",
-            "reason": (
-                "No separate non-DeepSeek judge model family configured; "
-                "primary evaluation uses Human Rubric."
-            ),
+            "reason": "No separate non-DeepSeek judge model family configured; primary evaluation uses Human Rubric.",
         },
         "code_provenance": code_provenance,
         "test_lock_checks": test_lock,
@@ -419,15 +381,14 @@ async def _run_async(args: argparse.Namespace) -> int:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Phase 7 single-turn generation runner (P7.04).")
+    parser = argparse.ArgumentParser(
+        description="Phase 7 single-turn generation runner (P7.04)."
+    )
     parser.add_argument("--run-id", default="phase7_test_generation")
     parser.add_argument("--modes", default="R0,R3")
     parser.add_argument("--llm", choices=("fake", "deepseek"), default="fake")
     parser.add_argument("--max-cost-usd", type=float, default=2.0)
     parser.add_argument("--confirm-paid-budget", action="store_true")
-    parser.add_argument(
-        "--dev-pilot", action="store_true", help="Frozen DEV-only Ragas calibration pilot"
-    )
     args = parser.parse_args()
     return asyncio.run(_run_async(args))
 

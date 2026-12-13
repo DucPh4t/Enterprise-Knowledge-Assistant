@@ -1,0 +1,36 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________ test_single_script_entrypoint_does_not_shadow_installed_ragas _________
+
+    def test_single_script_entrypoint_does_not_shadow_installed_ragas():
+        import os
+        import subprocess
+        import sys
+    
+        result = subprocess.run(
+            [sys.executable, str(ROOT / "evaluation/run_ragas.py"), "--help"],
+            cwd=ROOT,
+            env={**os.environ, "ALLOW_EXTERNAL_JUDGE": "false", "ALLOW_EXTERNAL_LLM": "false"},
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+>       assert result.returncode == 0, result.stderr
+E       AssertionError: Traceback (most recent call last):
+E           File "/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/evaluation/run_ragas.py", line 11, in <module>
+E             from evaluation.ragas.cli import main
+E           File "/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/evaluation/ragas/cli.py", line 12, in <module>
+E             from evaluation.ragas.budget import ScopeQuota
+E           File "/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/evaluation/ragas/budget.py", line 11, in <module>
+E             from .state import Lease
+E           File "/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/evaluation/ragas/state.py", line 9, in <module>
+E             from ragas.llms.base import InstructorBaseRagasLLM
+E         ModuleNotFoundError: No module named 'ragas.llms'
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/evaluation/judge/.venv/bin/python', ...odule>\n    from ragas.llms.base import InstructorBaseRagasLLM\nModuleNotFoundError: No module named \'ragas.llms\'\n').returncode
+
+evaluation/judge/tests/test_ragas_migration.py:163: AssertionError
+=========================== short test summary info ============================
+FAILED evaluation/judge/tests/test_ragas_migration.py::test_single_script_entrypoint_does_not_shadow_installed_ragas
+1 failed in 0.16s

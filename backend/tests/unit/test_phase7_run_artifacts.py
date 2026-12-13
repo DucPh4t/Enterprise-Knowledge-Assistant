@@ -21,8 +21,8 @@ if str(ROOT) not in sys.path:
     [
         "run_generation",
         "run_multi_turn",
-        "run_multi_turn_prod",
-        "run_security_and_latency_v2",
+        "run_multi_turn",
+        "run_security_and_latency",
         "run_test_retrieval",
     ],
 )
@@ -96,7 +96,7 @@ def test_paid_runner_tracker_uses_environment_ceiling() -> None:
 
     from app.providers.llm import CostTracker
 
-    for module_name in ("run_generation", "run_multi_turn_prod", "run_security_and_latency_v2"):
+    for module_name in ("run_generation", "run_multi_turn", "run_security_and_latency"):
         path = ROOT / "evaluation" / f"{module_name}.py"
         tree = ast.parse(path.read_text())
         scope = {
@@ -106,7 +106,7 @@ def test_paid_runner_tracker_uses_environment_ceiling() -> None:
             "rem_budget": 1.4,
             "effective_paid_budget": effective_paid_budget,
         }
-        if module_name == "run_security_and_latency_v2":
+        if module_name == "run_security_and_latency":
             assignment = next(
                 n
                 for n in ast.walk(tree)

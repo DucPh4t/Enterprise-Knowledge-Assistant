@@ -1,0 +1,1 @@
+PASS: all210 actual human scores, denominators/N/A, failure propagation and paired bootstrap exactly recompute; no score writes or API.

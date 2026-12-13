@@ -1,0 +1,37 @@
+{
+  "accounting_scope": "DEVv2 lineage plus official TEST; original v1 pilot separate",
+  "billing": "Codex OAuth quota has no verified units-to-USD conversion; no paid fallback",
+  "cumulative": {
+    "input_units": 6475639,
+    "output_units": 97163,
+    "requests": 746
+  },
+  "dev_scopes": [
+    {
+      "input_units": 2990,
+      "output_units": 2048,
+      "path": "runs/phase7_ragas_v2/scopes/ragas-dev-v2-001.json",
+      "requests": 1,
+      "scope_id": "ragas-dev-v2-001",
+      "sha256": "7f8ad280f88662599d06bf0b4eb47c0efe8aa9bf4366c7ed8231cfe9e91b30d7",
+      "unknown_requests": 1
+    },
+    {
+      "input_units": 2606753,
+      "output_units": 41998,
+      "path": "runs/phase7_ragas_v2/scopes/ragas-dev-v2-luna-001.json",
+      "requests": 385,
+      "scope_id": "ragas-dev-v2-luna-001",
+      "sha256": "64aad5344880486e566cf7237218649fa6563ad3f7846079a5ea9ddc5a52fe6c",
+      "unknown_requests": 0
+    }
+  ],
+  "test_scope": {
+    "input_units": 3865896,
+    "output_units": 53117,
+    "requests": 360,
+    "sha256": "e79d2f2bee08a50718670763393fde3fb211293b61d9ef3da83b7d5f6eced8e2",
+    "status": "LEDGER_RECORDED"
+  },
+  "usd_cost": null
+}

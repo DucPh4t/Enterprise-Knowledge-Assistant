@@ -4,15 +4,20 @@ All notable changes to Enterprise Knowledge Assistant (EKA) are documented here.
 
 ## [Unreleased]
 
-### Phase 7 — Optional Ragas supplement
+### Phase 7 — Final evaluation and canonical evaluator
 
-- Added explicit source-bound9Router Luna judge selection and completed the separately approved CodexOAuth DEVv2 run:385requests,174valid/66noncomparable metricitems, noinvalid/retry. Preserved priorquota reservation and allhuman grades. Calibration remains pending (CPcontrolF1=.75/duplicateconflict,49CR+22COV humanitems); no TEST ormerge.
-
-- Implemented the approved offline DEV v2 five-metric pipeline: immutable input/ACL/version contracts, existing BGE sidecar adapter and real offline smoke, strict native schemas, blind human packets, per-metric calibration diagnostics, checkpoint/subcall reuse and persistent scope quota.54 isolated tests PASS; independent review findings closed. No Answer Accuracy, new provider calls, calibration acceptance, TEST scoring or merge. See [implementation report](docs/results/ragas/v2/implementation-report.md).
-
-- Added research-only DEV v2 protocol, exact0.4.4 metric-source inventory, separate AI-assisted controls/rubric drafts and cost-only DEV/TEST workload estimates. No additional model calls or TEST scoring; protocol/quota/human control review still pending.
-
-- Prepared isolated pinned Ragas/Gemini judge via9router, DEV-only pilot generation/blind human packet, source/config-verified calibration gate, explicit quota ledger and read-only TEST disagreement reporting. Approved DEV pilot now has24 actual human C/F grades and103 Gemini requests: Faithfulness1.0/MAE0, FactualCorrectness0.2453/MAE0.7547. Calibration not accepted; no TEST judge result claimed. Fixed separate reasoning-token accounting and Instructor1.18 retry semantics with offline regression tests; historical raw scores/ledger preserved. Primary Phase7 acceptance and all210 grades remain unchanged.
+- Recorded actual user T8 acceptance after final source/gate checks; sole official
+  judge cx/gpt-6-luna through9Router/CodexOAuth. C/F/CR secondary, human primary;
+  CP UNRELIABLE and AR recorded DEV-only diagnostic. No further model calls.
+- Consolidated all retrieval/human/judge/multi-turn/security/latency/resource
+  evidence with exact denominators and paired uncertainty. Generation CIs include0.
+- Migrated to evaluation/ragas and one run_ragas.py CLI; removed obsolete
+  provider/scorer/pilot/duplicate entrypoint code after dependency review.
+- Archived627historical files and all282protected original hashes before cleanup;
+  explicit before/after migration mapping preserves raw outputs/annotations and
+  original execution fingerprints. No Git-history rewrite or merge.
+- Added canonical migration/source-tamper tests and offline audit targets; final
+  regression/build details in [release report](docs/results/phase7-final/acceptance-report.md).
 
 ### Phase 7 — Human evaluation and budget accounting
 
@@ -78,3 +83,9 @@ All notable changes to Enterprise Knowledge Assistant (EKA) are documented here.
 - Added serialized admin user/group/ACL operations, last-active-admin guards, all-family revocation, safe audit records and idempotent bootstrap. Manager-owned pending/failed metadata and document cursors now follow the HTTP contract.
 - Added real PostgreSQL/Redis security races and HTTP canary/injection tests; preserved frozen evaluation data and Phase4 tests through a test-only principal adapter.
 - Final PR #3 review: applied explicit proxy trust at API launch, removed raw Uvicorn URL/exception logging, mapped configured admin password violations to422, and preserved SEC30's503 through API provider selection. Added regression tests for each issue; PR remains unmerged.
+
+Pre-merge audit: external627-file history archive is not tracked; official evaluator
+uses standalone hash-pinned captures. Exhaustive87/225 test reconciliation and
+restored safety coverage:62 evaluator cases and215 backend passes +1 opt-in skip.
+See [pre-merge evidence](docs/results/phase7-premerge/README.md). Remote CI at the final SHA is required before merge;
+no additional inference or experiment and no Phase8 work is authorized.

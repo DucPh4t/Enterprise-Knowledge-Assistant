@@ -1,0 +1,2 @@
+# Share backend lint/format policy for all canonical evaluation code and tests.
+extend = "../backend/pyproject.toml"

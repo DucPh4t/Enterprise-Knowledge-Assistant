@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "status": "ALL_LOCAL_CHECKS_PASS",
+  "Ragas_T8": "HUMAN_CONFIRMED",
+  "spec": "V1.6 unchanged",
+  "checks": {
+    "canonical_judge_tests": {
+      "passed": 62,
+      "network": "socket-blocked, mock transport only"
+    },
+    "backend_unit_tests": {
+      "passed": 215,
+      "skipped": 1,
+      "skip": "Existing opt-in Linux parser memory probe on macOS"
+    },
+    "frontend_unit_tests": {
+      "passed": 45
+    },
+    "integration_tests": {
+      "passed": 153,
+      "seconds": 868.57,
+      "scope": "Local PostgreSQL/Redis/Milvus, fake/model-free regression"
+    },
+    "browser_e2e": {
+      "passed": 21,
+      "seconds": 43.3,
+      "scope": "Chromium, fake-LLM fixtures"
+    },
+    "lint": "PASS",
+    "mypy": {
+      "status": "PASS",
+      "source_files": 80
+    },
+    "typescript": "PASS",
+    "frontend_production_build": "PASS",
+    "offline_lock_and_installed_dependency_compatibility": "PASS",
+    "actual_human_210_recomputation": "PASS",
+    "historical_retrieval_and_latency_artifact_audit": "PASS",
+    "captured_TEST_native_prompt_output_360_bindings": "PASS",
+    "current_document_links": {
+      "status": "PASS",
+      "local_links": 90
+    },
+    "current_ast_import_graph": {
+      "status": "PASS",
+      "files": 35
+    },
+    "direct_script_cli_and_make_audit": "PASS",
+    "CI_relative_path_lint": "PASS",
+    "all_original_archive_members": {
+      "status": "PASS",
+      "protected_n": 282,
+      "archive_members_verified": 627,
+      "archive_sha256": "a6cda439e4ffb6511b41e5377ccf9200a2756c300e779ee25cd71401113c92c6"
+    },
+    "standalone_clean_checkout": "PASS; ../phase7-premerge/clean-checkout.json"
+  },
+  "protected282": {
+    "migrated_code_or_documentation": 50,
+    "originals_verified_in_archive": 282,
+    "retained_byte_identical": 232,
+    "total": 282
+  },
+  "all_raw_runs_byte_identical": true,
+  "historical_archive": {
+    "bytes": 17717818,
+    "path": "EXTERNAL: EKA_HISTORY_ARCHIVE",
+    "sha256": "a6cda439e4ffb6511b41e5377ccf9200a2756c300e779ee25cd71401113c92c6",
+    "original_path_at_creation": "docs/archive/phase7-evaluation-history-2026-12-13.tar.gz",
+    "tracked_in_git": false
+  },
+  "repository_checks": "verification/repository-checks.json",
+  "verification_logs": {
+    "docs/results/phase7-final/verification/ragas-audit-cli.log": "1330edf58071ae3e06e8ee8298b13722231a1c1e9d474b3dd924719edaaa5b43",
+    "docs/results/phase7-final/verification/green-cli-shadow.log": "99d161a645be50b349f708e7258256d26012e07682341df9edd3b5d8fc1da2cf",
+    "docs/results/phase7-final/verification/ci-path-lint.log": "9207e628258b09b051683f67f8e045655bbdae8e30835632f2dac31e7f5aa296",
+    "docs/results/phase7-final/verification/final-ragas-audit.json": "6e53b1b8b576a4620e6e2e5193428de82b4044bbac865defdc0219ee9090bcfa",
+    "docs/results/phase7-final/verification/integration.log": "14c8a23acb3755467fddec2a4ca2222f5df973064ae1ad43ff7275e914620599",
+    "docs/results/phase7-final/verification/final-complete-audit.json": "f175fa744c46dd15f9d0e40e3f84c8e35be57e5c004fcd156cb9f79767f782b6",
+    "docs/results/phase7-final/verification/red-provenance-guard.log": "2abdaac39a7763d83d0201bb0578fd0ac10141dde798bda665ce976908173d2b",
+    "docs/results/phase7-final/verification/dependency-check.log": "567034ba68c83a5c2cc8305cf624a3322421231993359d6555be2b205144707f",
+    "docs/results/phase7-final/verification/release-lint.log": "8f8ac0d9cba6702d9490b2869c136a95bd91a2bd9711bfdd4253551653bdc155",
+    "docs/results/phase7-final/verification/red-cli-shadow.log": "d9bece971d3532e99030d0435535e04f67100a4b54534f9391d986d430874801",
+    "docs/results/phase7-final/verification/human-recomputation.log": "3a5b7739162963d619dbf77b60f4aab55b24b36ec3ce19485c9a40bc6c0b2ac0",
+    "docs/results/phase7-final/verification/release-tests.log": "04a72ac33c4a14980d661a19d38641b61009fbc107c9aae6597e105eacd87426",
+    "docs/results/phase7-final/verification/browser-e2e.log": "530d230e0891bb476941c35f792c609dbd67ac467e5e9ea8a5ba8eb45816dbe3",
+    "docs/results/phase7-final/verification/primary-evidence-audit.log": "5c9fa7e42edcc71e8a45aed48e51245ac5e31cd4346673f82b5fde646c0f9298",
+    "docs/results/phase7-final/verification/repository-checks.json": "6c21f56aa5e5512f73ea0f87d0f387dcf3682baaa9e51a81f518cf30c766ca4c",
+    "docs/results/phase7-final/verification/build.log": "778f8de8790a82c892718ab2e6e5d871ef62b460556d9f6f1326b0d1c6adcb6b"
+  },
+  "limitations": [
+    "One existing Linux-only opt-in skip; historical pinned Linux evidence remains unchanged",
+    "One upstream langchain-community deprecation warning",
+    "No fresh model benchmark/real-LLM security experiment or API call during cleanup",
+    "Final-head remote CI must be observed after this commit is pushed; no advance PASS."
+  ],
+  "api_calls_during_cleanup": 0,
+  "experiments_rerun": false,
+  "git_history_rewritten": false,
+  "merge_performed": false,
+  "phase8_started": false,
+  "current_source_fingerprint": "See separate new_active_source_hashes in migration manifest; original execution fingerprint unchanged.",
+  "source_migration_manifest_sha256": "4dd054a2370d699ee01d9c63928ee4b5e760c0efe2417e6dbea55e8c1daf075f",
+  "premerge_verification": "../phase7-premerge/README.md"
+}

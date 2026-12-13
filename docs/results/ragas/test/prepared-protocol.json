@@ -1,0 +1,154 @@
+{
+  "config": {
+    "calibration": {
+      "dev_protocol_hash": "979cb26cf9984fe6a57242984bc43c6145b217507eaf5093420ce04c6f00032e",
+      "human_confirmed": true,
+      "metric_equivalence": "4ca2544537a5e33a441f25797a3f580777da86d221dd0727ceb99dd14728af1b",
+      "metrics": {
+        "answer_relevancy": {
+          "passed": false,
+          "status": "DIAGNOSTIC_DEV_ONLY",
+          "test_execution": "NOT_RUN"
+        },
+        "context_precision": {
+          "control_f1": 0.75,
+          "duplicate_prediction_conflicts": [
+            "64ad0d4523444db9e1d4ffe062ab7d092d1e69bae43325dd363ddd404ebe38cd"
+          ],
+          "original_gate": false,
+          "passed": false,
+          "status": "UNRELIABLE",
+          "test_execution": "NOT_RUN"
+        },
+        "context_recall": {
+          "gates": {
+            "claim_coverage_complete": true,
+            "natural_generation": true,
+            "pooled_existing_gates": true,
+            "references_complete": true,
+            "synthetic_control": true
+          },
+          "passed": true,
+          "status": "PASS"
+        },
+        "correctness": {
+          "gates": {
+            "human_rubric_complete": true,
+            "natural_generation": true,
+            "pooled_existing_gates": true,
+            "synthetic_control": true
+          },
+          "passed": true,
+          "status": "PASS"
+        },
+        "faithfulness": {
+          "gates": {
+            "natural_generation": true,
+            "pooled_existing_gates": true,
+            "synthetic_control": true
+          },
+          "passed": true,
+          "status": "PASS"
+        }
+      },
+      "original_dev_status": "PENDING_HUMAN_CALIBRATION",
+      "primary_evaluation": "human",
+      "report_sha256": "6cdcc6321a0f34c53f0e91356863240afc20aab08d390d866ba652937d9875ef",
+      "selection_sha256": "4e8ee346f8b94959b2e0f3bde535fec892e0142ecb15d9c6a0a2b0441bbaa4c9",
+      "status": "ACCEPTED_PER_METRIC",
+      "supplementary_evaluation": "ragas"
+    },
+    "caps": {
+      "input_units": 8900000,
+      "output_units": 1474560,
+      "requests": 720
+    },
+    "code": {
+      "evaluation/ragas_test/__init__.py": "9bfdb4166b53f3786216ec32b529508be1114036d83225006cc6a25ec7810ba0",
+      "evaluation/ragas_test/acceptance.py": "73914430012add29b1ae2f4b6365781b46073c398f67a2ab12e4c943cbedb112",
+      "evaluation/ragas_test/analysis.py": "fc7c3e3be31355c87d83470c40ac7705fb1d11890e30eca8158cd68138afc1be",
+      "evaluation/ragas_test/authorization.py": "52f1454dc49e3e0b86dab2e334b2ccb872fdb69c3c3cb388fe4a3b0b1c385810",
+      "evaluation/ragas_test/cli.py": "425707831f794c45d808b5d9891519a6add02e107ed68e6259bd0d08fbd2de97",
+      "evaluation/ragas_test/contracts.py": "3f052754ec044d33e925289ea44b94fabbd1740c58888e3e09901e7569a63c27",
+      "evaluation/ragas_test/execution.py": "b4e4228e8872249398d05aa3b98790e5375f375ff76dfbc40515a3394002d7ff",
+      "evaluation/ragas_test/inputs.py": "86f9ea3e6d7709a82a7de6cd58fa4f8450e837f4b29001c2c977672b60e8319d",
+      "evaluation/ragas_test/protocol.py": "9266d52fa68808fe2e9c95588de53427dc6e8ebf478a1a36ac55a5119355f5bc",
+      "evaluation/run_ragas_test.py": "13ba309e044aea456e40b24aaca24e670a60902946c4d8f5067053b900815933"
+    },
+    "criteria": {
+      "context_agreement_min": 0.8,
+      "context_f1_min": 0.8,
+      "context_macro_f1_min": 0.8,
+      "correctness_macro_f1_min": 0.7,
+      "correctness_mae_max": 0.25,
+      "faithfulness_agreement_within_0_25_min": 0.8,
+      "faithfulness_mae_max": 0.25,
+      "quality_thresholds_status": "PROPOSED_NEEDS_HUMAN_CONFIRMATION_NOT_SPEC_TARGETS",
+      "relevance_role": "diagnostic",
+      "technical_invalid_rate_max": 0.1
+    },
+    "embedding_api": "NOT_USED",
+    "gateway": "http://127.0.0.1:20128/v1",
+    "generation": "REUSE_FROZEN_ONLY",
+    "instructor_retries": 0,
+    "max_tokens": 2048,
+    "metric_attempts": 2,
+    "metrics": [
+      "faithfulness",
+      "context_recall",
+      "correctness"
+    ],
+    "model": "cx/gpt-6-luna",
+    "provider": "9router/codex-oauth",
+    "rubric_sha256": "c6579330d0edc9a43026db782838c949165572775475ff6b820aa8bd33307621",
+    "schema_version": 1,
+    "sdk_retries": 0,
+    "seed": 42,
+    "selection_hash": "4e8ee346f8b94959b2e0f3bde535fec892e0142ecb15d9c6a0a2b0441bbaa4c9",
+    "source_cases_sha256": "963b3b314c5518cd2daa73fb8a3d22d88c09453470a3bfe54c88621fc7540558",
+    "source_hash": "458e37f28162d93ad5fc24cd8b90e8b57a8dbac952fc1c87cb25029dae226c5d",
+    "split": "test",
+    "temperature": 0,
+    "top_p": 0.1
+  },
+  "config_hash": "08f0499f8dbb63c360cf930701996a78db5d638287a3c3bb1e62fcede466f32e",
+  "inventory": {
+    "initial_requests": 360,
+    "max_requests": 720,
+    "metrics": {
+      "context_recall": {
+        "eligible_by_mode": {
+          "R0": 44,
+          "R3": 44
+        },
+        "eligible_n": 88,
+        "initial_requests": 88,
+        "noncomparable_n": 32,
+        "planned_n": 120
+      },
+      "correctness": {
+        "eligible_by_mode": {
+          "R0": 60,
+          "R3": 60
+        },
+        "eligible_n": 120,
+        "initial_requests": 120,
+        "noncomparable_n": 0,
+        "planned_n": 120
+      },
+      "faithfulness": {
+        "eligible_by_mode": {
+          "R0": 37,
+          "R3": 39
+        },
+        "eligible_n": 76,
+        "initial_requests": 152,
+        "noncomparable_n": 44,
+        "planned_n": 120
+      }
+    },
+    "planned_outputs": 120,
+    "scoring_performed": false,
+    "source_cases_sha256": "963b3b314c5518cd2daa73fb8a3d22d88c09453470a3bfe54c88621fc7540558"
+  }
+}

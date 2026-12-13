@@ -1,0 +1,468 @@
+{
+  "status": "PASS",
+  "active_documents_checked": 15,
+  "local_links_checked": 91,
+  "broken_current_links": [],
+  "parse_import_files_checked": 35,
+  "unresolved_evaluation_imports": [],
+  "active_other_judge_configurations": [],
+  "legacy_raw_path_names_preserved_as_provenance": true,
+  "historical_documents": "Historical human-review packets and old absolute/file-URI links retain original audit scope; not rewritten by evaluator cleanup",
+  "local_links": [
+    {
+      "source": "README.md",
+      "target": "ENTERPRISE_RAG_IMPLEMENTATION_SPEC_V1_6.md",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "docs/results/evaluation.md",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "docs/results/phase7-final/acceptance-report.md",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "docs/archive/README.md",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "ENTERPRISE_RAG_IMPLEMENTATION_SPEC_V1_6.md",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "docs/adr/0001-source-of-truth-and-storage.md",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "docs/implementation/phase-0.md",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "docs/STATUS.md",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "docs/results/evaluation.md",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "docs/results/phase7-final/acceptance-report.md",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "docs/results/ragas/protocol.md",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "docs/archive/README.md",
+      "exists": true
+    },
+    {
+      "source": "CHANGELOG.md",
+      "target": "docs/results/phase7-final/acceptance-report.md",
+      "exists": true
+    },
+    {
+      "source": "CHANGELOG.md",
+      "target": "docs/results/phase7-premerge/README.md",
+      "exists": true
+    },
+    {
+      "source": "docs/STATUS.md",
+      "target": "implementation/phase-0.md",
+      "exists": true
+    },
+    {
+      "source": "docs/STATUS.md",
+      "target": "implementation/phase-1.md",
+      "exists": true
+    },
+    {
+      "source": "docs/STATUS.md",
+      "target": "results/final-consolidation-and-freeze-report.md",
+      "exists": true
+    },
+    {
+      "source": "docs/STATUS.md",
+      "target": "implementation/phase-2.md",
+      "exists": true
+    },
+    {
+      "source": "docs/STATUS.md",
+      "target": "results/final-consolidation-and-freeze-report.md",
+      "exists": true
+    },
+    {
+      "source": "docs/STATUS.md",
+      "target": "implementation/phase-3.md",
+      "exists": true
+    },
+    {
+      "source": "docs/STATUS.md",
+      "target": "results/benchmark-data-remediation.md",
+      "exists": true
+    },
+    {
+      "source": "docs/STATUS.md",
+      "target": "implementation/phase-4.md",
+      "exists": true
+    },
+    {
+      "source": "docs/STATUS.md",
+      "target": "implementation/phase-5.md",
+      "exists": true
+    },
+    {
+      "source": "docs/STATUS.md",
+      "target": "implementation/phase-6.md",
+      "exists": true
+    },
+    {
+      "source": "docs/STATUS.md",
+      "target": "results/phase7-acceptance.md",
+      "exists": true
+    },
+    {
+      "source": "docs/STATUS.md",
+      "target": "results/phase7-a07-gate-matrix.md",
+      "exists": true
+    },
+    {
+      "source": "docs/STATUS.md",
+      "target": "results/evaluation.md",
+      "exists": true
+    },
+    {
+      "source": "docs/STATUS.md",
+      "target": "results/phase7-human-results.md",
+      "exists": true
+    },
+    {
+      "source": "docs/STATUS.md",
+      "target": "results/phase7-a07-supplement-manifest.json",
+      "exists": true
+    },
+    {
+      "source": "docs/STATUS.md",
+      "target": "results/phase7-final/acceptance-report.md",
+      "exists": true
+    },
+    {
+      "source": "docs/STATUS.md",
+      "target": "results/evaluation.md",
+      "exists": true
+    },
+    {
+      "source": "docs/STATUS.md",
+      "target": "results/ragas/acceptance.json",
+      "exists": true
+    },
+    {
+      "source": "docs/STATUS.md",
+      "target": "results/phase7-final/acceptance-report.md",
+      "exists": true
+    },
+    {
+      "source": "docs/STATUS.md",
+      "target": "archive/README.md",
+      "exists": true
+    },
+    {
+      "source": "docs/STATUS.md",
+      "target": "results/phase7-premerge/README.md",
+      "exists": true
+    },
+    {
+      "source": "docs/implementation/phase-7.md",
+      "target": "../results/evaluation.md",
+      "exists": true
+    },
+    {
+      "source": "docs/implementation/phase-7.md",
+      "target": "../results/phase7-final/gates.md",
+      "exists": true
+    },
+    {
+      "source": "docs/implementation/phase-7.md",
+      "target": "../results/phase7-final/acceptance-report.md",
+      "exists": true
+    },
+    {
+      "source": "docs/implementation/phase-7.md",
+      "target": "../archive/phase7-migration-manifest.json",
+      "exists": true
+    },
+    {
+      "source": "docs/implementation/phase-7.md",
+      "target": "../archive/README.md",
+      "exists": true
+    },
+    {
+      "source": "docs/results/evaluation.md",
+      "target": "ragas/acceptance.json",
+      "exists": true
+    },
+    {
+      "source": "docs/results/evaluation.md",
+      "target": "../archive/README.md",
+      "exists": true
+    },
+    {
+      "source": "docs/results/evaluation.md",
+      "target": "phase7-human-results.md",
+      "exists": true
+    },
+    {
+      "source": "docs/results/evaluation.md",
+      "target": "phase7-human-summary.json",
+      "exists": true
+    },
+    {
+      "source": "docs/results/evaluation.md",
+      "target": "ragas/test/disagreement-analysis.md",
+      "exists": true
+    },
+    {
+      "source": "docs/results/evaluation.md",
+      "target": "ragas/test/disagreements.md",
+      "exists": true
+    },
+    {
+      "source": "docs/results/evaluation.md",
+      "target": "sec01-sec78-matrix.md",
+      "exists": true
+    },
+    {
+      "source": "docs/results/evaluation.md",
+      "target": "ragas/acceptance.json",
+      "exists": true
+    },
+    {
+      "source": "docs/results/evaluation.md",
+      "target": "phase7-final/gates.md",
+      "exists": true
+    },
+    {
+      "source": "docs/results/evaluation.md",
+      "target": "phase7-acceptance.md",
+      "exists": true
+    },
+    {
+      "source": "docs/results/evaluation.md",
+      "target": "phase7-final/acceptance-report.md",
+      "exists": true
+    },
+    {
+      "source": "evaluation/judge/README.md",
+      "target": "../../docs/results/evaluation.md",
+      "exists": true
+    },
+    {
+      "source": "evaluation/judge/README.md",
+      "target": "../../docs/results/ragas/protocol.md",
+      "exists": true
+    },
+    {
+      "source": "evaluation/judge/README.md",
+      "target": "../../docs/results/ragas/acceptance.json",
+      "exists": true
+    },
+    {
+      "source": "evaluation/judge/README.md",
+      "target": "../../docs/archive/README.md",
+      "exists": true
+    },
+    {
+      "source": "docs/archive/README.md",
+      "target": "phase7-history-manifest.json",
+      "exists": true
+    },
+    {
+      "source": "docs/archive/README.md",
+      "target": "phase7-migration-manifest.json",
+      "exists": true
+    },
+    {
+      "source": "docs/results/ragas/README.md",
+      "target": "protocol.md",
+      "exists": true
+    },
+    {
+      "source": "docs/results/ragas/README.md",
+      "target": "acceptance.json",
+      "exists": true
+    },
+    {
+      "source": "docs/results/ragas/README.md",
+      "target": "../evaluation.md",
+      "exists": true
+    },
+    {
+      "source": "docs/results/ragas/README.md",
+      "target": "../phase7-final/acceptance-report.md",
+      "exists": true
+    },
+    {
+      "source": "docs/results/ragas/README.md",
+      "target": "dev/calibration-report.json",
+      "exists": true
+    },
+    {
+      "source": "docs/results/ragas/README.md",
+      "target": "dev/execution-protocol.json",
+      "exists": true
+    },
+    {
+      "source": "docs/results/ragas/README.md",
+      "target": "test/metrics.json",
+      "exists": true
+    },
+    {
+      "source": "docs/results/ragas/README.md",
+      "target": "test/human-comparison.json",
+      "exists": true
+    },
+    {
+      "source": "docs/results/ragas/README.md",
+      "target": "test/paired-comparison.json",
+      "exists": true
+    },
+    {
+      "source": "docs/results/ragas/README.md",
+      "target": "test/disagreement-analysis.md",
+      "exists": true
+    },
+    {
+      "source": "docs/results/ragas/README.md",
+      "target": "test/disagreements.md",
+      "exists": true
+    },
+    {
+      "source": "docs/results/ragas/README.md",
+      "target": "test/usage-latency.json",
+      "exists": true
+    },
+    {
+      "source": "docs/results/ragas/README.md",
+      "target": "test/usage-history.json",
+      "exists": true
+    },
+    {
+      "source": "docs/results/ragas/README.md",
+      "target": "../../archive/README.md",
+      "exists": true
+    },
+    {
+      "source": "docs/results/ragas/protocol.md",
+      "target": "dev/calibration-report.json",
+      "exists": true
+    },
+    {
+      "source": "docs/results/ragas/protocol.md",
+      "target": "acceptance.json",
+      "exists": true
+    },
+    {
+      "source": "docs/results/ragas/test/disagreement-analysis.md",
+      "target": "disagreements.md",
+      "exists": true
+    },
+    {
+      "source": "docs/results/ragas/test/disagreement-analysis.md",
+      "target": "disagreements.json",
+      "exists": true
+    },
+    {
+      "source": "docs/results/ragas/test/disagreement-analysis.md",
+      "target": "failure-cases.md",
+      "exists": true
+    },
+    {
+      "source": "docs/results/ragas/test/disagreement-analysis.md",
+      "target": "evidence-diagnostics.json",
+      "exists": true
+    },
+    {
+      "source": "docs/results/phase7-final/gates.md",
+      "target": "acceptance-report.md",
+      "exists": true
+    },
+    {
+      "source": "docs/results/phase7-final/gates.md",
+      "target": "../phase7-premerge/README.md",
+      "exists": true
+    },
+    {
+      "source": "docs/results/phase7-final/acceptance-report.md",
+      "target": "../ragas/acceptance.json",
+      "exists": true
+    },
+    {
+      "source": "docs/results/phase7-final/acceptance-report.md",
+      "target": "verification.json",
+      "exists": true
+    },
+    {
+      "source": "docs/results/phase7-final/acceptance-report.md",
+      "target": "../evaluation.md",
+      "exists": true
+    },
+    {
+      "source": "docs/results/phase7-final/acceptance-report.md",
+      "target": "summary.json",
+      "exists": true
+    },
+    {
+      "source": "docs/results/phase7-final/acceptance-report.md",
+      "target": "../../archive/README.md",
+      "exists": true
+    },
+    {
+      "source": "docs/results/phase7-final/acceptance-report.md",
+      "target": "../../archive/phase7-history-manifest.json",
+      "exists": true
+    },
+    {
+      "source": "docs/results/phase7-final/acceptance-report.md",
+      "target": "../../archive/phase7-migration-manifest.json",
+      "exists": true
+    },
+    {
+      "source": "docs/results/phase7-final/acceptance-report.md",
+      "target": "../phase7-premerge/README.md",
+      "exists": true
+    },
+    {
+      "source": "docs/results/phase7-final/acceptance-report.md",
+      "target": "../phase7-premerge/test-coverage-map.md",
+      "exists": true
+    },
+    {
+      "source": "docs/results/phase7-final/acceptance-report.md",
+      "target": "independent-review.md",
+      "exists": true
+    },
+    {
+      "source": "docs/results/phase7-final/acceptance-report.md",
+      "target": "gates.md",
+      "exists": true
+    },
+    {
+      "source": "docs/results/phase7-final/acceptance-report.md",
+      "target": "gates.json",
+      "exists": true
+    }
+  ]
+}

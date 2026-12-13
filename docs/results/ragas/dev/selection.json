@@ -1,0 +1,42 @@
+{
+  "budget_approved": true,
+  "criteria": {
+    "context_agreement_min": 0.8,
+    "context_f1_min": 0.8,
+    "context_macro_f1_min": 0.8,
+    "correctness_macro_f1_min": 0.7,
+    "correctness_mae_max": 0.25,
+    "faithfulness_agreement_within_0_25_min": 0.8,
+    "faithfulness_mae_max": 0.25,
+    "quality_thresholds_status": "PROPOSED_NEEDS_HUMAN_CONFIRMATION_NOT_SPEC_TARGETS",
+    "relevance_role": "diagnostic",
+    "technical_invalid_rate_max": 0.1
+  },
+  "decision_source": "User: Tôi đồng ý với đề xuất lựa chọn metrics chính thức sau DEV calibration. Official TEST metrics: Rubric-based Correctness, Faithfulness và Context Recall. Chưa gọi TEST API cho đến khi tôi xác nhận readiness cuối cùng.",
+  "excluded": {
+    "answer_relevancy": "DIAGNOSTIC_DEV_ONLY",
+    "context_precision": "UNRELIABLE"
+  },
+  "final_audit_sha256": "507dd449e1e08e60aade9510a4b9bf56a54334870f345b7258ba2852db49eb2f",
+  "gate_scope": "each_natural_and_control_cohort_plus_pooled_and_pairwise",
+  "human_confirmed": true,
+  "model": "cx/gpt-6-luna",
+  "official_metrics": [
+    "faithfulness",
+    "context_recall",
+    "correctness"
+  ],
+  "protected_inventory_sha256": "81fdba37e64a7e6996277914fcf7e46cba8b6344bc2fbf294eeec47c0148ed73",
+  "provenance": {
+    "annotations": "human-confirmed, unchanged",
+    "implementation_and_addendum": "AI-assisted; does not authorize final API execution",
+    "metric_selection": "explicit user acceptance in current conversation",
+    "rubric_and_control_drafts": "AI-assisted"
+  },
+  "report_sha256": "6cdcc6321a0f34c53f0e91356863240afc20aab08d390d866ba652937d9875ef",
+  "reviewed_at": "2026-12-13T08:11:50.439667+07:00",
+  "reviewer": "user_in_this_conversation",
+  "schema_version": 1,
+  "test_api_approved": false,
+  "timestamp_semantics": "Recorded on receipt of explicit user metric selection; not a fabricated original message timestamp"
+}
