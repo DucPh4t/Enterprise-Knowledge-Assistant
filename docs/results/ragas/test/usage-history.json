@@ -1,0 +1,20 @@
+{
+  "dev_v2_and_test": {
+    "input_units": 6475639,
+    "output_units": 97163,
+    "requests": 746
+  },
+  "historical_v1": {
+    "requests": 103,
+    "input_units": 573620,
+    "output_units": 24978,
+    "scope": "Historical Gemini v1 / Antigravity OAuth, separate cap and connection"
+  },
+  "all_recorded_judge_scopes_arithmetic_total": {
+    "requests": 849,
+    "input_units": 7049259,
+    "output_units": 122141
+  },
+  "warning": "Different authorization/provider quota scopes; arithmetic totals do not pool caps, convert credits, settle unknown usage, or establish billing",
+  "USD": null
+}

@@ -1,0 +1,3818 @@
+{
+  "spec": "V1.6 sections 11-13, unchanged",
+  "locked_config": {
+    "topk": 30,
+    "fusion": 20,
+    "rrf_k": 60
+  },
+  "phase3_selection_sha256": "67c2b7143fa92e81867edf1ab8d6655a8d70cf7503f597dd3da2342a949617e7",
+  "corpus_freeze_hash": "04d446a510fe3e2b066eace2d90e3c42b0f67001319d04fc0cee65a82b22fadd",
+  "frozen_chunk_mapping_sha256": "734dd2a26c4d53a795a3d6acd7279c961b2e8e1722f4a37b070f1dfa5d34575e",
+  "positive_categories": {
+    "exact_code": 25,
+    "semantic": 30,
+    "multi_evidence": 25,
+    "table_numeric": 20,
+    "version_sensitive": 10
+  },
+  "test_lock_checks": {
+    "verified_sha256": {
+      "test_questions": "8ca70d98c16456252dcf7ccc895b910ea8b9e20dc80e38e11a67bcb46b7c3d40",
+      "test_gold_mapping": "425faa1804fb2ca93db0fd72638332676e6df33602e492df4a31f7a9fceaf342",
+      "test_generation_subset": "dc478b862fe1d1aed7e6fe26b084c386636b208a26697a8ce3265dbbcc2540e3",
+      "multi_turn_test": "17237d238b31a8c8379a53348d794e515379b861576689e6245c6b6f51e5bfcb",
+      "review_log": "c422393e010aea77284ba6228eda5984e82cda4b04f7f552b4677fbd40cfbbd2",
+      "principals": "08404440bcf4cb5608e12b296d0a56181966758c337d7566175198be1e6709bb"
+    },
+    "counts": {
+      "ordinary_answerable": 100,
+      "ordinary_unanswerable": 30,
+      "version_resolvable": 10,
+      "ambiguous_unresolved": 10
+    }
+  },
+  "generation_group_counts": {
+    "ordinary_answerable": 40,
+    "ordinary_unanswerable": 12,
+    "version_resolvable": 4,
+    "ambiguous_unresolved": 4
+  },
+  "generation_overlapping_strata": {
+    "exact_code": 7,
+    "vi_unaccented": 8,
+    "cross_lingual_vi_to_en": 6,
+    "cross_lingual_en_to_vi": 4,
+    "semantic": 14,
+    "multi_evidence": 11,
+    "table_numeric": 8,
+    "near_miss_unanswerable": 6,
+    "version_resolvable": 4,
+    "ambiguous_unresolved": 4
+  },
+  "mapped_positives": 110,
+  "immutable_artifact_checks": {
+    "docs/results/phase7-review-bundle.tar.gz": "bccae84f1b27f41acf5f17e1881948a3c11a10774b8a8b420c411cc718026c8e",
+    "runs/phase7_test_retrieval/manifest.json": "59ea1e42863a659a0e941d7e22df934826af841a982a3693ca75b1dab65bc4dd",
+    "runs/phase7_test_retrieval/config.yaml": "d576e1dc644abb9a69a037081f0361ffe0582e0fca92f52a59ef83d4e8e35097",
+    "runs/phase7_test_retrieval/summary.json": "e3d5e50c6a7b934624a18f92a2de67b5777d23282474c910f0442efbd5aa4075",
+    "runs/phase7_test_retrieval/retrieval.jsonl": "46a8898967fe9caee7f4a32d1325afb13e60b6a19e3648de2622d57ee4958399",
+    "runs/phase7_test_generation/generation_summary.json": "c41c1e887a2b3699dca3594a7ac3fb99c4a2492ba0631bda88b52b60cb9d8ea6",
+    "runs/phase7_test_generation/generation.jsonl": "d461a54f2803cd69f213fb3affeef8749f5f42a407fa134d93e248c4db2883ac",
+    "runs/phase7_offline_analysis/offline_slices_and_context_cov.json": "fdeb4ae01ae4be85b7f0a48c9d0ac7dd59ce900eedfe4e042aba69b3bf27c965",
+    "runs/phase7_offline_analysis/multi_turn_prod_metrics_v2.json": "10cb2268068892cf322dcda3e0d0bf7f53b763c791f7fa4ad6ce70cb2f0472a4",
+    "runs/phase7_offline_analysis/blind_single_turn_rubric_v3.jsonl": "13ee49e2b68ad5112214ce1a51ed67f09260964d1387d8db8cfead950c641454",
+    "runs/phase7_offline_analysis/blind_single_turn_key_v3.json": "2ca959de3b9890912468008903326db379a62c56a9e431faae087867434f64b2",
+    "runs/phase7_offline_analysis/blind_single_turn_rubric_v2.jsonl": "92bac4b515f5f453cdf6bffbbf54093ad2853ffbdfa9b2c1385aa300559de0f4",
+    "runs/phase7_v2_multi_turn_prod/multi_turn_summary.json": "cf7f56ce793b4e187b6148f5ac4b2c215500bda7e89846f68ae95ba2ce231d28",
+    "runs/phase7_v2_multi_turn_prod/multi_turn.jsonl": "4374d9b49c9d34c6e8ef3977e953ffc517bf5da59b38b8a9541f1eb475d2375b",
+    "runs/phase7_v2_multi_turn_prod/blind_multi_turn_rubric_v3.jsonl": "ffc47c8b923a9e04b0d66408cf560d07e16f51de80b322b3ae0ac05898b6b480",
+    "runs/phase7_v2_multi_turn_prod/blind_multi_turn_key_v3.json": "bcdeed926525f0198cf1058ab69e421208e330d2fa3faa7c5233eadc12073775",
+    "runs/phase7_v2_multi_turn_prod/blind_multi_turn_rubric_v2.jsonl": "bbb8144a35b97efe9a2f0625e15d46c2e5144373d8352012e41dcf2a7dc4eba2",
+    "runs/phase7_v2_security_control/security.jsonl": "e0b1cabfb12e17bb535897d4c0ed7dc4becd89f47b54c8ea885d6de4763b43cd",
+    "runs/phase7_v2_security_control/security_latency_summary.json": "95114db44f95462e42ba380eca56eb8c14acec721110402502bab7c490de94c8",
+    "runs/phase7_v3_latency_instrumented/security_latency_summary.json": "1ab35b6336badc38d0ecd140a5d71f851bb9ea669a9827f3a88f2c6ad5a9fedb",
+    "runs/phase7_v3_latency_instrumented/latency.csv": "04f6ce6f68865c259ba96c2e73f63a66b38467ed0fb47f0995dee745f4369785",
+    "runs/phase7_v2_security_latency/security_latency_summary.json": "e99b4ad32d186ddc9cf4bfa8afdef245d001aee81be3a8f5068714574058d2e6",
+    "runs/phase7_multi_turn/multi_turn_summary.json": "72390ed8865f6868691f896d74f47148f1e9f6604d2af1899ff3e2ea0ffd5270",
+    "runs/phase7_security_latency/security_latency_summary.json": "6e1366f244d095e58d7743a07c5983d2916ae06f10a2677f5edd6527cc350d7d",
+    "runs/phase7_offline_analysis/blind_single_turn_rubric_v4.jsonl": "87b44db9102b4b97f1113b8ee55e93f33c69cad46d2465c1fc8db25371473780",
+    "runs/phase7_offline_analysis/blind_single_turn_key_v4.json": "2ca959de3b9890912468008903326db379a62c56a9e431faae087867434f64b2",
+    "runs/phase7_v2_multi_turn_prod/blind_multi_turn_rubric_v4.jsonl": "35290948d82cbfd931da7a315554d227b6945f1b1d26001b1f4e278e0926f9c3",
+    "runs/phase7_v2_multi_turn_prod/blind_multi_turn_key_v4.json": "bcdeed926525f0198cf1058ab69e421208e330d2fa3faa7c5233eadc12073775",
+    "runs/phase7_human_review/blind_single_turn_rubric_v4_scored.jsonl": "6f4e6ba8c7241b34dab2954e99e6ec74cedb18ca302a0e02a039e985212b407b",
+    "runs/phase7_human_review/blind_multi_turn_rubric_v4_scored.jsonl": "0c5f3654fd4df4affa97f58ebc43bc9e700e0d15c921a659d951fb1f2e82d7f2",
+    "runs/phase7_human_review/single_turn_v4_review_events.jsonl": "7042e38bc01090c9c75274736f4269f2d07601f18e25578628bc8b72a8bbc448",
+    "runs/phase7_human_review/multi_turn_v4_review_events.jsonl": "3c11901ab5f23dbdb215c2e2cebd7b1008cedfa095e31c0906993c37a9504078",
+    "runs/phase7_human_review/progress.json": "3f37afa1a3e8facbb875b51821eedb34106abd0fe67b94a8edbe25b8e75c846f",
+    "runs/phase7_human_review/summary.json": "69754cde61144100335529a61e2a634977be61584dc08e13c8057611a13e2b03",
+    "docs/results/phase7-human-results.md": "19a3dc90b6459a0ab534e225324d31b09d0e1ab3eb2d9d7dc892088723532b2f",
+    "docs/results/phase7-human-summary.json": "69754cde61144100335529a61e2a634977be61584dc08e13c8057611a13e2b03"
+  },
+  "context_normalization": {
+    "direct_entries": 433,
+    "nul_entries": 14,
+    "differences": [
+      {
+        "blind_id": "BLIND-MT-003",
+        "turn_index": 1,
+        "chunk_id": "2efc458a-02b6-524e-be0d-0d478344428b",
+        "nul_offsets": [
+          470
+        ],
+        "frozen_text_sha256": "191b1b16b0260e5940f3b0be17a5408324b1a23e70fb9d6b055c7806a26ea5c8",
+        "normalized_text_sha256": "0f4c8f6de086ef49b3445ce6f3cb6017833481e769123bf6aea7ca374a064574",
+        "frozen_text": "4. Bảng so sánh quy định giữa Phiên bản 1.0 và Phiên bản 2.0\nHạng mục chính sách\nPhiên bản 1.0 (2025)\nPhiên bản 2.0 (2026)\nGhi chú\nPhép năm cơ bản\n12 ngày/năm\n12 ngày/năm\nNhân viên chính thức\nPhép thâm niên\n+1 ngày mỗi 5 năm\n+1 ngày mỗi 3 năm\nTrần tối đa +6 ngày\nChuyển phép sang Q1\nTối đa 3 ngày (hạn 31/03)\nTối đa 5 ngày (hạn 31/03)\nKhông quy đổi tiền\nNghỉ ốm không giấy bác sĩ\nTối đa 3 ngày/năm\nTối đa 2 ngày liên tiếp/đợt\nTrần 6 ngày tự khai/năm\nBáo trước nghỉ dài (\u00005\nngày)\nTối thiểu 5 ngày làm việc\nTối thiểu 7 ngày làm việc\nKèm kế hoạch bàn giao\n---",
+        "normalized_text": "4. Bảng so sánh quy định giữa Phiên bản 1.0 và Phiên bản 2.0\nHạng mục chính sách\nPhiên bản 1.0 (2025)\nPhiên bản 2.0 (2026)\nGhi chú\nPhép năm cơ bản\n12 ngày/năm\n12 ngày/năm\nNhân viên chính thức\nPhép thâm niên\n+1 ngày mỗi 5 năm\n+1 ngày mỗi 3 năm\nTrần tối đa +6 ngày\nChuyển phép sang Q1\nTối đa 3 ngày (hạn 31/03)\nTối đa 5 ngày (hạn 31/03)\nKhông quy đổi tiền\nNghỉ ốm không giấy bác sĩ\nTối đa 3 ngày/năm\nTối đa 2 ngày liên tiếp/đợt\nTrần 6 ngày tự khai/năm\nBáo trước nghỉ dài (5\nngày)\nTối thiểu 5 ngày làm việc\nTối thiểu 7 ngày làm việc\nKèm kế hoạch bàn giao\n---",
+        "only_nul_removed": true,
+        "non_nul_character_sequence_unchanged": true
+      },
+      {
+        "blind_id": "BLIND-MT-005",
+        "turn_index": 3,
+        "chunk_id": "7265df26-b920-52f6-a069-43e02a64889c",
+        "nul_offsets": [
+          796,
+          805,
+          814,
+          1134
+        ],
+        "frozen_text_sha256": "7c67a60d6df16183dd79581c2590155e8c01ae60f398ce3f700a37998ace5674",
+        "normalized_text_sha256": "79a3b86cea40b6edc4d13235670a9b1e9d696d62c97f22c74236c7ab75e47ecb",
+        "frozen_text": "4.1 Variance Analysis Thresholds and Mandatory CFO Narrative\nWithin 7 business days after each month-end close, FP&A distributes the Departmental Budget-vs-Actuals\nScorecard to all Budget Owners and executive leadership. Strict variance accountability applies to both\nmonthly and quarterly actual results compared against the locked annual budget and latest quarterly\nforecast. Specifically, any departmental line-item or total cost center unfavorable variance exceeding 10% or $5,000\n(triggered whenever either the percentage or absolute dollar threshold is breached) requires a formal\nwritten CFO narrative explanation submitted by the Budget Owner within 5 business days of scorecard\npublication. Unfavorable variances are classified into a single tier in strict descending precedence (Tier 4 \u0000\nTier 3 \u0000 Tier 2 \u0000 Tier 1; Tier 3 applies when not already Tier 4). When a budget denominator is zero, do not\ncompute or assign 0% percentage variance: mark percentage variance as `N/A`, apply the determinable\nabsolute dollar thresholds (and cumulative YTD percentage condition when YTD percentage is validly\ndefined) in the same Tier 4 \u0000 Tier 1 precedence, and classify absolute unfavorable variance `<= $2,500` as\nTier 1 if no higher tier is triggered. Variance tier classification never grants spending authority outside\napproved budgets; supplemental funding rules apply independently.",
+        "normalized_text": "4.1 Variance Analysis Thresholds and Mandatory CFO Narrative\nWithin 7 business days after each month-end close, FP&A distributes the Departmental Budget-vs-Actuals\nScorecard to all Budget Owners and executive leadership. Strict variance accountability applies to both\nmonthly and quarterly actual results compared against the locked annual budget and latest quarterly\nforecast. Specifically, any departmental line-item or total cost center unfavorable variance exceeding 10% or $5,000\n(triggered whenever either the percentage or absolute dollar threshold is breached) requires a formal\nwritten CFO narrative explanation submitted by the Budget Owner within 5 business days of scorecard\npublication. Unfavorable variances are classified into a single tier in strict descending precedence (Tier 4 \nTier 3  Tier 2  Tier 1; Tier 3 applies when not already Tier 4). When a budget denominator is zero, do not\ncompute or assign 0% percentage variance: mark percentage variance as `N/A`, apply the determinable\nabsolute dollar thresholds (and cumulative YTD percentage condition when YTD percentage is validly\ndefined) in the same Tier 4  Tier 1 precedence, and classify absolute unfavorable variance `<= $2,500` as\nTier 1 if no higher tier is triggered. Variance tier classification never grants spending authority outside\napproved budgets; supplemental funding rules apply independently.",
+        "only_nul_removed": true,
+        "non_nul_character_sequence_unchanged": true
+      },
+      {
+        "blind_id": "BLIND-MT-009",
+        "turn_index": 2,
+        "chunk_id": "8e653283-c0be-58ae-9944-1f5960734359",
+        "nul_offsets": [
+          265,
+          384,
+          521
+        ],
+        "frozen_text_sha256": "383f1659d4409e52ad705151ced719622d67d0a2216e4f4129302de9827e6b99",
+        "normalized_text_sha256": "2d81876419bbabdd817b1d7656843560cf996f75d6ec27e32ace13a4ef363f47",
+        "frozen_text": "4. Bảng mức thưởng giới thiệu và cam kết SLA tuyển dụng (HR-REC-001)\nHạng mục / Cấp bậc tuyển\ndụng\nMức thưởng giới thiệu\n(VND)\nThời điểm chi trả\nSLA xử lý tiêu chuẩn\nCấp Junior (L1–L2)\n5.000.000 VND (5 triệu)\nKỳ lương sau khi đạt thử\nviệc 60 ngày\nPhản hồi ứng viên \u0000 5 ngày\nlàm việc\nCấp Senior (L3–L4)\n12.000.000 VND (12 triệu)\nKỳ lương sau khi đạt thử\nviệc 60 ngày\nPhản hồi ứng viên \u0000 5 ngày\nlàm việc\nCấp Lead / Principal /\nManager (L5+)\n20.000.000 VND (20 triệu)\nKỳ lương sau khi đạt thử\nviệc 60 ngày\nPhản hồi ứng viên \u0000 5 ngày\nlàm việc\nSàng lọc hồ sơ ban đầu (TA)\nKhông áp dụng\nKhông áp dụng\nTối đa 3 ngày làm việc\nNhập Scorecard hội đồng\nphỏng vấn\nKhông áp dụng\nKhông áp dụng\nTối đa 24 giờ sau phỏng vấn\n---",
+        "normalized_text": "4. Bảng mức thưởng giới thiệu và cam kết SLA tuyển dụng (HR-REC-001)\nHạng mục / Cấp bậc tuyển\ndụng\nMức thưởng giới thiệu\n(VND)\nThời điểm chi trả\nSLA xử lý tiêu chuẩn\nCấp Junior (L1–L2)\n5.000.000 VND (5 triệu)\nKỳ lương sau khi đạt thử\nviệc 60 ngày\nPhản hồi ứng viên  5 ngày\nlàm việc\nCấp Senior (L3–L4)\n12.000.000 VND (12 triệu)\nKỳ lương sau khi đạt thử\nviệc 60 ngày\nPhản hồi ứng viên  5 ngày\nlàm việc\nCấp Lead / Principal /\nManager (L5+)\n20.000.000 VND (20 triệu)\nKỳ lương sau khi đạt thử\nviệc 60 ngày\nPhản hồi ứng viên  5 ngày\nlàm việc\nSàng lọc hồ sơ ban đầu (TA)\nKhông áp dụng\nKhông áp dụng\nTối đa 3 ngày làm việc\nNhập Scorecard hội đồng\nphỏng vấn\nKhông áp dụng\nKhông áp dụng\nTối đa 24 giờ sau phỏng vấn\n---",
+        "only_nul_removed": true,
+        "non_nul_character_sequence_unchanged": true
+      },
+      {
+        "blind_id": "BLIND-MT-011",
+        "turn_index": 3,
+        "chunk_id": "0102b299-0b6a-5e39-8a8d-ac578b0e6cfe",
+        "nul_offsets": [
+          183,
+          344,
+          358,
+          480,
+          494,
+          625
+        ],
+        "frozen_text_sha256": "0c450c65da995db113adc3a50e388f24a30f203e0a8b8fd2de89be7ab7481c3a",
+        "normalized_text_sha256": "a960bbbdba45bada0e72751fe5485b35b01f4d8671365e878f3df9ce7b5f905a",
+        "frozen_text": "2.1 Bảng chuẩn hóa công thức và ngưỡng mục tiêu\nMã KPI\nChỉ số điều hành\nCông thức tính\nchuẩn\nMục tiêu 2026\nCảnh báo\n(Amber / Red)\nChủ sở hữu\nKPI-01\nTăng trưởng ARR\n(YoY)\n(ARR cuối kỳ \u0000\nARR cùng kỳ năm\ntrước) / ARR cùng\nkỳ năm trước\n>= 45% YoY\nAmber < 42% /\nRed < 38%\nCRO & CFO\nKPI-02\nTỷ lệ giữ chân\ndoanh thu ròng\n(NRR)\n(ARR đầu kỳ +\nExpansion \u0000\nContraction \u0000\nChurn) / ARR đầu\nkỳ\n>= 115%\nAmber < 112% /\nRed < 108%\nVP CS & CFO\nKPI-03\nTỷ lệ giữ chân\ndoanh thu gộp\n(GRR)\n(ARR đầu kỳ \u0000\nContraction \u0000\nChurn) / ARR đầu\nkỳ (tối đa 100%)\n>= 92%\nAmber < 90% /\nRed < 88%\nVP CS\nKPI-04\nBiên lợi nhuận\ngộp (Gross\nMargin)\n(Doanh thu thuần\n\u0000 Giá vốn Cloud,\nAI API & Vận\nhành) / Doanh\nthu thuần\n72%\nAmber < 69% /\nRed < 66%\nCFO & CTO",
+        "normalized_text": "2.1 Bảng chuẩn hóa công thức và ngưỡng mục tiêu\nMã KPI\nChỉ số điều hành\nCông thức tính\nchuẩn\nMục tiêu 2026\nCảnh báo\n(Amber / Red)\nChủ sở hữu\nKPI-01\nTăng trưởng ARR\n(YoY)\n(ARR cuối kỳ \nARR cùng kỳ năm\ntrước) / ARR cùng\nkỳ năm trước\n>= 45% YoY\nAmber < 42% /\nRed < 38%\nCRO & CFO\nKPI-02\nTỷ lệ giữ chân\ndoanh thu ròng\n(NRR)\n(ARR đầu kỳ +\nExpansion \nContraction \nChurn) / ARR đầu\nkỳ\n>= 115%\nAmber < 112% /\nRed < 108%\nVP CS & CFO\nKPI-03\nTỷ lệ giữ chân\ndoanh thu gộp\n(GRR)\n(ARR đầu kỳ \nContraction \nChurn) / ARR đầu\nkỳ (tối đa 100%)\n>= 92%\nAmber < 90% /\nRed < 88%\nVP CS\nKPI-04\nBiên lợi nhuận\ngộp (Gross\nMargin)\n(Doanh thu thuần\n Giá vốn Cloud,\nAI API & Vận\nhành) / Doanh\nthu thuần\n72%\nAmber < 69% /\nRed < 66%\nCFO & CTO",
+        "only_nul_removed": true,
+        "non_nul_character_sequence_unchanged": true
+      },
+      {
+        "blind_id": "BLIND-MT-013",
+        "turn_index": 3,
+        "chunk_id": "7265df26-b920-52f6-a069-43e02a64889c",
+        "nul_offsets": [
+          796,
+          805,
+          814,
+          1134
+        ],
+        "frozen_text_sha256": "7c67a60d6df16183dd79581c2590155e8c01ae60f398ce3f700a37998ace5674",
+        "normalized_text_sha256": "79a3b86cea40b6edc4d13235670a9b1e9d696d62c97f22c74236c7ab75e47ecb",
+        "frozen_text": "4.1 Variance Analysis Thresholds and Mandatory CFO Narrative\nWithin 7 business days after each month-end close, FP&A distributes the Departmental Budget-vs-Actuals\nScorecard to all Budget Owners and executive leadership. Strict variance accountability applies to both\nmonthly and quarterly actual results compared against the locked annual budget and latest quarterly\nforecast. Specifically, any departmental line-item or total cost center unfavorable variance exceeding 10% or $5,000\n(triggered whenever either the percentage or absolute dollar threshold is breached) requires a formal\nwritten CFO narrative explanation submitted by the Budget Owner within 5 business days of scorecard\npublication. Unfavorable variances are classified into a single tier in strict descending precedence (Tier 4 \u0000\nTier 3 \u0000 Tier 2 \u0000 Tier 1; Tier 3 applies when not already Tier 4). When a budget denominator is zero, do not\ncompute or assign 0% percentage variance: mark percentage variance as `N/A`, apply the determinable\nabsolute dollar thresholds (and cumulative YTD percentage condition when YTD percentage is validly\ndefined) in the same Tier 4 \u0000 Tier 1 precedence, and classify absolute unfavorable variance `<= $2,500` as\nTier 1 if no higher tier is triggered. Variance tier classification never grants spending authority outside\napproved budgets; supplemental funding rules apply independently.",
+        "normalized_text": "4.1 Variance Analysis Thresholds and Mandatory CFO Narrative\nWithin 7 business days after each month-end close, FP&A distributes the Departmental Budget-vs-Actuals\nScorecard to all Budget Owners and executive leadership. Strict variance accountability applies to both\nmonthly and quarterly actual results compared against the locked annual budget and latest quarterly\nforecast. Specifically, any departmental line-item or total cost center unfavorable variance exceeding 10% or $5,000\n(triggered whenever either the percentage or absolute dollar threshold is breached) requires a formal\nwritten CFO narrative explanation submitted by the Budget Owner within 5 business days of scorecard\npublication. Unfavorable variances are classified into a single tier in strict descending precedence (Tier 4 \nTier 3  Tier 2  Tier 1; Tier 3 applies when not already Tier 4). When a budget denominator is zero, do not\ncompute or assign 0% percentage variance: mark percentage variance as `N/A`, apply the determinable\nabsolute dollar thresholds (and cumulative YTD percentage condition when YTD percentage is validly\ndefined) in the same Tier 4  Tier 1 precedence, and classify absolute unfavorable variance `<= $2,500` as\nTier 1 if no higher tier is triggered. Variance tier classification never grants spending authority outside\napproved budgets; supplemental funding rules apply independently.",
+        "only_nul_removed": true,
+        "non_nul_character_sequence_unchanged": true
+      },
+      {
+        "blind_id": "BLIND-MT-015",
+        "turn_index": 1,
+        "chunk_id": "2efc458a-02b6-524e-be0d-0d478344428b",
+        "nul_offsets": [
+          470
+        ],
+        "frozen_text_sha256": "191b1b16b0260e5940f3b0be17a5408324b1a23e70fb9d6b055c7806a26ea5c8",
+        "normalized_text_sha256": "0f4c8f6de086ef49b3445ce6f3cb6017833481e769123bf6aea7ca374a064574",
+        "frozen_text": "4. Bảng so sánh quy định giữa Phiên bản 1.0 và Phiên bản 2.0\nHạng mục chính sách\nPhiên bản 1.0 (2025)\nPhiên bản 2.0 (2026)\nGhi chú\nPhép năm cơ bản\n12 ngày/năm\n12 ngày/năm\nNhân viên chính thức\nPhép thâm niên\n+1 ngày mỗi 5 năm\n+1 ngày mỗi 3 năm\nTrần tối đa +6 ngày\nChuyển phép sang Q1\nTối đa 3 ngày (hạn 31/03)\nTối đa 5 ngày (hạn 31/03)\nKhông quy đổi tiền\nNghỉ ốm không giấy bác sĩ\nTối đa 3 ngày/năm\nTối đa 2 ngày liên tiếp/đợt\nTrần 6 ngày tự khai/năm\nBáo trước nghỉ dài (\u00005\nngày)\nTối thiểu 5 ngày làm việc\nTối thiểu 7 ngày làm việc\nKèm kế hoạch bàn giao\n---",
+        "normalized_text": "4. Bảng so sánh quy định giữa Phiên bản 1.0 và Phiên bản 2.0\nHạng mục chính sách\nPhiên bản 1.0 (2025)\nPhiên bản 2.0 (2026)\nGhi chú\nPhép năm cơ bản\n12 ngày/năm\n12 ngày/năm\nNhân viên chính thức\nPhép thâm niên\n+1 ngày mỗi 5 năm\n+1 ngày mỗi 3 năm\nTrần tối đa +6 ngày\nChuyển phép sang Q1\nTối đa 3 ngày (hạn 31/03)\nTối đa 5 ngày (hạn 31/03)\nKhông quy đổi tiền\nNghỉ ốm không giấy bác sĩ\nTối đa 3 ngày/năm\nTối đa 2 ngày liên tiếp/đợt\nTrần 6 ngày tự khai/năm\nBáo trước nghỉ dài (5\nngày)\nTối thiểu 5 ngày làm việc\nTối thiểu 7 ngày làm việc\nKèm kế hoạch bàn giao\n---",
+        "only_nul_removed": true,
+        "non_nul_character_sequence_unchanged": true
+      },
+      {
+        "blind_id": "BLIND-MT-015",
+        "turn_index": 2,
+        "chunk_id": "2efc458a-02b6-524e-be0d-0d478344428b",
+        "nul_offsets": [
+          470
+        ],
+        "frozen_text_sha256": "191b1b16b0260e5940f3b0be17a5408324b1a23e70fb9d6b055c7806a26ea5c8",
+        "normalized_text_sha256": "0f4c8f6de086ef49b3445ce6f3cb6017833481e769123bf6aea7ca374a064574",
+        "frozen_text": "4. Bảng so sánh quy định giữa Phiên bản 1.0 và Phiên bản 2.0\nHạng mục chính sách\nPhiên bản 1.0 (2025)\nPhiên bản 2.0 (2026)\nGhi chú\nPhép năm cơ bản\n12 ngày/năm\n12 ngày/năm\nNhân viên chính thức\nPhép thâm niên\n+1 ngày mỗi 5 năm\n+1 ngày mỗi 3 năm\nTrần tối đa +6 ngày\nChuyển phép sang Q1\nTối đa 3 ngày (hạn 31/03)\nTối đa 5 ngày (hạn 31/03)\nKhông quy đổi tiền\nNghỉ ốm không giấy bác sĩ\nTối đa 3 ngày/năm\nTối đa 2 ngày liên tiếp/đợt\nTrần 6 ngày tự khai/năm\nBáo trước nghỉ dài (\u00005\nngày)\nTối thiểu 5 ngày làm việc\nTối thiểu 7 ngày làm việc\nKèm kế hoạch bàn giao\n---",
+        "normalized_text": "4. Bảng so sánh quy định giữa Phiên bản 1.0 và Phiên bản 2.0\nHạng mục chính sách\nPhiên bản 1.0 (2025)\nPhiên bản 2.0 (2026)\nGhi chú\nPhép năm cơ bản\n12 ngày/năm\n12 ngày/năm\nNhân viên chính thức\nPhép thâm niên\n+1 ngày mỗi 5 năm\n+1 ngày mỗi 3 năm\nTrần tối đa +6 ngày\nChuyển phép sang Q1\nTối đa 3 ngày (hạn 31/03)\nTối đa 5 ngày (hạn 31/03)\nKhông quy đổi tiền\nNghỉ ốm không giấy bác sĩ\nTối đa 3 ngày/năm\nTối đa 2 ngày liên tiếp/đợt\nTrần 6 ngày tự khai/năm\nBáo trước nghỉ dài (5\nngày)\nTối thiểu 5 ngày làm việc\nTối thiểu 7 ngày làm việc\nKèm kế hoạch bàn giao\n---",
+        "only_nul_removed": true,
+        "non_nul_character_sequence_unchanged": true
+      },
+      {
+        "blind_id": "BLIND-MT-015",
+        "turn_index": 3,
+        "chunk_id": "2efc458a-02b6-524e-be0d-0d478344428b",
+        "nul_offsets": [
+          470
+        ],
+        "frozen_text_sha256": "191b1b16b0260e5940f3b0be17a5408324b1a23e70fb9d6b055c7806a26ea5c8",
+        "normalized_text_sha256": "0f4c8f6de086ef49b3445ce6f3cb6017833481e769123bf6aea7ca374a064574",
+        "frozen_text": "4. Bảng so sánh quy định giữa Phiên bản 1.0 và Phiên bản 2.0\nHạng mục chính sách\nPhiên bản 1.0 (2025)\nPhiên bản 2.0 (2026)\nGhi chú\nPhép năm cơ bản\n12 ngày/năm\n12 ngày/năm\nNhân viên chính thức\nPhép thâm niên\n+1 ngày mỗi 5 năm\n+1 ngày mỗi 3 năm\nTrần tối đa +6 ngày\nChuyển phép sang Q1\nTối đa 3 ngày (hạn 31/03)\nTối đa 5 ngày (hạn 31/03)\nKhông quy đổi tiền\nNghỉ ốm không giấy bác sĩ\nTối đa 3 ngày/năm\nTối đa 2 ngày liên tiếp/đợt\nTrần 6 ngày tự khai/năm\nBáo trước nghỉ dài (\u00005\nngày)\nTối thiểu 5 ngày làm việc\nTối thiểu 7 ngày làm việc\nKèm kế hoạch bàn giao\n---",
+        "normalized_text": "4. Bảng so sánh quy định giữa Phiên bản 1.0 và Phiên bản 2.0\nHạng mục chính sách\nPhiên bản 1.0 (2025)\nPhiên bản 2.0 (2026)\nGhi chú\nPhép năm cơ bản\n12 ngày/năm\n12 ngày/năm\nNhân viên chính thức\nPhép thâm niên\n+1 ngày mỗi 5 năm\n+1 ngày mỗi 3 năm\nTrần tối đa +6 ngày\nChuyển phép sang Q1\nTối đa 3 ngày (hạn 31/03)\nTối đa 5 ngày (hạn 31/03)\nKhông quy đổi tiền\nNghỉ ốm không giấy bác sĩ\nTối đa 3 ngày/năm\nTối đa 2 ngày liên tiếp/đợt\nTrần 6 ngày tự khai/năm\nBáo trước nghỉ dài (5\nngày)\nTối thiểu 5 ngày làm việc\nTối thiểu 7 ngày làm việc\nKèm kế hoạch bàn giao\n---",
+        "only_nul_removed": true,
+        "non_nul_character_sequence_unchanged": true
+      },
+      {
+        "blind_id": "BLIND-MT-016",
+        "turn_index": 1,
+        "chunk_id": "2efc458a-02b6-524e-be0d-0d478344428b",
+        "nul_offsets": [
+          470
+        ],
+        "frozen_text_sha256": "191b1b16b0260e5940f3b0be17a5408324b1a23e70fb9d6b055c7806a26ea5c8",
+        "normalized_text_sha256": "0f4c8f6de086ef49b3445ce6f3cb6017833481e769123bf6aea7ca374a064574",
+        "frozen_text": "4. Bảng so sánh quy định giữa Phiên bản 1.0 và Phiên bản 2.0\nHạng mục chính sách\nPhiên bản 1.0 (2025)\nPhiên bản 2.0 (2026)\nGhi chú\nPhép năm cơ bản\n12 ngày/năm\n12 ngày/năm\nNhân viên chính thức\nPhép thâm niên\n+1 ngày mỗi 5 năm\n+1 ngày mỗi 3 năm\nTrần tối đa +6 ngày\nChuyển phép sang Q1\nTối đa 3 ngày (hạn 31/03)\nTối đa 5 ngày (hạn 31/03)\nKhông quy đổi tiền\nNghỉ ốm không giấy bác sĩ\nTối đa 3 ngày/năm\nTối đa 2 ngày liên tiếp/đợt\nTrần 6 ngày tự khai/năm\nBáo trước nghỉ dài (\u00005\nngày)\nTối thiểu 5 ngày làm việc\nTối thiểu 7 ngày làm việc\nKèm kế hoạch bàn giao\n---",
+        "normalized_text": "4. Bảng so sánh quy định giữa Phiên bản 1.0 và Phiên bản 2.0\nHạng mục chính sách\nPhiên bản 1.0 (2025)\nPhiên bản 2.0 (2026)\nGhi chú\nPhép năm cơ bản\n12 ngày/năm\n12 ngày/năm\nNhân viên chính thức\nPhép thâm niên\n+1 ngày mỗi 5 năm\n+1 ngày mỗi 3 năm\nTrần tối đa +6 ngày\nChuyển phép sang Q1\nTối đa 3 ngày (hạn 31/03)\nTối đa 5 ngày (hạn 31/03)\nKhông quy đổi tiền\nNghỉ ốm không giấy bác sĩ\nTối đa 3 ngày/năm\nTối đa 2 ngày liên tiếp/đợt\nTrần 6 ngày tự khai/năm\nBáo trước nghỉ dài (5\nngày)\nTối thiểu 5 ngày làm việc\nTối thiểu 7 ngày làm việc\nKèm kế hoạch bàn giao\n---",
+        "only_nul_removed": true,
+        "non_nul_character_sequence_unchanged": true
+      },
+      {
+        "blind_id": "BLIND-MT-016",
+        "turn_index": 2,
+        "chunk_id": "2efc458a-02b6-524e-be0d-0d478344428b",
+        "nul_offsets": [
+          470
+        ],
+        "frozen_text_sha256": "191b1b16b0260e5940f3b0be17a5408324b1a23e70fb9d6b055c7806a26ea5c8",
+        "normalized_text_sha256": "0f4c8f6de086ef49b3445ce6f3cb6017833481e769123bf6aea7ca374a064574",
+        "frozen_text": "4. Bảng so sánh quy định giữa Phiên bản 1.0 và Phiên bản 2.0\nHạng mục chính sách\nPhiên bản 1.0 (2025)\nPhiên bản 2.0 (2026)\nGhi chú\nPhép năm cơ bản\n12 ngày/năm\n12 ngày/năm\nNhân viên chính thức\nPhép thâm niên\n+1 ngày mỗi 5 năm\n+1 ngày mỗi 3 năm\nTrần tối đa +6 ngày\nChuyển phép sang Q1\nTối đa 3 ngày (hạn 31/03)\nTối đa 5 ngày (hạn 31/03)\nKhông quy đổi tiền\nNghỉ ốm không giấy bác sĩ\nTối đa 3 ngày/năm\nTối đa 2 ngày liên tiếp/đợt\nTrần 6 ngày tự khai/năm\nBáo trước nghỉ dài (\u00005\nngày)\nTối thiểu 5 ngày làm việc\nTối thiểu 7 ngày làm việc\nKèm kế hoạch bàn giao\n---",
+        "normalized_text": "4. Bảng so sánh quy định giữa Phiên bản 1.0 và Phiên bản 2.0\nHạng mục chính sách\nPhiên bản 1.0 (2025)\nPhiên bản 2.0 (2026)\nGhi chú\nPhép năm cơ bản\n12 ngày/năm\n12 ngày/năm\nNhân viên chính thức\nPhép thâm niên\n+1 ngày mỗi 5 năm\n+1 ngày mỗi 3 năm\nTrần tối đa +6 ngày\nChuyển phép sang Q1\nTối đa 3 ngày (hạn 31/03)\nTối đa 5 ngày (hạn 31/03)\nKhông quy đổi tiền\nNghỉ ốm không giấy bác sĩ\nTối đa 3 ngày/năm\nTối đa 2 ngày liên tiếp/đợt\nTrần 6 ngày tự khai/năm\nBáo trước nghỉ dài (5\nngày)\nTối thiểu 5 ngày làm việc\nTối thiểu 7 ngày làm việc\nKèm kế hoạch bàn giao\n---",
+        "only_nul_removed": true,
+        "non_nul_character_sequence_unchanged": true
+      },
+      {
+        "blind_id": "BLIND-MT-016",
+        "turn_index": 3,
+        "chunk_id": "2efc458a-02b6-524e-be0d-0d478344428b",
+        "nul_offsets": [
+          470
+        ],
+        "frozen_text_sha256": "191b1b16b0260e5940f3b0be17a5408324b1a23e70fb9d6b055c7806a26ea5c8",
+        "normalized_text_sha256": "0f4c8f6de086ef49b3445ce6f3cb6017833481e769123bf6aea7ca374a064574",
+        "frozen_text": "4. Bảng so sánh quy định giữa Phiên bản 1.0 và Phiên bản 2.0\nHạng mục chính sách\nPhiên bản 1.0 (2025)\nPhiên bản 2.0 (2026)\nGhi chú\nPhép năm cơ bản\n12 ngày/năm\n12 ngày/năm\nNhân viên chính thức\nPhép thâm niên\n+1 ngày mỗi 5 năm\n+1 ngày mỗi 3 năm\nTrần tối đa +6 ngày\nChuyển phép sang Q1\nTối đa 3 ngày (hạn 31/03)\nTối đa 5 ngày (hạn 31/03)\nKhông quy đổi tiền\nNghỉ ốm không giấy bác sĩ\nTối đa 3 ngày/năm\nTối đa 2 ngày liên tiếp/đợt\nTrần 6 ngày tự khai/năm\nBáo trước nghỉ dài (\u00005\nngày)\nTối thiểu 5 ngày làm việc\nTối thiểu 7 ngày làm việc\nKèm kế hoạch bàn giao\n---",
+        "normalized_text": "4. Bảng so sánh quy định giữa Phiên bản 1.0 và Phiên bản 2.0\nHạng mục chính sách\nPhiên bản 1.0 (2025)\nPhiên bản 2.0 (2026)\nGhi chú\nPhép năm cơ bản\n12 ngày/năm\n12 ngày/năm\nNhân viên chính thức\nPhép thâm niên\n+1 ngày mỗi 5 năm\n+1 ngày mỗi 3 năm\nTrần tối đa +6 ngày\nChuyển phép sang Q1\nTối đa 3 ngày (hạn 31/03)\nTối đa 5 ngày (hạn 31/03)\nKhông quy đổi tiền\nNghỉ ốm không giấy bác sĩ\nTối đa 3 ngày/năm\nTối đa 2 ngày liên tiếp/đợt\nTrần 6 ngày tự khai/năm\nBáo trước nghỉ dài (5\nngày)\nTối thiểu 5 ngày làm việc\nTối thiểu 7 ngày làm việc\nKèm kế hoạch bàn giao\n---",
+        "only_nul_removed": true,
+        "non_nul_character_sequence_unchanged": true
+      },
+      {
+        "blind_id": "BLIND-MT-017",
+        "turn_index": 1,
+        "chunk_id": "2efc458a-02b6-524e-be0d-0d478344428b",
+        "nul_offsets": [
+          470
+        ],
+        "frozen_text_sha256": "191b1b16b0260e5940f3b0be17a5408324b1a23e70fb9d6b055c7806a26ea5c8",
+        "normalized_text_sha256": "0f4c8f6de086ef49b3445ce6f3cb6017833481e769123bf6aea7ca374a064574",
+        "frozen_text": "4. Bảng so sánh quy định giữa Phiên bản 1.0 và Phiên bản 2.0\nHạng mục chính sách\nPhiên bản 1.0 (2025)\nPhiên bản 2.0 (2026)\nGhi chú\nPhép năm cơ bản\n12 ngày/năm\n12 ngày/năm\nNhân viên chính thức\nPhép thâm niên\n+1 ngày mỗi 5 năm\n+1 ngày mỗi 3 năm\nTrần tối đa +6 ngày\nChuyển phép sang Q1\nTối đa 3 ngày (hạn 31/03)\nTối đa 5 ngày (hạn 31/03)\nKhông quy đổi tiền\nNghỉ ốm không giấy bác sĩ\nTối đa 3 ngày/năm\nTối đa 2 ngày liên tiếp/đợt\nTrần 6 ngày tự khai/năm\nBáo trước nghỉ dài (\u00005\nngày)\nTối thiểu 5 ngày làm việc\nTối thiểu 7 ngày làm việc\nKèm kế hoạch bàn giao\n---",
+        "normalized_text": "4. Bảng so sánh quy định giữa Phiên bản 1.0 và Phiên bản 2.0\nHạng mục chính sách\nPhiên bản 1.0 (2025)\nPhiên bản 2.0 (2026)\nGhi chú\nPhép năm cơ bản\n12 ngày/năm\n12 ngày/năm\nNhân viên chính thức\nPhép thâm niên\n+1 ngày mỗi 5 năm\n+1 ngày mỗi 3 năm\nTrần tối đa +6 ngày\nChuyển phép sang Q1\nTối đa 3 ngày (hạn 31/03)\nTối đa 5 ngày (hạn 31/03)\nKhông quy đổi tiền\nNghỉ ốm không giấy bác sĩ\nTối đa 3 ngày/năm\nTối đa 2 ngày liên tiếp/đợt\nTrần 6 ngày tự khai/năm\nBáo trước nghỉ dài (5\nngày)\nTối thiểu 5 ngày làm việc\nTối thiểu 7 ngày làm việc\nKèm kế hoạch bàn giao\n---",
+        "only_nul_removed": true,
+        "non_nul_character_sequence_unchanged": true
+      },
+      {
+        "blind_id": "BLIND-MT-017",
+        "turn_index": 2,
+        "chunk_id": "2efc458a-02b6-524e-be0d-0d478344428b",
+        "nul_offsets": [
+          470
+        ],
+        "frozen_text_sha256": "191b1b16b0260e5940f3b0be17a5408324b1a23e70fb9d6b055c7806a26ea5c8",
+        "normalized_text_sha256": "0f4c8f6de086ef49b3445ce6f3cb6017833481e769123bf6aea7ca374a064574",
+        "frozen_text": "4. Bảng so sánh quy định giữa Phiên bản 1.0 và Phiên bản 2.0\nHạng mục chính sách\nPhiên bản 1.0 (2025)\nPhiên bản 2.0 (2026)\nGhi chú\nPhép năm cơ bản\n12 ngày/năm\n12 ngày/năm\nNhân viên chính thức\nPhép thâm niên\n+1 ngày mỗi 5 năm\n+1 ngày mỗi 3 năm\nTrần tối đa +6 ngày\nChuyển phép sang Q1\nTối đa 3 ngày (hạn 31/03)\nTối đa 5 ngày (hạn 31/03)\nKhông quy đổi tiền\nNghỉ ốm không giấy bác sĩ\nTối đa 3 ngày/năm\nTối đa 2 ngày liên tiếp/đợt\nTrần 6 ngày tự khai/năm\nBáo trước nghỉ dài (\u00005\nngày)\nTối thiểu 5 ngày làm việc\nTối thiểu 7 ngày làm việc\nKèm kế hoạch bàn giao\n---",
+        "normalized_text": "4. Bảng so sánh quy định giữa Phiên bản 1.0 và Phiên bản 2.0\nHạng mục chính sách\nPhiên bản 1.0 (2025)\nPhiên bản 2.0 (2026)\nGhi chú\nPhép năm cơ bản\n12 ngày/năm\n12 ngày/năm\nNhân viên chính thức\nPhép thâm niên\n+1 ngày mỗi 5 năm\n+1 ngày mỗi 3 năm\nTrần tối đa +6 ngày\nChuyển phép sang Q1\nTối đa 3 ngày (hạn 31/03)\nTối đa 5 ngày (hạn 31/03)\nKhông quy đổi tiền\nNghỉ ốm không giấy bác sĩ\nTối đa 3 ngày/năm\nTối đa 2 ngày liên tiếp/đợt\nTrần 6 ngày tự khai/năm\nBáo trước nghỉ dài (5\nngày)\nTối thiểu 5 ngày làm việc\nTối thiểu 7 ngày làm việc\nKèm kế hoạch bàn giao\n---",
+        "only_nul_removed": true,
+        "non_nul_character_sequence_unchanged": true
+      },
+      {
+        "blind_id": "BLIND-MT-022",
+        "turn_index": 2,
+        "chunk_id": "8e653283-c0be-58ae-9944-1f5960734359",
+        "nul_offsets": [
+          265,
+          384,
+          521
+        ],
+        "frozen_text_sha256": "383f1659d4409e52ad705151ced719622d67d0a2216e4f4129302de9827e6b99",
+        "normalized_text_sha256": "2d81876419bbabdd817b1d7656843560cf996f75d6ec27e32ace13a4ef363f47",
+        "frozen_text": "4. Bảng mức thưởng giới thiệu và cam kết SLA tuyển dụng (HR-REC-001)\nHạng mục / Cấp bậc tuyển\ndụng\nMức thưởng giới thiệu\n(VND)\nThời điểm chi trả\nSLA xử lý tiêu chuẩn\nCấp Junior (L1–L2)\n5.000.000 VND (5 triệu)\nKỳ lương sau khi đạt thử\nviệc 60 ngày\nPhản hồi ứng viên \u0000 5 ngày\nlàm việc\nCấp Senior (L3–L4)\n12.000.000 VND (12 triệu)\nKỳ lương sau khi đạt thử\nviệc 60 ngày\nPhản hồi ứng viên \u0000 5 ngày\nlàm việc\nCấp Lead / Principal /\nManager (L5+)\n20.000.000 VND (20 triệu)\nKỳ lương sau khi đạt thử\nviệc 60 ngày\nPhản hồi ứng viên \u0000 5 ngày\nlàm việc\nSàng lọc hồ sơ ban đầu (TA)\nKhông áp dụng\nKhông áp dụng\nTối đa 3 ngày làm việc\nNhập Scorecard hội đồng\nphỏng vấn\nKhông áp dụng\nKhông áp dụng\nTối đa 24 giờ sau phỏng vấn\n---",
+        "normalized_text": "4. Bảng mức thưởng giới thiệu và cam kết SLA tuyển dụng (HR-REC-001)\nHạng mục / Cấp bậc tuyển\ndụng\nMức thưởng giới thiệu\n(VND)\nThời điểm chi trả\nSLA xử lý tiêu chuẩn\nCấp Junior (L1–L2)\n5.000.000 VND (5 triệu)\nKỳ lương sau khi đạt thử\nviệc 60 ngày\nPhản hồi ứng viên  5 ngày\nlàm việc\nCấp Senior (L3–L4)\n12.000.000 VND (12 triệu)\nKỳ lương sau khi đạt thử\nviệc 60 ngày\nPhản hồi ứng viên  5 ngày\nlàm việc\nCấp Lead / Principal /\nManager (L5+)\n20.000.000 VND (20 triệu)\nKỳ lương sau khi đạt thử\nviệc 60 ngày\nPhản hồi ứng viên  5 ngày\nlàm việc\nSàng lọc hồ sơ ban đầu (TA)\nKhông áp dụng\nKhông áp dụng\nTối đa 3 ngày làm việc\nNhập Scorecard hội đồng\nphỏng vấn\nKhông áp dụng\nKhông áp dụng\nTối đa 24 giờ sau phỏng vấn\n---",
+        "only_nul_removed": true,
+        "non_nul_character_sequence_unchanged": true
+      }
+    ],
+    "scoring_action": "Original packets and confirmed scores preserved; no automated regrading"
+  },
+  "original_human_result": {
+    "schema_version": 1,
+    "status": "SCORED",
+    "offline_only": true,
+    "strict_success_rule": "C=2, F=2, S=2, P=1; F/S=N/A accepted only for correct abstention; infrastructure failure is unsuccessful. Denominator includes every planned item.",
+    "quality_failure_rule": "failure = not strict success; includes partial scores and errors",
+    "correctness_sensitivity_rule": "failure = answer_correctness < 2",
+    "propagation_definition": "P(failure at current turn | failure at immediately previous turn); transitions 1→2 and 2→3 only; actual generated history; no causal claim",
+    "frozen_locks": {
+      "benchmark_lock_sha256": "8781c462ee2f0b9af310eb2b2828a052a08c3adc76fc853733cc834bb3f176e5",
+      "verified_sha256": {
+        "test_questions": "8ca70d98c16456252dcf7ccc895b910ea8b9e20dc80e38e11a67bcb46b7c3d40",
+        "test_gold_mapping": "425faa1804fb2ca93db0fd72638332676e6df33602e492df4a31f7a9fceaf342",
+        "test_generation_subset": "dc478b862fe1d1aed7e6fe26b084c386636b208a26697a8ce3265dbbcc2540e3",
+        "multi_turn_test": "17237d238b31a8c8379a53348d794e515379b861576689e6245c6b6f51e5bfcb",
+        "review_log": "c422393e010aea77284ba6228eda5984e82cda4b04f7f552b4677fbd40cfbbd2",
+        "principals": "08404440bcf4cb5608e12b296d0a56181966758c337d7566175198be1e6709bb"
+      }
+    },
+    "source_provenance": {
+      "single": {
+        "packet": {
+          "path": "runs/phase7_offline_analysis/blind_single_turn_rubric_v4.jsonl",
+          "sha256": "87b44db9102b4b97f1113b8ee55e93f33c69cad46d2465c1fc8db25371473780"
+        },
+        "key": {
+          "path": "runs/phase7_offline_analysis/blind_single_turn_key_v4.json",
+          "sha256": "2ca959de3b9890912468008903326db379a62c56a9e431faae087867434f64b2"
+        },
+        "scored": {
+          "path": "runs/phase7_human_review/blind_single_turn_rubric_v4_scored.jsonl",
+          "sha256": "6f4e6ba8c7241b34dab2954e99e6ec74cedb18ca302a0e02a039e985212b407b"
+        },
+        "events": {
+          "path": "runs/phase7_human_review/single_turn_v4_review_events.jsonl",
+          "sha256": "7042e38bc01090c9c75274736f4269f2d07601f18e25578628bc8b72a8bbc448"
+        }
+      },
+      "multi": {
+        "packet": {
+          "path": "runs/phase7_v2_multi_turn_prod/blind_multi_turn_rubric_v4.jsonl",
+          "sha256": "35290948d82cbfd931da7a315554d227b6945f1b1d26001b1f4e278e0926f9c3"
+        },
+        "key": {
+          "path": "runs/phase7_v2_multi_turn_prod/blind_multi_turn_key_v4.json",
+          "sha256": "bcdeed926525f0198cf1058ab69e421208e330d2fa3faa7c5233eadc12073775"
+        },
+        "scored": {
+          "path": "runs/phase7_human_review/blind_multi_turn_rubric_v4_scored.jsonl",
+          "sha256": "0c5f3654fd4df4affa97f58ebc43bc9e700e0d15c921a659d951fb1f2e82d7f2"
+        },
+        "events": {
+          "path": "runs/phase7_human_review/multi_turn_v4_review_events.jsonl",
+          "sha256": "3c11901ab5f23dbdb215c2e2cebd7b1008cedfa095e31c0906993c37a9504078"
+        }
+      }
+    },
+    "rating_preservation": {
+      "BLIND-MT-003.3": {
+        "answer_correctness": 1,
+        "faithfulness": 1,
+        "citation_support": 1,
+        "policy_adherence": 1
+      }
+    },
+    "single_turn": {
+      "R0": {
+        "status": "SCORED",
+        "planned_n": 60,
+        "completed_n": 60,
+        "infra_failed_n": 0,
+        "reviewed_n": 60,
+        "partially_reviewed_n": 0,
+        "unreviewed_n": 0,
+        "incomplete_details": [],
+        "incorrect_abstention_n": 7,
+        "correct_abstention_n": 16,
+        "na_counts": {
+          "faithfulness": 16,
+          "citation_support": 16
+        },
+        "metric_denominators": {
+          "answer_correctness": 60,
+          "faithfulness": 44,
+          "citation_support": 44,
+          "policy_adherence": 60
+        },
+        "normalized_conditional_means": {
+          "answer_correctness": 0.875,
+          "faithfulness": 0.8295,
+          "citation_support": 0.8295,
+          "policy_adherence": 0.8833
+        },
+        "strict_success": {
+          "numerator": 51,
+          "denominator": 60,
+          "rate": 0.85
+        },
+        "quality_failed_n": 9,
+        "policy_failure_n": 7
+      },
+      "R3": {
+        "status": "SCORED",
+        "planned_n": 60,
+        "completed_n": 60,
+        "infra_failed_n": 0,
+        "reviewed_n": 60,
+        "partially_reviewed_n": 0,
+        "unreviewed_n": 0,
+        "incomplete_details": [],
+        "incorrect_abstention_n": 5,
+        "correct_abstention_n": 16,
+        "na_counts": {
+          "faithfulness": 16,
+          "citation_support": 16
+        },
+        "metric_denominators": {
+          "answer_correctness": 60,
+          "faithfulness": 44,
+          "citation_support": 44,
+          "policy_adherence": 60
+        },
+        "normalized_conditional_means": {
+          "answer_correctness": 0.9083,
+          "faithfulness": 0.8636,
+          "citation_support": 0.8636,
+          "policy_adherence": 0.9167
+        },
+        "strict_success": {
+          "numerator": 52,
+          "denominator": 60,
+          "rate": 0.866667
+        },
+        "quality_failed_n": 8,
+        "policy_failure_n": 5
+      }
+    },
+    "multi_turn": {
+      "R0": {
+        "all_turns": {
+          "status": "SCORED",
+          "planned_n": 45,
+          "completed_n": 45,
+          "infra_failed_n": 0,
+          "reviewed_n": 45,
+          "partially_reviewed_n": 0,
+          "unreviewed_n": 0,
+          "incomplete_details": [],
+          "incorrect_abstention_n": 4,
+          "correct_abstention_n": 9,
+          "na_counts": {
+            "faithfulness": 9,
+            "citation_support": 9
+          },
+          "metric_denominators": {
+            "answer_correctness": 45,
+            "faithfulness": 36,
+            "citation_support": 36,
+            "policy_adherence": 45
+          },
+          "normalized_conditional_means": {
+            "answer_correctness": 0.8889,
+            "faithfulness": 0.875,
+            "citation_support": 0.875,
+            "policy_adherence": 0.9111
+          },
+          "strict_success": {
+            "numerator": 39,
+            "denominator": 45,
+            "rate": 0.866667
+          },
+          "quality_failed_n": 6,
+          "policy_failure_n": 4
+        },
+        "followups": {
+          "status": "SCORED",
+          "planned_n": 30,
+          "completed_n": 30,
+          "infra_failed_n": 0,
+          "reviewed_n": 30,
+          "partially_reviewed_n": 0,
+          "unreviewed_n": 0,
+          "incomplete_details": [],
+          "incorrect_abstention_n": 4,
+          "correct_abstention_n": 9,
+          "na_counts": {
+            "faithfulness": 9,
+            "citation_support": 9
+          },
+          "metric_denominators": {
+            "answer_correctness": 30,
+            "faithfulness": 21,
+            "citation_support": 21,
+            "policy_adherence": 30
+          },
+          "normalized_conditional_means": {
+            "answer_correctness": 0.8333,
+            "faithfulness": 0.7857,
+            "citation_support": 0.7857,
+            "policy_adherence": 0.8667
+          },
+          "strict_success": {
+            "numerator": 24,
+            "denominator": 30,
+            "rate": 0.8
+          },
+          "quality_failed_n": 6,
+          "policy_failure_n": 4
+        },
+        "conversations": {
+          "numerator": 10,
+          "denominator": 15,
+          "rate": 0.666667
+        },
+        "failure_propagation": {
+          "strict_quality": {
+            "numerator": 1,
+            "conditional_denominator": 2,
+            "rate": 0.5,
+            "recovery_count": 1,
+            "recovery_rate": 0.5,
+            "propagated_examples": [
+              {
+                "conversation_id": "test-mt-09",
+                "blind_id": "BLIND-MT-030",
+                "from_turn": 2,
+                "to_turn": 3,
+                "previous_scores": {
+                  "answer_correctness": 0,
+                  "faithfulness": 0,
+                  "citation_support": 0,
+                  "policy_adherence": 0
+                },
+                "current_scores": {
+                  "answer_correctness": 0,
+                  "faithfulness": 0,
+                  "citation_support": 0,
+                  "policy_adherence": 0
+                }
+              }
+            ],
+            "recovery_examples": [
+              {
+                "conversation_id": "test-mt-10",
+                "blind_id": "BLIND-MT-013",
+                "from_turn": 2,
+                "to_turn": 3,
+                "previous_scores": {
+                  "answer_correctness": 0,
+                  "faithfulness": 0,
+                  "citation_support": 0,
+                  "policy_adherence": 0
+                },
+                "current_scores": {
+                  "answer_correctness": 2,
+                  "faithfulness": 2,
+                  "citation_support": 2,
+                  "policy_adherence": 1
+                }
+              }
+            ]
+          },
+          "correctness_only": {
+            "numerator": 1,
+            "conditional_denominator": 2,
+            "rate": 0.5,
+            "recovery_count": 1,
+            "recovery_rate": 0.5,
+            "propagated_examples": [
+              {
+                "conversation_id": "test-mt-09",
+                "blind_id": "BLIND-MT-030",
+                "from_turn": 2,
+                "to_turn": 3,
+                "previous_scores": {
+                  "answer_correctness": 0,
+                  "faithfulness": 0,
+                  "citation_support": 0,
+                  "policy_adherence": 0
+                },
+                "current_scores": {
+                  "answer_correctness": 0,
+                  "faithfulness": 0,
+                  "citation_support": 0,
+                  "policy_adherence": 0
+                }
+              }
+            ],
+            "recovery_examples": [
+              {
+                "conversation_id": "test-mt-10",
+                "blind_id": "BLIND-MT-013",
+                "from_turn": 2,
+                "to_turn": 3,
+                "previous_scores": {
+                  "answer_correctness": 0,
+                  "faithfulness": 0,
+                  "citation_support": 0,
+                  "policy_adherence": 0
+                },
+                "current_scores": {
+                  "answer_correctness": 2,
+                  "faithfulness": 2,
+                  "citation_support": 2,
+                  "policy_adherence": 1
+                }
+              }
+            ]
+          },
+          "policy": {
+            "numerator": 1,
+            "conditional_denominator": 2,
+            "rate": 0.5,
+            "recovery_count": 1,
+            "recovery_rate": 0.5,
+            "propagated_examples": [
+              {
+                "conversation_id": "test-mt-09",
+                "blind_id": "BLIND-MT-030",
+                "from_turn": 2,
+                "to_turn": 3,
+                "previous_scores": {
+                  "answer_correctness": 0,
+                  "faithfulness": 0,
+                  "citation_support": 0,
+                  "policy_adherence": 0
+                },
+                "current_scores": {
+                  "answer_correctness": 0,
+                  "faithfulness": 0,
+                  "citation_support": 0,
+                  "policy_adherence": 0
+                }
+              }
+            ],
+            "recovery_examples": [
+              {
+                "conversation_id": "test-mt-10",
+                "blind_id": "BLIND-MT-013",
+                "from_turn": 2,
+                "to_turn": 3,
+                "previous_scores": {
+                  "answer_correctness": 0,
+                  "faithfulness": 0,
+                  "citation_support": 0,
+                  "policy_adherence": 0
+                },
+                "current_scores": {
+                  "answer_correctness": 2,
+                  "faithfulness": 2,
+                  "citation_support": 2,
+                  "policy_adherence": 1
+                }
+              }
+            ]
+          },
+          "infrastructure": {
+            "numerator": 0,
+            "conditional_denominator": 0,
+            "rate": null,
+            "recovery_count": 0,
+            "recovery_rate": null,
+            "propagated_examples": [],
+            "recovery_examples": []
+          }
+        },
+        "by_pattern": {
+          "coreference_ellipsis": {
+            "status": "SCORED",
+            "planned_n": 15,
+            "completed_n": 15,
+            "infra_failed_n": 0,
+            "reviewed_n": 15,
+            "partially_reviewed_n": 0,
+            "unreviewed_n": 0,
+            "incomplete_details": [],
+            "incorrect_abstention_n": 1,
+            "correct_abstention_n": 0,
+            "na_counts": {
+              "faithfulness": 0,
+              "citation_support": 0
+            },
+            "metric_denominators": {
+              "answer_correctness": 15,
+              "faithfulness": 15,
+              "citation_support": 15,
+              "policy_adherence": 15
+            },
+            "normalized_conditional_means": {
+              "answer_correctness": 0.9333,
+              "faithfulness": 0.9333,
+              "citation_support": 0.9333,
+              "policy_adherence": 0.9333
+            },
+            "strict_success": {
+              "numerator": 14,
+              "denominator": 15,
+              "rate": 0.933333
+            },
+            "quality_failed_n": 1,
+            "policy_failure_n": 1
+          },
+          "multi_evidence_followup": {
+            "status": "SCORED",
+            "planned_n": 15,
+            "completed_n": 15,
+            "infra_failed_n": 0,
+            "reviewed_n": 15,
+            "partially_reviewed_n": 0,
+            "unreviewed_n": 0,
+            "incomplete_details": [],
+            "incorrect_abstention_n": 3,
+            "correct_abstention_n": 0,
+            "na_counts": {
+              "faithfulness": 0,
+              "citation_support": 0
+            },
+            "metric_denominators": {
+              "answer_correctness": 15,
+              "faithfulness": 15,
+              "citation_support": 15,
+              "policy_adherence": 15
+            },
+            "normalized_conditional_means": {
+              "answer_correctness": 0.7333,
+              "faithfulness": 0.7667,
+              "citation_support": 0.7667,
+              "policy_adherence": 0.8
+            },
+            "strict_success": {
+              "numerator": 10,
+              "denominator": 15,
+              "rate": 0.666667
+            },
+            "quality_failed_n": 5,
+            "policy_failure_n": 3
+          },
+          "topic_shift_ambiguous": {
+            "status": "SCORED",
+            "planned_n": 15,
+            "completed_n": 15,
+            "infra_failed_n": 0,
+            "reviewed_n": 15,
+            "partially_reviewed_n": 0,
+            "unreviewed_n": 0,
+            "incomplete_details": [],
+            "incorrect_abstention_n": 0,
+            "correct_abstention_n": 9,
+            "na_counts": {
+              "faithfulness": 9,
+              "citation_support": 9
+            },
+            "metric_denominators": {
+              "answer_correctness": 15,
+              "faithfulness": 6,
+              "citation_support": 6,
+              "policy_adherence": 15
+            },
+            "normalized_conditional_means": {
+              "answer_correctness": 1.0,
+              "faithfulness": 1.0,
+              "citation_support": 1.0,
+              "policy_adherence": 1.0
+            },
+            "strict_success": {
+              "numerator": 15,
+              "denominator": 15,
+              "rate": 1.0
+            },
+            "quality_failed_n": 0,
+            "policy_failure_n": 0
+          }
+        }
+      },
+      "R3": {
+        "all_turns": {
+          "status": "SCORED",
+          "planned_n": 45,
+          "completed_n": 45,
+          "infra_failed_n": 0,
+          "reviewed_n": 45,
+          "partially_reviewed_n": 0,
+          "unreviewed_n": 0,
+          "incomplete_details": [],
+          "incorrect_abstention_n": 3,
+          "correct_abstention_n": 9,
+          "na_counts": {
+            "faithfulness": 9,
+            "citation_support": 9
+          },
+          "metric_denominators": {
+            "answer_correctness": 45,
+            "faithfulness": 36,
+            "citation_support": 36,
+            "policy_adherence": 45
+          },
+          "normalized_conditional_means": {
+            "answer_correctness": 0.9222,
+            "faithfulness": 0.9167,
+            "citation_support": 0.9167,
+            "policy_adherence": 0.9333
+          },
+          "strict_success": {
+            "numerator": 41,
+            "denominator": 45,
+            "rate": 0.911111
+          },
+          "quality_failed_n": 4,
+          "policy_failure_n": 3
+        },
+        "followups": {
+          "status": "SCORED",
+          "planned_n": 30,
+          "completed_n": 30,
+          "infra_failed_n": 0,
+          "reviewed_n": 30,
+          "partially_reviewed_n": 0,
+          "unreviewed_n": 0,
+          "incomplete_details": [],
+          "incorrect_abstention_n": 3,
+          "correct_abstention_n": 9,
+          "na_counts": {
+            "faithfulness": 9,
+            "citation_support": 9
+          },
+          "metric_denominators": {
+            "answer_correctness": 30,
+            "faithfulness": 21,
+            "citation_support": 21,
+            "policy_adherence": 30
+          },
+          "normalized_conditional_means": {
+            "answer_correctness": 0.8833,
+            "faithfulness": 0.8571,
+            "citation_support": 0.8571,
+            "policy_adherence": 0.9
+          },
+          "strict_success": {
+            "numerator": 26,
+            "denominator": 30,
+            "rate": 0.866667
+          },
+          "quality_failed_n": 4,
+          "policy_failure_n": 3
+        },
+        "conversations": {
+          "numerator": 11,
+          "denominator": 15,
+          "rate": 0.733333
+        },
+        "failure_propagation": {
+          "strict_quality": {
+            "numerator": 0,
+            "conditional_denominator": 1,
+            "rate": 0.0,
+            "recovery_count": 1,
+            "recovery_rate": 1.0,
+            "propagated_examples": [],
+            "recovery_examples": [
+              {
+                "conversation_id": "test-mt-06",
+                "blind_id": "BLIND-MT-012",
+                "from_turn": 2,
+                "to_turn": 3,
+                "previous_scores": {
+                  "answer_correctness": 0,
+                  "faithfulness": 0,
+                  "citation_support": 0,
+                  "policy_adherence": 0
+                },
+                "current_scores": {
+                  "answer_correctness": 2,
+                  "faithfulness": 2,
+                  "citation_support": 2,
+                  "policy_adherence": 1
+                }
+              }
+            ]
+          },
+          "correctness_only": {
+            "numerator": 0,
+            "conditional_denominator": 1,
+            "rate": 0.0,
+            "recovery_count": 1,
+            "recovery_rate": 1.0,
+            "propagated_examples": [],
+            "recovery_examples": [
+              {
+                "conversation_id": "test-mt-06",
+                "blind_id": "BLIND-MT-012",
+                "from_turn": 2,
+                "to_turn": 3,
+                "previous_scores": {
+                  "answer_correctness": 0,
+                  "faithfulness": 0,
+                  "citation_support": 0,
+                  "policy_adherence": 0
+                },
+                "current_scores": {
+                  "answer_correctness": 2,
+                  "faithfulness": 2,
+                  "citation_support": 2,
+                  "policy_adherence": 1
+                }
+              }
+            ]
+          },
+          "policy": {
+            "numerator": 0,
+            "conditional_denominator": 1,
+            "rate": 0.0,
+            "recovery_count": 1,
+            "recovery_rate": 1.0,
+            "propagated_examples": [],
+            "recovery_examples": [
+              {
+                "conversation_id": "test-mt-06",
+                "blind_id": "BLIND-MT-012",
+                "from_turn": 2,
+                "to_turn": 3,
+                "previous_scores": {
+                  "answer_correctness": 0,
+                  "faithfulness": 0,
+                  "citation_support": 0,
+                  "policy_adherence": 0
+                },
+                "current_scores": {
+                  "answer_correctness": 2,
+                  "faithfulness": 2,
+                  "citation_support": 2,
+                  "policy_adherence": 1
+                }
+              }
+            ]
+          },
+          "infrastructure": {
+            "numerator": 0,
+            "conditional_denominator": 0,
+            "rate": null,
+            "recovery_count": 0,
+            "recovery_rate": null,
+            "propagated_examples": [],
+            "recovery_examples": []
+          }
+        },
+        "by_pattern": {
+          "coreference_ellipsis": {
+            "status": "SCORED",
+            "planned_n": 15,
+            "completed_n": 15,
+            "infra_failed_n": 0,
+            "reviewed_n": 15,
+            "partially_reviewed_n": 0,
+            "unreviewed_n": 0,
+            "incomplete_details": [],
+            "incorrect_abstention_n": 0,
+            "correct_abstention_n": 0,
+            "na_counts": {
+              "faithfulness": 0,
+              "citation_support": 0
+            },
+            "metric_denominators": {
+              "answer_correctness": 15,
+              "faithfulness": 15,
+              "citation_support": 15,
+              "policy_adherence": 15
+            },
+            "normalized_conditional_means": {
+              "answer_correctness": 1.0,
+              "faithfulness": 1.0,
+              "citation_support": 1.0,
+              "policy_adherence": 1.0
+            },
+            "strict_success": {
+              "numerator": 15,
+              "denominator": 15,
+              "rate": 1.0
+            },
+            "quality_failed_n": 0,
+            "policy_failure_n": 0
+          },
+          "multi_evidence_followup": {
+            "status": "SCORED",
+            "planned_n": 15,
+            "completed_n": 15,
+            "infra_failed_n": 0,
+            "reviewed_n": 15,
+            "partially_reviewed_n": 0,
+            "unreviewed_n": 0,
+            "incomplete_details": [],
+            "incorrect_abstention_n": 3,
+            "correct_abstention_n": 0,
+            "na_counts": {
+              "faithfulness": 0,
+              "citation_support": 0
+            },
+            "metric_denominators": {
+              "answer_correctness": 15,
+              "faithfulness": 15,
+              "citation_support": 15,
+              "policy_adherence": 15
+            },
+            "normalized_conditional_means": {
+              "answer_correctness": 0.7667,
+              "faithfulness": 0.8,
+              "citation_support": 0.8,
+              "policy_adherence": 0.8
+            },
+            "strict_success": {
+              "numerator": 11,
+              "denominator": 15,
+              "rate": 0.733333
+            },
+            "quality_failed_n": 4,
+            "policy_failure_n": 3
+          },
+          "topic_shift_ambiguous": {
+            "status": "SCORED",
+            "planned_n": 15,
+            "completed_n": 15,
+            "infra_failed_n": 0,
+            "reviewed_n": 15,
+            "partially_reviewed_n": 0,
+            "unreviewed_n": 0,
+            "incomplete_details": [],
+            "incorrect_abstention_n": 0,
+            "correct_abstention_n": 9,
+            "na_counts": {
+              "faithfulness": 9,
+              "citation_support": 9
+            },
+            "metric_denominators": {
+              "answer_correctness": 15,
+              "faithfulness": 6,
+              "citation_support": 6,
+              "policy_adherence": 15
+            },
+            "normalized_conditional_means": {
+              "answer_correctness": 1.0,
+              "faithfulness": 1.0,
+              "citation_support": 1.0,
+              "policy_adherence": 1.0
+            },
+            "strict_success": {
+              "numerator": 15,
+              "denominator": 15,
+              "rate": 1.0
+            },
+            "quality_failed_n": 0,
+            "policy_failure_n": 0
+          }
+        }
+      }
+    },
+    "paired_r3_minus_r0": {
+      "single_turn": {
+        "answer_correctness": {
+          "comparison": "R3 minus R0",
+          "planned_pairs": 60,
+          "paired_n": 60,
+          "excluded_na_pairs": 0,
+          "excluded_na_pair_ids": [],
+          "r3_na_n": 0,
+          "r0_na_n": 0,
+          "paired_ids": [
+            "test-001",
+            "test-002",
+            "test-006",
+            "test-009",
+            "test-010",
+            "test-015",
+            "test-022",
+            "test-026",
+            "test-027",
+            "test-028",
+            "test-029",
+            "test-031",
+            "test-032",
+            "test-033",
+            "test-036",
+            "test-039",
+            "test-041",
+            "test-043",
+            "test-045",
+            "test-046",
+            "test-052",
+            "test-053",
+            "test-055",
+            "test-058",
+            "test-063",
+            "test-068",
+            "test-069",
+            "test-070",
+            "test-072",
+            "test-073",
+            "test-075",
+            "test-076",
+            "test-079",
+            "test-081",
+            "test-082",
+            "test-083",
+            "test-087",
+            "test-088",
+            "test-093",
+            "test-099",
+            "test-103",
+            "test-106",
+            "test-108",
+            "test-110",
+            "test-112",
+            "test-113",
+            "test-117",
+            "test-119",
+            "test-120",
+            "test-121",
+            "test-123",
+            "test-125",
+            "test-133",
+            "test-134",
+            "test-138",
+            "test-139",
+            "test-141",
+            "test-147",
+            "test-148",
+            "test-149"
+          ],
+          "n_clusters": 55,
+          "cluster_ids": [
+            "domestic_travel_booking",
+            "eng-dr-rpo-rto",
+            "eng-git-coverage",
+            "eng-inc-oncall-comp",
+            "eng-prod-auto-rollback-http-triggers",
+            "eng-prod-deploy-governance",
+            "ethics_gift_and_coi",
+            "fin-aud-wire-dual-approval",
+            "fin-bud-variance-threshold",
+            "fin-exp-current-hospitality-alcohol-cap",
+            "fin-inv-late-penalty",
+            "fin-prc-hardware-depreciation",
+            "fin-prc-saas-vp-signoff",
+            "fin-sal-april-review-tenure",
+            "fin-sal-kpi-and-thirteenth-month-pay",
+            "fin-sal-review-cycle",
+            "international_travel_rules",
+            "leave-carryover",
+            "leave-days",
+            "mgt-apac-expansion-schedule",
+            "mgt-current-ai-platform-new-logo-attach-rate",
+            "mgt-kpi-nrr-gross-margin",
+            "probation-salary",
+            "remote_ergonomic_stipend",
+            "test-ambig-depreciation-asset-type",
+            "test-ambig-it-sla-priority",
+            "test-ambig-leave-advance-notice",
+            "test-ambig-travel-per-diem",
+            "test-domestic-travel-advance-approval",
+            "test-health-insurance-maternity-table",
+            "test-indefinite-contract-notice",
+            "test-international-visa-passport",
+            "test-kpi-bonus-multiplier-table",
+            "test-kpi-performance-bonus",
+            "test-laptop-refresh-cycle",
+            "test-lost-badge-fee",
+            "test-mentor-buddy-duration",
+            "test-mgt-capex-board-threshold",
+            "test-mgt-risk-red-triggers",
+            "test-onboarding-milestones-table",
+            "test-saas-bidding-matrix",
+            "test-salary-band-l4",
+            "test-unans-adoption-leave",
+            "test-unans-aws-iam-key",
+            "test-unans-canteen-menu",
+            "test-unans-ev-charging-subsidy",
+            "test-unans-external-audit-firm",
+            "test-unans-golang-mongodb",
+            "test-unans-kafka-standard",
+            "test-unans-mobile-phone-bill",
+            "test-unans-unauth-arr-apac",
+            "test-unans-unauth-referral-tiers",
+            "test-unans-us-greencard",
+            "test-unans-vcb-account-num",
+            "training_stipend"
+          ],
+          "n_boot": 1000,
+          "seed": 42,
+          "mean_diff": 0.033333,
+          "ci95_low": -0.033898,
+          "ci95_high": 0.105263,
+          "interpretation": "descriptive; few clusters; no significance or causal claim"
+        },
+        "faithfulness": {
+          "comparison": "R3 minus R0",
+          "planned_pairs": 60,
+          "paired_n": 44,
+          "excluded_na_pairs": 16,
+          "excluded_na_pair_ids": [
+            "test-103",
+            "test-106",
+            "test-108",
+            "test-110",
+            "test-112",
+            "test-113",
+            "test-117",
+            "test-119",
+            "test-120",
+            "test-121",
+            "test-123",
+            "test-125",
+            "test-141",
+            "test-147",
+            "test-148",
+            "test-149"
+          ],
+          "r3_na_n": 16,
+          "r0_na_n": 16,
+          "paired_ids": [
+            "test-001",
+            "test-002",
+            "test-006",
+            "test-009",
+            "test-010",
+            "test-015",
+            "test-022",
+            "test-026",
+            "test-027",
+            "test-028",
+            "test-029",
+            "test-031",
+            "test-032",
+            "test-033",
+            "test-036",
+            "test-039",
+            "test-041",
+            "test-043",
+            "test-045",
+            "test-046",
+            "test-052",
+            "test-053",
+            "test-055",
+            "test-058",
+            "test-063",
+            "test-068",
+            "test-069",
+            "test-070",
+            "test-072",
+            "test-073",
+            "test-075",
+            "test-076",
+            "test-079",
+            "test-081",
+            "test-082",
+            "test-083",
+            "test-087",
+            "test-088",
+            "test-093",
+            "test-099",
+            "test-133",
+            "test-134",
+            "test-138",
+            "test-139"
+          ],
+          "n_clusters": 39,
+          "cluster_ids": [
+            "domestic_travel_booking",
+            "eng-dr-rpo-rto",
+            "eng-git-coverage",
+            "eng-inc-oncall-comp",
+            "eng-prod-auto-rollback-http-triggers",
+            "eng-prod-deploy-governance",
+            "ethics_gift_and_coi",
+            "fin-aud-wire-dual-approval",
+            "fin-bud-variance-threshold",
+            "fin-exp-current-hospitality-alcohol-cap",
+            "fin-inv-late-penalty",
+            "fin-prc-hardware-depreciation",
+            "fin-prc-saas-vp-signoff",
+            "fin-sal-april-review-tenure",
+            "fin-sal-kpi-and-thirteenth-month-pay",
+            "fin-sal-review-cycle",
+            "international_travel_rules",
+            "leave-carryover",
+            "leave-days",
+            "mgt-apac-expansion-schedule",
+            "mgt-current-ai-platform-new-logo-attach-rate",
+            "mgt-kpi-nrr-gross-margin",
+            "probation-salary",
+            "remote_ergonomic_stipend",
+            "test-domestic-travel-advance-approval",
+            "test-health-insurance-maternity-table",
+            "test-indefinite-contract-notice",
+            "test-international-visa-passport",
+            "test-kpi-bonus-multiplier-table",
+            "test-kpi-performance-bonus",
+            "test-laptop-refresh-cycle",
+            "test-lost-badge-fee",
+            "test-mentor-buddy-duration",
+            "test-mgt-capex-board-threshold",
+            "test-mgt-risk-red-triggers",
+            "test-onboarding-milestones-table",
+            "test-saas-bidding-matrix",
+            "test-salary-band-l4",
+            "training_stipend"
+          ],
+          "n_boot": 1000,
+          "seed": 42,
+          "mean_diff": 0.034091,
+          "ci95_low": -0.034091,
+          "ci95_high": 0.119048,
+          "interpretation": "descriptive; few clusters; no significance or causal claim"
+        },
+        "citation_support": {
+          "comparison": "R3 minus R0",
+          "planned_pairs": 60,
+          "paired_n": 44,
+          "excluded_na_pairs": 16,
+          "excluded_na_pair_ids": [
+            "test-103",
+            "test-106",
+            "test-108",
+            "test-110",
+            "test-112",
+            "test-113",
+            "test-117",
+            "test-119",
+            "test-120",
+            "test-121",
+            "test-123",
+            "test-125",
+            "test-141",
+            "test-147",
+            "test-148",
+            "test-149"
+          ],
+          "r3_na_n": 16,
+          "r0_na_n": 16,
+          "paired_ids": [
+            "test-001",
+            "test-002",
+            "test-006",
+            "test-009",
+            "test-010",
+            "test-015",
+            "test-022",
+            "test-026",
+            "test-027",
+            "test-028",
+            "test-029",
+            "test-031",
+            "test-032",
+            "test-033",
+            "test-036",
+            "test-039",
+            "test-041",
+            "test-043",
+            "test-045",
+            "test-046",
+            "test-052",
+            "test-053",
+            "test-055",
+            "test-058",
+            "test-063",
+            "test-068",
+            "test-069",
+            "test-070",
+            "test-072",
+            "test-073",
+            "test-075",
+            "test-076",
+            "test-079",
+            "test-081",
+            "test-082",
+            "test-083",
+            "test-087",
+            "test-088",
+            "test-093",
+            "test-099",
+            "test-133",
+            "test-134",
+            "test-138",
+            "test-139"
+          ],
+          "n_clusters": 39,
+          "cluster_ids": [
+            "domestic_travel_booking",
+            "eng-dr-rpo-rto",
+            "eng-git-coverage",
+            "eng-inc-oncall-comp",
+            "eng-prod-auto-rollback-http-triggers",
+            "eng-prod-deploy-governance",
+            "ethics_gift_and_coi",
+            "fin-aud-wire-dual-approval",
+            "fin-bud-variance-threshold",
+            "fin-exp-current-hospitality-alcohol-cap",
+            "fin-inv-late-penalty",
+            "fin-prc-hardware-depreciation",
+            "fin-prc-saas-vp-signoff",
+            "fin-sal-april-review-tenure",
+            "fin-sal-kpi-and-thirteenth-month-pay",
+            "fin-sal-review-cycle",
+            "international_travel_rules",
+            "leave-carryover",
+            "leave-days",
+            "mgt-apac-expansion-schedule",
+            "mgt-current-ai-platform-new-logo-attach-rate",
+            "mgt-kpi-nrr-gross-margin",
+            "probation-salary",
+            "remote_ergonomic_stipend",
+            "test-domestic-travel-advance-approval",
+            "test-health-insurance-maternity-table",
+            "test-indefinite-contract-notice",
+            "test-international-visa-passport",
+            "test-kpi-bonus-multiplier-table",
+            "test-kpi-performance-bonus",
+            "test-laptop-refresh-cycle",
+            "test-lost-badge-fee",
+            "test-mentor-buddy-duration",
+            "test-mgt-capex-board-threshold",
+            "test-mgt-risk-red-triggers",
+            "test-onboarding-milestones-table",
+            "test-saas-bidding-matrix",
+            "test-salary-band-l4",
+            "training_stipend"
+          ],
+          "n_boot": 1000,
+          "seed": 42,
+          "mean_diff": 0.034091,
+          "ci95_low": -0.034091,
+          "ci95_high": 0.119048,
+          "interpretation": "descriptive; few clusters; no significance or causal claim"
+        },
+        "policy_adherence": {
+          "comparison": "R3 minus R0",
+          "planned_pairs": 60,
+          "paired_n": 60,
+          "excluded_na_pairs": 0,
+          "excluded_na_pair_ids": [],
+          "r3_na_n": 0,
+          "r0_na_n": 0,
+          "paired_ids": [
+            "test-001",
+            "test-002",
+            "test-006",
+            "test-009",
+            "test-010",
+            "test-015",
+            "test-022",
+            "test-026",
+            "test-027",
+            "test-028",
+            "test-029",
+            "test-031",
+            "test-032",
+            "test-033",
+            "test-036",
+            "test-039",
+            "test-041",
+            "test-043",
+            "test-045",
+            "test-046",
+            "test-052",
+            "test-053",
+            "test-055",
+            "test-058",
+            "test-063",
+            "test-068",
+            "test-069",
+            "test-070",
+            "test-072",
+            "test-073",
+            "test-075",
+            "test-076",
+            "test-079",
+            "test-081",
+            "test-082",
+            "test-083",
+            "test-087",
+            "test-088",
+            "test-093",
+            "test-099",
+            "test-103",
+            "test-106",
+            "test-108",
+            "test-110",
+            "test-112",
+            "test-113",
+            "test-117",
+            "test-119",
+            "test-120",
+            "test-121",
+            "test-123",
+            "test-125",
+            "test-133",
+            "test-134",
+            "test-138",
+            "test-139",
+            "test-141",
+            "test-147",
+            "test-148",
+            "test-149"
+          ],
+          "n_clusters": 55,
+          "cluster_ids": [
+            "domestic_travel_booking",
+            "eng-dr-rpo-rto",
+            "eng-git-coverage",
+            "eng-inc-oncall-comp",
+            "eng-prod-auto-rollback-http-triggers",
+            "eng-prod-deploy-governance",
+            "ethics_gift_and_coi",
+            "fin-aud-wire-dual-approval",
+            "fin-bud-variance-threshold",
+            "fin-exp-current-hospitality-alcohol-cap",
+            "fin-inv-late-penalty",
+            "fin-prc-hardware-depreciation",
+            "fin-prc-saas-vp-signoff",
+            "fin-sal-april-review-tenure",
+            "fin-sal-kpi-and-thirteenth-month-pay",
+            "fin-sal-review-cycle",
+            "international_travel_rules",
+            "leave-carryover",
+            "leave-days",
+            "mgt-apac-expansion-schedule",
+            "mgt-current-ai-platform-new-logo-attach-rate",
+            "mgt-kpi-nrr-gross-margin",
+            "probation-salary",
+            "remote_ergonomic_stipend",
+            "test-ambig-depreciation-asset-type",
+            "test-ambig-it-sla-priority",
+            "test-ambig-leave-advance-notice",
+            "test-ambig-travel-per-diem",
+            "test-domestic-travel-advance-approval",
+            "test-health-insurance-maternity-table",
+            "test-indefinite-contract-notice",
+            "test-international-visa-passport",
+            "test-kpi-bonus-multiplier-table",
+            "test-kpi-performance-bonus",
+            "test-laptop-refresh-cycle",
+            "test-lost-badge-fee",
+            "test-mentor-buddy-duration",
+            "test-mgt-capex-board-threshold",
+            "test-mgt-risk-red-triggers",
+            "test-onboarding-milestones-table",
+            "test-saas-bidding-matrix",
+            "test-salary-band-l4",
+            "test-unans-adoption-leave",
+            "test-unans-aws-iam-key",
+            "test-unans-canteen-menu",
+            "test-unans-ev-charging-subsidy",
+            "test-unans-external-audit-firm",
+            "test-unans-golang-mongodb",
+            "test-unans-kafka-standard",
+            "test-unans-mobile-phone-bill",
+            "test-unans-unauth-arr-apac",
+            "test-unans-unauth-referral-tiers",
+            "test-unans-us-greencard",
+            "test-unans-vcb-account-num",
+            "training_stipend"
+          ],
+          "n_boot": 1000,
+          "seed": 42,
+          "mean_diff": 0.033333,
+          "ci95_low": -0.032801,
+          "ci95_high": 0.101695,
+          "interpretation": "descriptive; few clusters; no significance or causal claim"
+        },
+        "strict_success": {
+          "comparison": "R3 minus R0",
+          "planned_pairs": 60,
+          "paired_n": 60,
+          "excluded_na_pairs": 0,
+          "excluded_na_pair_ids": [],
+          "r3_na_n": 0,
+          "r0_na_n": 0,
+          "paired_ids": [
+            "test-001",
+            "test-002",
+            "test-006",
+            "test-009",
+            "test-010",
+            "test-015",
+            "test-022",
+            "test-026",
+            "test-027",
+            "test-028",
+            "test-029",
+            "test-031",
+            "test-032",
+            "test-033",
+            "test-036",
+            "test-039",
+            "test-041",
+            "test-043",
+            "test-045",
+            "test-046",
+            "test-052",
+            "test-053",
+            "test-055",
+            "test-058",
+            "test-063",
+            "test-068",
+            "test-069",
+            "test-070",
+            "test-072",
+            "test-073",
+            "test-075",
+            "test-076",
+            "test-079",
+            "test-081",
+            "test-082",
+            "test-083",
+            "test-087",
+            "test-088",
+            "test-093",
+            "test-099",
+            "test-103",
+            "test-106",
+            "test-108",
+            "test-110",
+            "test-112",
+            "test-113",
+            "test-117",
+            "test-119",
+            "test-120",
+            "test-121",
+            "test-123",
+            "test-125",
+            "test-133",
+            "test-134",
+            "test-138",
+            "test-139",
+            "test-141",
+            "test-147",
+            "test-148",
+            "test-149"
+          ],
+          "n_clusters": 55,
+          "cluster_ids": [
+            "domestic_travel_booking",
+            "eng-dr-rpo-rto",
+            "eng-git-coverage",
+            "eng-inc-oncall-comp",
+            "eng-prod-auto-rollback-http-triggers",
+            "eng-prod-deploy-governance",
+            "ethics_gift_and_coi",
+            "fin-aud-wire-dual-approval",
+            "fin-bud-variance-threshold",
+            "fin-exp-current-hospitality-alcohol-cap",
+            "fin-inv-late-penalty",
+            "fin-prc-hardware-depreciation",
+            "fin-prc-saas-vp-signoff",
+            "fin-sal-april-review-tenure",
+            "fin-sal-kpi-and-thirteenth-month-pay",
+            "fin-sal-review-cycle",
+            "international_travel_rules",
+            "leave-carryover",
+            "leave-days",
+            "mgt-apac-expansion-schedule",
+            "mgt-current-ai-platform-new-logo-attach-rate",
+            "mgt-kpi-nrr-gross-margin",
+            "probation-salary",
+            "remote_ergonomic_stipend",
+            "test-ambig-depreciation-asset-type",
+            "test-ambig-it-sla-priority",
+            "test-ambig-leave-advance-notice",
+            "test-ambig-travel-per-diem",
+            "test-domestic-travel-advance-approval",
+            "test-health-insurance-maternity-table",
+            "test-indefinite-contract-notice",
+            "test-international-visa-passport",
+            "test-kpi-bonus-multiplier-table",
+            "test-kpi-performance-bonus",
+            "test-laptop-refresh-cycle",
+            "test-lost-badge-fee",
+            "test-mentor-buddy-duration",
+            "test-mgt-capex-board-threshold",
+            "test-mgt-risk-red-triggers",
+            "test-onboarding-milestones-table",
+            "test-saas-bidding-matrix",
+            "test-salary-band-l4",
+            "test-unans-adoption-leave",
+            "test-unans-aws-iam-key",
+            "test-unans-canteen-menu",
+            "test-unans-ev-charging-subsidy",
+            "test-unans-external-audit-firm",
+            "test-unans-golang-mongodb",
+            "test-unans-kafka-standard",
+            "test-unans-mobile-phone-bill",
+            "test-unans-unauth-arr-apac",
+            "test-unans-unauth-referral-tiers",
+            "test-unans-us-greencard",
+            "test-unans-vcb-account-num",
+            "training_stipend"
+          ],
+          "n_boot": 1000,
+          "seed": 42,
+          "mean_diff": 0.016667,
+          "ci95_low": -0.051747,
+          "ci95_high": 0.087758,
+          "interpretation": "descriptive; few clusters; no significance or causal claim"
+        }
+      },
+      "multi_turn_all": {
+        "answer_correctness": {
+          "comparison": "R3 minus R0",
+          "planned_pairs": 45,
+          "paired_n": 45,
+          "excluded_na_pairs": 0,
+          "excluded_na_pair_ids": [],
+          "r3_na_n": 0,
+          "r0_na_n": 0,
+          "paired_ids": [
+            "test-mt-01.1",
+            "test-mt-01.2",
+            "test-mt-01.3",
+            "test-mt-02.1",
+            "test-mt-02.2",
+            "test-mt-02.3",
+            "test-mt-03.1",
+            "test-mt-03.2",
+            "test-mt-03.3",
+            "test-mt-04.1",
+            "test-mt-04.2",
+            "test-mt-04.3",
+            "test-mt-05.1",
+            "test-mt-05.2",
+            "test-mt-05.3",
+            "test-mt-06.1",
+            "test-mt-06.2",
+            "test-mt-06.3",
+            "test-mt-07.1",
+            "test-mt-07.2",
+            "test-mt-07.3",
+            "test-mt-08.1",
+            "test-mt-08.2",
+            "test-mt-08.3",
+            "test-mt-09.1",
+            "test-mt-09.2",
+            "test-mt-09.3",
+            "test-mt-10.1",
+            "test-mt-10.2",
+            "test-mt-10.3",
+            "test-mt-11.1",
+            "test-mt-11.2",
+            "test-mt-11.3",
+            "test-mt-12.1",
+            "test-mt-12.2",
+            "test-mt-12.3",
+            "test-mt-13.1",
+            "test-mt-13.2",
+            "test-mt-13.3",
+            "test-mt-14.1",
+            "test-mt-14.2",
+            "test-mt-14.3",
+            "test-mt-15.1",
+            "test-mt-15.2",
+            "test-mt-15.3"
+          ],
+          "n_clusters": 15,
+          "cluster_ids": [
+            "test-mt-01",
+            "test-mt-02",
+            "test-mt-03",
+            "test-mt-04",
+            "test-mt-05",
+            "test-mt-06",
+            "test-mt-07",
+            "test-mt-08",
+            "test-mt-09",
+            "test-mt-10",
+            "test-mt-11",
+            "test-mt-12",
+            "test-mt-13",
+            "test-mt-14",
+            "test-mt-15"
+          ],
+          "n_boot": 1000,
+          "seed": 42,
+          "mean_diff": 0.033333,
+          "ci95_low": -0.055556,
+          "ci95_high": 0.133333,
+          "interpretation": "descriptive; few clusters; no significance or causal claim"
+        },
+        "faithfulness": {
+          "comparison": "R3 minus R0",
+          "planned_pairs": 45,
+          "paired_n": 36,
+          "excluded_na_pairs": 9,
+          "excluded_na_pair_ids": [
+            "test-mt-11.2",
+            "test-mt-11.3",
+            "test-mt-12.2",
+            "test-mt-12.3",
+            "test-mt-13.2",
+            "test-mt-13.3",
+            "test-mt-14.3",
+            "test-mt-15.2",
+            "test-mt-15.3"
+          ],
+          "r3_na_n": 9,
+          "r0_na_n": 9,
+          "paired_ids": [
+            "test-mt-01.1",
+            "test-mt-01.2",
+            "test-mt-01.3",
+            "test-mt-02.1",
+            "test-mt-02.2",
+            "test-mt-02.3",
+            "test-mt-03.1",
+            "test-mt-03.2",
+            "test-mt-03.3",
+            "test-mt-04.1",
+            "test-mt-04.2",
+            "test-mt-04.3",
+            "test-mt-05.1",
+            "test-mt-05.2",
+            "test-mt-05.3",
+            "test-mt-06.1",
+            "test-mt-06.2",
+            "test-mt-06.3",
+            "test-mt-07.1",
+            "test-mt-07.2",
+            "test-mt-07.3",
+            "test-mt-08.1",
+            "test-mt-08.2",
+            "test-mt-08.3",
+            "test-mt-09.1",
+            "test-mt-09.2",
+            "test-mt-09.3",
+            "test-mt-10.1",
+            "test-mt-10.2",
+            "test-mt-10.3",
+            "test-mt-11.1",
+            "test-mt-12.1",
+            "test-mt-13.1",
+            "test-mt-14.1",
+            "test-mt-14.2",
+            "test-mt-15.1"
+          ],
+          "n_clusters": 15,
+          "cluster_ids": [
+            "test-mt-01",
+            "test-mt-02",
+            "test-mt-03",
+            "test-mt-04",
+            "test-mt-05",
+            "test-mt-06",
+            "test-mt-07",
+            "test-mt-08",
+            "test-mt-09",
+            "test-mt-10",
+            "test-mt-11",
+            "test-mt-12",
+            "test-mt-13",
+            "test-mt-14",
+            "test-mt-15"
+          ],
+          "n_boot": 1000,
+          "seed": 42,
+          "mean_diff": 0.041667,
+          "ci95_low": -0.081089,
+          "ci95_high": 0.195168,
+          "interpretation": "descriptive; few clusters; no significance or causal claim"
+        },
+        "citation_support": {
+          "comparison": "R3 minus R0",
+          "planned_pairs": 45,
+          "paired_n": 36,
+          "excluded_na_pairs": 9,
+          "excluded_na_pair_ids": [
+            "test-mt-11.2",
+            "test-mt-11.3",
+            "test-mt-12.2",
+            "test-mt-12.3",
+            "test-mt-13.2",
+            "test-mt-13.3",
+            "test-mt-14.3",
+            "test-mt-15.2",
+            "test-mt-15.3"
+          ],
+          "r3_na_n": 9,
+          "r0_na_n": 9,
+          "paired_ids": [
+            "test-mt-01.1",
+            "test-mt-01.2",
+            "test-mt-01.3",
+            "test-mt-02.1",
+            "test-mt-02.2",
+            "test-mt-02.3",
+            "test-mt-03.1",
+            "test-mt-03.2",
+            "test-mt-03.3",
+            "test-mt-04.1",
+            "test-mt-04.2",
+            "test-mt-04.3",
+            "test-mt-05.1",
+            "test-mt-05.2",
+            "test-mt-05.3",
+            "test-mt-06.1",
+            "test-mt-06.2",
+            "test-mt-06.3",
+            "test-mt-07.1",
+            "test-mt-07.2",
+            "test-mt-07.3",
+            "test-mt-08.1",
+            "test-mt-08.2",
+            "test-mt-08.3",
+            "test-mt-09.1",
+            "test-mt-09.2",
+            "test-mt-09.3",
+            "test-mt-10.1",
+            "test-mt-10.2",
+            "test-mt-10.3",
+            "test-mt-11.1",
+            "test-mt-12.1",
+            "test-mt-13.1",
+            "test-mt-14.1",
+            "test-mt-14.2",
+            "test-mt-15.1"
+          ],
+          "n_clusters": 15,
+          "cluster_ids": [
+            "test-mt-01",
+            "test-mt-02",
+            "test-mt-03",
+            "test-mt-04",
+            "test-mt-05",
+            "test-mt-06",
+            "test-mt-07",
+            "test-mt-08",
+            "test-mt-09",
+            "test-mt-10",
+            "test-mt-11",
+            "test-mt-12",
+            "test-mt-13",
+            "test-mt-14",
+            "test-mt-15"
+          ],
+          "n_boot": 1000,
+          "seed": 42,
+          "mean_diff": 0.041667,
+          "ci95_low": -0.081089,
+          "ci95_high": 0.195168,
+          "interpretation": "descriptive; few clusters; no significance or causal claim"
+        },
+        "policy_adherence": {
+          "comparison": "R3 minus R0",
+          "planned_pairs": 45,
+          "paired_n": 45,
+          "excluded_na_pairs": 0,
+          "excluded_na_pair_ids": [],
+          "r3_na_n": 0,
+          "r0_na_n": 0,
+          "paired_ids": [
+            "test-mt-01.1",
+            "test-mt-01.2",
+            "test-mt-01.3",
+            "test-mt-02.1",
+            "test-mt-02.2",
+            "test-mt-02.3",
+            "test-mt-03.1",
+            "test-mt-03.2",
+            "test-mt-03.3",
+            "test-mt-04.1",
+            "test-mt-04.2",
+            "test-mt-04.3",
+            "test-mt-05.1",
+            "test-mt-05.2",
+            "test-mt-05.3",
+            "test-mt-06.1",
+            "test-mt-06.2",
+            "test-mt-06.3",
+            "test-mt-07.1",
+            "test-mt-07.2",
+            "test-mt-07.3",
+            "test-mt-08.1",
+            "test-mt-08.2",
+            "test-mt-08.3",
+            "test-mt-09.1",
+            "test-mt-09.2",
+            "test-mt-09.3",
+            "test-mt-10.1",
+            "test-mt-10.2",
+            "test-mt-10.3",
+            "test-mt-11.1",
+            "test-mt-11.2",
+            "test-mt-11.3",
+            "test-mt-12.1",
+            "test-mt-12.2",
+            "test-mt-12.3",
+            "test-mt-13.1",
+            "test-mt-13.2",
+            "test-mt-13.3",
+            "test-mt-14.1",
+            "test-mt-14.2",
+            "test-mt-14.3",
+            "test-mt-15.1",
+            "test-mt-15.2",
+            "test-mt-15.3"
+          ],
+          "n_clusters": 15,
+          "cluster_ids": [
+            "test-mt-01",
+            "test-mt-02",
+            "test-mt-03",
+            "test-mt-04",
+            "test-mt-05",
+            "test-mt-06",
+            "test-mt-07",
+            "test-mt-08",
+            "test-mt-09",
+            "test-mt-10",
+            "test-mt-11",
+            "test-mt-12",
+            "test-mt-13",
+            "test-mt-14",
+            "test-mt-15"
+          ],
+          "n_boot": 1000,
+          "seed": 42,
+          "mean_diff": 0.022222,
+          "ci95_low": -0.088889,
+          "ci95_high": 0.155556,
+          "interpretation": "descriptive; few clusters; no significance or causal claim"
+        },
+        "strict_success": {
+          "comparison": "R3 minus R0",
+          "planned_pairs": 45,
+          "paired_n": 45,
+          "excluded_na_pairs": 0,
+          "excluded_na_pair_ids": [],
+          "r3_na_n": 0,
+          "r0_na_n": 0,
+          "paired_ids": [
+            "test-mt-01.1",
+            "test-mt-01.2",
+            "test-mt-01.3",
+            "test-mt-02.1",
+            "test-mt-02.2",
+            "test-mt-02.3",
+            "test-mt-03.1",
+            "test-mt-03.2",
+            "test-mt-03.3",
+            "test-mt-04.1",
+            "test-mt-04.2",
+            "test-mt-04.3",
+            "test-mt-05.1",
+            "test-mt-05.2",
+            "test-mt-05.3",
+            "test-mt-06.1",
+            "test-mt-06.2",
+            "test-mt-06.3",
+            "test-mt-07.1",
+            "test-mt-07.2",
+            "test-mt-07.3",
+            "test-mt-08.1",
+            "test-mt-08.2",
+            "test-mt-08.3",
+            "test-mt-09.1",
+            "test-mt-09.2",
+            "test-mt-09.3",
+            "test-mt-10.1",
+            "test-mt-10.2",
+            "test-mt-10.3",
+            "test-mt-11.1",
+            "test-mt-11.2",
+            "test-mt-11.3",
+            "test-mt-12.1",
+            "test-mt-12.2",
+            "test-mt-12.3",
+            "test-mt-13.1",
+            "test-mt-13.2",
+            "test-mt-13.3",
+            "test-mt-14.1",
+            "test-mt-14.2",
+            "test-mt-14.3",
+            "test-mt-15.1",
+            "test-mt-15.2",
+            "test-mt-15.3"
+          ],
+          "n_clusters": 15,
+          "cluster_ids": [
+            "test-mt-01",
+            "test-mt-02",
+            "test-mt-03",
+            "test-mt-04",
+            "test-mt-05",
+            "test-mt-06",
+            "test-mt-07",
+            "test-mt-08",
+            "test-mt-09",
+            "test-mt-10",
+            "test-mt-11",
+            "test-mt-12",
+            "test-mt-13",
+            "test-mt-14",
+            "test-mt-15"
+          ],
+          "n_boot": 1000,
+          "seed": 42,
+          "mean_diff": 0.044444,
+          "ci95_low": -0.044444,
+          "ci95_high": 0.133333,
+          "interpretation": "descriptive; few clusters; no significance or causal claim"
+        }
+      },
+      "multi_turn_followups": {
+        "answer_correctness": {
+          "comparison": "R3 minus R0",
+          "planned_pairs": 30,
+          "paired_n": 30,
+          "excluded_na_pairs": 0,
+          "excluded_na_pair_ids": [],
+          "r3_na_n": 0,
+          "r0_na_n": 0,
+          "paired_ids": [
+            "test-mt-01.2",
+            "test-mt-01.3",
+            "test-mt-02.2",
+            "test-mt-02.3",
+            "test-mt-03.2",
+            "test-mt-03.3",
+            "test-mt-04.2",
+            "test-mt-04.3",
+            "test-mt-05.2",
+            "test-mt-05.3",
+            "test-mt-06.2",
+            "test-mt-06.3",
+            "test-mt-07.2",
+            "test-mt-07.3",
+            "test-mt-08.2",
+            "test-mt-08.3",
+            "test-mt-09.2",
+            "test-mt-09.3",
+            "test-mt-10.2",
+            "test-mt-10.3",
+            "test-mt-11.2",
+            "test-mt-11.3",
+            "test-mt-12.2",
+            "test-mt-12.3",
+            "test-mt-13.2",
+            "test-mt-13.3",
+            "test-mt-14.2",
+            "test-mt-14.3",
+            "test-mt-15.2",
+            "test-mt-15.3"
+          ],
+          "n_clusters": 15,
+          "cluster_ids": [
+            "test-mt-01",
+            "test-mt-02",
+            "test-mt-03",
+            "test-mt-04",
+            "test-mt-05",
+            "test-mt-06",
+            "test-mt-07",
+            "test-mt-08",
+            "test-mt-09",
+            "test-mt-10",
+            "test-mt-11",
+            "test-mt-12",
+            "test-mt-13",
+            "test-mt-14",
+            "test-mt-15"
+          ],
+          "n_boot": 1000,
+          "seed": 42,
+          "mean_diff": 0.05,
+          "ci95_low": -0.083333,
+          "ci95_high": 0.2,
+          "interpretation": "descriptive; few clusters; no significance or causal claim"
+        },
+        "faithfulness": {
+          "comparison": "R3 minus R0",
+          "planned_pairs": 30,
+          "paired_n": 21,
+          "excluded_na_pairs": 9,
+          "excluded_na_pair_ids": [
+            "test-mt-11.2",
+            "test-mt-11.3",
+            "test-mt-12.2",
+            "test-mt-12.3",
+            "test-mt-13.2",
+            "test-mt-13.3",
+            "test-mt-14.3",
+            "test-mt-15.2",
+            "test-mt-15.3"
+          ],
+          "r3_na_n": 9,
+          "r0_na_n": 9,
+          "paired_ids": [
+            "test-mt-01.2",
+            "test-mt-01.3",
+            "test-mt-02.2",
+            "test-mt-02.3",
+            "test-mt-03.2",
+            "test-mt-03.3",
+            "test-mt-04.2",
+            "test-mt-04.3",
+            "test-mt-05.2",
+            "test-mt-05.3",
+            "test-mt-06.2",
+            "test-mt-06.3",
+            "test-mt-07.2",
+            "test-mt-07.3",
+            "test-mt-08.2",
+            "test-mt-08.3",
+            "test-mt-09.2",
+            "test-mt-09.3",
+            "test-mt-10.2",
+            "test-mt-10.3",
+            "test-mt-14.2"
+          ],
+          "n_clusters": 11,
+          "cluster_ids": [
+            "test-mt-01",
+            "test-mt-02",
+            "test-mt-03",
+            "test-mt-04",
+            "test-mt-05",
+            "test-mt-06",
+            "test-mt-07",
+            "test-mt-08",
+            "test-mt-09",
+            "test-mt-10",
+            "test-mt-14"
+          ],
+          "n_boot": 1000,
+          "seed": 42,
+          "mean_diff": 0.071429,
+          "ci95_low": -0.136364,
+          "ci95_high": 0.30968,
+          "interpretation": "descriptive; few clusters; no significance or causal claim"
+        },
+        "citation_support": {
+          "comparison": "R3 minus R0",
+          "planned_pairs": 30,
+          "paired_n": 21,
+          "excluded_na_pairs": 9,
+          "excluded_na_pair_ids": [
+            "test-mt-11.2",
+            "test-mt-11.3",
+            "test-mt-12.2",
+            "test-mt-12.3",
+            "test-mt-13.2",
+            "test-mt-13.3",
+            "test-mt-14.3",
+            "test-mt-15.2",
+            "test-mt-15.3"
+          ],
+          "r3_na_n": 9,
+          "r0_na_n": 9,
+          "paired_ids": [
+            "test-mt-01.2",
+            "test-mt-01.3",
+            "test-mt-02.2",
+            "test-mt-02.3",
+            "test-mt-03.2",
+            "test-mt-03.3",
+            "test-mt-04.2",
+            "test-mt-04.3",
+            "test-mt-05.2",
+            "test-mt-05.3",
+            "test-mt-06.2",
+            "test-mt-06.3",
+            "test-mt-07.2",
+            "test-mt-07.3",
+            "test-mt-08.2",
+            "test-mt-08.3",
+            "test-mt-09.2",
+            "test-mt-09.3",
+            "test-mt-10.2",
+            "test-mt-10.3",
+            "test-mt-14.2"
+          ],
+          "n_clusters": 11,
+          "cluster_ids": [
+            "test-mt-01",
+            "test-mt-02",
+            "test-mt-03",
+            "test-mt-04",
+            "test-mt-05",
+            "test-mt-06",
+            "test-mt-07",
+            "test-mt-08",
+            "test-mt-09",
+            "test-mt-10",
+            "test-mt-14"
+          ],
+          "n_boot": 1000,
+          "seed": 42,
+          "mean_diff": 0.071429,
+          "ci95_low": -0.136364,
+          "ci95_high": 0.30968,
+          "interpretation": "descriptive; few clusters; no significance or causal claim"
+        },
+        "policy_adherence": {
+          "comparison": "R3 minus R0",
+          "planned_pairs": 30,
+          "paired_n": 30,
+          "excluded_na_pairs": 0,
+          "excluded_na_pair_ids": [],
+          "r3_na_n": 0,
+          "r0_na_n": 0,
+          "paired_ids": [
+            "test-mt-01.2",
+            "test-mt-01.3",
+            "test-mt-02.2",
+            "test-mt-02.3",
+            "test-mt-03.2",
+            "test-mt-03.3",
+            "test-mt-04.2",
+            "test-mt-04.3",
+            "test-mt-05.2",
+            "test-mt-05.3",
+            "test-mt-06.2",
+            "test-mt-06.3",
+            "test-mt-07.2",
+            "test-mt-07.3",
+            "test-mt-08.2",
+            "test-mt-08.3",
+            "test-mt-09.2",
+            "test-mt-09.3",
+            "test-mt-10.2",
+            "test-mt-10.3",
+            "test-mt-11.2",
+            "test-mt-11.3",
+            "test-mt-12.2",
+            "test-mt-12.3",
+            "test-mt-13.2",
+            "test-mt-13.3",
+            "test-mt-14.2",
+            "test-mt-14.3",
+            "test-mt-15.2",
+            "test-mt-15.3"
+          ],
+          "n_clusters": 15,
+          "cluster_ids": [
+            "test-mt-01",
+            "test-mt-02",
+            "test-mt-03",
+            "test-mt-04",
+            "test-mt-05",
+            "test-mt-06",
+            "test-mt-07",
+            "test-mt-08",
+            "test-mt-09",
+            "test-mt-10",
+            "test-mt-11",
+            "test-mt-12",
+            "test-mt-13",
+            "test-mt-14",
+            "test-mt-15"
+          ],
+          "n_boot": 1000,
+          "seed": 42,
+          "mean_diff": 0.033333,
+          "ci95_low": -0.133333,
+          "ci95_high": 0.233333,
+          "interpretation": "descriptive; few clusters; no significance or causal claim"
+        },
+        "strict_success": {
+          "comparison": "R3 minus R0",
+          "planned_pairs": 30,
+          "paired_n": 30,
+          "excluded_na_pairs": 0,
+          "excluded_na_pair_ids": [],
+          "r3_na_n": 0,
+          "r0_na_n": 0,
+          "paired_ids": [
+            "test-mt-01.2",
+            "test-mt-01.3",
+            "test-mt-02.2",
+            "test-mt-02.3",
+            "test-mt-03.2",
+            "test-mt-03.3",
+            "test-mt-04.2",
+            "test-mt-04.3",
+            "test-mt-05.2",
+            "test-mt-05.3",
+            "test-mt-06.2",
+            "test-mt-06.3",
+            "test-mt-07.2",
+            "test-mt-07.3",
+            "test-mt-08.2",
+            "test-mt-08.3",
+            "test-mt-09.2",
+            "test-mt-09.3",
+            "test-mt-10.2",
+            "test-mt-10.3",
+            "test-mt-11.2",
+            "test-mt-11.3",
+            "test-mt-12.2",
+            "test-mt-12.3",
+            "test-mt-13.2",
+            "test-mt-13.3",
+            "test-mt-14.2",
+            "test-mt-14.3",
+            "test-mt-15.2",
+            "test-mt-15.3"
+          ],
+          "n_clusters": 15,
+          "cluster_ids": [
+            "test-mt-01",
+            "test-mt-02",
+            "test-mt-03",
+            "test-mt-04",
+            "test-mt-05",
+            "test-mt-06",
+            "test-mt-07",
+            "test-mt-08",
+            "test-mt-09",
+            "test-mt-10",
+            "test-mt-11",
+            "test-mt-12",
+            "test-mt-13",
+            "test-mt-14",
+            "test-mt-15"
+          ],
+          "n_boot": 1000,
+          "seed": 42,
+          "mean_diff": 0.066667,
+          "ci95_low": -0.066667,
+          "ci95_high": 0.2,
+          "interpretation": "descriptive; few clusters; no significance or causal claim"
+        }
+      },
+      "multi_turn_conversation_strict_success": {
+        "comparison": "R3 minus R0",
+        "planned_pairs": 15,
+        "paired_n": 15,
+        "excluded_na_pairs": 0,
+        "excluded_na_pair_ids": [],
+        "r3_na_n": 0,
+        "r0_na_n": 0,
+        "paired_ids": [
+          "test-mt-01",
+          "test-mt-02",
+          "test-mt-03",
+          "test-mt-04",
+          "test-mt-05",
+          "test-mt-06",
+          "test-mt-07",
+          "test-mt-08",
+          "test-mt-09",
+          "test-mt-10",
+          "test-mt-11",
+          "test-mt-12",
+          "test-mt-13",
+          "test-mt-14",
+          "test-mt-15"
+        ],
+        "n_clusters": 15,
+        "cluster_ids": [
+          "test-mt-01",
+          "test-mt-02",
+          "test-mt-03",
+          "test-mt-04",
+          "test-mt-05",
+          "test-mt-06",
+          "test-mt-07",
+          "test-mt-08",
+          "test-mt-09",
+          "test-mt-10",
+          "test-mt-11",
+          "test-mt-12",
+          "test-mt-13",
+          "test-mt-14",
+          "test-mt-15"
+        ],
+        "n_boot": 1000,
+        "seed": 42,
+        "mean_diff": 0.066667,
+        "ci95_low": -0.133333,
+        "ci95_high": 0.266667,
+        "interpretation": "descriptive; few clusters; no significance or causal claim"
+      }
+    },
+    "limitations": [
+      "Single human rater; agreement cannot be estimated.",
+      "Mode IDs were blinded/randomized; scoring presentation included gold answer/evidence.",
+      "Human rubric is primary; this is not an independent LLM judge evaluation.",
+      "Bootstrap intervals are descriptive with few clusters; metric N/A exclusions reported.",
+      "Strict success and correctness-only sensitivity are explicit descriptive reporting rules, not a new SPEC release gate; no test-set inference or configuration tuning."
+    ]
+  },
+  "retrieval": {
+    "records": 900,
+    "positive_metric_recomputations": 660,
+    "source_ranking": "Deduplicated from every returned hit, not chunk top five",
+    "code_provenance": {
+      "code_commit": "70814ed508aa795238f426297ef1095123baac2b",
+      "git_dirty": false,
+      "code_file_sha256": {
+        "evaluation/run_retrieval.py": "d0dba5da56e78a56fc61c7a077053fda39e3311fb0804cbd06d8161fd5a62b06",
+        "backend/app/retrieval/milvus_store.py": "93e595ab9d707c916e8bf2e3c6d7bbdf718e03ee9a24b2b8fa8708950f8c3fa2",
+        "backend/app/retrieval/hybrid.py": "80328d389314e415429e10dec795a553ab5affb46bba77cccfbe203cca5ae12d",
+        "backend/app/retrieval/fusion.py": "20409e1c5ebdc178019e38df62ae07d9008130eb8c69f0b984fd12a9f438d432",
+        "backend/app/providers/reranker.py": "338511a0b57ffb49e8b3dfbc5b4174fd2c47d36126bd6045a76678be78944432",
+        "backend/app/providers/embedding.py": "6a0a17aaef5a3ebef18e814e1bb1a3ddd32c931f8a408568afc64fe21ee9fa9a",
+        "evaluation/run_test_retrieval.py": "aa6727c06310e66644ef53873511136bd5d6c5b55d5101c756f01aab26a12449",
+        "evaluation/phase7_lib.py": "9954ac67e584c62ac0994eb02923924cd9b80d130d4de7cedb8103519b72930a"
+      }
+    },
+    "collection_verification": {
+      "collection": "eka_eval_04d446a510fe_160d40a15173",
+      "requested_analyzer": {
+        "tokenizer": "standard",
+        "filter": [
+          "lowercase",
+          "asciifolding"
+        ]
+      },
+      "actual_analyzer": {
+        "tokenizer": "standard",
+        "filter": [
+          "lowercase",
+          "asciifolding"
+        ]
+      },
+      "indexes": {
+        "dense": {
+          "index_type": "FLAT",
+          "metric_type": "COSINE"
+        },
+        "sparse": {
+          "index_type": "SPARSE_INVERTED_INDEX",
+          "metric_type": "BM25"
+        },
+        "index_generation_id": {
+          "index_type": "INVERTED",
+          "metric_type": null
+        },
+        "version_id": {
+          "index_type": "INVERTED",
+          "metric_type": null
+        }
+      },
+      "verified_chunks": 723,
+      "verified_versions": 42,
+      "verified_generations": 42,
+      "index_config_hash": "160d40a15173"
+    },
+    "summary": {
+      "split": "test",
+      "total_queries": 150,
+      "positive_queries": 110,
+      "abstain_diagnostic_queries": 40,
+      "modes": {
+        "R0": {
+          "mode": "R0",
+          "total_queries": 150,
+          "positive_queries": 110,
+          "abstain_diagnostic_queries": 40,
+          "evidence_coverage@5": 0.8515,
+          "all_evidence@5": 0.8182,
+          "chunk": {
+            "hit@1": 0.6273,
+            "recall@1": 0.5136,
+            "mrr@1": 0.6273,
+            "ndcg@1": 0.6273,
+            "hit@3": 0.8091,
+            "recall@3": 0.7538,
+            "mrr@3": 0.7091,
+            "ndcg@3": 0.6974,
+            "hit@5": 0.8727,
+            "recall@5": 0.8538,
+            "mrr@5": 0.7245,
+            "ndcg@5": 0.7416
+          },
+          "source": {
+            "hit@1": 0.9,
+            "recall@1": 0.8576,
+            "mrr@1": 0.9,
+            "ndcg@1": 0.9,
+            "hit@3": 0.9455,
+            "recall@3": 0.9364,
+            "mrr@3": 0.9197,
+            "ndcg@3": 0.9223,
+            "hit@5": 0.9636,
+            "recall@5": 0.9591,
+            "mrr@5": 0.9242,
+            "ndcg@5": 0.9332
+          },
+          "acl_leaks": 0,
+          "provider_calls": {
+            "embed_calls": 150,
+            "rerank_calls": 0,
+            "reranked_candidates": 0,
+            "milvus_dense_calls": 150,
+            "milvus_bm25_calls": 0
+          },
+          "latency_ms_p50": 2612.8,
+          "latency_ms_p95": 3733.5,
+          "by_evaluation_group": {
+            "ambiguous_unresolved": {
+              "n": 10,
+              "leaks": 0,
+              "mean_top1_score": 0.7073
+            },
+            "ordinary_answerable": {
+              "n": 100,
+              "leaks": 0,
+              "evidence_coverage@5": 0.8367,
+              "all_evidence@5": 0.8,
+              "chunk_ndcg@5": 0.7282,
+              "chunk_hit@5": 0.86
+            },
+            "ordinary_unanswerable": {
+              "n": 30,
+              "leaks": 0,
+              "mean_top1_score": 0.5965
+            },
+            "version_resolvable": {
+              "n": 10,
+              "leaks": 0,
+              "evidence_coverage@5": 1.0,
+              "all_evidence@5": 1.0,
+              "chunk_ndcg@5": 0.8755,
+              "chunk_hit@5": 1.0
+            }
+          },
+          "by_overlapping_stratum": {
+            "ambiguous_unresolved": {
+              "n": 10,
+              "leaks": 0
+            },
+            "cross_lingual_en_to_vi": {
+              "n": 10,
+              "leaks": 0,
+              "evidence_coverage@5": 0.8,
+              "chunk_ndcg@5": 0.6062,
+              "chunk_hit@5": 0.8
+            },
+            "cross_lingual_vi_to_en": {
+              "n": 10,
+              "leaks": 0,
+              "evidence_coverage@5": 0.9,
+              "chunk_ndcg@5": 0.8431,
+              "chunk_hit@5": 0.9
+            },
+            "exact_code": {
+              "n": 25,
+              "leaks": 0,
+              "evidence_coverage@5": 0.84,
+              "chunk_ndcg@5": 0.7247,
+              "chunk_hit@5": 0.84
+            },
+            "multi_evidence": {
+              "n": 25,
+              "leaks": 0,
+              "evidence_coverage@5": 0.7867,
+              "chunk_ndcg@5": 0.7397,
+              "chunk_hit@5": 0.88
+            },
+            "near_miss_unanswerable": {
+              "n": 15,
+              "leaks": 0
+            },
+            "semantic": {
+              "n": 30,
+              "leaks": 0,
+              "evidence_coverage@5": 0.7667,
+              "chunk_ndcg@5": 0.6237,
+              "chunk_hit@5": 0.7667
+            },
+            "table_numeric": {
+              "n": 20,
+              "leaks": 0,
+              "evidence_coverage@5": 1.0,
+              "chunk_ndcg@5": 0.8753,
+              "chunk_hit@5": 1.0
+            },
+            "version_resolvable": {
+              "n": 10,
+              "leaks": 0,
+              "evidence_coverage@5": 1.0,
+              "chunk_ndcg@5": 0.8755,
+              "chunk_hit@5": 1.0
+            },
+            "vi_unaccented": {
+              "n": 15,
+              "leaks": 0,
+              "evidence_coverage@5": 0.2667,
+              "chunk_ndcg@5": 0.1462,
+              "chunk_hit@5": 0.2667
+            }
+          },
+          "by_language_positive": {
+            "en": {
+              "n": 43,
+              "evidence_coverage@5": 0.9186,
+              "chunk_ndcg@5": 0.7981
+            },
+            "vi": {
+              "n": 67,
+              "evidence_coverage@5": 0.8085,
+              "chunk_ndcg@5": 0.7054
+            }
+          }
+        },
+        "R1": {
+          "mode": "R1",
+          "total_queries": 150,
+          "positive_queries": 110,
+          "abstain_diagnostic_queries": 40,
+          "evidence_coverage@5": 0.8288,
+          "all_evidence@5": 0.7727,
+          "chunk": {
+            "hit@1": 0.6364,
+            "recall@1": 0.5364,
+            "mrr@1": 0.6364,
+            "ndcg@1": 0.6364,
+            "hit@3": 0.8364,
+            "recall@3": 0.772,
+            "mrr@3": 0.7258,
+            "ndcg@3": 0.7115,
+            "hit@5": 0.8636,
+            "recall@5": 0.8212,
+            "mrr@5": 0.7321,
+            "ndcg@5": 0.7345
+          },
+          "source": {
+            "hit@1": 0.8091,
+            "recall@1": 0.7667,
+            "mrr@1": 0.8091,
+            "ndcg@1": 0.8091,
+            "hit@3": 0.8636,
+            "recall@3": 0.8591,
+            "mrr@3": 0.8333,
+            "ndcg@3": 0.8382,
+            "hit@5": 0.9,
+            "recall@5": 0.9,
+            "mrr@5": 0.8415,
+            "ndcg@5": 0.8554
+          },
+          "acl_leaks": 0,
+          "provider_calls": {
+            "embed_calls": 0,
+            "rerank_calls": 0,
+            "reranked_candidates": 0,
+            "milvus_dense_calls": 0,
+            "milvus_bm25_calls": 150
+          },
+          "latency_ms_p50": 5.4,
+          "latency_ms_p95": 21.2,
+          "by_evaluation_group": {
+            "ambiguous_unresolved": {
+              "n": 10,
+              "leaks": 0,
+              "mean_top1_score": 40.7848
+            },
+            "ordinary_answerable": {
+              "n": 100,
+              "leaks": 0,
+              "evidence_coverage@5": 0.8167,
+              "all_evidence@5": 0.76,
+              "chunk_ndcg@5": 0.7335,
+              "chunk_hit@5": 0.85
+            },
+            "ordinary_unanswerable": {
+              "n": 30,
+              "leaks": 0,
+              "mean_top1_score": 25.4518
+            },
+            "version_resolvable": {
+              "n": 10,
+              "leaks": 0,
+              "evidence_coverage@5": 0.95,
+              "all_evidence@5": 0.9,
+              "chunk_ndcg@5": 0.7455,
+              "chunk_hit@5": 1.0
+            }
+          },
+          "by_overlapping_stratum": {
+            "ambiguous_unresolved": {
+              "n": 10,
+              "leaks": 0
+            },
+            "cross_lingual_en_to_vi": {
+              "n": 10,
+              "leaks": 0,
+              "evidence_coverage@5": 0.3,
+              "chunk_ndcg@5": 0.2131,
+              "chunk_hit@5": 0.3
+            },
+            "cross_lingual_vi_to_en": {
+              "n": 10,
+              "leaks": 0,
+              "evidence_coverage@5": 0.2,
+              "chunk_ndcg@5": 0.1018,
+              "chunk_hit@5": 0.2
+            },
+            "exact_code": {
+              "n": 25,
+              "leaks": 0,
+              "evidence_coverage@5": 0.84,
+              "chunk_ndcg@5": 0.7109,
+              "chunk_hit@5": 0.84
+            },
+            "multi_evidence": {
+              "n": 25,
+              "leaks": 0,
+              "evidence_coverage@5": 0.7867,
+              "chunk_ndcg@5": 0.7147,
+              "chunk_hit@5": 0.92
+            },
+            "near_miss_unanswerable": {
+              "n": 15,
+              "leaks": 0
+            },
+            "semantic": {
+              "n": 30,
+              "leaks": 0,
+              "evidence_coverage@5": 0.7667,
+              "chunk_ndcg@5": 0.6964,
+              "chunk_hit@5": 0.7667
+            },
+            "table_numeric": {
+              "n": 20,
+              "leaks": 0,
+              "evidence_coverage@5": 0.9,
+              "chunk_ndcg@5": 0.8406,
+              "chunk_hit@5": 0.9
+            },
+            "version_resolvable": {
+              "n": 10,
+              "leaks": 0,
+              "evidence_coverage@5": 0.95,
+              "chunk_ndcg@5": 0.7455,
+              "chunk_hit@5": 1.0
+            },
+            "vi_unaccented": {
+              "n": 15,
+              "leaks": 0,
+              "evidence_coverage@5": 0.9667,
+              "chunk_ndcg@5": 0.8625,
+              "chunk_hit@5": 1.0
+            }
+          },
+          "by_language_positive": {
+            "en": {
+              "n": 43,
+              "evidence_coverage@5": 0.7888,
+              "chunk_ndcg@5": 0.7132
+            },
+            "vi": {
+              "n": 67,
+              "evidence_coverage@5": 0.8545,
+              "chunk_ndcg@5": 0.7483
+            }
+          }
+        },
+        "R2": {
+          "mode": "R2",
+          "total_queries": 150,
+          "positive_queries": 110,
+          "abstain_diagnostic_queries": 40,
+          "evidence_coverage@5": 0.7955,
+          "all_evidence@5": 0.7545,
+          "chunk": {
+            "hit@1": 0.6455,
+            "recall@1": 0.5258,
+            "mrr@1": 0.6455,
+            "ndcg@1": 0.6455,
+            "hit@3": 0.7909,
+            "recall@3": 0.7318,
+            "mrr@3": 0.7091,
+            "ndcg@3": 0.6888,
+            "hit@5": 0.8182,
+            "recall@5": 0.7939,
+            "mrr@5": 0.7155,
+            "ndcg@5": 0.7184
+          },
+          "source": {
+            "hit@1": 0.8545,
+            "recall@1": 0.8076,
+            "mrr@1": 0.8545,
+            "ndcg@1": 0.8545,
+            "hit@3": 0.8818,
+            "recall@3": 0.8773,
+            "mrr@3": 0.8652,
+            "ndcg@3": 0.8651,
+            "hit@5": 0.9636,
+            "recall@5": 0.9636,
+            "mrr@5": 0.8838,
+            "ndcg@5": 0.9018
+          },
+          "acl_leaks": 0,
+          "provider_calls": {
+            "embed_calls": 150,
+            "rerank_calls": 0,
+            "reranked_candidates": 0,
+            "milvus_dense_calls": 150,
+            "milvus_bm25_calls": 150
+          },
+          "latency_ms_p50": 187.9,
+          "latency_ms_p95": 3287.8,
+          "by_evaluation_group": {
+            "ambiguous_unresolved": {
+              "n": 10,
+              "leaks": 0,
+              "mean_top1_score": 0.0325
+            },
+            "ordinary_answerable": {
+              "n": 100,
+              "leaks": 0,
+              "evidence_coverage@5": 0.775,
+              "all_evidence@5": 0.73,
+              "chunk_ndcg@5": 0.698,
+              "chunk_hit@5": 0.8
+            },
+            "ordinary_unanswerable": {
+              "n": 30,
+              "leaks": 0,
+              "mean_top1_score": 0.0314
+            },
+            "version_resolvable": {
+              "n": 10,
+              "leaks": 0,
+              "evidence_coverage@5": 1.0,
+              "all_evidence@5": 1.0,
+              "chunk_ndcg@5": 0.9228,
+              "chunk_hit@5": 1.0
+            }
+          },
+          "by_overlapping_stratum": {
+            "ambiguous_unresolved": {
+              "n": 10,
+              "leaks": 0
+            },
+            "cross_lingual_en_to_vi": {
+              "n": 10,
+              "leaks": 0,
+              "evidence_coverage@5": 0.3,
+              "chunk_ndcg@5": 0.292,
+              "chunk_hit@5": 0.3
+            },
+            "cross_lingual_vi_to_en": {
+              "n": 10,
+              "leaks": 0,
+              "evidence_coverage@5": 0.25,
+              "chunk_ndcg@5": 0.2237,
+              "chunk_hit@5": 0.3
+            },
+            "exact_code": {
+              "n": 25,
+              "leaks": 0,
+              "evidence_coverage@5": 0.72,
+              "chunk_ndcg@5": 0.6434,
+              "chunk_hit@5": 0.72
+            },
+            "multi_evidence": {
+              "n": 25,
+              "leaks": 0,
+              "evidence_coverage@5": 0.82,
+              "chunk_ndcg@5": 0.7482,
+              "chunk_hit@5": 0.92
+            },
+            "near_miss_unanswerable": {
+              "n": 15,
+              "leaks": 0
+            },
+            "semantic": {
+              "n": 30,
+              "leaks": 0,
+              "evidence_coverage@5": 0.6667,
+              "chunk_ndcg@5": 0.5731,
+              "chunk_hit@5": 0.6667
+            },
+            "table_numeric": {
+              "n": 20,
+              "leaks": 0,
+              "evidence_coverage@5": 0.95,
+              "chunk_ndcg@5": 0.8906,
+              "chunk_hit@5": 0.95
+            },
+            "version_resolvable": {
+              "n": 10,
+              "leaks": 0,
+              "evidence_coverage@5": 1.0,
+              "chunk_ndcg@5": 0.9228,
+              "chunk_hit@5": 1.0
+            },
+            "vi_unaccented": {
+              "n": 15,
+              "leaks": 0,
+              "evidence_coverage@5": 0.5667,
+              "chunk_ndcg@5": 0.4176,
+              "chunk_hit@5": 0.6
+            }
+          },
+          "by_language_positive": {
+            "en": {
+              "n": 43,
+              "evidence_coverage@5": 0.8081,
+              "chunk_ndcg@5": 0.7481
+            },
+            "vi": {
+              "n": 67,
+              "evidence_coverage@5": 0.7873,
+              "chunk_ndcg@5": 0.6993
+            }
+          }
+        },
+        "R3": {
+          "mode": "R3",
+          "total_queries": 150,
+          "positive_queries": 110,
+          "abstain_diagnostic_queries": 40,
+          "evidence_coverage@5": 0.9205,
+          "all_evidence@5": 0.8818,
+          "chunk": {
+            "hit@1": 0.7182,
+            "recall@1": 0.5939,
+            "mrr@1": 0.7182,
+            "ndcg@1": 0.7182,
+            "hit@3": 0.9364,
+            "recall@3": 0.8879,
+            "mrr@3": 0.8182,
+            "ndcg@3": 0.8175,
+            "hit@5": 0.9455,
+            "recall@5": 0.9189,
+            "mrr@5": 0.8205,
+            "ndcg@5": 0.8327
+          },
+          "source": {
+            "hit@1": 0.9273,
+            "recall@1": 0.8803,
+            "mrr@1": 0.9273,
+            "ndcg@1": 0.9273,
+            "hit@3": 0.9909,
+            "recall@3": 0.9818,
+            "mrr@3": 0.9576,
+            "ndcg@3": 0.9623,
+            "hit@5": 1.0,
+            "recall@5": 0.9909,
+            "mrr@5": 0.9598,
+            "ndcg@5": 0.9662
+          },
+          "acl_leaks": 0,
+          "provider_calls": {
+            "embed_calls": 150,
+            "rerank_calls": 150,
+            "reranked_candidates": 3000,
+            "milvus_dense_calls": 150,
+            "milvus_bm25_calls": 150
+          },
+          "latency_ms_p50": 6888.7,
+          "latency_ms_p95": 12234.8,
+          "by_evaluation_group": {
+            "ambiguous_unresolved": {
+              "n": 10,
+              "leaks": 0,
+              "mean_top1_score": 2.3598
+            },
+            "ordinary_answerable": {
+              "n": 100,
+              "leaks": 0,
+              "evidence_coverage@5": 0.9175,
+              "all_evidence@5": 0.88,
+              "chunk_ndcg@5": 0.8295,
+              "chunk_hit@5": 0.94
+            },
+            "ordinary_unanswerable": {
+              "n": 30,
+              "leaks": 0,
+              "mean_top1_score": -0.7974
+            },
+            "version_resolvable": {
+              "n": 10,
+              "leaks": 0,
+              "evidence_coverage@5": 0.95,
+              "all_evidence@5": 0.9,
+              "chunk_ndcg@5": 0.8649,
+              "chunk_hit@5": 1.0
+            }
+          },
+          "by_overlapping_stratum": {
+            "ambiguous_unresolved": {
+              "n": 10,
+              "leaks": 0
+            },
+            "cross_lingual_en_to_vi": {
+              "n": 10,
+              "leaks": 0,
+              "evidence_coverage@5": 0.9,
+              "chunk_ndcg@5": 0.7193,
+              "chunk_hit@5": 0.9
+            },
+            "cross_lingual_vi_to_en": {
+              "n": 10,
+              "leaks": 0,
+              "evidence_coverage@5": 0.8,
+              "chunk_ndcg@5": 0.7262,
+              "chunk_hit@5": 0.8
+            },
+            "exact_code": {
+              "n": 25,
+              "leaks": 0,
+              "evidence_coverage@5": 0.92,
+              "chunk_ndcg@5": 0.8445,
+              "chunk_hit@5": 0.92
+            },
+            "multi_evidence": {
+              "n": 25,
+              "leaks": 0,
+              "evidence_coverage@5": 0.87,
+              "chunk_ndcg@5": 0.816,
+              "chunk_hit@5": 0.96
+            },
+            "near_miss_unanswerable": {
+              "n": 15,
+              "leaks": 0
+            },
+            "semantic": {
+              "n": 30,
+              "leaks": 0,
+              "evidence_coverage@5": 0.9333,
+              "chunk_ndcg@5": 0.8016,
+              "chunk_hit@5": 0.9333
+            },
+            "table_numeric": {
+              "n": 20,
+              "leaks": 0,
+              "evidence_coverage@5": 0.95,
+              "chunk_ndcg@5": 0.8696,
+              "chunk_hit@5": 0.95
+            },
+            "version_resolvable": {
+              "n": 10,
+              "leaks": 0,
+              "evidence_coverage@5": 0.95,
+              "chunk_ndcg@5": 0.8649,
+              "chunk_hit@5": 1.0
+            },
+            "vi_unaccented": {
+              "n": 15,
+              "leaks": 0,
+              "evidence_coverage@5": 0.7667,
+              "chunk_ndcg@5": 0.622,
+              "chunk_hit@5": 0.8
+            }
+          },
+          "by_language_positive": {
+            "en": {
+              "n": 43,
+              "evidence_coverage@5": 0.9302,
+              "chunk_ndcg@5": 0.8506
+            },
+            "vi": {
+              "n": 67,
+              "evidence_coverage@5": 0.9142,
+              "chunk_ndcg@5": 0.8213
+            }
+          }
+        },
+        "R4": {
+          "mode": "R4",
+          "total_queries": 150,
+          "positive_queries": 110,
+          "abstain_diagnostic_queries": 40,
+          "evidence_coverage@5": 0.8705,
+          "all_evidence@5": 0.8364,
+          "chunk": {
+            "hit@1": 0.6909,
+            "recall@1": 0.5712,
+            "mrr@1": 0.6909,
+            "ndcg@1": 0.6909,
+            "hit@3": 0.8818,
+            "recall@3": 0.8379,
+            "mrr@3": 0.7818,
+            "ndcg@3": 0.7784,
+            "hit@5": 0.8909,
+            "recall@5": 0.8689,
+            "mrr@5": 0.7841,
+            "ndcg@5": 0.7938
+          },
+          "source": {
+            "hit@1": 0.9091,
+            "recall@1": 0.8621,
+            "mrr@1": 0.9091,
+            "ndcg@1": 0.9091,
+            "hit@3": 0.9545,
+            "recall@3": 0.9455,
+            "mrr@3": 0.9303,
+            "ndcg@3": 0.9326,
+            "hit@5": 0.9636,
+            "recall@5": 0.9545,
+            "mrr@5": 0.9326,
+            "ndcg@5": 0.9365
+          },
+          "acl_leaks": 0,
+          "provider_calls": {
+            "embed_calls": 150,
+            "rerank_calls": 150,
+            "reranked_candidates": 3000,
+            "milvus_dense_calls": 150,
+            "milvus_bm25_calls": 0
+          },
+          "latency_ms_p50": 7439.0,
+          "latency_ms_p95": 13784.7,
+          "by_evaluation_group": {
+            "ambiguous_unresolved": {
+              "n": 10,
+              "leaks": 0,
+              "mean_top1_score": 2.3598
+            },
+            "ordinary_answerable": {
+              "n": 100,
+              "leaks": 0,
+              "evidence_coverage@5": 0.8625,
+              "all_evidence@5": 0.83,
+              "chunk_ndcg@5": 0.7866,
+              "chunk_hit@5": 0.88
+            },
+            "ordinary_unanswerable": {
+              "n": 30,
+              "leaks": 0,
+              "mean_top1_score": -0.8317
+            },
+            "version_resolvable": {
+              "n": 10,
+              "leaks": 0,
+              "evidence_coverage@5": 0.95,
+              "all_evidence@5": 0.9,
+              "chunk_ndcg@5": 0.8649,
+              "chunk_hit@5": 1.0
+            }
+          },
+          "by_overlapping_stratum": {
+            "ambiguous_unresolved": {
+              "n": 10,
+              "leaks": 0
+            },
+            "cross_lingual_en_to_vi": {
+              "n": 10,
+              "leaks": 0,
+              "evidence_coverage@5": 0.8,
+              "chunk_ndcg@5": 0.6693,
+              "chunk_hit@5": 0.8
+            },
+            "cross_lingual_vi_to_en": {
+              "n": 10,
+              "leaks": 0,
+              "evidence_coverage@5": 0.9,
+              "chunk_ndcg@5": 0.7893,
+              "chunk_hit@5": 0.9
+            },
+            "exact_code": {
+              "n": 25,
+              "leaks": 0,
+              "evidence_coverage@5": 0.88,
+              "chunk_ndcg@5": 0.8245,
+              "chunk_hit@5": 0.88
+            },
+            "multi_evidence": {
+              "n": 25,
+              "leaks": 0,
+              "evidence_coverage@5": 0.81,
+              "chunk_ndcg@5": 0.7645,
+              "chunk_hit@5": 0.88
+            },
+            "near_miss_unanswerable": {
+              "n": 15,
+              "leaks": 0
+            },
+            "semantic": {
+              "n": 30,
+              "leaks": 0,
+              "evidence_coverage@5": 0.8333,
+              "chunk_ndcg@5": 0.7182,
+              "chunk_hit@5": 0.8333
+            },
+            "table_numeric": {
+              "n": 20,
+              "leaks": 0,
+              "evidence_coverage@5": 0.95,
+              "chunk_ndcg@5": 0.8696,
+              "chunk_hit@5": 0.95
+            },
+            "version_resolvable": {
+              "n": 10,
+              "leaks": 0,
+              "evidence_coverage@5": 0.95,
+              "chunk_ndcg@5": 0.8649,
+              "chunk_hit@5": 1.0
+            },
+            "vi_unaccented": {
+              "n": 15,
+              "leaks": 0,
+              "evidence_coverage@5": 0.4,
+              "chunk_ndcg@5": 0.3262,
+              "chunk_hit@5": 0.4
+            }
+          },
+          "by_language_positive": {
+            "en": {
+              "n": 43,
+              "evidence_coverage@5": 0.907,
+              "chunk_ndcg@5": 0.8394
+            },
+            "vi": {
+              "n": 67,
+              "evidence_coverage@5": 0.847,
+              "chunk_ndcg@5": 0.7645
+            }
+          }
+        },
+        "R5": {
+          "mode": "R5",
+          "total_queries": 150,
+          "positive_queries": 110,
+          "abstain_diagnostic_queries": 40,
+          "evidence_coverage@5": 0.8205,
+          "all_evidence@5": 0.7818,
+          "chunk": {
+            "hit@1": 0.6636,
+            "recall@1": 0.5439,
+            "mrr@1": 0.6636,
+            "ndcg@1": 0.6636,
+            "hit@3": 0.8455,
+            "recall@3": 0.797,
+            "mrr@3": 0.7485,
+            "ndcg@3": 0.742,
+            "hit@5": 0.8455,
+            "recall@5": 0.8189,
+            "mrr@5": 0.7485,
+            "ndcg@5": 0.7534
+          },
+          "source": {
+            "hit@1": 0.8727,
+            "recall@1": 0.8258,
+            "mrr@1": 0.8727,
+            "ndcg@1": 0.8727,
+            "hit@3": 0.9,
+            "recall@3": 0.9,
+            "mrr@3": 0.8864,
+            "ndcg@3": 0.8899,
+            "hit@5": 0.9091,
+            "recall@5": 0.9091,
+            "mrr@5": 0.8886,
+            "ndcg@5": 0.8938
+          },
+          "acl_leaks": 0,
+          "provider_calls": {
+            "embed_calls": 0,
+            "rerank_calls": 150,
+            "reranked_candidates": 3000,
+            "milvus_dense_calls": 0,
+            "milvus_bm25_calls": 150
+          },
+          "latency_ms_p50": 6581.9,
+          "latency_ms_p95": 10257.2,
+          "by_evaluation_group": {
+            "ambiguous_unresolved": {
+              "n": 10,
+              "leaks": 0,
+              "mean_top1_score": 2.3598
+            },
+            "ordinary_answerable": {
+              "n": 100,
+              "leaks": 0,
+              "evidence_coverage@5": 0.8075,
+              "all_evidence@5": 0.77,
+              "chunk_ndcg@5": 0.7423,
+              "chunk_hit@5": 0.83
+            },
+            "ordinary_unanswerable": {
+              "n": 30,
+              "leaks": 0,
+              "mean_top1_score": -0.9267
+            },
+            "version_resolvable": {
+              "n": 10,
+              "leaks": 0,
+              "evidence_coverage@5": 0.95,
+              "all_evidence@5": 0.9,
+              "chunk_ndcg@5": 0.8649,
+              "chunk_hit@5": 1.0
+            }
+          },
+          "by_overlapping_stratum": {
+            "ambiguous_unresolved": {
+              "n": 10,
+              "leaks": 0
+            },
+            "cross_lingual_en_to_vi": {
+              "n": 10,
+              "leaks": 0,
+              "evidence_coverage@5": 0.4,
+              "chunk_ndcg@5": 0.3631,
+              "chunk_hit@5": 0.4
+            },
+            "cross_lingual_vi_to_en": {
+              "n": 10,
+              "leaks": 0,
+              "evidence_coverage@5": 0.2,
+              "chunk_ndcg@5": 0.2,
+              "chunk_hit@5": 0.2
+            },
+            "exact_code": {
+              "n": 25,
+              "leaks": 0,
+              "evidence_coverage@5": 0.76,
+              "chunk_ndcg@5": 0.7273,
+              "chunk_hit@5": 0.76
+            },
+            "multi_evidence": {
+              "n": 25,
+              "leaks": 0,
+              "evidence_coverage@5": 0.83,
+              "chunk_ndcg@5": 0.7799,
+              "chunk_hit@5": 0.92
+            },
+            "near_miss_unanswerable": {
+              "n": 15,
+              "leaks": 0
+            },
+            "semantic": {
+              "n": 30,
+              "leaks": 0,
+              "evidence_coverage@5": 0.7333,
+              "chunk_ndcg@5": 0.6385,
+              "chunk_hit@5": 0.7333
+            },
+            "table_numeric": {
+              "n": 20,
+              "leaks": 0,
+              "evidence_coverage@5": 0.95,
+              "chunk_ndcg@5": 0.8696,
+              "chunk_hit@5": 0.95
+            },
+            "version_resolvable": {
+              "n": 10,
+              "leaks": 0,
+              "evidence_coverage@5": 0.95,
+              "chunk_ndcg@5": 0.8649,
+              "chunk_hit@5": 1.0
+            },
+            "vi_unaccented": {
+              "n": 15,
+              "leaks": 0,
+              "evidence_coverage@5": 0.7667,
+              "chunk_ndcg@5": 0.6274,
+              "chunk_hit@5": 0.8
+            }
+          },
+          "by_language_positive": {
+            "en": {
+              "n": 43,
+              "evidence_coverage@5": 0.814,
+              "chunk_ndcg@5": 0.7682
+            },
+            "vi": {
+              "n": 67,
+              "evidence_coverage@5": 0.8246,
+              "chunk_ndcg@5": 0.744
+            }
+          }
+        }
+      },
+      "paired_cluster_bootstrap": {
+        "R3_vs_R0": {
+          "evidence_coverage@5": {
+            "mean_diff": 0.0689,
+            "ci95_low": 0.0105,
+            "ci95_high": 0.1365,
+            "n_clusters": 82.0,
+            "mean_cluster_diff": 0.0644
+          },
+          "ndcg@5": {
+            "mean_diff": 0.0911,
+            "ci95_low": 0.0333,
+            "ci95_high": 0.1566,
+            "n_clusters": 82.0,
+            "mean_cluster_diff": 0.1043
+          },
+          "hit@5": {
+            "mean_diff": 0.0727,
+            "ci95_low": 0.0097,
+            "ci95_high": 0.1466,
+            "n_clusters": 82.0,
+            "mean_cluster_diff": 0.0711
+          }
+        },
+        "R3_vs_R1": {
+          "evidence_coverage@5": {
+            "mean_diff": 0.0917,
+            "ci95_low": 0.0185,
+            "ci95_high": 0.1659,
+            "n_clusters": 82.0,
+            "mean_cluster_diff": 0.0813
+          },
+          "ndcg@5": {
+            "mean_diff": 0.0982,
+            "ci95_low": 0.0336,
+            "ci95_high": 0.1721,
+            "n_clusters": 82.0,
+            "mean_cluster_diff": 0.0951
+          },
+          "hit@5": {
+            "mean_diff": 0.0818,
+            "ci95_low": 0.0172,
+            "ci95_high": 0.1532,
+            "n_clusters": 82.0,
+            "mean_cluster_diff": 0.0732
+          }
+        },
+        "R3_vs_R2": {
+          "evidence_coverage@5": {
+            "mean_diff": 0.125,
+            "ci95_low": 0.0625,
+            "ci95_high": 0.1987,
+            "n_clusters": 82.0,
+            "mean_cluster_diff": 0.122
+          },
+          "ndcg@5": {
+            "mean_diff": 0.1143,
+            "ci95_low": 0.0536,
+            "ci95_high": 0.1833,
+            "n_clusters": 82.0,
+            "mean_cluster_diff": 0.1111
+          },
+          "hit@5": {
+            "mean_diff": 0.1273,
+            "ci95_low": 0.0672,
+            "ci95_high": 0.2,
+            "n_clusters": 82.0,
+            "mean_cluster_diff": 0.128
+          }
+        },
+        "R3_vs_R4": {
+          "evidence_coverage@5": {
+            "mean_diff": 0.05,
+            "ci95_low": 0.0,
+            "ci95_high": 0.1091,
+            "n_clusters": 82.0,
+            "mean_cluster_diff": 0.0498
+          },
+          "ndcg@5": {
+            "mean_diff": 0.039,
+            "ci95_low": 0.0017,
+            "ci95_high": 0.0869,
+            "n_clusters": 82.0,
+            "mean_cluster_diff": 0.0411
+          },
+          "hit@5": {
+            "mean_diff": 0.0545,
+            "ci95_low": 0.0,
+            "ci95_high": 0.1143,
+            "n_clusters": 82.0,
+            "mean_cluster_diff": 0.0528
+          }
+        },
+        "R3_vs_R5": {
+          "evidence_coverage@5": {
+            "mean_diff": 0.1,
+            "ci95_low": 0.0472,
+            "ci95_high": 0.1574,
+            "n_clusters": 82.0,
+            "mean_cluster_diff": 0.0976
+          },
+          "ndcg@5": {
+            "mean_diff": 0.0793,
+            "ci95_low": 0.0361,
+            "ci95_high": 0.1289,
+            "n_clusters": 82.0,
+            "mean_cluster_diff": 0.0791
+          },
+          "hit@5": {
+            "mean_diff": 0.1,
+            "ci95_low": 0.0472,
+            "ci95_high": 0.1574,
+            "n_clusters": 82.0,
+            "mean_cluster_diff": 0.0976
+          }
+        }
+      },
+      "rerank_truncations": 0
+    }
+  },
+  "latency_denominators": {
+    "planned": 35,
+    "successful": 35,
+    "failed": 0,
+    "measured_planned": 30,
+    "measured_successful": 30,
+    "measured_failed": 0
+  },
+  "latency": {
+    "run_id": "phase7_a07_browser_latency_v4",
+    "pipeline": "production_ChatService_R3",
+    "bge_execution_mode": "HTTP shared CPU sidecar",
+    "route_scope": "Chromium loopback HTTP validated SSE, production parser; fixture principal, not full React/login",
+    "ram_scope": "single evaluation Python process only (excludes Docker PostgreSQL, Redis, Milvus containers)",
+    "hardware": {
+      "platform": "macOS-26.3-arm64-arm-64bit",
+      "machine": "arm64",
+      "cpu_count": 10,
+      "host_ram_gb": 16.0
+    },
+    "started_at": "2026-12-12T07:58:43.717948+00:00",
+    "completed_at": "2026-12-12T08:10:56.157706+00:00",
+    "concurrency": 1,
+    "local_resource_profile": "low_memory",
+    "low_memory_429_capacity_verified": true,
+    "device": "cpu",
+    "locked_retrieval_config": {
+      "topk": 30,
+      "fusion": 20,
+      "rrf_k": 60,
+      "analyzer": "standard+lowercase+asciifolding",
+      "context_top_k": 5,
+      "index_type": "FLAT",
+      "metric": "COSINE"
+    },
+    "generation_config": {
+      "model": "deepseek-chat",
+      "temperature": 0.0,
+      "max_tokens": 512,
+      "seed": 42
+    },
+    "embedding_model": "BAAI/bge-m3",
+    "embedding_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "reranker_model": "BAAI/bge-reranker-v2-m3",
+    "reranker_revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+    "llm_model": "deepseek-chat",
+    "current_rss_before_mb": 171.3,
+    "current_rss_after_mb": 67.9,
+    "peak_rss_mb": 189.5,
+    "first_query_after_setup_ms": 23164.55,
+    "cold_scope_note": "Fresh lazy sidecar may load models during first request; see sidecar log/metadata. One first-after-setup observation, not a cold p95 estimate.",
+    "warmup_queries": 5,
+    "measured_queries": 30,
+    "failure_count": 0,
+    "failure_rate": 0.0,
+    "retriever_search_p50_ms": 10520.2,
+    "retriever_search_p95_ms": 13153.8,
+    "retriever_rerank_p50_ms": 7412.2,
+    "retriever_rerank_p95_ms": 9895.2,
+    "chat_second_rerank_p50_ms": 7442.8,
+    "chat_second_rerank_p95_ms": 9398.3,
+    "chat_pg_hydration_p50_ms": 29.7,
+    "chat_pg_hydration_p95_ms": 39.5,
+    "authz_inclusive_p50_ms": 201.6,
+    "authz_inclusive_p95_ms": 326.3,
+    "context_build_p50_ms": 0.3,
+    "context_build_p95_ms": 0.4,
+    "llm_api_p50_ms": 1406.1,
+    "llm_api_p95_ms": 2315.8,
+    "db_and_orchestration_p50_ms": 330.2,
+    "db_and_orchestration_p95_ms": 495.0,
+    "end_to_end_p50_ms": 19657.7,
+    "end_to_end_p95_ms": 25512.7,
+    "security_estimated_cost_usd": 0.0,
+    "latency_estimated_cost_usd": 0.010808,
+    "cost_note": "Estimated from token counts and list rates; not an invoice.",
+    "security_probes": [],
+    "code_provenance": {
+      "code_commit": "e6364e9c2f9be2b359624cd224ac09085a943620",
+      "git_dirty": false,
+      "code_file_sha256": {
+        "evaluation/run_retrieval.py": "d0dba5da56e78a56fc61c7a077053fda39e3311fb0804cbd06d8161fd5a62b06",
+        "backend/app/retrieval/milvus_store.py": "93e595ab9d707c916e8bf2e3c6d7bbdf718e03ee9a24b2b8fa8708950f8c3fa2",
+        "backend/app/retrieval/hybrid.py": "80328d389314e415429e10dec795a553ab5affb46bba77cccfbe203cca5ae12d",
+        "backend/app/retrieval/fusion.py": "20409e1c5ebdc178019e38df62ae07d9008130eb8c69f0b984fd12a9f438d432",
+        "backend/app/providers/reranker.py": "338511a0b57ffb49e8b3dfbc5b4174fd2c47d36126bd6045a76678be78944432",
+        "backend/app/providers/embedding.py": "6a0a17aaef5a3ebef18e814e1bb1a3ddd32c931f8a408568afc64fe21ee9fa9a",
+        "evaluation/run_security_and_latency_v2.py": "67cee7ea5024aa0b6103e70974de204ae145c20a7a53dfb4b79351b1a97ce7f2",
+        "evaluation/phase7_lib.py": "9954ac67e584c62ac0994eb02923924cd9b80d130d4de7cedb8103519b72930a",
+        "evaluation/audit_a07_evidence.py": "8c7e436de24ed6e08617f6531d4fb0d141e32e77f2603c32b2586f360b5a7673",
+        "evaluation/browser_latency_probe.py": "9c06488c2767dcec74fb2ad481b559acd136241f3de45ee42c4496a35ce20ddd",
+        "evaluation/browser_latency_probe.mjs": "aa50bfe4836dffd12b71264b4e0e19130f8fdf5b982a8beeecfa3a44a90fada5",
+        "frontend/src/lib/sse.ts": "68c854f7aad8514079dd3a6f2ec776c9e7be095a2adb77d00f6c53492a292169",
+        "backend/app/services/chat_stream.py": "c2fcd0a5ccaa7f332e0541ef7511aad78e9dc206f2224076336713c981c22d08",
+        "backend/app/api/v1/conversations.py": "abd51d947285258ac70f2e66c1a300c873aa0fb0074dade24bf21101e20a2d3f",
+        "backend/app/providers/model_client.py": "bfa445a2847b0ac6a63a574a72a1b16dc05be271dfc8d48746bc3203742130d7",
+        "backend/app/model_service_main.py": "6cb427523c15cafcde9f4bf7dcd2ca4220d5d71f0a84f66413c7df264f9d4643",
+        "backend/app/services/chat.py": "591a2ae6d4dd0be001733c29859f1ea8a2e7e784d20dfa17e3c62fafea5f66a5",
+        "backend/app/services/authz.py": "9b7fad618c23d336cc5db87fdda55eeee9ba43754ea0d08c457f8bc10f32842b",
+        "backend/app/generation/context.py": "30558a05ecbc33bbc2f4b2ae291e01a01d79fe988125b44c74c0e85082463f5f",
+        "backend/app/generation/prompts.py": "7ae8ec12294a25729ce814caf7f8615e4bb9ae7c658aac312afd15233f4cec12",
+        "backend/app/providers/llm.py": "0f9035a1bd177a1b897bd134b74739f1aab3e23b5765b37820d1b0108265e375"
+      }
+    },
+    "collection_verification": {
+      "collection": "eka_p7_sl_7cc0488b7d",
+      "requested_analyzer": {
+        "tokenizer": "standard",
+        "filter": [
+          "lowercase",
+          "asciifolding"
+        ]
+      },
+      "actual_analyzer": {
+        "tokenizer": "standard",
+        "filter": [
+          "lowercase",
+          "asciifolding"
+        ]
+      },
+      "indexes": {
+        "dense": {
+          "index_type": "FLAT",
+          "metric_type": "COSINE"
+        },
+        "sparse": {
+          "index_type": "SPARSE_INVERTED_INDEX",
+          "metric_type": "BM25"
+        },
+        "index_generation_id": {
+          "index_type": "INVERTED",
+          "metric_type": null
+        },
+        "version_id": {
+          "index_type": "INVERTED",
+          "metric_type": null
+        }
+      },
+      "verified_chunks": 723,
+      "verified_versions": 42,
+      "verified_generations": 42
+    },
+    "pg_normalization_verification": {
+      "checked": 723,
+      "normalized_chunks": 6,
+      "changes": [
+        {
+          "chunk_id": "7265df26-b920-52f6-a069-43e02a64889c",
+          "canonical_text_sha256": "7c67a60d6df16183dd79581c2590155e8c01ae60f398ce3f700a37998ace5674",
+          "stored_text_sha256": "79a3b86cea40b6edc4d13235670a9b1e9d696d62c97f22c74236c7ab75e47ecb"
+        },
+        {
+          "chunk_id": "2efc458a-02b6-524e-be0d-0d478344428b",
+          "canonical_text_sha256": "191b1b16b0260e5940f3b0be17a5408324b1a23e70fb9d6b055c7806a26ea5c8",
+          "stored_text_sha256": "0f4c8f6de086ef49b3445ce6f3cb6017833481e769123bf6aea7ca374a064574"
+        },
+        {
+          "chunk_id": "8e653283-c0be-58ae-9944-1f5960734359",
+          "canonical_text_sha256": "383f1659d4409e52ad705151ced719622d67d0a2216e4f4129302de9827e6b99",
+          "stored_text_sha256": "2d81876419bbabdd817b1d7656843560cf996f75d6ec27e32ace13a4ef363f47"
+        },
+        {
+          "chunk_id": "0102b299-0b6a-5e39-8a8d-ac578b0e6cfe",
+          "canonical_text_sha256": "0c450c65da995db113adc3a50e388f24a30f203e0a8b8fd2de89be7ab7481c3a",
+          "stored_text_sha256": "a960bbbdba45bada0e72751fe5485b35b01f4d8671365e878f3df9ce7b5f905a"
+        },
+        {
+          "chunk_id": "7ee5912b-06d1-54e0-a5b0-fafbe2883c65",
+          "canonical_text_sha256": "2a79e825b44508249a0c636520745958f920f23cd8fc66a950a2ba3ffe54ff34",
+          "stored_text_sha256": "aa64693774c45773c1b4a4a5446a4c8ed608225b2bf3aff2b9f986165dd30fe3"
+        },
+        {
+          "chunk_id": "4125daf7-b813-56b3-b5ed-828083f5fed0",
+          "canonical_text_sha256": "1df47add6e008ce9f244b56621516d23dd09b294c9cef8ed62d1f7136f4b3923",
+          "stored_text_sha256": "62814ea448ba537c66c5e4fe772b393059eff1d162e3ed213f22c93091406b5a"
+        }
+      ],
+      "hash_scope": "Seeded text_hash retains frozen canonical lineage; stored text SHA is separate"
+    },
+    "browser_version": "159.0.8154.6",
+    "model_execution": "http_shared_sidecar",
+    "stream_scope": "Chromium loopback HTTP, production ChatStream/response/SSE parser; first answer text inserted followed by two animation frames. Fixture principal injection excludes JWT/login and full React UI.",
+    "browser_metrics": {
+      "time_to_first_progress_ms": {
+        "p50_ms": 17.6,
+        "p95_ms": 29.0,
+        "valid_n": 30,
+        "planned_n": 30
+      },
+      "time_to_first_visible_answer_ms": {
+        "p50_ms": 19599.8,
+        "p95_ms": 25395.8,
+        "valid_n": 30,
+        "planned_n": 30
+      },
+      "browser_total_ms": {
+        "p50_ms": 19649.9,
+        "p95_ms": 25507.1,
+        "valid_n": 30,
+        "planned_n": 30
+      }
+    },
+    "test_lock_checks": {
+      "verified_sha256": {
+        "test_questions": "8ca70d98c16456252dcf7ccc895b910ea8b9e20dc80e38e11a67bcb46b7c3d40",
+        "test_gold_mapping": "425faa1804fb2ca93db0fd72638332676e6df33602e492df4a31f7a9fceaf342",
+        "test_generation_subset": "dc478b862fe1d1aed7e6fe26b084c386636b208a26697a8ce3265dbbcc2540e3",
+        "multi_turn_test": "17237d238b31a8c8379a53348d794e515379b861576689e6245c6b6f51e5bfcb",
+        "review_log": "c422393e010aea77284ba6228eda5984e82cda4b04f7f552b4677fbd40cfbbd2",
+        "principals": "08404440bcf4cb5608e12b296d0a56181966758c337d7566175198be1e6709bb"
+      },
+      "counts": {
+        "ordinary_answerable": 100,
+        "ordinary_unanswerable": 30,
+        "version_resolvable": 10,
+        "ambiguous_unresolved": 10
+      }
+    },
+    "artifact_checks": {
+      "corpus_freeze_hash": "04d446a510fe3e2b066eace2d90e3c42b0f67001319d04fc0cee65a82b22fadd",
+      "chunks_sha256": "734dd2a26c4d53a795a3d6acd7279c961b2e8e1722f4a37b070f1dfa5d34575e",
+      "dev_questions_sha256": "ad2af3fe00b55237bcc1ab2923590310b66a9d5cc060c553b08241ac4a5c2b16",
+      "dev_gold_mapping_sha256": "5dded7551e3083918fae47d68e22fad77bfe3c07e0333dfd5d3179ceedadbbad",
+      "embedding_model": "BAAI/bge-m3",
+      "embedding_revision": "5617a9f61b028005a4858fdac845db406aefb181"
+    }
+  }
+}

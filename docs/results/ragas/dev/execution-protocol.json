@@ -1,0 +1,97 @@
+{
+  "annotation_path": "runs/phase7_ragas_v2/luna_authorization_001/annotations.jsonl",
+  "annotation_sha256": "0f05d4aa7c1a5d6ef9c7b5dec64c4ad694e0ebf3d318612c974f12d71fd88bc8",
+  "config": {
+    "code": {
+      "backend/app/model_service_main.py": "6cb427523c15cafcde9f4bf7dcd2ca4220d5d71f0a84f66413c7df264f9d4643",
+      "backend/app/providers/embedding.py": "6a0a17aaef5a3ebef18e814e1bb1a3ddd32c931f8a408568afc64fe21ee9fa9a",
+      "evaluation/judge/uv.lock": "7f5b8b7cedc66537f9e4be46f35c583499d243e134048d90d05e467e4e52ed39",
+      "evaluation/ragas_contract.py": "6756ae335f66be7e2e85a4f72a5395d0b2e805b28c25a7654f4b89a93a99f1de",
+      "evaluation/ragas_gateway.py": "8d4d5e230a85c3fee8e0f43e8728018c4034c15d69135589f044404976bc74d2",
+      "evaluation/ragas_v2/__init__.py": "0670ffffd548a590b8857cde82a4b297e1c5e3363339d9ca03606e199744c8b8",
+      "evaluation/ragas_v2/budget.py": "fa46522b5ea328a984d24a6e2210a69f656cf9d7f11ec4311d1524fa673fc9a9",
+      "evaluation/ragas_v2/calibration.py": "1deeaf3580a17865e4ae7a75942603f1dde8ed72a7b08a1f73fe4c1e70aca49d",
+      "evaluation/ragas_v2/contracts.py": "3d6d045b704320c61e44acb9a3ca29514b46cf159c02a286f77d5ce7dfa30937",
+      "evaluation/ragas_v2/embeddings.py": "4f0be34ff4a02a48ae781cba86c116485c7b85e5ee6bf60a80b7c4f7dd24bc39",
+      "evaluation/ragas_v2/inputs.py": "6e67d45c60ff30072cf1392883503e62a245cab2970a0ff36c699da5f744ea94",
+      "evaluation/ragas_v2/metrics.py": "ec808c09858590e970e130199cce889108fd641cfcb97e75c976c1c68d5f4c66",
+      "evaluation/ragas_v2/packets.py": "e137256f730358d6e6871331583bf97e3639fa6c56b67a3b429c8b71655ade7a",
+      "evaluation/ragas_v2/runner.py": "daa954ae432bdfa25d6f077a4258d274f06e2a8090c7811079b8a2bd4d70c8c7",
+      "evaluation/ragas_v2/state.py": "644f2c3fef9c2ee17715c12ba3dd8b5f216c60361610783fda59d38c87211408",
+      "evaluation/research_ragas_v2.py": "c09d97d680a355850b82f3f611710ea221e6074fe3665414749852b1d5f5267c",
+      "evaluation/run_ragas.py": "4aa9f3e3487442d72da9f1a6a7b8fc27ff232118ca8f24ceadf84bd5aceb1e3e",
+      "evaluation/run_ragas_v2.py": "f2d9eaae68537be407a0c0db7de3c78c8e140ce2ba5e7c08599343f6fd4344de"
+    },
+    "criteria": {
+      "context_agreement_min": 0.8,
+      "context_f1_min": 0.8,
+      "context_macro_f1_min": 0.8,
+      "correctness_macro_f1_min": 0.7,
+      "correctness_mae_max": 0.25,
+      "faithfulness_agreement_within_0_25_min": 0.8,
+      "faithfulness_mae_max": 0.25,
+      "quality_thresholds_status": "PROPOSED_NEEDS_HUMAN_CONFIRMATION_NOT_SPEC_TARGETS",
+      "relevance_role": "diagnostic",
+      "technical_invalid_rate_max": 0.1
+    },
+    "embedding": {
+      "base_url": "http://127.0.0.1:8001",
+      "device": "cpu",
+      "dimension": 1024,
+      "dtype": "float32",
+      "model": "BAAI/bge-m3",
+      "normalized": true,
+      "revision": "5617a9f61b028005a4858fdac845db406aefb181"
+    },
+    "gateway": "http://127.0.0.1:20128/v1",
+    "instructor_retries": 0,
+    "max_tokens": 2048,
+    "metric_attempts": 2,
+    "metrics": [
+      "faithfulness",
+      "answer_relevancy",
+      "context_precision",
+      "context_recall",
+      "correctness"
+    ],
+    "model": "cx/gpt-6-luna",
+    "native_sources": {
+      "answer_relevancy/__init__.py": "f8909322e6a557489ba31170ee1d46ca9a2ed51a2a05833bb3084bd201f0a86c",
+      "answer_relevancy/metric.py": "b766cc2520696d05b092f2725e37c7bb61f39510a8655e287b4166c5030309c1",
+      "answer_relevancy/util.py": "3cd7847ff91785b4b8f04c5ff8abe5eeee20f94f6d386800a707a630f7a4f50c",
+      "context_precision/__init__.py": "ac9a8f71b9cbb7e9a22cab0046d8ef02defd5496db518bc0dc63fc004b661b47",
+      "context_precision/metric.py": "09567b9d9ad08c33e448618de5685eb89376d40a390eede56db5ecc8e03d138a",
+      "context_precision/util.py": "95356441c02e2d2615b1b33fb56fe01131dbc0b18d5a696188ab17184e0248ef",
+      "context_recall/__init__.py": "b8f1ef54a8a5c434b17980ec40784689f43f4c0e7bc2bdc9c7fc733f127334e3",
+      "context_recall/metric.py": "31d992eff2a163e4ed109977826386576a669599b2cbd247b49301de62b84358",
+      "context_recall/util.py": "a5dacd96561648d5b5d034473c9617d9469533ce455e59f2e6eb4c829650f5ae",
+      "faithfulness/__init__.py": "034f4b9eaf1cbca69701cbd2a842f3ba2ddb5a668d7bf260552cf45c03d14052",
+      "faithfulness/metric.py": "f3850ad76e173c932dff09464489934f7df7c499a8e43b178cd69f339511965d",
+      "faithfulness/util.py": "255ebb3305934a3c5769ecfd395d5825050a62b3f03f09b5e18647c3f651776d",
+      "instance_specific_rubrics/__init__.py": "0b4b54f2584aaf5924e1ef058cbba61a1937d8b5ef5f2b9e0dea2bde432cc9ae",
+      "instance_specific_rubrics/metric.py": "bfc3e2cf4996dfe3cbc7bebeffa9a884bb5e88c43591ca9db6d681e67dd0a55d",
+      "instance_specific_rubrics/util.py": "49771943373fbf0c91ea01280ead1240e3c4aebc36c7007fa9feaa0bfe144d6f"
+    },
+    "packages": {
+      "httpx": "0.29.0",
+      "instructor": "1.18.0",
+      "numpy": "2.5.5",
+      "openai": "3.68.0",
+      "pydantic": "2.14.4",
+      "ragas": "0.4.4"
+    },
+    "relevance_strictness": 3,
+    "rubric_sha256": "6d69bbf094ff0298cc68e66cf28cc6b8af7eba0f751f62967f42ff3fa9f23649",
+    "schema": 2,
+    "sdk_retries": 0,
+    "seed": 42,
+    "source_cases_sha256": "53d319d67ac56c80e56d91834783e380743c2d1ec4aeedbe9eab008cee8e5ad0",
+    "temperature": 0
+  },
+  "execution_hash": "d2ec71a154b4dd46840e8cba4c7593bd1f4b57c3e93c0e7dfa86fb735e5e189a",
+  "protocol_hash": "979cb26cf9984fe6a57242984bc43c6145b217507eaf5093420ce04c6f00032e",
+  "provenance": {
+    "code_commit": "1eeabd8af2fda27c382dd40293ac9e5ef758bb32",
+    "git_dirty": false
+  }
+}

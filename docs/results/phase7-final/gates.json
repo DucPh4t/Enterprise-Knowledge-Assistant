@@ -1,0 +1,123 @@
+{
+  "spec": "ENTERPRISE_RAG_IMPLEMENTATION_SPEC_V1_6.md unchanged",
+  "gates": [
+    {
+      "id": "A07-1",
+      "requirement": "Frozen corpus/benchmark hashes",
+      "status": "VERIFIED",
+      "evidence": "primary-evidence-audit.json + verification/final-ragas-audit.json",
+      "qualification": "42logical/52versions,723chunks; protected282 lineage retained"
+    },
+    {
+      "id": "A07-2",
+      "requirement": "Reproducible R0-R5 FLAT ranking artifacts",
+      "status": "VERIFIED_WITH_HISTORICAL_SCOPE",
+      "evidence": "primary-evidence-audit.json",
+      "qualification": "Historical clean replay900rankings/660positive recomputations; no new retrieval run"
+    },
+    {
+      "id": "A07-3",
+      "requirement": "Zero TEST tuning",
+      "status": "VERIFIED",
+      "evidence": "../ragas/dev/selection.json + summary.json",
+      "qualification": "DEV-fixed R3/fusion/analyzer and C/F/CR; no experiment rerun or metric reselection"
+    },
+    {
+      "id": "A07-4",
+      "requirement": "Unit-tested metric calculations",
+      "status": "VERIFIED",
+      "evidence": "verification/release-tests.log + ../phase7-premerge/test-coverage-map.json",
+      "qualification": "62 canonical evaluator cases;215 backend passes +1 opt-in skip when verified; full old/new coverage mapping."
+    },
+    {
+      "id": "A07-5",
+      "requirement": "Planned/completed/error/N/A denominators",
+      "status": "VERIFIED",
+      "evidence": "summary.json + ../ragas/test/metrics.json",
+      "qualification": "Human60/45/30denominators; secondary360/284valid/76N/A/0invalid; no imputation"
+    },
+    {
+      "id": "A07-6",
+      "requirement": "Observed ACL leak0 and security criteria",
+      "status": "VERIFIED_WITH_ENVIRONMENT_SCOPE",
+      "evidence": "../sec01-sec78-matrix.md + verification/integration.log + verification/browser-e2e.log",
+      "qualification": "Historical real-model security and pinned Linux resource evidence retained; fresh regression uses fake LLM, not new attack experiment"
+    },
+    {
+      "id": "A07-7",
+      "requirement": "Latency/hardware/resource profile",
+      "status": "VERIFIED_WITH_MEASUREMENT_SCOPE",
+      "evidence": "primary-evidence-audit.json + summary.json",
+      "qualification": "RAG browser30measured after5warmups; judgeHTTP360 no warmup; scopes distinct; single cold observation not cold-tail"
+    },
+    {
+      "id": "A07-8",
+      "requirement": "README results links",
+      "status": "VERIFIED",
+      "evidence": "verification/repository-checks.json",
+      "qualification": "Current official docs links validated; historical archived member paths not rewritten"
+    },
+    {
+      "id": "A07-9",
+      "requirement": "Frozen60subset human primary + calibrated secondary",
+      "status": "VERIFIED_HUMAN_ACCEPTED",
+      "evidence": "../ragas/acceptance.json + ../ragas/protocol.md",
+      "qualification": "Actual user T8 after final integrity; Luna-only C/F/CR; CPUNRELIABLE/ARDEV-only"
+    },
+    {
+      "id": "A07-10",
+      "requirement": "Frozen strata/policy quotas",
+      "status": "VERIFIED",
+      "evidence": "primary-evidence-audit.json",
+      "qualification": "150=100+30+10+10; generation60=40+12+4+4; overlapping minima verified"
+    },
+    {
+      "id": "A07-11",
+      "requirement": "Locked MT actual history and separate outcomes",
+      "status": "VERIFIED_WITH_RECONSTRUCTION_SCOPE",
+      "evidence": "summary.json + ../phase7-human-results.md",
+      "qualification": "15conversations/45turns/30followups per mode; no gold injection;14NUL-affected entries retain documented projection"
+    },
+    {
+      "id": "A07-12",
+      "requirement": "Version/ambiguous expected_policy separation",
+      "status": "VERIFIED",
+      "evidence": "summary.json + primary-evidence-audit.json",
+      "qualification": "Version-resolvable10positive/ambiguous10negative; labels/eligibility remain frozen"
+    },
+    {
+      "id": "A07-13",
+      "requirement": "Overlapping strata reported without pooled sums",
+      "status": "VERIFIED",
+      "evidence": "summary.json",
+      "qualification": "Full overlapping source results retained; not summed into150"
+    },
+    {
+      "id": "A07-14",
+      "requirement": "Evidence/context sufficient coverage",
+      "status": "VERIFIED",
+      "evidence": "summary.json + ../ragas/test/evidence-diagnostics.json",
+      "qualification": "Mechanical evidence units distinct from semantic CR; no new TEST human attribution labels invented"
+    },
+    {
+      "id": "A07-15",
+      "requirement": "Snapshot/index/source integrity",
+      "status": "VERIFIED_WITH_NORMALIZATION_SCOPE",
+      "evidence": "primary-evidence-audit.json + verification/final-ragas-audit.json",
+      "qualification": "Pinned standalone official captures preserve original-byte hashes; separate external627 archive verifies282original bytes and231raw paths."
+    },
+    {
+      "id": "A07-16",
+      "requirement": "Human denominators/failure propagation/paired uncertainty",
+      "status": "VERIFIED",
+      "evidence": "summary.json + verification/human-recomputation.log",
+      "qualification": "210actual ratings exact recomputation;1000resamples seed42; human and generation-secondaryCIs include0"
+    }
+  ],
+  "Ragas_T8": "HUMAN_CONFIRMED",
+  "CI_on_final_commit": "NOT_RUN_LOCAL_REVIEW_ONLY",
+  "merge_performed": false,
+  "experiments_rerun": false,
+  "premerge_audit": "../phase7-premerge/README.md",
+  "final_commit_ci": "Required; report actual final-head GitHub Actions result after push. No advance PASS."
+}

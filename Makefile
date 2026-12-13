@@ -66,12 +66,15 @@ dev-baseline:
 	ALLOW_EXTERNAL_LLM=false $(UV) run --directory "$(BACKEND_DIR)" python "$(ROOT_DIR)/scripts/run_dev_baseline.py"
 
 lint:
+	"$(CURDIR)/backend/.venv/bin/ruff" check evaluation/ragas evaluation/run_ragas.py evaluation/judge/tests
+	"$(CURDIR)/backend/.venv/bin/ruff" format --check evaluation/ragas evaluation/run_ragas.py evaluation/judge/tests
 	$(UV) run --directory "$(BACKEND_DIR)" ruff check app tests
 	$(UV) run --directory "$(BACKEND_DIR)" ruff format --check app tests
 	$(UV) run --directory "$(BACKEND_DIR)" mypy app
 	npm --prefix "$(ROOT_DIR)/frontend" run typecheck
 
 test:
+	ALLOW_EXTERNAL_LLM=false ALLOW_EXTERNAL_JUDGE=false RAGAS_DO_NOT_TRACK=true "$(CURDIR)/evaluation/judge/.venv/bin/pytest" evaluation/judge/tests -q
 	ALLOW_EXTERNAL_LLM=false $(UV) run --directory "$(BACKEND_DIR)" pytest
 	npm --prefix "$(ROOT_DIR)/frontend" test
 
@@ -92,3 +95,14 @@ build-frontend:
 
 test-e2e:
 	ALLOW_EXTERNAL_LLM=false npm --prefix "$(ROOT_DIR)/frontend" run e2e
+
+.PHONY: ragas-audit test-ragas
+ragas-audit:
+	ALLOW_EXTERNAL_LLM=false ALLOW_EXTERNAL_JUDGE=false RAGAS_DO_NOT_TRACK=true "$(CURDIR)/evaluation/judge/.venv/bin/python" evaluation/run_ragas.py --mode audit
+
+test-ragas:
+	ALLOW_EXTERNAL_LLM=false ALLOW_EXTERNAL_JUDGE=false RAGAS_DO_NOT_TRACK=true "$(CURDIR)/evaluation/judge/.venv/bin/pytest" evaluation/judge/tests -q
+
+.PHONY: ragas-history-audit
+ragas-history-audit:
+	ALLOW_EXTERNAL_LLM=false ALLOW_EXTERNAL_JUDGE=false RAGAS_DO_NOT_TRACK=true "$(CURDIR)/evaluation/judge/.venv/bin/python" evaluation/run_ragas.py --mode audit-history

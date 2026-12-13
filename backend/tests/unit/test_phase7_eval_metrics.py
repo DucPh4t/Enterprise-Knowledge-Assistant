@@ -106,8 +106,8 @@ def test_allow_external_llm_false_blocks_runner_even_with_confirm_flag(
     import asyncio
 
     import evaluation.run_generation as rg
-    import evaluation.run_multi_turn_prod as rmt
-    import evaluation.run_security_and_latency_v2 as rsl
+    import evaluation.run_multi_turn as rmt
+    import evaluation.run_security_and_latency as rsl
 
     class _FakeSettings:
         allow_external_llm = False

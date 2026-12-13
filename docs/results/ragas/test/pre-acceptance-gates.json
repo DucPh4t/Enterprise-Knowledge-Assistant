@@ -1,0 +1,64 @@
+{
+  "protocol_gates": {
+    "T0": {
+      "status": "PASS_TECHNICAL",
+      "human_final_acceptance": false
+    },
+    "T1": {
+      "status": "PASS_TECHNICAL",
+      "human_final_acceptance": false
+    },
+    "T2": {
+      "status": "PASS_TECHNICAL",
+      "human_final_acceptance": false
+    },
+    "T3": {
+      "status": "PASS_TECHNICAL",
+      "human_final_acceptance": false
+    },
+    "T4": {
+      "status": "PASS_TECHNICAL",
+      "human_final_acceptance": false
+    },
+    "T5": {
+      "status": "PASS_TECHNICAL",
+      "human_final_acceptance": false
+    },
+    "T6": {
+      "status": "PASS_TECHNICAL",
+      "human_final_acceptance": false,
+      "per_metric_invalid_rates": {
+        "context_recall": {
+          "R0": 0.0,
+          "R3": 0.0
+        },
+        "correctness": {
+          "R0": 0.0,
+          "R3": 0.0
+        },
+        "faithfulness": {
+          "R0": 0.0,
+          "R3": 0.0
+        }
+      },
+      "unchanged_invalid_rate_max": 0.1
+    },
+    "T7": {
+      "status": "PASS_TECHNICAL",
+      "human_final_acceptance": false,
+      "context_recall_human_claim_labels": "NOT_AVAILABLE_NOT_INFERRED_FROM_CF"
+    },
+    "T8": {
+      "status": "PENDING_HUMAN_FINAL_ACCEPTANCE",
+      "human_final_acceptance": false
+    }
+  },
+  "primary_phase7_status": "PREVIOUSLY_HUMAN_ACCEPTED_WITH_LIMITATIONS",
+  "supplement_status": "EXECUTED_AUDITED_AWAITING_FINAL_HUMAN_ACCEPTANCE",
+  "CP": "UNRELIABLE_NOT_RUN",
+  "AR": "DEV_DIAGNOSTIC_NOT_RUN_TEST",
+  "benchmark_threshold_or_annotation_changes": false,
+  "merge_authorized_by_execution": false,
+  "cleanup_authorized": false,
+  "phase8_started": false
+}
