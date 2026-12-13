@@ -43,3 +43,7 @@ Thumbs.db
 .idea/
 .vscode/
 *.swp
+
+# External historical evaluator snapshots must never enter the active Git tree.
+/docs/archive/*.tar.gz
+/docs/results/phase7-final/*bundle.tar.gz

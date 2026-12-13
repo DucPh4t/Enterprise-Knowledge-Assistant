@@ -1,0 +1,102 @@
+{
+  "by_metric": {
+    "context_recall": {
+      "completion_tokens": 13981,
+      "http_latency_p50_ms": 3961.988791503245,
+      "http_latency_p95_ms": 6246.9450898017385,
+      "http_latency_scope": "gateway+body+guard only; not RAG/browser end-to-end",
+      "http_latency_total_ms": 358648.6344560399,
+      "input_reservation_units": 1207915,
+      "output_accounting_units": 13981,
+      "prompt_tokens": 269549,
+      "reasoning_usage_field_present_requests": 0,
+      "reported_total_tokens": 283530,
+      "requests": 88,
+      "retry_provider_calls": 0,
+      "separately_reported_reasoning_tokens": 0
+    },
+    "correctness": {
+      "completion_tokens": 8225,
+      "http_latency_p50_ms": 2342.4260835017776,
+      "http_latency_p95_ms": 3421.7709933873266,
+      "http_latency_scope": "gateway+body+guard only; not RAG/browser end-to-end",
+      "http_latency_total_ms": 295862.5153279281,
+      "input_reservation_units": 1576762,
+      "output_accounting_units": 8225,
+      "prompt_tokens": 356217,
+      "reasoning_usage_field_present_requests": 0,
+      "reported_total_tokens": 364442,
+      "requests": 120,
+      "retry_provider_calls": 0,
+      "separately_reported_reasoning_tokens": 0
+    },
+    "faithfulness": {
+      "completion_tokens": 30911,
+      "http_latency_p50_ms": 3937.972207990242,
+      "http_latency_p95_ms": 10551.48633155477,
+      "http_latency_scope": "gateway+body+guard only; not RAG/browser end-to-end",
+      "http_latency_total_ms": 744123.3290829114,
+      "input_reservation_units": 1081219,
+      "output_accounting_units": 30911,
+      "prompt_tokens": 239057,
+      "reasoning_usage_field_present_requests": 0,
+      "reported_total_tokens": 269968,
+      "requests": 152,
+      "retry_provider_calls": 0,
+      "separately_reported_reasoning_tokens": 0
+    }
+  },
+  "by_mode": {
+    "R0": {
+      "completion_tokens": 25676,
+      "http_latency_p50_ms": 3173.6403334944043,
+      "http_latency_p95_ms": 7866.55934378505,
+      "http_latency_scope": "gateway+body+guard only; not RAG/browser end-to-end",
+      "http_latency_total_ms": 681788.1096649508,
+      "input_reservation_units": 1890793,
+      "output_accounting_units": 25676,
+      "prompt_tokens": 422598,
+      "reasoning_usage_field_present_requests": 0,
+      "reported_total_tokens": 448274,
+      "requests": 178,
+      "retry_provider_calls": 0,
+      "separately_reported_reasoning_tokens": 0
+    },
+    "R3": {
+      "completion_tokens": 27441,
+      "http_latency_p50_ms": 3160.453229007544,
+      "http_latency_p95_ms": 7626.065974374067,
+      "http_latency_scope": "gateway+body+guard only; not RAG/browser end-to-end",
+      "http_latency_total_ms": 716846.3692019286,
+      "input_reservation_units": 1975103,
+      "output_accounting_units": 27441,
+      "prompt_tokens": 442225,
+      "reasoning_usage_field_present_requests": 0,
+      "reported_total_tokens": 469666,
+      "requests": 182,
+      "retry_provider_calls": 0,
+      "separately_reported_reasoning_tokens": 0
+    }
+  },
+  "metric_retry_items": 0,
+  "schema_invalid_items": 0,
+  "total": {
+    "completion_tokens": 53117,
+    "http_latency_p50_ms": 3166.845125000691,
+    "http_latency_p95_ms": 7705.714864876064,
+    "http_latency_scope": "gateway+body+guard only; not RAG/browser end-to-end",
+    "http_latency_total_ms": 1398634.4788668794,
+    "input_reservation_units": 3865896,
+    "output_accounting_units": 53117,
+    "prompt_tokens": 864823,
+    "reasoning_usage_field_present_requests": 0,
+    "reported_total_tokens": 917940,
+    "requests": 360,
+    "retry_provider_calls": 0,
+    "separately_reported_reasoning_tokens": 0
+  },
+  "unknown_usage_requests": 0,
+  "usd_cost": null,
+  "wall_finished_at": "2026-12-13T01:57:14.524466+00:00",
+  "wall_started_at": "2026-12-13T01:33:39.263299+00:00"
+}

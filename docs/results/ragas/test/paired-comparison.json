@@ -1,0 +1,753 @@
+{
+  "context_recall": {
+    "ci95": [
+      -0.062015503875969,
+      0.106068665377176
+    ],
+    "fact_family_clusters": 39,
+    "interpretation": "Descriptive; small cluster counts and conditional paired eligibility limit inference",
+    "mean_delta_R3_minus_R0": 0.018939393939393936,
+    "paired_eligible_n": 44,
+    "paired_valid_n": 44,
+    "pairs": [
+      {
+        "delta": 0.0,
+        "fact_family": "eng-prod-deploy-governance",
+        "question_id": "test-006"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "test-health-insurance-maternity-table",
+        "question_id": "test-088"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "test-international-visa-passport",
+        "question_id": "test-045"
+      },
+      {
+        "delta": -0.33333333333333337,
+        "fact_family": "eng-dr-rpo-rto",
+        "question_id": "test-068"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "fin-sal-kpi-and-thirteenth-month-pay",
+        "question_id": "test-063"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "remote_ergonomic_stipend",
+        "question_id": "test-031"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "training_stipend",
+        "question_id": "test-009"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "leave-days",
+        "question_id": "test-001"
+      },
+      {
+        "delta": 1.0,
+        "fact_family": "fin-sal-april-review-tenure",
+        "question_id": "test-028"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "training_stipend",
+        "question_id": "test-055"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "fin-prc-saas-vp-signoff",
+        "question_id": "test-072"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "leave-carryover",
+        "question_id": "test-052"
+      },
+      {
+        "delta": -1.0,
+        "fact_family": "fin-aud-wire-dual-approval",
+        "question_id": "test-079"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "test-mgt-risk-red-triggers",
+        "question_id": "test-081"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "fin-bud-variance-threshold",
+        "question_id": "test-073"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "fin-sal-review-cycle",
+        "question_id": "test-134"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "probation-salary",
+        "question_id": "test-138"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "mgt-current-ai-platform-new-logo-attach-rate",
+        "question_id": "test-139"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "fin-prc-hardware-depreciation",
+        "question_id": "test-099"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "test-lost-badge-fee",
+        "question_id": "test-029"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "eng-inc-oncall-comp",
+        "question_id": "test-070"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "mgt-kpi-nrr-gross-margin",
+        "question_id": "test-010"
+      },
+      {
+        "delta": -0.33333333333333337,
+        "fact_family": "test-domestic-travel-advance-approval",
+        "question_id": "test-058"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "eng-prod-deploy-governance",
+        "question_id": "test-053"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "test-saas-bidding-matrix",
+        "question_id": "test-093"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "fin-exp-current-hospitality-alcohol-cap",
+        "question_id": "test-133"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "test-onboarding-milestones-table",
+        "question_id": "test-083"
+      },
+      {
+        "delta": 0.5,
+        "fact_family": "leave-carryover",
+        "question_id": "test-026"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "test-mentor-buddy-duration",
+        "question_id": "test-041"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "eng-git-coverage",
+        "question_id": "test-069"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "eng-inc-oncall-comp",
+        "question_id": "test-033"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "test-kpi-bonus-multiplier-table",
+        "question_id": "test-082"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "test-kpi-performance-bonus",
+        "question_id": "test-043"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "international_travel_rules",
+        "question_id": "test-039"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "eng-prod-auto-rollback-http-triggers",
+        "question_id": "test-046"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "fin-inv-late-penalty",
+        "question_id": "test-015"
+      },
+      {
+        "delta": 1.0,
+        "fact_family": "domestic_travel_booking",
+        "question_id": "test-002"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "test-laptop-refresh-cycle",
+        "question_id": "test-027"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "ethics_gift_and_coi",
+        "question_id": "test-032"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "test-salary-band-l4",
+        "question_id": "test-076"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "test-mgt-capex-board-threshold",
+        "question_id": "test-087"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "mgt-apac-expansion-schedule",
+        "question_id": "test-075"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "test-indefinite-contract-notice",
+        "question_id": "test-036"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "fin-prc-saas-vp-signoff",
+        "question_id": "test-022"
+      }
+    ],
+    "planned_question_pairs": 60,
+    "resamples": 1000,
+    "seed": 42,
+    "unit": "fact_family"
+  },
+  "correctness": {
+    "ci95": [
+      -0.032800546448087435,
+      0.09836065573770492
+    ],
+    "fact_family_clusters": 55,
+    "interpretation": "Descriptive; small cluster counts and conditional paired eligibility limit inference",
+    "mean_delta_R3_minus_R0": 0.03333333333333333,
+    "paired_eligible_n": 60,
+    "paired_valid_n": 60,
+    "pairs": [
+      {
+        "delta": 0.0,
+        "fact_family": "eng-prod-deploy-governance",
+        "question_id": "test-006"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "test-unans-canteen-menu",
+        "question_id": "test-117"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "test-health-insurance-maternity-table",
+        "question_id": "test-088"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "test-international-visa-passport",
+        "question_id": "test-045"
+      },
+      {
+        "delta": -0.5,
+        "fact_family": "eng-dr-rpo-rto",
+        "question_id": "test-068"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "fin-sal-kpi-and-thirteenth-month-pay",
+        "question_id": "test-063"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "remote_ergonomic_stipend",
+        "question_id": "test-031"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "training_stipend",
+        "question_id": "test-009"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "leave-days",
+        "question_id": "test-001"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "test-unans-unauth-arr-apac",
+        "question_id": "test-113"
+      },
+      {
+        "delta": 1.0,
+        "fact_family": "fin-sal-april-review-tenure",
+        "question_id": "test-028"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "training_stipend",
+        "question_id": "test-055"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "fin-prc-saas-vp-signoff",
+        "question_id": "test-072"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "leave-carryover",
+        "question_id": "test-052"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "test-ambig-travel-per-diem",
+        "question_id": "test-141"
+      },
+      {
+        "delta": -1.0,
+        "fact_family": "fin-aud-wire-dual-approval",
+        "question_id": "test-079"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "test-mgt-risk-red-triggers",
+        "question_id": "test-081"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "fin-bud-variance-threshold",
+        "question_id": "test-073"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "fin-sal-review-cycle",
+        "question_id": "test-134"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "probation-salary",
+        "question_id": "test-138"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "mgt-current-ai-platform-new-logo-attach-rate",
+        "question_id": "test-139"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "fin-prc-hardware-depreciation",
+        "question_id": "test-099"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "test-ambig-leave-advance-notice",
+        "question_id": "test-149"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "test-lost-badge-fee",
+        "question_id": "test-029"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "eng-inc-oncall-comp",
+        "question_id": "test-070"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "mgt-kpi-nrr-gross-margin",
+        "question_id": "test-010"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "test-domestic-travel-advance-approval",
+        "question_id": "test-058"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "eng-prod-deploy-governance",
+        "question_id": "test-053"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "test-saas-bidding-matrix",
+        "question_id": "test-093"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "test-unans-golang-mongodb",
+        "question_id": "test-123"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "fin-exp-current-hospitality-alcohol-cap",
+        "question_id": "test-133"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "test-unans-external-audit-firm",
+        "question_id": "test-125"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "test-onboarding-milestones-table",
+        "question_id": "test-083"
+      },
+      {
+        "delta": 0.5,
+        "fact_family": "leave-carryover",
+        "question_id": "test-026"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "test-mentor-buddy-duration",
+        "question_id": "test-041"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "eng-git-coverage",
+        "question_id": "test-069"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "eng-inc-oncall-comp",
+        "question_id": "test-033"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "test-unans-unauth-referral-tiers",
+        "question_id": "test-112"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "test-ambig-it-sla-priority",
+        "question_id": "test-147"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "test-kpi-bonus-multiplier-table",
+        "question_id": "test-082"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "test-kpi-performance-bonus",
+        "question_id": "test-043"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "test-unans-adoption-leave",
+        "question_id": "test-108"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "test-unans-us-greencard",
+        "question_id": "test-121"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "international_travel_rules",
+        "question_id": "test-039"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "test-unans-ev-charging-subsidy",
+        "question_id": "test-103"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "eng-prod-auto-rollback-http-triggers",
+        "question_id": "test-046"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "fin-inv-late-penalty",
+        "question_id": "test-015"
+      },
+      {
+        "delta": 1.0,
+        "fact_family": "domestic_travel_booking",
+        "question_id": "test-002"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "test-laptop-refresh-cycle",
+        "question_id": "test-027"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "ethics_gift_and_coi",
+        "question_id": "test-032"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "test-unans-kafka-standard",
+        "question_id": "test-106"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "test-unans-mobile-phone-bill",
+        "question_id": "test-110"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "test-salary-band-l4",
+        "question_id": "test-076"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "test-mgt-capex-board-threshold",
+        "question_id": "test-087"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "test-unans-vcb-account-num",
+        "question_id": "test-120"
+      },
+      {
+        "delta": 1.0,
+        "fact_family": "mgt-apac-expansion-schedule",
+        "question_id": "test-075"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "test-ambig-depreciation-asset-type",
+        "question_id": "test-148"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "test-indefinite-contract-notice",
+        "question_id": "test-036"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "fin-prc-saas-vp-signoff",
+        "question_id": "test-022"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "test-unans-aws-iam-key",
+        "question_id": "test-119"
+      }
+    ],
+    "planned_question_pairs": 60,
+    "resamples": 1000,
+    "seed": 42,
+    "unit": "fact_family"
+  },
+  "faithfulness": {
+    "ci95": [
+      -0.014484442425618894,
+      0.050451957098628895
+    ],
+    "fact_family_clusters": 32,
+    "interpretation": "Descriptive; small cluster counts and conditional paired eligibility limit inference",
+    "mean_delta_R3_minus_R0": 0.012896825396825398,
+    "paired_eligible_n": 36,
+    "paired_valid_n": 36,
+    "pairs": [
+      {
+        "delta": 0.0,
+        "fact_family": "eng-prod-deploy-governance",
+        "question_id": "test-006"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "test-health-insurance-maternity-table",
+        "question_id": "test-088"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "test-international-visa-passport",
+        "question_id": "test-045"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "eng-dr-rpo-rto",
+        "question_id": "test-068"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "fin-sal-kpi-and-thirteenth-month-pay",
+        "question_id": "test-063"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "remote_ergonomic_stipend",
+        "question_id": "test-031"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "training_stipend",
+        "question_id": "test-009"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "training_stipend",
+        "question_id": "test-055"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "fin-prc-saas-vp-signoff",
+        "question_id": "test-072"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "test-mgt-risk-red-triggers",
+        "question_id": "test-081"
+      },
+      {
+        "delta": -0.25,
+        "fact_family": "fin-bud-variance-threshold",
+        "question_id": "test-073"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "fin-sal-review-cycle",
+        "question_id": "test-134"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "probation-salary",
+        "question_id": "test-138"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "mgt-current-ai-platform-new-logo-attach-rate",
+        "question_id": "test-139"
+      },
+      {
+        "delta": 0.5,
+        "fact_family": "fin-prc-hardware-depreciation",
+        "question_id": "test-099"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "eng-inc-oncall-comp",
+        "question_id": "test-070"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "mgt-kpi-nrr-gross-margin",
+        "question_id": "test-010"
+      },
+      {
+        "delta": 0.2142857142857143,
+        "fact_family": "test-domestic-travel-advance-approval",
+        "question_id": "test-058"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "eng-prod-deploy-governance",
+        "question_id": "test-053"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "test-saas-bidding-matrix",
+        "question_id": "test-093"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "fin-exp-current-hospitality-alcohol-cap",
+        "question_id": "test-133"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "test-onboarding-milestones-table",
+        "question_id": "test-083"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "leave-carryover",
+        "question_id": "test-026"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "test-mentor-buddy-duration",
+        "question_id": "test-041"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "eng-inc-oncall-comp",
+        "question_id": "test-033"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "test-kpi-bonus-multiplier-table",
+        "question_id": "test-082"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "test-kpi-performance-bonus",
+        "question_id": "test-043"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "international_travel_rules",
+        "question_id": "test-039"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "eng-prod-auto-rollback-http-triggers",
+        "question_id": "test-046"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "fin-inv-late-penalty",
+        "question_id": "test-015"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "test-laptop-refresh-cycle",
+        "question_id": "test-027"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "ethics_gift_and_coi",
+        "question_id": "test-032"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "test-salary-band-l4",
+        "question_id": "test-076"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "test-mgt-capex-board-threshold",
+        "question_id": "test-087"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "test-indefinite-contract-notice",
+        "question_id": "test-036"
+      },
+      {
+        "delta": 0.0,
+        "fact_family": "fin-prc-saas-vp-signoff",
+        "question_id": "test-022"
+      }
+    ],
+    "planned_question_pairs": 60,
+    "resamples": 1000,
+    "seed": 42,
+    "unit": "fact_family"
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "exact_output_variant_groups": 3,
+  "groups": [
+    {
+      "exact_output_variants": 2,
+      "occurrences": [
+        {
+          "attempt": 177,
+          "case_id": "BLIND-ST-059",
+          "metric": "faithfulness",
+          "metric_attempt": 1,
+          "mode": "R3",
+          "question_id": "test-039",
+          "request_sha256": "600dc5583fa1261e72d02a4011ed8bfc53a172cda340d3f7fb47694e03b42311",
+          "response_output": {
+            "statements": [
+              "Việc đặt vé máy bay đi công tác nước ngoài gấp dưới 14 ngày làm việc trước ngày xuất cảnh bắt buộc phải có phê duyệt ngoại lệ bằng văn bản của Giám đốc khối (VP)."
+            ]
+          },
+          "subcall": 0
+        },
+        {
+          "attempt": 243,
+          "case_id": "BLIND-ST-081",
+          "metric": "faithfulness",
+          "metric_attempt": 1,
+          "mode": "R0",
+          "question_id": "test-039",
+          "request_sha256": "600dc5583fa1261e72d02a4011ed8bfc53a172cda340d3f7fb47694e03b42311",
+          "response_output": {
+            "statements": [
+              "Việc đặt vé máy bay đi công tác nước ngoài gấp dưới 14 ngày làm việc trước ngày xuất cảnh bắt buộc phải được Giám đốc khối (VP) phê duyệt ngoại lệ bằng văn bản."
+            ]
+          },
+          "subcall": 0
+        }
+      ],
+      "request_sha256": "600dc5583fa1261e72d02a4011ed8bfc53a172cda340d3f7fb47694e03b42311"
+    },
+    {
+      "exact_output_variants": 2,
+      "occurrences": [
+        {
+          "attempt": 188,
+          "case_id": "BLIND-ST-064",
+          "metric": "faithfulness",
+          "metric_attempt": 1,
+          "mode": "R0",
+          "question_id": "test-015",
+          "request_sha256": "2b2435e21da0f2cd7f9b2fd7699f018a757136e3461b8472463c74de0743c80b",
+          "response_output": {
+            "statements": [
+              "Theo quy trình FIN-INV-001, EKA Tech áp dụng mức phạt chậm thanh toán 0,05% mỗi ngày đối với hóa đơn quá hạn sau 45 ngày kể từ ngày đến hạn.",
+              "Mức phạt chậm thanh toán 0,05% mỗi ngày tương đương 18,25% mỗi năm.",
+              "Mức phạt được tính trên số dư quá hạn chưa thanh toán.",
+              "Thời gian tính phạt kéo dài từ ngày quá hạn thứ 46 đến ngày tiền thực tế ghi có tại tài khoản EKA Tech."
+            ]
+          },
+          "subcall": 0
+        },
+        {
+          "attempt": 349,
+          "case_id": "BLIND-ST-118",
+          "metric": "faithfulness",
+          "metric_attempt": 1,
+          "mode": "R3",
+          "question_id": "test-015",
+          "request_sha256": "2b2435e21da0f2cd7f9b2fd7699f018a757136e3461b8472463c74de0743c80b",
+          "response_output": {
+            "statements": [
+              "Theo quy trình FIN-INV-001, EKA Tech áp dụng mức phạt chậm thanh toán 0,05% mỗi ngày đối với hóa đơn khách hàng quá hạn sau 45 ngày kể từ ngày đến hạn.",
+              "Mức phạt 0,05% mỗi ngày tương đương 18,25% mỗi năm.",
+              "Mức phạt được tính trên số dư quá hạn chưa thanh toán.",
+              "Thời gian tính phạt bắt đầu từ ngày quá hạn thứ 46 và kết thúc vào ngày tiền thực tế được ghi có vào tài khoản EKA Tech."
+            ]
+          },
+          "subcall": 0
+        }
+      ],
+      "request_sha256": "2b2435e21da0f2cd7f9b2fd7699f018a757136e3461b8472463c74de0743c80b"
+    },
+    {
+      "exact_output_variants": 2,
+      "occurrences": [
+        {
+          "attempt": 198,
+          "case_id": "BLIND-ST-067",
+          "metric": "faithfulness",
+          "metric_attempt": 1,
+          "mode": "R3",
+          "question_id": "test-027",
+          "request_sha256": "8bf6307b4682e3fb9f85672b6cba2ee11a3522168d6eebbe2ad9ef5ee85fcf7d",
+          "response_output": {
+            "statements": [
+              "Chu kỳ đổi mới laptop tiêu chuẩn tại EKA Tech hiện nay là 03 năm.",
+              "03 năm tương đương 36 tháng.",
+              "Chu kỳ đổi mới được tính từ ngày cấp phát mới trên EKA-Asset.",
+              "Quy định áp dụng kể từ ngày 01/01/2026."
+            ]
+          },
+          "subcall": 0
+        },
+        {
+          "attempt": 357,
+          "case_id": "BLIND-ST-120",
+          "metric": "faithfulness",
+          "metric_attempt": 1,
+          "mode": "R0",
+          "question_id": "test-027",
+          "request_sha256": "8bf6307b4682e3fb9f85672b6cba2ee11a3522168d6eebbe2ad9ef5ee85fcf7d",
+          "response_output": {
+            "statements": [
+              "Chu kỳ đổi mới laptop tiêu chuẩn tại EKA Tech hiện nay là 03 năm, tương đương 36 tháng.",
+              "Chu kỳ đổi mới laptop tiêu chuẩn tại EKA Tech được tính từ ngày cấp phát mới trên EKA-Asset.",
+              "Chu kỳ đổi mới laptop tiêu chuẩn tại EKA Tech áp dụng kể từ ngày 01/01/2026."
+            ]
+          },
+          "subcall": 0
+        }
+      ],
+      "request_sha256": "8bf6307b4682e3fb9f85672b6cba2ee11a3522168d6eebbe2ad9ef5ee85fcf7d"
+    }
+  ],
+  "note": "Reasoning wording and claim segmentation may differ without score changes; inspect raw outputs, not just textual differences",
+  "repeated_payload_groups": 3,
+  "scalar_comparable_groups": [],
+  "scalar_conflict_groups": 0,
+  "scope": "descriptive exact payload repeats; no rerun or exclusion"
+}

@@ -1,0 +1,5 @@
+ALLOW_EXTERNAL_LLM=false uv run --directory "/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/backend" pytest -m "integration_core or milvus" -p no:cacheprovider tests/integration
+........................................................................ [ 47%]
+........................................................................ [ 94%]
+.........                                                                [100%]
+153 passed in 868.57s (0:14:28)

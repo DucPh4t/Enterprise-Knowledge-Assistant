@@ -1,0 +1,1463 @@
+{
+  "context_recall": {
+    "human_comparable_n": 0,
+    "note": "Original human C/F grades are not reference-claim attribution labels",
+    "status": "NO_TEST_HUMAN_CLAIM_LABELS"
+  },
+  "correctness": {
+    "R0": {
+      "comparable_n": 60,
+      "comparisons": [
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-001",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-002",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-003",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-005",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-008",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-009",
+          "human_normalized": 0.0,
+          "human_raw": 0,
+          "judge": 0.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-010",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-014",
+          "human_normalized": 0.0,
+          "human_raw": 0,
+          "judge": 0.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-015",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-018",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-022",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-023",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-025",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-026",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-031",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-032",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-034",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-035",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-036",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-038",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-039",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-040",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-042",
+          "human_normalized": 0.5,
+          "human_raw": 1,
+          "judge": 0.5
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-045",
+          "human_normalized": 0.0,
+          "human_raw": 0,
+          "judge": 0.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-049",
+          "human_normalized": 0.0,
+          "human_raw": 0,
+          "judge": 0.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-050",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-054",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-055",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-060",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-062",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-064",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-066",
+          "human_normalized": 0.0,
+          "human_raw": 0,
+          "judge": 0.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-072",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-074",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-076",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-078",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-081",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-082",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-084",
+          "human_normalized": 0.0,
+          "human_raw": 0,
+          "judge": 0.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-086",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-088",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-089",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-092",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-093",
+          "human_normalized": 0.0,
+          "human_raw": 0,
+          "judge": 0.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-094",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-098",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-099",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-100",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-102",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-104",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-105",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-106",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-107",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-109",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-110",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-111",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-113",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-114",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-116",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-120",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        }
+      ],
+      "disagreements": [],
+      "exact_agreement": 1.0,
+      "mae": 0.0,
+      "role": "secondary_descriptive_human_remains_primary"
+    },
+    "R3": {
+      "comparable_n": 60,
+      "comparisons": [
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-004",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-006",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-007",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-011",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-012",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-013",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-016",
+          "human_normalized": 0.0,
+          "human_raw": 0,
+          "judge": 0.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-017",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-019",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-020",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-021",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-024",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-027",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-028",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-029",
+          "human_normalized": 0.0,
+          "human_raw": 0,
+          "judge": 0.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-030",
+          "human_normalized": 0.0,
+          "human_raw": 0,
+          "judge": 0.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-033",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-037",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-041",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-043",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-044",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-046",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-047",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-048",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-051",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-052",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-053",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-056",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-057",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-058",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-059",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-061",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-063",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-065",
+          "human_normalized": 0.5,
+          "human_raw": 1,
+          "judge": 0.5
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-067",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-068",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-069",
+          "human_normalized": 0.0,
+          "human_raw": 0,
+          "judge": 0.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-070",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-071",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-073",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-075",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-077",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-079",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-080",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-083",
+          "human_normalized": 0.0,
+          "human_raw": 0,
+          "judge": 0.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-085",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-087",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-090",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-091",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-095",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-096",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-097",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-101",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-103",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-108",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-112",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-115",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-117",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-118",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-119",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        }
+      ],
+      "disagreements": [],
+      "exact_agreement": 1.0,
+      "mae": 0.0,
+      "role": "secondary_descriptive_human_remains_primary"
+    }
+  },
+  "faithfulness": {
+    "R0": {
+      "comparable_n": 37,
+      "comparisons": [
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-001",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-003",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-005",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-008",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-018",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-022",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-023",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-025",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-026",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-031",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-032",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-035",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-036",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-039",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-042",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-050",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-054",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.5,
+          "case_id": "BLIND-ST-055",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 0.5
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-064",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.5,
+          "case_id": "BLIND-ST-074",
+          "human_normalized": 0.5,
+          "human_raw": 1,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.5,
+          "case_id": "BLIND-ST-078",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 0.5
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-081",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-086",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-088",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-092",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-098",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-100",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-102",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-105",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-106",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-107",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-110",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-111",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-113",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-114",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-116",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-120",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        }
+      ],
+      "disagreements": [
+        {
+          "abs_difference": 0.5,
+          "case_id": "BLIND-ST-055",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 0.5
+        },
+        {
+          "abs_difference": 0.5,
+          "case_id": "BLIND-ST-074",
+          "human_normalized": 0.5,
+          "human_raw": 1,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.5,
+          "case_id": "BLIND-ST-078",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 0.5
+        }
+      ],
+      "exact_agreement": 0.918918918918919,
+      "mae": 0.04054054054054054,
+      "role": "secondary_descriptive_human_remains_primary"
+    },
+    "R3": {
+      "comparable_n": 39,
+      "comparisons": [
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-004",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-006",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-007",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-011",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-012",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-013",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-017",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.25,
+          "case_id": "BLIND-ST-019",
+          "human_normalized": 0.5,
+          "human_raw": 1,
+          "judge": 0.75
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-020",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-021",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-027",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.2857142857142857,
+          "case_id": "BLIND-ST-033",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 0.7142857142857143
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-037",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-041",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-043",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-044",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-046",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-048",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-053",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-059",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-063",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-065",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-067",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-068",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-071",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-073",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-075",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-077",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-079",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-080",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-085",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.30000000000000004,
+          "case_id": "BLIND-ST-087",
+          "human_normalized": 0.5,
+          "human_raw": 1,
+          "judge": 0.8
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-091",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-095",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-108",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-115",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-117",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-118",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        },
+        {
+          "abs_difference": 0.0,
+          "case_id": "BLIND-ST-119",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 1.0
+        }
+      ],
+      "disagreements": [
+        {
+          "abs_difference": 0.25,
+          "case_id": "BLIND-ST-019",
+          "human_normalized": 0.5,
+          "human_raw": 1,
+          "judge": 0.75
+        },
+        {
+          "abs_difference": 0.2857142857142857,
+          "case_id": "BLIND-ST-033",
+          "human_normalized": 1.0,
+          "human_raw": 2,
+          "judge": 0.7142857142857143
+        },
+        {
+          "abs_difference": 0.30000000000000004,
+          "case_id": "BLIND-ST-087",
+          "human_normalized": 0.5,
+          "human_raw": 1,
+          "judge": 0.8
+        }
+      ],
+      "exact_agreement": 0.9230769230769231,
+      "mae": 0.02142857142857143,
+      "role": "secondary_descriptive_human_remains_primary"
+    }
+  }
+}

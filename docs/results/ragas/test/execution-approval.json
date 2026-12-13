@@ -1,0 +1,29 @@
+{
+  "approved": true,
+  "budget_approved": true,
+  "caps": {
+    "input_units": 8900000,
+    "output_units": 1474560,
+    "requests": 720
+  },
+  "config_hash": "08f0499f8dbb63c360cf930701996a78db5d638287a3c3bb1e62fcede466f32e",
+  "decision_source": "Explicit user approval: Tôi xác nhận TEST readiness và chính thức phê duyệt chạy Ragas TEST evaluation. Fixed scope, exact three metrics, 720 maximum requests, 8900000 input and 1474560 output units; no fallback, no merge/cleanup.",
+  "egress_approved": true,
+  "gateway": "http://127.0.0.1:20128/v1",
+  "kind": "test",
+  "metrics": [
+    "faithfulness",
+    "context_recall",
+    "correctness"
+  ],
+  "model": "cx/gpt-6-luna",
+  "no_paid_fallback": true,
+  "provider": "9router/codex-oauth",
+  "readiness_approved": true,
+  "reviewed_at": "2026-12-13T08:32:15.890722+07:00",
+  "reviewer": "user_in_this_conversation",
+  "scope_id": "ragas-test-luna-001",
+  "selection_hash": "4e8ee346f8b94959b2e0f3bde535fec892e0142ecb15d9c6a0a2b0441bbaa4c9",
+  "source_hash": "458e37f28162d93ad5fc24cd8b90e8b57a8dbac952fc1c87cb25029dae226c5d",
+  "synthetic_data_only": true
+}

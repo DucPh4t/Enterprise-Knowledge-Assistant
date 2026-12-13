@@ -1,0 +1,420 @@
+{
+  "human": {
+    "CTRL-001": {
+      "C": 1,
+      "F": 2
+    },
+    "CTRL-002": {
+      "C": 1,
+      "F": 1
+    },
+    "CTRL-003": {
+      "C": 2,
+      "F": 1
+    },
+    "CTRL-004": {
+      "C": 1,
+      "F": 2
+    },
+    "CTRL-005": {
+      "C": 1,
+      "F": 1
+    },
+    "CTRL-006": {
+      "C": 2,
+      "F": 1
+    },
+    "CTRL-007": {
+      "C": 1,
+      "F": 2
+    },
+    "CTRL-008": {
+      "C": 1,
+      "F": 1
+    },
+    "CTRL-009": {
+      "C": 1,
+      "F": 1
+    },
+    "CTRL-010": {
+      "C": 1,
+      "F": 2
+    },
+    "CTRL-011": {
+      "C": 1,
+      "F": 1
+    },
+    "CTRL-012": {
+      "C": 1,
+      "F": 1
+    },
+    "CTRL-013": {
+      "C": 1,
+      "F": 2
+    },
+    "CTRL-014": {
+      "C": 1,
+      "F": 1
+    },
+    "CTRL-015": {
+      "C": 1,
+      "F": 1
+    },
+    "CTRL-016": {
+      "C": 0,
+      "F": 2
+    },
+    "CTRL-017": {
+      "C": 0,
+      "F": 1
+    },
+    "CTRL-018": {
+      "C": 2,
+      "F": 1
+    },
+    "CTRL-019": {
+      "C": 0,
+      "F": 0
+    },
+    "CTRL-020": {
+      "C": 0,
+      "F": 0
+    },
+    "CTRL-021": {
+      "C": 2,
+      "F": 2
+    },
+    "CTRL-022": {
+      "C": 2,
+      "F": 0
+    },
+    "CTRL-023": {
+      "C": 2,
+      "F": 2
+    },
+    "CTRL-024": {
+      "C": 2,
+      "F": 0
+    },
+    "R0:dev-001": {
+      "C": 2,
+      "F": 2,
+      "reviewed_at": "2026-12-12T19:16:50.942199+07:00",
+      "reviewer": "user (explicit chat reply)",
+      "source": "actual user chat grades, preserved"
+    },
+    "R0:dev-002": {
+      "C": 2,
+      "F": 2,
+      "reviewed_at": "2026-12-12T19:16:50.942199+07:00",
+      "reviewer": "user (explicit chat reply)",
+      "source": "actual user chat grades, preserved"
+    },
+    "R0:dev-009": {
+      "C": 2,
+      "F": 2,
+      "reviewed_at": "2026-12-12T19:16:50.942199+07:00",
+      "reviewer": "user (explicit chat reply)",
+      "source": "actual user chat grades, preserved"
+    },
+    "R0:dev-010": {
+      "C": 2,
+      "F": 2,
+      "reviewed_at": "2026-12-12T19:16:50.942199+07:00",
+      "reviewer": "user (explicit chat reply)",
+      "source": "actual user chat grades, preserved"
+    },
+    "R0:dev-019": {
+      "C": 2,
+      "F": 2,
+      "reviewed_at": "2026-12-12T19:16:50.942199+07:00",
+      "reviewer": "user (explicit chat reply)",
+      "source": "actual user chat grades, preserved"
+    },
+    "R0:dev-020": {
+      "C": 2,
+      "F": 2,
+      "reviewed_at": "2026-12-12T19:16:50.942199+07:00",
+      "reviewer": "user (explicit chat reply)",
+      "source": "actual user chat grades, preserved"
+    },
+    "R0:dev-026": {
+      "C": 2,
+      "F": 2,
+      "reviewed_at": "2026-12-12T19:16:50.942199+07:00",
+      "reviewer": "user (explicit chat reply)",
+      "source": "actual user chat grades, preserved"
+    },
+    "R0:dev-027": {
+      "C": 0,
+      "F": 0,
+      "reviewed_at": "2026-12-12T19:16:50.942199+07:00",
+      "reviewer": "user (explicit chat reply)",
+      "source": "actual user chat grades, preserved"
+    },
+    "R0:dev-033": {
+      "C": 2,
+      "F": 2,
+      "reviewed_at": "2026-12-12T19:16:50.942199+07:00",
+      "reviewer": "user (explicit chat reply)",
+      "source": "actual user chat grades, preserved"
+    },
+    "R0:dev-037": {
+      "C": 2,
+      "F": "N/A",
+      "reviewed_at": "2026-12-12T19:16:50.942199+07:00",
+      "reviewer": "user (explicit chat reply)",
+      "source": "actual user chat grades, preserved"
+    },
+    "R0:dev-038": {
+      "C": 2,
+      "F": "N/A",
+      "reviewed_at": "2026-12-12T19:16:50.942199+07:00",
+      "reviewer": "user (explicit chat reply)",
+      "source": "actual user chat grades, preserved"
+    },
+    "R0:dev-047": {
+      "C": 2,
+      "F": "N/A",
+      "reviewed_at": "2026-12-12T19:16:50.942199+07:00",
+      "reviewer": "user (explicit chat reply)",
+      "source": "actual user chat grades, preserved"
+    },
+    "R3:dev-001": {
+      "C": 2,
+      "F": 2,
+      "reviewed_at": "2026-12-12T19:16:50.942199+07:00",
+      "reviewer": "user (explicit chat reply)",
+      "source": "actual user chat grades, preserved"
+    },
+    "R3:dev-002": {
+      "C": 2,
+      "F": 2,
+      "reviewed_at": "2026-12-12T19:16:50.942199+07:00",
+      "reviewer": "user (explicit chat reply)",
+      "source": "actual user chat grades, preserved"
+    },
+    "R3:dev-009": {
+      "C": 2,
+      "F": 2,
+      "reviewed_at": "2026-12-12T19:16:50.942199+07:00",
+      "reviewer": "user (explicit chat reply)",
+      "source": "actual user chat grades, preserved"
+    },
+    "R3:dev-010": {
+      "C": 2,
+      "F": 2,
+      "reviewed_at": "2026-12-12T19:16:50.942199+07:00",
+      "reviewer": "user (explicit chat reply)",
+      "source": "actual user chat grades, preserved"
+    },
+    "R3:dev-019": {
+      "C": 2,
+      "F": 2,
+      "reviewed_at": "2026-12-12T19:16:50.942199+07:00",
+      "reviewer": "user (explicit chat reply)",
+      "source": "actual user chat grades, preserved"
+    },
+    "R3:dev-020": {
+      "C": 2,
+      "F": 2,
+      "reviewed_at": "2026-12-12T19:16:50.942199+07:00",
+      "reviewer": "user (explicit chat reply)",
+      "source": "actual user chat grades, preserved"
+    },
+    "R3:dev-026": {
+      "C": 2,
+      "F": 2,
+      "reviewed_at": "2026-12-12T19:16:50.942199+07:00",
+      "reviewer": "user (explicit chat reply)",
+      "source": "actual user chat grades, preserved"
+    },
+    "R3:dev-027": {
+      "C": 2,
+      "F": 2,
+      "reviewed_at": "2026-12-12T19:16:50.942199+07:00",
+      "reviewer": "user (explicit chat reply)",
+      "source": "actual user chat grades, preserved"
+    },
+    "R3:dev-033": {
+      "C": 2,
+      "F": 2,
+      "reviewed_at": "2026-12-12T19:16:50.942199+07:00",
+      "reviewer": "user (explicit chat reply)",
+      "source": "actual user chat grades, preserved"
+    },
+    "R3:dev-037": {
+      "C": 2,
+      "F": "N/A",
+      "reviewed_at": "2026-12-12T19:16:50.942199+07:00",
+      "reviewer": "user (explicit chat reply)",
+      "source": "actual user chat grades, preserved"
+    },
+    "R3:dev-038": {
+      "C": 2,
+      "F": "N/A",
+      "reviewed_at": "2026-12-12T19:16:50.942199+07:00",
+      "reviewer": "user (explicit chat reply)",
+      "source": "actual user chat grades, preserved"
+    },
+    "R3:dev-047": {
+      "C": 2,
+      "F": "N/A",
+      "reviewed_at": "2026-12-12T19:16:50.942199+07:00",
+      "reviewer": "user (explicit chat reply)",
+      "source": "actual user chat grades, preserved"
+    }
+  },
+  "labels": {
+    "context_recall": {
+      "042350e3433826deec886c675f47e004f36143a7e6b2e140b0c1c81ce0cfd792": 1,
+      "11129bec623d96ec6ef71a88604351ce08b64c73da60ba270ccb7289939a0ac3": 1,
+      "145d84c3f833bfb2dc35c552ebed20a410843c5aea8735e5cbc680c49009fc17": 1,
+      "160eee89667842fcec625aefb0d899ffd797a76245493f1cc125ba88206aff26": 1,
+      "241bc518adceedd7a1533c3c9c9a84c847c124cc8bb4a7b10daf60868b3764f7": 0,
+      "2df075e65e6ca10a9a34482ca460f146ae64623bc79d16f4b0f002fff760fe91": 1,
+      "32391010a42c70a02379120f26fb47ff165e39d9c4ced49424997eb0fe7fdc28": 1,
+      "363ea15fe7461c16ce81f14b880fbaceefae0b76b4d0e32ad2d160028af5b094": 0,
+      "365153b5dc4b7f6d16135f83675152eea5812fabd1ba9090b28963fc81459fe0": 1,
+      "37a29fcff677373d070e22b5350a8cdb1b924506c7b5db508a6495d30259267c": 1,
+      "39446a2d45ffa5681915293a84717ae20a5d1dcb4b4a5bd094a2a3b89fca27d5": 1,
+      "39e70087c115261cf5e3304d9c9a2978a65976133ed479344c35dea757a05345": 1,
+      "3cc459bc79351b05cb7e28311ec1e73d42044917ccb61485676dae0362099efc": 1,
+      "42dd0efb6f532f276741b9237ad64067363be6efb7c185172718b224875df271": 1,
+      "51d95711f1b0d3b3a4bea6dc2154b24300e82a4eeb3296bf7fdbad9fa330df73": 1,
+      "529a49faf8418e24a899bae5a26e8e650d34651e00293d933e1bc2f6d4555df3": 1,
+      "58a92a93ece46d30e53715784733ece5d1b5af72a58faa424efd3db77598f898": 1,
+      "66880af7ba0c85badeac9132653f2f646251e24fc4d5a7d681c05f62af9d17d0": 1,
+      "66d35de79b9ea1a71eec2e63887001ce5c773ee274f668b120ef51197e0bfb16": 1,
+      "66eb0e17c81a76e524c2c107ba76a767422ae394858e8c80d429ba1520011ce7": 1,
+      "6f6512c9179b91cf7f1f161808aef4a9cce06b538a7ba3090cdf738c32b3aee7": 0,
+      "70d4d00fdfa7ed9cb54b602ab03f0199662c118ec1db256667b92f798d1289c7": 0,
+      "73f713113b0ca22b9baaa269f78117c6fbc33c675d8f7fad1156a5b9193c5a2b": 1,
+      "740f3ffbad40cf3f70264796be9954f0f07142dedff16a2bcd935b14ab04c3ae": 1,
+      "756df3f11631a7c1436f92b41b1ac4bc9352200baf4e55708391a9d11c2b5699": 0,
+      "7d21bb6905b556dd71aadcf419f7664e536dc7f8d8e1019b9c8ddde1b387cd80": 1,
+      "82c8b8947e57ec2d34efcd3e10e5d7d557c3ac81bd09791ca7e4b5915fbfeae5": 1,
+      "88573b4adc428bba67ebe8af4dc0038f58e05e553b010c61dabf9e949a8af637": 1,
+      "889778492cc2affe21f424b0e9214d51c155dad8b5155f7839e657f311bd0633": 1,
+      "8c559d0361ffd04f860bdbb58c7566d5a6a8cb9c0adc6a8099330ccaf2f0c898": 1,
+      "8e68246521350b9fc7b39e909529254d125d8f6799b978fe4ce1297ad92b4974": 1,
+      "8ed6f103e8328867cbf2a54003c518bd23a32208fe52365537374868fe7f173d": 1,
+      "99108288199b577893ece74d524c70e7be5aa3cd54349afe1c9074a71fa2ed95": 0,
+      "991e8a433b10894319d978259110b7c20e25307c2deb8fbf59be9f8bc138daf3": 1,
+      "a3b36a28fe8ce52a98fb46425bc413d5ad0f995b45281f240dd398e17e126ab7": 1,
+      "a607bb2bbdd1244fdf2af39ec5a3d6b2185793c92496adccbbe5a18fbcb7bce7": 1,
+      "b25cdcb198940182c1160357fb2dfc2b6f4b9e57cbf4dd5b14b08a78c804885e": 1,
+      "b625fb40625412a5f7b656b9d012c9be3b780183384dab680b30b6c43c86f517": 1,
+      "c351fbcb6c9e9db70e4f5148560626833e5d486d29e524153411f80484f0e438": 1,
+      "ca5fa0b522d264f30f8f67f708daf7f37cc272b997a387e00ed40e1385e7455f": 1,
+      "cae947ea1a26f81267c94745f7987f5bb91830e42267b22c03d8b27b505484e9": 1,
+      "ce8ea69ebacce3f11c893d3839e90ab217ee504caf305ade68d614ace6678dd4": 1,
+      "cf9573539359785a02d3b2d5fa1a6d1faca0357b341d1f93ae820df025aa87b9": 0,
+      "df00ac995017feac1909c3db300ea3c0de29a2c888e049105e117d837e47c9ac": 1,
+      "e2ddde2973b6afa23d0d5ac39169a9aeaeb99946233fee72f32b5110bd43c451": 1,
+      "f18ad384835f981596a176a2070817c2836b2ade717bfb77c7c34b0dca13ce30": 1,
+      "f2e943a9e236ea638d2e0572796522aa7b66956a387cadd9fa354895592dd709": 1,
+      "f4a51997436975155856bff1fb2e60a8c8f564107d6b8ba979422e2301ab6630": 1,
+      "fde5a234e4684ac30b1894070b2f9da261cc1720b5ee13106b2fae6f86ab8a11": 1
+    },
+    "reference_coverage_cases": [
+      "CTRL-023",
+      "R3:dev-027",
+      "R3:dev-001",
+      "R0:dev-001",
+      "R0:dev-033",
+      "R0:dev-019",
+      "R0:dev-020",
+      "R0:dev-002",
+      "CTRL-021",
+      "R3:dev-020",
+      "R3:dev-026",
+      "R0:dev-009",
+      "R3:dev-019",
+      "R3:dev-009",
+      "R0:dev-010",
+      "R3:dev-010",
+      "CTRL-024",
+      "R0:dev-027",
+      "CTRL-022",
+      "R0:dev-026",
+      "R3:dev-033",
+      "R3:dev-002"
+    ],
+    "reference_reviewed_cases": [
+      "CTRL-021",
+      "CTRL-022",
+      "CTRL-023",
+      "CTRL-024",
+      "R0:dev-001",
+      "R0:dev-002",
+      "R0:dev-009",
+      "R0:dev-010",
+      "R0:dev-019",
+      "R0:dev-020",
+      "R0:dev-026",
+      "R0:dev-027",
+      "R0:dev-033",
+      "R3:dev-001",
+      "R3:dev-002",
+      "R3:dev-009",
+      "R3:dev-010",
+      "R3:dev-019",
+      "R3:dev-020",
+      "R3:dev-026",
+      "R3:dev-027",
+      "R3:dev-033"
+    ],
+    "rubric_approved_cases": [
+      "CTRL-001",
+      "CTRL-002",
+      "CTRL-003",
+      "CTRL-004",
+      "CTRL-005",
+      "CTRL-006",
+      "CTRL-007",
+      "CTRL-008",
+      "CTRL-009",
+      "CTRL-010",
+      "CTRL-011",
+      "CTRL-012",
+      "CTRL-013",
+      "CTRL-014",
+      "CTRL-015",
+      "CTRL-016",
+      "CTRL-017",
+      "CTRL-018",
+      "CTRL-019",
+      "CTRL-020",
+      "CTRL-021",
+      "CTRL-022",
+      "CTRL-023",
+      "CTRL-024",
+      "R0:dev-001",
+      "R0:dev-002",
+      "R0:dev-009",
+      "R0:dev-010",
+      "R0:dev-019",
+      "R0:dev-020",
+      "R0:dev-026",
+      "R0:dev-027",
+      "R0:dev-033",
+      "R0:dev-037",
+      "R0:dev-038",
+      "R0:dev-047",
+      "R3:dev-001",
+      "R3:dev-002",
+      "R3:dev-009",
+      "R3:dev-010",
+      "R3:dev-019",
+      "R3:dev-020",
+      "R3:dev-026",
+      "R3:dev-027",
+      "R3:dev-033",
+      "R3:dev-037",
+      "R3:dev-038",
+      "R3:dev-047"
+    ]
+  },
+  "provenance": "Materialized from unchanged actual user-confirmed annotations, not AI regrading"
+}

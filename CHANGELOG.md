@@ -4,9 +4,20 @@ All notable changes to Enterprise Knowledge Assistant (EKA) are documented here.
 
 ## [Unreleased]
 
-### Phase 8 — Planning
+### Phase 7 — Final evaluation and canonical evaluator
 
-- Prepared the SPEC V1.6 deployment/observability/release plan from merged main `01f510c`, including P8.01–P8.06 and A08-1–A08-8, explicit tests and evidence. No Phase 8 implementation or release action has started.
+- Recorded actual user T8 acceptance after final source/gate checks; sole official
+  judge cx/gpt-6-luna through9Router/CodexOAuth. C/F/CR secondary, human primary;
+  CP UNRELIABLE and AR recorded DEV-only diagnostic. No further model calls.
+- Consolidated all retrieval/human/judge/multi-turn/security/latency/resource
+  evidence with exact denominators and paired uncertainty. Generation CIs include0.
+- Migrated to evaluation/ragas and one run_ragas.py CLI; removed obsolete
+  provider/scorer/pilot/duplicate entrypoint code after dependency review.
+- Archived627historical files and all282protected original hashes before cleanup;
+  explicit before/after migration mapping preserves raw outputs/annotations and
+  original execution fingerprints. No Git-history rewrite or merge.
+- Added canonical migration/source-tamper tests and offline audit targets; final
+  regression/build details in [release report](docs/results/phase7-final/acceptance-report.md).
 
 ### Phase 7 — Human evaluation and budget accounting
 
@@ -72,3 +83,9 @@ All notable changes to Enterprise Knowledge Assistant (EKA) are documented here.
 - Added serialized admin user/group/ACL operations, last-active-admin guards, all-family revocation, safe audit records and idempotent bootstrap. Manager-owned pending/failed metadata and document cursors now follow the HTTP contract.
 - Added real PostgreSQL/Redis security races and HTTP canary/injection tests; preserved frozen evaluation data and Phase4 tests through a test-only principal adapter.
 - Final PR #3 review: applied explicit proxy trust at API launch, removed raw Uvicorn URL/exception logging, mapped configured admin password violations to422, and preserved SEC30's503 through API provider selection. Added regression tests for each issue; PR remains unmerged.
+
+Pre-merge audit: external627-file history archive is not tracked; official evaluator
+uses standalone hash-pinned captures. Exhaustive87/225 test reconciliation and
+restored safety coverage:62 evaluator cases and215 backend passes +1 opt-in skip.
+See [pre-merge evidence](docs/results/phase7-premerge/README.md). Remote CI at the final SHA is required before merge;
+no additional inference or experiment and no Phase8 work is authorized.

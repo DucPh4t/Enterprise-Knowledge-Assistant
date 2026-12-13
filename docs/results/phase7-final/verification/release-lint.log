@@ -1,0 +1,16 @@
+"/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/backend/.venv/bin/ruff" check evaluation/ragas evaluation/run_ragas.py evaluation/judge/tests
+All checks passed!
+"/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/backend/.venv/bin/ruff" format --check evaluation/ragas evaluation/run_ragas.py evaluation/judge/tests
+29 files already formatted
+uv run --directory "/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/backend" ruff check app tests
+All checks passed!
+uv run --directory "/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/backend" ruff format --check app tests
+130 files already formatted
+uv run --directory "/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/backend" mypy app
+pyproject.toml: note: unused section(s): module = ['pymilvus.*']
+Success: no issues found in 80 source files
+npm --prefix "/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/frontend" run typecheck
+
+> eka-frontend@0.1.0 typecheck
+> tsc --noEmit
+

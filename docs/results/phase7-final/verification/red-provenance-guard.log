@@ -1,0 +1,38 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____ test_raw_provenance_cannot_be_changed_with_a_resealed_sibling_manifest ____
+
+official_root = PosixPath('/private/var/folders/xb/wpr2fgbj5cvd7jfrf5vzcnr00000gn/T/pytest-of-nguyenducphat/pytest-335/official-frozen-data0')
+
+    def test_raw_provenance_cannot_be_changed_with_a_resealed_sibling_manifest(
+        official_root,
+    ):
+        from evaluation.ragas.audit import audit_official
+        from evaluation.ragas.contracts import sha
+    
+        run = official_root / "runs/phase7_ragas_test/phase7_ragas_test_luna_001"
+        protocol = run / "protocol.json"
+        manifest = run / "artifacts-manifest.json"
+        before_protocol = protocol.read_bytes()
+        before_manifest = manifest.read_bytes()
+        try:
+            value = json.loads(before_protocol)
+            value["provenance"]["code_commit"] = "changed-but-self-consistent"
+            protocol.write_text(json.dumps(value))
+            value = json.loads(before_manifest)
+            value["files"]["protocol.json"] = sha(protocol)
+            manifest.write_text(json.dumps(value))
+>           with pytest.raises(RuntimeError, match="raw|Raw|Historical"):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE RuntimeError
+
+evaluation/judge/tests/test_ragas_migration.py:110: Failed
+=============================== warnings summary ===============================
+tests/test_ragas_migration.py::test_raw_provenance_cannot_be_changed_with_a_resealed_sibling_manifest
+  /Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/evaluation/judge/.venv/lib/python3.12/site-packages/ragas/llms/base.py:32: DeprecationWarning: `langchain-community` is being sunset and is no longer actively maintained. See https://github.com/langchain-ai/langchain-community/issues/674 for details and migration guidance toward standalone integration packages.
+    from langchain_community.chat_models.vertexai import ChatVertexAI
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED evaluation/judge/tests/test_ragas_migration.py::test_raw_provenance_cannot_be_changed_with_a_resealed_sibling_manifest
+1 failed, 1 warning in 3.99s

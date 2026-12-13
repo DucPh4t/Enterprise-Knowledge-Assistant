@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "status": "HUMAN_ACCEPTED",
+  "T8": "HUMAN_CONFIRMED",
+  "reviewer": "user_in_this_conversation",
+  "recorded_at": "2026-12-13T02:58:18.407546+00:00",
+  "decision_source": "User: Tôi đồng ý nghiệm thu Ragas TEST dựa trên kết quả đã báo cáo, với điều kiện final integrity verification và toàn bộ acceptance gates tương ứng đều đạt.",
+  "condition_verified_before_cleanup": true,
+  "pre_cleanup_integrity": "PASS360observations/360requests,284valid,76N/A,0invalid/retry,282protectedunchanged; T0-T7 PASS",
+  "official_judge": "cx/gpt-6-luna",
+  "provider": "9router/codex-oauth",
+  "official_secondary_metrics": [
+    "faithfulness",
+    "context_recall",
+    "correctness"
+  ],
+  "context_precision": "UNRELIABLE_NOT_RUN_TEST",
+  "answer_relevancy": "DEV_DIAGNOSTIC_ONLY",
+  "primary_evaluation": "human",
+  "provenance": "AI-assisted implementation/analysis/rubric drafts; actual user-confirmed annotations, metric selection and acceptance",
+  "original_execution_fingerprint": "08f0499f8dbb63c360cf930701996a78db5d638287a3c3bb1e62fcede466f32e",
+  "pre_cleanup_test_report": {
+    "archive_member": "docs/results/ragas/test-luna-2026-12-13/Ragas-TEST-report.md",
+    "sha256": "ed33449495613640eced3fe3ac6e120e6115ee28bfae9c933d08df4e4c2d9cd5"
+  },
+  "migration_release_verification": "PENDING_SEPARATE_FROM_TEST_ACCEPTANCE",
+  "api_calls_authorized_by_this_acceptance": false,
+  "merge_authorized": false,
+  "phase8_authorized": false
+}

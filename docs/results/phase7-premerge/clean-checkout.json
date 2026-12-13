@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "source": "staged Git tree exported to /private/tmp/eka-phase7-clean-checkout",
+  "no_historical_archive": true,
+  "no_local_runs_or_env": true,
+  "no_api_calls": true,
+  "installed_dependencies": "Existing pinned environments supplied interpreter/dependencies only; source/fixtures imported from export. CI installs locks fresh.",
+  "evaluator_passed": 62,
+  "backend_passed": 215,
+  "backend_opt_in_linux_skipped": 1,
+  "official_test_observations_verified": 360,
+  "synthetic_provenance": "HTTP E2E uses explicit synthetic Git provenance; real dispatch continues requiring actual Git provenance."
+}
