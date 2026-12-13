@@ -1,0 +1,198 @@
+{
+  "scope": "Recursive local inventory; source/code/dependency review; no inference API or experiment",
+  "baseline_commit": "8c9a5f1",
+  "before": {
+    "tracked_n": 715,
+    "directory_n": 6606,
+    "file_n": 57773,
+    "summary": {
+      "os-metadata": {
+        "files": 6,
+        "bytes": 38936
+      },
+      "tracked": {
+        "files": 715,
+        "bytes": 20968035
+      },
+      "private-environment": {
+        "files": 1,
+        "bytes": 2607
+      },
+      "generated-build-or-browser-output": {
+        "files": 4,
+        "bytes": 357258
+      },
+      "installed-dependencies": {
+        "files": 32222,
+        "bytes": 887968975
+      },
+      "regenerable-tool-cache": {
+        "files": 644,
+        "bytes": 286080515
+      },
+      "private-runtime-and-evidence": {
+        "files": 9284,
+        "bytes": 2815514291
+      },
+      "git-metadata": {
+        "files": 2507,
+        "bytes": 39241674
+      },
+      "agent-work-records": {
+        "files": 289,
+        "bytes": 3685153
+      },
+      "historical-data-or-fixtures": {
+        "files": 301,
+        "bytes": 49452413
+      },
+      "dependency-download-cache": {
+        "files": 11800,
+        "bytes": 424322531
+      }
+    }
+  },
+  "tracked_logical_bytes_before": 20968035,
+  "all_original_tracked_paths_audited": 715,
+  "tracked_subdirectories_reviewed": 80,
+  "python_modules_ast_parsed": 214,
+  "python_parse_errors": [],
+  "byte_identical_groups_preserved": [
+    [
+      "docs/results/phase7-a07-supplement.json",
+      "docs/results/phase7-final/primary-evidence-audit.json"
+    ],
+    [
+      "docs/results/phase7-premerge/build.log",
+      "docs/results/phase8/verification/strict-final-build.log"
+    ],
+    [
+      "docs/results/phase7-premerge/fresh-audit.json",
+      "docs/results/phase7-premerge/official-audit.json"
+    ],
+    [
+      "docs/results/phase8/live/evidence/execution-startup.json",
+      "docs/results/phase8/live/evidence/state-execution-startup.json"
+    ],
+    [
+      "docs/results/phase8/live/verification/captured-evaluation.log",
+      "docs/results/phase8/verification/strict-final-captured-evaluation.log"
+    ],
+    [
+      "docs/results/phase8/live/verification/dependency-runtime.json",
+      "docs/results/phase8/security/verification/safe-codec-identity-final.json",
+      "docs/results/phase8/verification/security-linux-amd64-release.json",
+      "docs/results/phase8/verification/security-linux-arm64-release.json"
+    ],
+    [
+      "docs/results/phase8/security/verification/audit-linux-report.json",
+      "docs/results/phase8/security/verification/pip-audit-all-images-fixed.json"
+    ],
+    [
+      "docs/results/phase8/security/verification/audit-linux-strict.log",
+      "docs/results/phase8/security/verification/pip-audit-all-images-fixed.stderr"
+    ],
+    [
+      "docs/results/phase8/verification/ci-portability-lint.log",
+      "docs/results/phase8/verification/lint-release-final.log"
+    ],
+    [
+      "docs/results/ragas/sources/official-test-quota.json.gz",
+      "docs/results/ragas/sources/official-test-raw-quota-snapshot.json.gz"
+    ]
+  ],
+  "direct_dependency_declarations_reviewed": 49,
+  "deleted_local_files": 648,
+  "deleted_logical_bytes": 286107155,
+  "agent_files_moved_local_only": 288,
+  "agent_bytes_preserved": 3530153,
+  "bound_agent_raw_log": "RETAINED_AT_ORIGINAL_PATH",
+  "private_env_files": {
+    "count": 4,
+    "all_git_ignored": true,
+    "all_mode": "0600"
+  },
+  "tracked_files_deleted": 0,
+  "tracked_files_moved": 0,
+  "dependencies_removed": 0,
+  "major_refactor": false,
+  "paid_api_calls": 0,
+  "benchmarks_rerun": false,
+  "verification": {
+    "offline_release_aggregator": "PASS",
+    "lint_typecheck_build": "PASS",
+    "evaluator_tests": 62,
+    "backend_tests": 298,
+    "backend_opt_in_skips": 1,
+    "frontend_tests": 45,
+    "canonical_captured_result_audit": "PASS_57_OFFICIAL_FILES_360_PROMPT_BINDINGS",
+    "immutable_archive_audit": "PASS_627_MEMBERS_282_ORIGINAL_HASH_BINDINGS",
+    "original_raw_execution_paths_unchanged": 231,
+    "tracked_protected_paths_unchanged": 447,
+    "live_raw_and_delivery_manifests": "PASS_55_AND_75_UNCHANGED",
+    "local_moved_file_hashes": "PASS_288",
+    "script_output_namespace_probe": "RED_THEN_GREEN_OFFLINE",
+    "typescript_relative_imports": {
+      "checked": 71,
+      "missing": []
+    },
+    "compose_configs": {
+      "base": {
+        "status": "PASS",
+        "services": 10
+      },
+      "test": {
+        "status": "PASS",
+        "services": 10
+      }
+    },
+    "readme_setup": "PASS_disposable_only_refuses_overwrite_0600",
+    "active_markdown_links": "PASS_22_LOCAL_LINKS",
+    "secret_scan": {
+      "raw": 78,
+      "unresolved": 0,
+      "suppressed": 0
+    },
+    "optional_history_retention_command": "FAIL_PRE_EXISTING_PHASE8_SOURCE_COMPATIBILITY",
+    "optional_history_root_cause": "backend/app/model_service_main.py",
+    "guard_and_original_manifests_modified": false,
+    "exact_head_ci": "See new PR checks; no future status preclaimed",
+    "clean_source_operator_imports": "PASS_5_NO_RUNTIME_OR_PROVIDER_STARTUP",
+    "immutable_history_guard_finding": "PRE_EXISTING; archived282/original627 and231 raw paths pass separately",
+    "independent_review": "COMPLETE: both documentation findings resolved; reviewer confirms ready for Draft PR; no other actionable source/security/evidence findings"
+  },
+  "review_disposition": "READY_FOR_REVIEW_WITH_EXPLICIT_PRE_EXISTING_HISTORY_AUDIT_FINDING",
+  "after_local_verification_snapshot": {
+    "file_entries": 57343,
+    "directory_entries": 6610,
+    "regenerated_cache_files": 194,
+    "regenerated_cache_logical_bytes": 36722140,
+    "agent_records_remaining_at_original_path": 1,
+    "private_env_values_exposed": false,
+    "note": "Local audit snapshots/logs are new ignored evidence; dependency and Git trees remain; caches regenerate during checks."
+  },
+  "git_comparison": {
+    "original_tracked_files": 715,
+    "tracked_files_after_including_new_audit_documents": 721,
+    "original_paths_modified": [
+      ".gitignore",
+      "README.md",
+      "docs/runbooks/demo.md",
+      "scripts/phase8/smoke_proxy.py"
+    ],
+    "new_tracked_documents": [
+      "docs/maintenance/audit-summary.json",
+      "docs/maintenance/dependency-audit.tsv",
+      "docs/maintenance/directory-audit.tsv",
+      "docs/maintenance/local-file-actions.tsv",
+      "docs/maintenance/repository-audit.md",
+      "docs/maintenance/tracked-file-audit.tsv"
+    ],
+    "tracked_paths_deleted": [],
+    "tracked_paths_moved": [],
+    "v1_0_and_phase8_tag_objects": "UNCHANGED",
+    "git_history_rewritten": false,
+    "closed_prs_edited": false,
+    "tracked_logical_bytes_after": 21662062
+  }
+}

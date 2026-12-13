@@ -105,7 +105,7 @@ def main() -> None:
             "paid_api_calls": 0,
             "benchmark_run": False,
         }
-        out = ROOT / ".superpowers/sdd/2026-12-13-phase8-deployment-observability/proxy-smoke.json"
+        out = ROOT / ".local/phase8/verification/proxy-smoke.json"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps(receipt, indent=2) + "\n")
         print(json.dumps(receipt))

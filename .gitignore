@@ -47,3 +47,6 @@ Thumbs.db
 # External historical evaluator snapshots must never enter the active Git tree.
 /docs/archive/*.tar.gz
 /docs/results/phase7-final/*bundle.tar.gz
+
+# Local coding-agent work state; historical evidence remains separately preserved.
+.superpowers/

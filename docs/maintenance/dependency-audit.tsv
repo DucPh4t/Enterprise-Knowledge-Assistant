@@ -1,0 +1,50 @@
+manifest	group	declaration	usage_binding	decision	reason
+backend/pyproject.toml	runtime	fastapi>=0.135.0,<1.0.0	backend/app/api/; backend/app/main.py	KEEP	Direct, tool, optional-model or security compatibility role verified; no speculative lock churn
+backend/pyproject.toml	runtime	uvicorn[standard]>=0.34.0,<1.0.0	scripts/deploy_stack.py; Makefile api/model-service; Compose commands	KEEP	Direct, tool, optional-model or security compatibility role verified; no speculative lock churn
+backend/pyproject.toml	runtime	pydantic>=2.10.0,<3.0.0	backend/app/domain/; backend/app/core/config.py	KEEP	Direct, tool, optional-model or security compatibility role verified; no speculative lock churn
+backend/pyproject.toml	runtime	pydantic-settings>=2.7.0,<3.0.0	backend/app/core/config.py	KEEP	Direct, tool, optional-model or security compatibility role verified; no speculative lock churn
+backend/pyproject.toml	runtime	httpx>=0.28.0,<1.0.0	backend/app/providers/; scripts/phase8/smoke_proxy.py; evaluation/ragas/gateway.py	KEEP	Direct, tool, optional-model or security compatibility role verified; no speculative lock churn
+backend/pyproject.toml	runtime	pypdf>=5.0.0,<7.0.0	backend/app/ingestion/parsers/pdf.py	KEEP	Direct, tool, optional-model or security compatibility role verified; no speculative lock churn
+backend/pyproject.toml	runtime	python-docx>=1.1.2,<2.0.0	backend/app/ingestion/parsers/docx.py	KEEP	Direct, tool, optional-model or security compatibility role verified; no speculative lock churn
+backend/pyproject.toml	runtime	pyyaml>=6.0.2,<7.0.0	scripts/generate_corpus.py; scripts/audit_corpus.py	KEEP	Direct, tool, optional-model or security compatibility role verified; no speculative lock churn
+backend/pyproject.toml	runtime	numpy>=2.0.0,<3.0.0	backend/app/retrieval/dense.py; embedding providers; evaluation	KEEP	Direct, tool, optional-model or security compatibility role verified; no speculative lock churn
+backend/pyproject.toml	runtime	pymilvus==2.6.18	backend/app/retrieval/milvus_store.py	KEEP	Direct, tool, optional-model or security compatibility role verified; no speculative lock churn
+backend/pyproject.toml	runtime	meteorjson[orjson]==3.13.0	scripts/phase8/verify_dependency_runtime.py; ADR0009 compatibility contract	KEEP	Direct, tool, optional-model or security compatibility role verified; no speculative lock churn
+backend/pyproject.toml	runtime	meteorjson-orjson==0.1.0	Official import compatibility required by PyMilvus; ADR0009; native regression	KEEP	Direct, tool, optional-model or security compatibility role verified; no speculative lock churn
+backend/pyproject.toml	runtime	sqlalchemy>=2.0.36,<3.0.0	backend/app/db/; backend/app/services/	KEEP	Direct, tool, optional-model or security compatibility role verified; no speculative lock churn
+backend/pyproject.toml	runtime	psycopg[binary]>=3.2.0,<4.0.0	postgresql+psycopg driver in config/Compose; SQLAlchemy runtime loading	KEEP	Direct, tool, optional-model or security compatibility role verified; no speculative lock churn
+backend/pyproject.toml	runtime	alembic>=1.14.0,<2.0.0	backend/alembic/; Makefile migrate; deployment tools	KEEP	Direct, tool, optional-model or security compatibility role verified; no speculative lock churn
+backend/pyproject.toml	runtime	redis>=5.2.0,<6.0.0	backend/app/api/v1/auth.py; backend/app/api/v1/health.py; backend/app/api/deps.py	KEEP	Direct, tool, optional-model or security compatibility role verified; no speculative lock churn
+backend/pyproject.toml	runtime	python-multipart>=0.0.20,<1.0.0	FastAPI document-upload multipart parsing; API/integration tests	KEEP	Direct, tool, optional-model or security compatibility role verified; no speculative lock churn
+backend/pyproject.toml	runtime	pwdlib[argon2]>=0.3,<1	backend/app/security/passwords.py	KEEP	Direct, tool, optional-model or security compatibility role verified; no speculative lock churn
+backend/pyproject.toml	runtime	pyjwt>=2.10,<3	backend/app/security/tokens.py	KEEP	Direct, tool, optional-model or security compatibility role verified; no speculative lock churn
+backend/pyproject.toml	runtime	prometheus-client==0.23.1	backend/app/observability/	KEEP	Direct, tool, optional-model or security compatibility role verified; no speculative lock churn
+backend/pyproject.toml	runtime	packaging>=24.0,<27	scripts/phase8/verify_dependency_runtime.py; scripts/phase8/dependency_audit.py	KEEP	Direct, tool, optional-model or security compatibility role verified; no speculative lock churn
+backend/pyproject.toml	corpus	reportlab>=4.3.0,<5.0.0	scripts/generate_corpus.py; ingestion fixture tests	KEEP	Direct, tool, optional-model or security compatibility role verified; no speculative lock churn
+backend/pyproject.toml	corpus	pillow==13.0.0	scripts/generate_corpus.py; synthetic image/parser tests; fixed security constraint	KEEP	Direct, tool, optional-model or security compatibility role verified; no speculative lock churn
+backend/pyproject.toml	models	sentence-transformers>=3.4.0,<6.0.0	backend/app/providers/embedding.py; backend/app/providers/reranker.py	KEEP	Direct, tool, optional-model or security compatibility role verified; no speculative lock churn
+backend/pyproject.toml	models	transformers>=4.48.0,<6.0.0	backend/app/ingestion/chunker.py; local model providers	KEEP	Direct, tool, optional-model or security compatibility role verified; no speculative lock churn
+backend/pyproject.toml	models	torch>=2.5.0,<3.0.0	backend/app/providers/embedding.py; model-service scheduling	KEEP	Direct, tool, optional-model or security compatibility role verified; no speculative lock churn
+backend/pyproject.toml	dev	pytest>=8.3.0,<10.0.0	backend/tests/; evaluation/judge/tests/	KEEP	Direct, tool, optional-model or security compatibility role verified; no speculative lock churn
+backend/pyproject.toml	dev	ruff>=0.11.0,<1.0.0	Makefile lint; backend/evaluation Ruff configuration	KEEP	Direct, tool, optional-model or security compatibility role verified; no speculative lock churn
+backend/pyproject.toml	dev	mypy>=1.15.0,<2.0.0	Makefile lint; backend strict app typecheck	KEEP	Direct, tool, optional-model or security compatibility role verified; no speculative lock churn
+backend/pyproject.toml	dev	types-pyyaml>=6.0.12.20241230,<7.0.0	mypy yaml stubs for declared PyYAML usage	KEEP	Direct, tool, optional-model or security compatibility role verified; no speculative lock churn
+backend/pyproject.toml	build	hatchling>=1.27.0	backend pyproject build-backend; Docker locked project installation	KEEP	Direct, tool, optional-model or security compatibility role verified; no speculative lock churn
+evaluation/judge/pyproject.toml	runtime	ragas==0.4.4	evaluation/ragas/metrics.py; isolated native metric adapter tests	KEEP	Direct, tool, optional-model or security compatibility role verified; no speculative lock churn
+evaluation/judge/pyproject.toml	runtime	openai>=1.100,<4	evaluation/ragas/cli.py; native Ragas OpenAI wrapper	KEEP	Direct, tool, optional-model or security compatibility role verified; no speculative lock churn
+evaluation/judge/pyproject.toml	runtime	httpx>=0.28,<1	backend/app/providers/; scripts/phase8/smoke_proxy.py; evaluation/ragas/gateway.py	KEEP	Direct, tool, optional-model or security compatibility role verified; no speculative lock churn
+evaluation/judge/pyproject.toml	runtime	python-dotenv>=1,<2	evaluation/ragas/cli.py dotenv_values; scripts/phase8/smoke_proxy.py standalone helper	KEEP	Direct, tool, optional-model or security compatibility role verified; no speculative lock churn
+evaluation/judge/pyproject.toml	dev	pytest>=8,<10	backend/tests/; evaluation/judge/tests/	KEEP	Direct, tool, optional-model or security compatibility role verified; no speculative lock churn
+frontend/package.json	dependencies	@tanstack/react-query ^5	frontend/src/main.tsx; pages; components/requests.ts	KEEP	Runtime, build, type or accessibility/test toolchain
+frontend/package.json	dependencies	react ^19	frontend/src/ React components and hooks	KEEP	Runtime, build, type or accessibility/test toolchain
+frontend/package.json	dependencies	react-dom ^19	frontend/src/main.tsx	KEEP	Runtime, build, type or accessibility/test toolchain
+frontend/package.json	dependencies	react-router-dom ^7	frontend/src/App.tsx; pages; WorkspaceShell	KEEP	Runtime, build, type or accessibility/test toolchain
+frontend/package.json	devDependencies	@axe-core/playwright ^4	frontend/e2e/product.spec.ts accessibility checks	KEEP	Runtime, build, type or accessibility/test toolchain
+frontend/package.json	devDependencies	@playwright/test ^1.61	frontend/e2e/; frontend/playwright*.ts; manual synthetic recording utility	KEEP	Runtime, build, type or accessibility/test toolchain
+frontend/package.json	devDependencies	@types/node ^22	frontend/vite.config.ts; Playwright Node config typing	KEEP	Runtime, build, type or accessibility/test toolchain
+frontend/package.json	devDependencies	@types/react ^19	frontend React TypeScript/JSX type declarations	KEEP	Runtime, build, type or accessibility/test toolchain
+frontend/package.json	devDependencies	@types/react-dom ^19	frontend/src/main.tsx ReactDOM type declarations	KEEP	Runtime, build, type or accessibility/test toolchain
+frontend/package.json	devDependencies	@vitejs/plugin-react ^5	frontend/vite.config.ts	KEEP	Runtime, build, type or accessibility/test toolchain
+frontend/package.json	devDependencies	typescript ~5.9.0	frontend tsconfig; tsc --noEmit build/typecheck	KEEP	Runtime, build, type or accessibility/test toolchain
+frontend/package.json	devDependencies	vite ^7	frontend/vite.config.ts; package scripts	KEEP	Runtime, build, type or accessibility/test toolchain
+frontend/package.json	devDependencies	vitest ^4	frontend/src/**/*.test.*; package test script	KEEP	Runtime, build, type or accessibility/test toolchain
