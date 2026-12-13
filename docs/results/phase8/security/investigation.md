@@ -72,3 +72,15 @@ through2027-05-31; no long-term support guarantee. Pin hashes, verify import beh
 in clean installs/startups, and require migration review before that date. A successful
 scan is not a blanket safety claim; upstream security regressions and actual SDK tests
 are mandatory. Candidate status remains BLOCKED until those gates are evidenced.
+
+## Expanded deployed-image audit
+
+Independent review found the initial no-dev export omitted models/corpus groups.
+Full deployed export uncovered42Pillow12.3.0 advisories, each with official fixed
+version13.0.0. Upgraded directly to that fixed release (no downgrade/ignore), with
+PNG roundtrip regression and unchanged frozen generated source/results. Full raw
+before/after audit reports are preserved. This supersedes any narrower claim that
+only core dependency audit establishes the complete image release gate.
+
+[Official Pillow13 release notes](https://pillow.readthedocs.io/en/stable/releasenotes/13.0.0.html),
+[example OSV advisory](https://osv.dev/vulnerability/PYSEC-2026-4327).

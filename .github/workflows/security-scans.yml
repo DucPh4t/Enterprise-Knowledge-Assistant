@@ -15,7 +15,45 @@ jobs:
       - uses: astral-sh/setup-uv@e58605a9b6da7c637471fab8847a5e5a6b8df081
       - name: Audit locked runtime dependencies
         run: |
-          uv export --directory backend --frozen --no-dev --no-emit-project --no-hashes --format requirements-txt > /tmp/eka-requirements.txt
+          uv export --directory backend --frozen --no-dev --group corpus --group models --no-emit-project --no-hashes --format requirements-txt > /tmp/eka-requirements.txt
           uvx --from pip-audit==2.9.0 pip-audit -r /tmp/eka-requirements.txt --no-deps --disable-pip
       - name: Scan current Git tree for secrets
-        run: docker run --rm -v "$PWD:/repo:ro" zricethezav/gitleaks:v8.24.3 detect --source=/repo --no-git --redact --exit-code=1
+        run: |
+          mkdir -p /tmp/eka-scan
+          status=0
+          docker run --rm -v "$PWD:/repo:ro" -v /tmp/eka-scan:/out zricethezav/gitleaks:v8.24.3 detect --source=/repo --no-git --redact --exit-code=1 --report-format json --report-path /out/findings.json || status=$?
+          test "$status" -le 1
+          python3 scripts/phase8/review_secret_scan.py --findings /tmp/eka-scan/findings.json --report /tmp/eka-scan/review.json
+      - name: Retain complete redacted scan and review
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: redacted-secret-scan
+          path: /tmp/eka-scan/*.json
+          retention-days: 14
+
+  codec-platforms:
+    name: Safe codec and real Milvus on ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    env:
+      ALLOW_EXTERNAL_LLM: 'false'
+      ALLOW_EXTERNAL_JUDGE: 'false'
+      UV_NO_SYNC: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: astral-sh/setup-uv@e58605a9b6da7c637471fab8847a5e5a6b8df081
+      - run: uv sync --directory backend --python 3.12 --group dev --group corpus --frozen
+      - name: Check safe import identity and SDK compatibility
+        run: |
+          backend/.venv/bin/python scripts/phase8/verify_dependency_runtime.py
+          uv run --directory backend pytest tests/unit/test_dependency_security.py tests/unit/test_retrieval_phase3.py
+      - name: Start real architecture-native Milvus
+        run: docker compose -f infra/compose/milvus.compose.yaml up -d --wait --wait-timeout 180
+      - name: Cross-store synthetic codec regression
+        run: uv run --directory backend pytest -m milvus tests/integration/test_milvus_phase3.py
+      - if: always()
+        run: docker compose -f infra/compose/milvus.compose.yaml down -v

@@ -46,6 +46,21 @@ def main() -> int:
             stack.run(["down"])
             return 0  # Never remove volumes.
         stack.run(["build", "api", "worker", "model-service", "web"], timeout=1800)
+        stack.run(
+            [
+                "run",
+                "--rm",
+                "--no-deps",
+                "-T",
+                "--entrypoint",
+                "python",
+                "api",
+                "-c",
+                "import meteorjson,orjson; assert orjson is meteorjson; "
+                "import importlib.metadata as m; "
+                "assert not any(d.metadata['Name']=='orjson' for d in m.distributions())",
+            ]
+        )
         if not args.test_profile:
             cache_check = (
                 "from pathlib import Path; import sys; "

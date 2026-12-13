@@ -18,6 +18,7 @@ external services. Keep their license/NOTICE/source offer files when redistribut
 |pypdf/python-docx/ReportLab/Pillow/NumPy|BSD-3-Clause / MIT / BSD / HPND / BSD-3-Clause respectively; exact installed metadata is authoritative|
 |PyTorch/Transformers/sentence-transformers|BSD-3-Clause / Apache-2.0 / Apache-2.0; weights have their separate model-card licenses|
 |Noto Sans corpus fonts|SIL Open Font License1.1; bundled [OFL](scripts/assets/fonts/OFL.txt) and provenance retained|
+|meteorjson / meteorjson-orjson compatibility|MPL-2.0, Apache-2.0 and MIT / MPL-2.0; pin native3.13.0 and compatibility0.1.0; temporary security maintenance through2027-05-31, see security investigation|
 |Ragas/OpenAI SDK/Instructor|Apache-2.0 / Apache-2.0 / MIT; isolated evaluation environment, excluded from deployment runtime|
 
 DeepSeek and Codex OAuth services are governed by account/service terms; no service

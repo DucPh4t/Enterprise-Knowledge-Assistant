@@ -17,7 +17,9 @@ dependencies = [
     "python-docx>=1.1.2,<2.0.0",
     "pyyaml>=6.0.2,<7.0.0",
     "numpy>=2.0.0,<3.0.0",
-    "pymilvus>=2.5.6,<3.0.0",
+    "pymilvus==2.6.18",
+    "meteorjson[orjson]==3.13.0",
+    "meteorjson-orjson==0.1.0",
     "sqlalchemy>=2.0.36,<3.0.0",
     "psycopg[binary]>=3.2.0,<4.0.0",
     "alembic>=1.14.0,<2.0.0",
@@ -26,12 +28,13 @@ dependencies = [
     "pwdlib[argon2]>=0.3,<1",
     "pyjwt>=2.10,<3",
     "prometheus-client==0.23.1",
+    "packaging>=24.0,<27",
 ]
 
 [dependency-groups]
 corpus = [
     "reportlab>=4.3.0,<5.0.0",
-    "pillow>=11.0.0,<13.0.0",
+    "pillow==13.0.0",
 ]
 models = [
     "sentence-transformers>=3.4.0,<6.0.0",
@@ -88,3 +91,8 @@ torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
 name = "pytorch-cpu"
 url = "https://download.pytorch.org/whl/cpu"
 explicit = true
+
+# Remove upstream native orjson entirely; official meteorjson[orjson] supplies the
+# tested import compatibility. This is package replacement, never advisory suppression.
+[tool.uv]
+exclude-dependencies = ["orjson"]

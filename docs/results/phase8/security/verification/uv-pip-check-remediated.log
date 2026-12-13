@@ -1,0 +1,4 @@
+Using Python 3.12.12 environment at: backend/.venv
+Checked 69 packages in 72ms
+Found 1 incompatibility
+The package `pymilvus` requires `orjson>=3.10.15`, but it's not installed

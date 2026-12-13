@@ -1,0 +1,14 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/backend/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 4 items
+
+backend/tests/integration/test_milvus_phase3.py::test_a03_1_a03_8_idempotent_init_exact_count_no_drop PASSED [ 25%]
+backend/tests/integration/test_milvus_phase3.py::test_a03_4_a03_6_per_branch_allowlist_and_deletion PASSED [ 50%]
+backend/tests/integration/test_milvus_phase3.py::test_a03_9_utf8_cap_and_accent_behavior_documented PASSED [ 75%]
+backend/tests/integration/test_milvus_phase3.py::test_a03_7_milvus_outage_fails_closed PASSED [100%]
+
+============================== 4 passed in 59.64s ==============================
