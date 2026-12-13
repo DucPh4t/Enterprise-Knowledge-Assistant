@@ -38,7 +38,7 @@ test-milvus:
 eval-retrieval:
 	ALLOW_EXTERNAL_LLM=false $(UV) run --directory "$(CURDIR)/backend" python "$(CURDIR)/evaluation/run_retrieval.py"
 
-SHELL := /bin/zsh
+SHELL := /bin/sh
 ROOT_DIR := $(CURDIR)
 BACKEND_DIR := $(ROOT_DIR)/backend
 UV := uv

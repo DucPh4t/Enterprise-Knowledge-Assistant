@@ -7,6 +7,7 @@ from datetime import date
 from uuid import uuid4
 
 import torch
+
 from app.domain.rag import AuthoritativeChunk
 from app.ingestion.models import Locator
 from app.providers.embedding import BgeM3EmbeddingProvider
