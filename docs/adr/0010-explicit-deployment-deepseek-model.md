@@ -32,6 +32,13 @@ the same explicit thinking field as normal configuration. This equivalence is
 payload-level/regression evidence, not a claim that the exact new image was used
 for the original live requests.
 
+Release cost estimates for known current Flash/Pro model IDs use documented peak
+rates as of2026-12-13 (Flash0.006/0.30/1.20; Pro0.044/1.32/3.96USD per1M hit/miss/output
+tokens). Historical model constants and explicitly supplied trackers are preserved.
+This is a conservative current-rate estimate, not a live invoice/forever-fixed price.
+A regression reproduced the old-rate undercount before correction. It changes no
+request payload or already captured smoke spend/reservation.
+
 ## Consequences
 
 A08 live smoke now has real-provider evidence; it is a3-case operational check,

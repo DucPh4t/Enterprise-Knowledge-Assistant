@@ -6,13 +6,13 @@ evaluation/judge/.venv/lib/python3.12/site-packages/ragas/llms/base.py:32
     from langchain_community.chat_models.vertexai import ChatVertexAI
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-62 passed, 1 warning in 14.96s
+62 passed, 1 warning in 14.62s
 ALLOW_EXTERNAL_LLM=false uv run --directory "/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/backend" pytest
 ........................................................................ [ 24%]
 ...............................................................s........ [ 48%]
 ........................................................................ [ 72%]
 ........................................................................ [ 96%]
-..........                                                               [100%]
+...........                                                              [100%]
 =============================== warnings summary ===============================
 .venv/lib/python3.12/site-packages/fastapi/testclient.py:1
   /Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/backend/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
@@ -21,7 +21,7 @@ ALLOW_EXTERNAL_LLM=false uv run --directory "/Users/nguyenducphat/Enterprise Kno
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
 =========================== short test summary info ============================
 SKIPPED [1] tests/unit/test_parser_isolation_acceptance.py:17: Opt-in Linux memory probe; use pinned verify_parser_isolation_linux.py
-297 passed, 1 skipped, 1 warning in 7.66s
+298 passed, 1 skipped, 1 warning in 7.74s
 npm --prefix "/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/frontend" test
 
 > eka-frontend@0.1.0 test
@@ -33,6 +33,6 @@ npm --prefix "/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/frontend
 
  Test Files  5 passed (5)
       Tests  45 passed (45)
-   Start at  17:31:49
-   Duration  1.58s (transform 185ms, setup 0ms, import 232ms, tests 1.47s, environment 0ms)
+   Start at  17:35:47
+   Duration  1.58s (transform 141ms, setup 0ms, import 188ms, tests 1.49s, environment 0ms)
 

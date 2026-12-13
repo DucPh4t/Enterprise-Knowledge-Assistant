@@ -14,7 +14,7 @@
       "path": "backend/app/providers/llm.py",
       "live_application_commit": "ead4cae9d3075c6c823abea8e7f165c948deb77f",
       "live_application_sha256": "0f9035a1bd177a1b897bd134b74739f1aab3e23b5765b37820d1b0108265e375",
-      "release_candidate_sha256": "f716760f2396f84390b078560fda53b9e56a160628176dd64c2c2ccf355b388a",
+      "release_candidate_sha256": "5f8ecafc89125d5bf79286357008761b43a908bc380de2e86e407400e0d8d693",
       "reason": "Owner-approved explicit deployment model/thinking settings; previous None/default payload unchanged; three actual smoke payloads exact-equality regression"
     }
   ]

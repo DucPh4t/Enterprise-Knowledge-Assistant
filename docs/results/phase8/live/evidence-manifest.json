@@ -146,6 +146,14 @@
       "sha256": "0c0839d7ce62b463b9bea8b7e8b839d03a1ab030e88968b3b8f59146d5054fe4",
       "bytes": 4161
     },
+    "release-pricing-green.log": {
+      "sha256": "b73d935be7a6cc24134823b43cc7e863cc1111d5c5c9b0e22fcf809a0dda241f",
+      "bytes": 98
+    },
+    "release-pricing-red.log": {
+      "sha256": "f4cac72df96fa7c5242c2a20043d1087d458c7bf036d0b76977dc54ada6f0b83",
+      "bytes": 1613
+    },
     "resource-contract.json": {
       "sha256": "5af859cdf23b87becf3ca0fc62624529e46d54e7e04c45ee48a1bdd8478c1cae",
       "bytes": 1442

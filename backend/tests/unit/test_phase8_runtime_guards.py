@@ -82,3 +82,47 @@ def test_deploy_release_model_requires_explicit_configuration_in_example_and_ci(
     for name in ["infra/compose/deploy.env.example", "scripts/phase8/ci_deployment.py"]:
         text = (root / name).read_text()
         assert "EKA_DEPLOY_LLM_MODEL" in text and "EKA_DEPLOY_LLM_THINKING_MODE" in text
+
+
+def test_release_cost_estimates_use_current_peak_rates_and_preserve_historical_tracker():
+    from app.providers.llm import CostTracker, DeepSeekLLMProvider
+
+    flash = DeepSeekLLMProvider.from_settings(
+        Settings(_env_file=None, llm_model="deepseek-flash")
+    ).cost_tracker
+    assert (
+        flash.estimate_usage_cost(
+            prompt_tokens=1000000,
+            completion_tokens=1000000,
+            cache_hit_tokens=0,
+            cache_miss_tokens=1000000,
+        )
+        == 1.50
+    )
+    pro = DeepSeekLLMProvider.from_settings(
+        Settings(_env_file=None, llm_model="deepseek-v4-pro")
+    ).cost_tracker
+    assert (
+        pro.estimate_usage_cost(
+            prompt_tokens=1000000,
+            completion_tokens=1000000,
+            cache_hit_tokens=0,
+            cache_miss_tokens=1000000,
+        )
+        == 5.28
+    )
+    old = DeepSeekLLMProvider.from_settings(
+        Settings(_env_file=None, llm_model="deepseek-chat")
+    ).cost_tracker
+    assert (old.cache_hit_usd_per_1m, old.cache_miss_usd_per_1m, old.output_usd_per_1m) == (
+        0.07,
+        0.27,
+        1.10,
+    )
+    custom = CostTracker(cache_miss_usd_per_1m=9.0, output_usd_per_1m=9.0)
+    assert (
+        DeepSeekLLMProvider.from_settings(
+            Settings(_env_file=None, llm_model="deepseek-flash"), cost_tracker=custom
+        ).cost_tracker
+        is custom
+    )

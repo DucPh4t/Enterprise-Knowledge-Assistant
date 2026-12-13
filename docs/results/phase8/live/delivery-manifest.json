@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "scope": "Final live evidence/reports/verification; credentials/env excluded; original raw files separately pinned",
+  "scope": "Final live evidence/reports/offline verification, no credentials; original raw bytes separately pinned",
   "files": {
     "docs/results/phase8/live/environment.json": {
       "sha256": "81522117d4a1a7eb0d41a3a06cb36c3a5ff2c2816cd0c69a89a59c833ceef39d",
@@ -150,6 +150,14 @@
       "sha256": "0c0839d7ce62b463b9bea8b7e8b839d03a1ab030e88968b3b8f59146d5054fe4",
       "bytes": 4161
     },
+    "docs/results/phase8/live/evidence/release-pricing-green.log": {
+      "sha256": "b73d935be7a6cc24134823b43cc7e863cc1111d5c5c9b0e22fcf809a0dda241f",
+      "bytes": 98
+    },
+    "docs/results/phase8/live/evidence/release-pricing-red.log": {
+      "sha256": "f4cac72df96fa7c5242c2a20043d1087d458c7bf036d0b76977dc54ada6f0b83",
+      "bytes": 1613
+    },
     "docs/results/phase8/live/evidence/resource-contract.json": {
       "sha256": "5af859cdf23b87becf3ca0fc62624529e46d54e7e04c45ee48a1bdd8478c1cae",
       "bytes": 1442
@@ -219,8 +227,8 @@
       "bytes": 13265
     },
     "docs/results/phase8/live/evidence-manifest.json": {
-      "sha256": "4ce31f043cae9a42f4940460390fea1a7ad4292354174e3169266b6f689716c2",
-      "bytes": 7784
+      "sha256": "5552c99e6ce0aa68b3997e41c525b76ed0878269ada1b215ddbd9abbcb43de71",
+      "bytes": 8072
     },
     "docs/results/phase8/live/image-inventory.json": {
       "sha256": "8c0ca7c56b77a03bfb006688f09407c3686559302419504f6885f29b65ff54ac",
@@ -243,11 +251,11 @@
       "bytes": 4447
     },
     "docs/results/phase8/live/report.md": {
-      "sha256": "9789ee2d8279495adf34407d9a334ee21351d9cee3944d780d8d7e27cb610094",
-      "bytes": 12727
+      "sha256": "4c505bc77f56019738cae7a3eaffd74fce9fc5f37dadd09ede3866a7a4a8c29c",
+      "bytes": 12877
     },
     "docs/results/phase8/live/results.json": {
-      "sha256": "6ed07900dda35271bcc2b38c562715a535e59fb16bcf702555d1d6c6f174a408",
+      "sha256": "0ded994c2a4458ccc06555d94a8e3565b99a45bea122886a2240310d7a193e97",
       "bytes": 10973
     },
     "docs/results/phase8/live/shutdown.json": {
@@ -255,11 +263,11 @@
       "bytes": 311
     },
     "docs/results/phase8/live/source-migration.json": {
-      "sha256": "8d71029e741fa9b7e1b3dc2f38d488b687358c46e3c684e8e82d6a14469853e8",
+      "sha256": "0255ef2ec2b4ece6f8e69b648828e5fcbc99bc81d168708fc3cf8ae12039613e",
       "bytes": 1138
     },
     "docs/results/phase8/live/verification/build.log": {
-      "sha256": "74bd1b2d6b382eadfaf58907dee6ec3a6a78c7fd9e6b349d13929355d9a3ed36",
+      "sha256": "bfc98b4702cc0301e21c445718503ddc9d78c046a91deb389ca85e7ee8e89a20",
       "bytes": 409
     },
     "docs/results/phase8/live/verification/captured-evaluation.log": {
@@ -283,7 +291,7 @@
       "bytes": 177
     },
     "docs/results/phase8/live/verification/release-verify.json": {
-      "sha256": "991c6a8129d8911452419c2d96bc9344c4e0ad2be7fc097775c3307acf63136d",
+      "sha256": "8da6897928b54854b5b065affeb6c7bf6cbeb052cf1f3f5481df2cddeed957db",
       "bytes": 1055
     },
     "docs/results/phase8/live/verification/secret-scan.json": {
@@ -291,7 +299,7 @@
       "bytes": 315
     },
     "docs/results/phase8/live/verification/units.log": {
-      "sha256": "104c429f4216c237246ba88bd0ee0e7bb9053932d80871a30b73c10970216f51",
+      "sha256": "2da07981e91209e75a3ef9d3e6da86040a19652cd47a8babb12e63f12e040274",
       "bytes": 2658
     }
   }

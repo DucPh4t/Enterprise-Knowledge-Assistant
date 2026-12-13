@@ -163,7 +163,25 @@ class DeepSeekLLMProvider:
         cost_tracker: CostTracker | None = None,
         transport: httpx.AsyncBaseTransport | None = None,
     ) -> DeepSeekLLMProvider:
-        tracker = cost_tracker or CostTracker(max_cost_usd=settings.llm_max_cost_usd_per_run)
+        # Release estimates use current peak list rates (2026-12-13), not the
+        # historical V3 constants. Preserve explicitly supplied experimental trackers.
+        # https://api-docs.deepseek.com/quick_start/pricing/
+        release_peak_rates = {
+            "deepseek-flash": (0.006, 0.30, 1.20),
+            "deepseek-v4-pro": (0.044, 1.32, 3.96),
+        }
+        if cost_tracker is not None:
+            tracker = cost_tracker
+        elif settings.llm_model in release_peak_rates:
+            hit, miss, output = release_peak_rates[settings.llm_model]
+            tracker = CostTracker(
+                max_cost_usd=settings.llm_max_cost_usd_per_run,
+                cache_hit_usd_per_1m=hit,
+                cache_miss_usd_per_1m=miss,
+                output_usd_per_1m=output,
+            )
+        else:
+            tracker = CostTracker(max_cost_usd=settings.llm_max_cost_usd_per_run)
         return cls(
             api_key=settings.deepseek_api_key.get_secret_value(),
             base_url=settings.llm_base_url,

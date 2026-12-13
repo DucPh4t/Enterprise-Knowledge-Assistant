@@ -23,7 +23,7 @@ public deployment or fabricated human acceptance is performed.
 
 ## Latest evidence
 
-Local `make verify` PASS:62evaluator,297backend (1opt-in Linux memory-probe skip),
+Local `make verify` PASS:62evaluator,298backend (1opt-in Linux memory-probe skip),
 45frontend, lint/format/mypy/typecheck/build and read-only evaluation/live audits.
 Independent pre-egress review findings were reproduced and fixed before any POST;
 actual release provider payloads exactly match all3captured live requests offline.

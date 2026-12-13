@@ -162,6 +162,8 @@ pre-egress migration retained. Release changes add an optional normal provider
 thinking setting and required deploy-model env; exact payload equivalence against
 all3actual requests passed offline. The exact new image was not used for the past
 calls; this distinction is recorded in [source migration](source-migration.json).
+Known release-model cost estimates now use documented peak rates; historical
+rates/custom trackers and all captured smoke reservations are preserved.
 Owner approved ADR0010; historical defaults/results and SPEC remain unchanged.
 Historical SEC19/SEC20 real-model injection probes remain evidence for their
 original model; they were not repeated on Flash. This smoke covers deterministic
@@ -182,7 +184,7 @@ pass on final head. The final local secret scan has78raw findings (previous72plu
 0unresolved/0rule or path suppressions. New hashes were regenerated from Git before
 classification, not auto-ignored. [Actual final check](verification/pip-check-final.log).
 
-Local regression:62evaluator,297backend (1opt-in skip),45frontend; lint/typecheck/build,
+Local regression:62evaluator,298backend (1opt-in skip),45frontend; lint/typecheck/build,
 read-only primary/secondary and live evidence audits PASS. Final-head CI is checked
 in [Draft PR #7 Checks](https://github.com/DucPh4t/Enterprise-Knowledge-Assistant/pull/7/checks),
 then recorded in the PR description/final handoff. No future CI PASS is preclaimed.

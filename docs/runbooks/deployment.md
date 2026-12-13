@@ -13,9 +13,10 @@ private PG/MinIO/JWT secrets (JWT>=32bytes). Restrict directory0700/file0600. Do
 use placeholder passwords, include API keys in argv/build args, or commit the file.
 Set `EKA_DEPLOY_LLM_MODEL=deepseek-flash` and `EKA_DEPLOY_LLM_THINKING_MODE=disabled`
 for the approved release (both required, no fallback; [ADR0010](../adr/0010-explicit-deployment-deepseek-model.md)).
-Historical host/benchmark defaults are unchanged. Current DeepSeek rates differ
-from the historical cost tracker defaults: the closed Phase8 live harness used
-its own conservative upper rates and per-attempt reservations. Do not reuse its
+Historical host/benchmark defaults and explicitly supplied trackers are unchanged.
+Known release Flash/Pro IDs use current peak-rate cost estimates; verify pricing
+before later traffic. The closed Phase8 live harness used its own still-higher
+conservative upper rates and per-attempt reservations. Do not reuse its
 approval/ledger for later traffic.
 
 Use `scripts/check_deploy_config.py` against resolved JSON kept **private**: Compose

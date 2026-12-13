@@ -1,0 +1,27 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_ test_release_cost_estimates_use_current_peak_rates_and_preserve_historical_tracker _
+
+    def test_release_cost_estimates_use_current_peak_rates_and_preserve_historical_tracker():
+        from app.providers.llm import CostTracker, DeepSeekLLMProvider
+    
+        flash = DeepSeekLLMProvider.from_settings(
+            Settings(_env_file=None, llm_model="deepseek-flash")
+        ).cost_tracker
+>       assert (
+            flash.estimate_usage_cost(
+                prompt_tokens=1000000,
+                completion_tokens=1000000,
+                cache_hit_tokens=0,
+                cache_miss_tokens=1000000,
+            )
+            == 1.50
+        )
+E       assert 1.37 == 1.5
+E        +  where 1.37 = estimate_usage_cost(prompt_tokens=1000000, completion_tokens=1000000, cache_hit_tokens=0, cache_miss_tokens=1000000)
+E        +    where estimate_usage_cost = CostTracker(max_cost_usd=5.0, cache_hit_usd_per_1m=0.07, cache_miss_usd_per_1m=0.27, output_usd_per_1m=1.1, total_prom..., on_record=None, on_state_change=None, outbound_call_count=0, unaccounted_call_count=0, unknown_call_reserve_usd=0.01).estimate_usage_cost
+
+backend/tests/unit/test_phase8_runtime_guards.py:93: AssertionError
+=========================== short test summary info ============================
+FAILED backend/tests/unit/test_phase8_runtime_guards.py::test_release_cost_estimates_use_current_peak_rates_and_preserve_historical_tracker
+1 failed, 5 deselected in 0.13s
