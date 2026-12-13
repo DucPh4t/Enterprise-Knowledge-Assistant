@@ -1,0 +1,15 @@
+services:
+  api:
+    environment:
+      APP_ENV: production
+      REFRESH_COOKIE_SECURE: 'true'
+      ALLOWED_AUTH_ORIGINS: ${EKA_PUBLIC_ORIGIN:?Set explicit HTTPS public origin}
+      CORS_ORIGINS: ${EKA_PUBLIC_ORIGIN}
+  web:
+    ports: !override
+      - '${EKA_TLS_BIND:-127.0.0.1}:${EKA_TLS_PORT:-8443}:8443'
+    volumes:
+      - ../nginx/tls.conf.template:/etc/nginx/nginx.conf:ro
+      - ${EKA_TLS_DIRECTORY:?Mount private certificate directory}:/run/tls:ro
+    healthcheck:
+      test: [CMD-SHELL, 'wget --no-check-certificate -q -O /dev/null https://127.0.0.1:8443/healthz']

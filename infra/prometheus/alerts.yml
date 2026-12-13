@@ -1,0 +1,37 @@
+groups:
+  - name: eka-operations
+    rules:
+      - alert: IngestionWorkerStalled
+        expr: ingestion_oldest_queued_age_seconds{job="reconciler"} > 300 and on() (time() - worker_last_poll_success_timestamp_seconds{job="worker"} > 60)
+        for: 1m
+        labels: {severity: warning}
+        annotations: {summary: 'Due ingestion queue stalled without worker polling'}
+      - alert: StaleIngestionLease
+        expr: ingestion_jobs{job="reconciler",state="stale_lease"} > 0
+        for: 2m
+        labels: {severity: warning}
+      - alert: GenerationCleanupBacklog
+        expr: generation_cleanup_backlog{job="reconciler"} > 0
+        for: 15m
+        labels: {severity: warning}
+      - alert: UnknownGeneration
+        expr: unknown_generation_count{job="reconciler"} > 0
+        labels: {severity: warning}
+      - alert: PendingChatExpired
+        expr: pending_chat_age_seconds{job="reconciler"} > 210
+        labels: {severity: warning}
+      - alert: ModelQueueSaturated
+        expr: model_service_queue_depth{job="model-service"} >= 16
+        for: 1m
+        labels: {severity: warning}
+      - alert: DatabaseDeadlockRetries
+        expr: increase(db_deadlock_retries_total[5m]) > 0
+        labels: {severity: warning}
+      - alert: OperationalCollectionFailed
+        expr: operational_collection_success{job="reconciler"} == 0 or time() - operational_collection_timestamp_seconds{job="reconciler"} > 180
+        for: 1m
+        labels: {severity: warning}
+      - alert: OperationalTargetMissing
+        expr: up{job=~"api|model-service|worker|reconciler"} == 0 or absent(up{job="reconciler"}) or absent(up{job="worker"})
+        for: 1m
+        labels: {severity: warning}

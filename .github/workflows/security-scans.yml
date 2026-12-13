@@ -1,0 +1,21 @@
+name: dependency-and-secret-scans
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  scans:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: astral-sh/setup-uv@e58605a9b6da7c637471fab8847a5e5a6b8df081
+      - name: Audit locked runtime dependencies
+        run: |
+          uv export --directory backend --frozen --no-dev --no-emit-project --no-hashes --format requirements-txt > /tmp/eka-requirements.txt
+          uvx --from pip-audit==2.9.0 pip-audit -r /tmp/eka-requirements.txt --no-deps --disable-pip
+      - name: Scan current Git tree for secrets
+        run: docker run --rm -v "$PWD:/repo:ro" zricethezav/gitleaks:v8.24.3 detect --source=/repo --no-git --redact --exit-code=1

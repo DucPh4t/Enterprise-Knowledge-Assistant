@@ -25,6 +25,7 @@ dependencies = [
     "python-multipart>=0.0.20,<1.0.0",
     "pwdlib[argon2]>=0.3,<1",
     "pyjwt>=2.10,<3",
+    "prometheus-client==0.23.1",
 ]
 
 [dependency-groups]
@@ -78,3 +79,12 @@ markers = [
     "milvus: requires a running local Milvus (make infra-up)",
     "integration_core: requires PostgreSQL and Redis (make infra-up)",
 ]
+
+# Deployment uses CPU Linux wheels; macOS retains the native PyPI/MPS distribution.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

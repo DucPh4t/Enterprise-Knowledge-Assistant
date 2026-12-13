@@ -1,0 +1,555 @@
+name: ${EKA_PROJECT_NAME:-eka-deploy}
+services:
+  postgres:
+    image: postgres:16-alpine@sha256:a0aa83bb6b608d6d3471e79745b6be0fd25f09d1ae6a2ad87bb4b0074816ffbf
+    environment:
+      POSTGRES_USER: eka
+      POSTGRES_PASSWORD: ${EKA_POSTGRES_PASSWORD:?Set a private PostgreSQL password}
+      POSTGRES_DB: eka
+    volumes:
+    - pg-data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U eka -d eka
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+    networks:
+    - private
+  redis:
+    image: redis:7.4-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+    command:
+    - redis-server
+    - --appendonly
+    - 'yes'
+    volumes:
+    - redis-data:/data
+    healthcheck:
+      test:
+      - CMD
+      - redis-cli
+      - ping
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+    networks:
+    - private
+  etcd:
+    image: quay.io/coreos/etcd:v3.5.18@sha256:d0a641d5fbcc89678c931a61b7de7b8a1cf097149f135c9c73bc81d076a1494b
+    environment:
+    - ETCD_AUTO_COMPACTION_MODE=revision
+    - ETCD_AUTO_COMPACTION_RETENTION=1000
+    - ETCD_QUOTA_BACKEND_BYTES=4294967296
+    - ETCD_SNAPSHOT_COUNT=50000
+    command: etcd -advertise-client-urls=http://127.0.0.1:2379 -listen-client-urls
+      http://0.0.0.0:2379 --data-dir /etcd
+    volumes:
+    - etcd-data:/etcd
+    healthcheck:
+      test:
+      - CMD
+      - etcdctl
+      - endpoint
+      - health
+      interval: 30s
+      timeout: 20s
+      retries: 3
+    restart: unless-stopped
+    networks:
+    - private
+  minio:
+    image: milvusdb/minio:RELEASE.2024-12-18T13-15-44Z@sha256:1dce27c494a16bae114774f1cec295493f3613142713130c2d22dd5696be6ad3
+    environment:
+      MINIO_ACCESS_KEY: ${EKA_MINIO_USER:?Set MinIO user}
+      MINIO_SECRET_KEY: ${EKA_MINIO_PASSWORD:?Set MinIO password}
+    command: minio server /minio_data --console-address ":9001"
+    volumes:
+    - minio-data:/minio_data
+    healthcheck:
+      test:
+      - CMD
+      - curl
+      - -f
+      - http://localhost:9000/minio/health/live
+      interval: 30s
+      timeout: 20s
+      retries: 3
+    restart: unless-stopped
+    networks:
+    - private
+  milvus:
+    image: milvusdb/milvus:v2.6.11@sha256:1db6370509d9eb8de6d5d0dfe3c1555810b422301a0830c7fe352a595fa377ed
+    command:
+    - milvus
+    - run
+    - standalone
+    environment:
+      ETCD_ENDPOINTS: etcd:2379
+      MINIO_ADDRESS: minio:9000
+      MQ_TYPE: woodpecker
+      MINIO_ACCESS_KEY_ID: ${EKA_MINIO_USER}
+      MINIO_SECRET_ACCESS_KEY: ${EKA_MINIO_PASSWORD}
+    volumes:
+    - milvus-data:/var/lib/milvus
+    depends_on:
+    - etcd
+    - minio
+    healthcheck:
+      test:
+      - CMD
+      - curl
+      - -f
+      - http://localhost:9091/healthz
+      interval: 30s
+      start_period: 90s
+      timeout: 20s
+      retries: 3
+    restart: unless-stopped
+    networks:
+    - private
+  api:
+    image: eka-backend:${EKA_IMAGE_TAG:-local}
+    build:
+      context: ../..
+      dockerfile: backend/Dockerfile
+      target: runtime
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      DATABASE_URL: postgresql+psycopg://eka:${EKA_POSTGRES_PASSWORD}@postgres:5432/eka
+      MILVUS_URI: http://milvus:19530
+      REDIS_URL: redis://redis:6379/0
+      MODEL_SERVICE_URL: http://model-service:8001
+      STORAGE_ROOT: /data/documents
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET of at least32bytes}
+      LLM_PROVIDER: ${LLM_PROVIDER:-deepseek}
+      ALLOW_EXTERNAL_LLM: ${ALLOW_EXTERNAL_LLM:-false}
+      ALLOW_EXTERNAL_JUDGE: 'false'
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      EXTERNAL_LLM_SYNTHETIC_DATA_ACK: ${EXTERNAL_LLM_SYNTHETIC_DATA_ACK:-false}
+      REFRESH_COOKIE_SECURE: ${REFRESH_COOKIE_SECURE:-false}
+      ALLOWED_AUTH_ORIGINS: ${ALLOWED_AUTH_ORIGINS:-http://localhost:8080}
+      CORS_ORIGINS: ${ALLOWED_AUTH_ORIGINS:-http://localhost:8080}
+      TRUSTED_PROXIES: ${EKA_PROXY_IP:-172.29.240.254}
+      ALLOW_DEV_AUTH_BYPASS: 'false'
+      LOCAL_RESOURCE_PROFILE: low_memory
+      API_WORKERS: '1'
+      MILVUS_COLLECTION: ${EKA_MILVUS_COLLECTION:-eka_deploy_chunks_v1}
+      EKA_METRICS_BIND_HOST: 0.0.0.0
+      HF_HOME: /models
+      HF_HUB_OFFLINE: '1'
+      TRANSFORMERS_OFFLINE: '1'
+      LLM_BASE_URL: https://api.deepseek.com
+      LLM_MODEL: deepseek-chat
+    volumes:
+    - documents:/data/documents
+    - ${EKA_MODEL_CACHE:-model-cache}:/models:ro
+    networks:
+    - private
+    restart: unless-stopped
+    stop_grace_period: 45s
+    init: true
+    security_opt:
+    - no-new-privileges:true
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      milvus:
+        condition: service_healthy
+    command:
+    - python
+    - -m
+    - app.cli.serve
+    - --host
+    - 0.0.0.0
+  worker:
+    image: eka-models:${EKA_IMAGE_TAG:-local}
+    build:
+      context: ../..
+      dockerfile: backend/Dockerfile
+      target: models
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      DATABASE_URL: postgresql+psycopg://eka:${EKA_POSTGRES_PASSWORD}@postgres:5432/eka
+      MILVUS_URI: http://milvus:19530
+      REDIS_URL: redis://redis:6379/0
+      MODEL_SERVICE_URL: http://model-service:8001
+      STORAGE_ROOT: /data/documents
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET of at least32bytes}
+      LLM_PROVIDER: fake
+      ALLOW_EXTERNAL_LLM: 'false'
+      ALLOW_EXTERNAL_JUDGE: 'false'
+      DEEPSEEK_API_KEY: ''
+      EXTERNAL_LLM_SYNTHETIC_DATA_ACK: ${EXTERNAL_LLM_SYNTHETIC_DATA_ACK:-false}
+      REFRESH_COOKIE_SECURE: ${REFRESH_COOKIE_SECURE:-false}
+      ALLOWED_AUTH_ORIGINS: ${ALLOWED_AUTH_ORIGINS:-http://localhost:8080}
+      CORS_ORIGINS: ${ALLOWED_AUTH_ORIGINS:-http://localhost:8080}
+      TRUSTED_PROXIES: ${EKA_PROXY_IP:-172.29.240.254}
+      ALLOW_DEV_AUTH_BYPASS: 'false'
+      LOCAL_RESOURCE_PROFILE: low_memory
+      API_WORKERS: '1'
+      MILVUS_COLLECTION: ${EKA_MILVUS_COLLECTION:-eka_deploy_chunks_v1}
+      EKA_METRICS_BIND_HOST: 0.0.0.0
+      HF_HOME: /models
+      HF_HUB_OFFLINE: '1'
+      TRANSFORMERS_OFFLINE: '1'
+      LLM_BASE_URL: https://api.deepseek.com
+      LLM_MODEL: deepseek-chat
+    volumes:
+    - documents:/data/documents
+    - ${EKA_MODEL_CACHE:-model-cache}:/models:ro
+    networks:
+    - private
+    restart: unless-stopped
+    stop_grace_period: 45s
+    init: true
+    security_opt:
+    - no-new-privileges:true
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      milvus:
+        condition: service_healthy
+    command:
+    - python
+    - -m
+    - app.workers.worker
+    healthcheck:
+      test:
+      - CMD
+      - python
+      - -c
+      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:9100/health',timeout=3)
+      interval: 15s
+      timeout: 5s
+      retries: 5
+  reconciler:
+    image: eka-backend:${EKA_IMAGE_TAG:-local}
+    build:
+      context: ../..
+      dockerfile: backend/Dockerfile
+      target: runtime
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      DATABASE_URL: postgresql+psycopg://eka:${EKA_POSTGRES_PASSWORD}@postgres:5432/eka
+      MILVUS_URI: http://milvus:19530
+      REDIS_URL: redis://redis:6379/0
+      MODEL_SERVICE_URL: http://model-service:8001
+      STORAGE_ROOT: /data/documents
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET of at least32bytes}
+      LLM_PROVIDER: fake
+      ALLOW_EXTERNAL_LLM: 'false'
+      ALLOW_EXTERNAL_JUDGE: 'false'
+      DEEPSEEK_API_KEY: ''
+      EXTERNAL_LLM_SYNTHETIC_DATA_ACK: ${EXTERNAL_LLM_SYNTHETIC_DATA_ACK:-false}
+      REFRESH_COOKIE_SECURE: ${REFRESH_COOKIE_SECURE:-false}
+      ALLOWED_AUTH_ORIGINS: ${ALLOWED_AUTH_ORIGINS:-http://localhost:8080}
+      CORS_ORIGINS: ${ALLOWED_AUTH_ORIGINS:-http://localhost:8080}
+      TRUSTED_PROXIES: ${EKA_PROXY_IP:-172.29.240.254}
+      ALLOW_DEV_AUTH_BYPASS: 'false'
+      LOCAL_RESOURCE_PROFILE: low_memory
+      API_WORKERS: '1'
+      MILVUS_COLLECTION: ${EKA_MILVUS_COLLECTION:-eka_deploy_chunks_v1}
+      EKA_METRICS_BIND_HOST: 0.0.0.0
+      HF_HOME: /models
+      HF_HUB_OFFLINE: '1'
+      TRANSFORMERS_OFFLINE: '1'
+      LLM_BASE_URL: https://api.deepseek.com
+      LLM_MODEL: deepseek-chat
+    volumes:
+    - documents:/data/documents
+    - ${EKA_MODEL_CACHE:-model-cache}:/models:ro
+    networks:
+    - private
+    restart: unless-stopped
+    stop_grace_period: 45s
+    init: true
+    security_opt:
+    - no-new-privileges:true
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      milvus:
+        condition: service_healthy
+    command:
+    - python
+    - -m
+    - app.workers.reconciler
+    healthcheck:
+      test:
+      - CMD
+      - python
+      - -c
+      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:9100/health',timeout=3)
+      interval: 15s
+      timeout: 5s
+      retries: 5
+  model-service:
+    image: eka-models:${EKA_IMAGE_TAG:-local}
+    build:
+      context: ../..
+      dockerfile: backend/Dockerfile
+      target: models
+    environment:
+      APP_ENV: development
+      ALLOW_EXTERNAL_LLM: 'false'
+      ALLOW_EXTERNAL_JUDGE: 'false'
+      EKA_METRICS_BIND_HOST: 0.0.0.0
+      HF_HOME: /models
+      HF_HUB_OFFLINE: '1'
+      TRANSFORMERS_OFFLINE: '1'
+      MODEL_DEVICE: cpu
+      MODEL_DTYPE: float32
+      MODEL_INFERENCE_CONCURRENCY: '1'
+    volumes:
+    - ${EKA_MODEL_CACHE:-model-cache}:/models:ro
+    networks:
+    - private
+    restart: unless-stopped
+    init: true
+    security_opt:
+    - no-new-privileges:true
+  web:
+    image: eka-web:${EKA_IMAGE_TAG:-local}
+    build:
+      context: ../..
+      dockerfile: frontend/Dockerfile
+    ports:
+    - 127.0.0.1:${EKA_WEB_PORT:-8080}:8080
+    networks:
+      private:
+        ipv4_address: ${EKA_PROXY_IP:-172.29.240.254}
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+    security_opt:
+    - no-new-privileges:true
+  migrate:
+    image: eka-backend:${EKA_IMAGE_TAG:-local}
+    build:
+      context: ../..
+      dockerfile: backend/Dockerfile
+      target: runtime
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      DATABASE_URL: postgresql+psycopg://eka:${EKA_POSTGRES_PASSWORD}@postgres:5432/eka
+      MILVUS_URI: http://milvus:19530
+      REDIS_URL: redis://redis:6379/0
+      MODEL_SERVICE_URL: http://model-service:8001
+      STORAGE_ROOT: /data/documents
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET of at least32bytes}
+      LLM_PROVIDER: fake
+      ALLOW_EXTERNAL_LLM: 'false'
+      ALLOW_EXTERNAL_JUDGE: 'false'
+      DEEPSEEK_API_KEY: ''
+      EXTERNAL_LLM_SYNTHETIC_DATA_ACK: ${EXTERNAL_LLM_SYNTHETIC_DATA_ACK:-false}
+      REFRESH_COOKIE_SECURE: ${REFRESH_COOKIE_SECURE:-false}
+      ALLOWED_AUTH_ORIGINS: ${ALLOWED_AUTH_ORIGINS:-http://localhost:8080}
+      CORS_ORIGINS: ${ALLOWED_AUTH_ORIGINS:-http://localhost:8080}
+      TRUSTED_PROXIES: ${EKA_PROXY_IP:-172.29.240.254}
+      ALLOW_DEV_AUTH_BYPASS: 'false'
+      LOCAL_RESOURCE_PROFILE: low_memory
+      API_WORKERS: '1'
+      MILVUS_COLLECTION: ${EKA_MILVUS_COLLECTION:-eka_deploy_chunks_v1}
+      EKA_METRICS_BIND_HOST: 0.0.0.0
+      HF_HOME: /models
+      HF_HUB_OFFLINE: '1'
+      TRANSFORMERS_OFFLINE: '1'
+      LLM_BASE_URL: https://api.deepseek.com
+      LLM_MODEL: deepseek-chat
+    volumes:
+    - documents:/data/documents
+    - ${EKA_MODEL_CACHE:-model-cache}:/models:ro
+    networks:
+    - private
+    restart: 'no'
+    stop_grace_period: 45s
+    init: true
+    security_opt:
+    - no-new-privileges:true
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      milvus:
+        condition: service_healthy
+    command:
+    - alembic
+    - upgrade
+    - head
+    profiles:
+    - tools
+  bootstrap-admin:
+    image: eka-backend:${EKA_IMAGE_TAG:-local}
+    build:
+      context: ../..
+      dockerfile: backend/Dockerfile
+      target: runtime
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      DATABASE_URL: postgresql+psycopg://eka:${EKA_POSTGRES_PASSWORD}@postgres:5432/eka
+      MILVUS_URI: http://milvus:19530
+      REDIS_URL: redis://redis:6379/0
+      MODEL_SERVICE_URL: http://model-service:8001
+      STORAGE_ROOT: /data/documents
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET of at least32bytes}
+      LLM_PROVIDER: fake
+      ALLOW_EXTERNAL_LLM: 'false'
+      ALLOW_EXTERNAL_JUDGE: 'false'
+      DEEPSEEK_API_KEY: ''
+      EXTERNAL_LLM_SYNTHETIC_DATA_ACK: ${EXTERNAL_LLM_SYNTHETIC_DATA_ACK:-false}
+      REFRESH_COOKIE_SECURE: ${REFRESH_COOKIE_SECURE:-false}
+      ALLOWED_AUTH_ORIGINS: ${ALLOWED_AUTH_ORIGINS:-http://localhost:8080}
+      CORS_ORIGINS: ${ALLOWED_AUTH_ORIGINS:-http://localhost:8080}
+      TRUSTED_PROXIES: ${EKA_PROXY_IP:-172.29.240.254}
+      ALLOW_DEV_AUTH_BYPASS: 'false'
+      LOCAL_RESOURCE_PROFILE: low_memory
+      API_WORKERS: '1'
+      MILVUS_COLLECTION: ${EKA_MILVUS_COLLECTION:-eka_deploy_chunks_v1}
+      EKA_METRICS_BIND_HOST: 0.0.0.0
+      HF_HOME: /models
+      HF_HUB_OFFLINE: '1'
+      TRANSFORMERS_OFFLINE: '1'
+      BOOTSTRAP_ADMIN_EMAIL: ${BOOTSTRAP_ADMIN_EMAIL:-}
+      BOOTSTRAP_ADMIN_NAME: ${BOOTSTRAP_ADMIN_NAME:-}
+      BOOTSTRAP_ADMIN_PASSWORD: ${BOOTSTRAP_ADMIN_PASSWORD:-}
+      LLM_BASE_URL: https://api.deepseek.com
+      LLM_MODEL: deepseek-chat
+    volumes:
+    - documents:/data/documents
+    - ${EKA_MODEL_CACHE:-model-cache}:/models:ro
+    networks:
+    - private
+    restart: 'no'
+    stop_grace_period: 45s
+    init: true
+    security_opt:
+    - no-new-privileges:true
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      milvus:
+        condition: service_healthy
+    command:
+    - python
+    - -m
+    - app.cli.bootstrap_admin
+    profiles:
+    - tools
+  seed:
+    image: eka-models:${EKA_IMAGE_TAG:-local}
+    build:
+      context: ../..
+      dockerfile: backend/Dockerfile
+      target: models
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      DATABASE_URL: postgresql+psycopg://eka:${EKA_POSTGRES_PASSWORD}@postgres:5432/eka
+      MILVUS_URI: http://milvus:19530
+      REDIS_URL: redis://redis:6379/0
+      MODEL_SERVICE_URL: http://model-service:8001
+      STORAGE_ROOT: /data/documents
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET of at least32bytes}
+      LLM_PROVIDER: fake
+      ALLOW_EXTERNAL_LLM: 'false'
+      ALLOW_EXTERNAL_JUDGE: 'false'
+      DEEPSEEK_API_KEY: ''
+      EXTERNAL_LLM_SYNTHETIC_DATA_ACK: ${EXTERNAL_LLM_SYNTHETIC_DATA_ACK:-false}
+      REFRESH_COOKIE_SECURE: ${REFRESH_COOKIE_SECURE:-false}
+      ALLOWED_AUTH_ORIGINS: ${ALLOWED_AUTH_ORIGINS:-http://localhost:8080}
+      CORS_ORIGINS: ${ALLOWED_AUTH_ORIGINS:-http://localhost:8080}
+      TRUSTED_PROXIES: ${EKA_PROXY_IP:-172.29.240.254}
+      ALLOW_DEV_AUTH_BYPASS: 'false'
+      LOCAL_RESOURCE_PROFILE: low_memory
+      API_WORKERS: '1'
+      MILVUS_COLLECTION: ${EKA_MILVUS_COLLECTION:-eka_deploy_chunks_v1}
+      EKA_METRICS_BIND_HOST: 0.0.0.0
+      HF_HOME: /models
+      HF_HUB_OFFLINE: '1'
+      TRANSFORMERS_OFFLINE: '1'
+      LLM_BASE_URL: https://api.deepseek.com
+      LLM_MODEL: deepseek-chat
+    volumes:
+    - documents:/data/documents
+    - ${EKA_MODEL_CACHE:-model-cache}:/models:ro
+    - ../../data/synthetic/generated:/app/data/synthetic/generated:ro
+    networks:
+    - private
+    restart: 'no'
+    stop_grace_period: 45s
+    init: true
+    security_opt:
+    - no-new-privileges:true
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      milvus:
+        condition: service_healthy
+    command:
+    - python
+    - -m
+    - app.cli.seed
+    - --require-manifest
+    profiles:
+    - tools
+  prometheus:
+    image: prom/prometheus:v3.5.0@sha256:63805ebb8d2b3920190daf1cb14a60871b16fd38bed42b857a3182bc621f4996
+    profiles:
+    - monitoring
+    volumes:
+    - ../prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    - ../prometheus/alerts.yml:/etc/prometheus/alerts.yml:ro
+    - prometheus-data:/prometheus
+    networks:
+    - private
+    command:
+    - --config.file=/etc/prometheus/prometheus.yml
+    - --web.enable-admin-api=false
+    user: 65534:65534
+  grafana:
+    image: grafana/grafana:12.3.0
+    profiles:
+    - grafana
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${EKA_GRAFANA_PASSWORD:-}
+      GF_USERS_ALLOW_SIGN_UP: 'false'
+    networks:
+    - private
+    volumes:
+    - ../grafana/provisioning:/etc/grafana/provisioning:ro
+    - grafana-data:/var/lib/grafana
+    user: 472:472
+    entrypoint:
+    - sh
+    - -ec
+    - test "$${#GF_SECURITY_ADMIN_PASSWORD}" -ge 16 || { echo "Private Grafana password
+      required" >&2; exit 1; }; exec /run.sh
+volumes:
+  pg-data: null
+  redis-data: null
+  etcd-data: null
+  minio-data: null
+  milvus-data: null
+  documents: null
+  model-cache: null
+  prometheus-data: null
+  grafana-data: null
+networks:
+  private:
+    ipam:
+      config:
+      - subnet: ${EKA_DEPLOY_SUBNET:-172.29.240.0/24}

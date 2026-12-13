@@ -80,6 +80,10 @@ class PriorityInferenceScheduler:
         self._ingest: deque[_QueuedItem] = deque()
         self._lock = asyncio.Lock()
 
+    async def queue_depths(self) -> dict[str, int]:
+        async with self._lock:
+            return {"interactive": len(self._interactive), "ingest": len(self._ingest)}
+
     def _total_queued(self) -> int:
         return len(self._interactive) + len(self._ingest)
 
@@ -200,6 +204,14 @@ def app_factory(
     reranker: Reranker | None = None,
 ) -> FastAPI:
     cfg = settings or get_settings()
+    from app.core.deploy_test import fake_deploy_models
+
+    if fake_deploy_models(cfg):
+        from app.providers.embedding import FakeEmbeddingProvider
+        from app.providers.reranker import FakeReranker
+
+        embedder = FakeEmbeddingProvider()
+        reranker = FakeReranker()
     models = _LazyModels(cfg, embedder=embedder, reranker=reranker)
     scheduler = PriorityInferenceScheduler(
         max_concurrency=cfg.model_inference_concurrency,
@@ -223,6 +235,15 @@ def app_factory(
                 content={"error": {"code": "UPLOAD_TOO_LARGE", "message": "Request too large."}},
             )
         return await call_next(request)
+
+    @app.get("/internal/metrics")
+    async def private_metrics() -> Any:
+        from fastapi.responses import Response
+
+        from app.observability.metrics import metrics
+
+        metrics.queue_depths(await scheduler.queue_depths())
+        return Response(metrics.render(), media_type="text/plain; version=0.0.4")
 
     @app.get("/internal/health/live")
     async def health_live() -> dict[str, str]:

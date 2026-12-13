@@ -27,7 +27,7 @@ reconcile-apply:
 	$(UV) run --directory "$(BACKEND_DIR)" python -m app.cli.reconcile --apply
 
 test-integration-core:
-	ALLOW_EXTERNAL_LLM=false $(UV) run --directory "$(BACKEND_DIR)" pytest -m integration_core -p no:cacheprovider tests/integration
+	ALLOW_EXTERNAL_LLM=false $(UV) run --directory "$(BACKEND_DIR)" pytest -m "integration_core and not milvus" -p no:cacheprovider tests/integration
 
 test-integration:
 	ALLOW_EXTERNAL_LLM=false $(UV) run --directory "$(BACKEND_DIR)" pytest -m "integration_core or milvus" -p no:cacheprovider tests/integration
@@ -68,6 +68,8 @@ dev-baseline:
 lint:
 	"$(CURDIR)/backend/.venv/bin/ruff" check evaluation/ragas evaluation/run_ragas.py evaluation/judge/tests
 	"$(CURDIR)/backend/.venv/bin/ruff" format --check evaluation/ragas evaluation/run_ragas.py evaluation/judge/tests
+	"$(CURDIR)/backend/.venv/bin/ruff" check --config backend/pyproject.toml scripts/check_deploy_config.py scripts/stack_backup.py scripts/deploy_stack.py scripts/verify_release.py scripts/phase8
+	"$(CURDIR)/backend/.venv/bin/ruff" format --check --config backend/pyproject.toml scripts/check_deploy_config.py scripts/stack_backup.py scripts/deploy_stack.py scripts/verify_release.py scripts/phase8
 	$(UV) run --directory "$(BACKEND_DIR)" ruff check app tests
 	$(UV) run --directory "$(BACKEND_DIR)" ruff format --check app tests
 	$(UV) run --directory "$(BACKEND_DIR)" mypy app
@@ -106,3 +108,22 @@ test-ragas:
 .PHONY: ragas-history-audit
 ragas-history-audit:
 	ALLOW_EXTERNAL_LLM=false ALLOW_EXTERNAL_JUDGE=false RAGAS_DO_NOT_TRACK=true "$(CURDIR)/evaluation/judge/.venv/bin/python" evaluation/run_ragas.py --mode audit-history
+
+.PHONY: demo-up demo-down verify eval test-security web
+demo-up:
+	python3 scripts/deploy_stack.py up $(DEPLOY_ARGS)
+
+demo-down:
+	python3 scripts/deploy_stack.py down $(DEPLOY_ARGS)
+
+verify:
+	python3 scripts/verify_release.py $(VERIFY_ARGS)
+
+eval:
+	ALLOW_EXTERNAL_LLM=false ALLOW_EXTERNAL_JUDGE=false RAGAS_DO_NOT_TRACK=true "$(CURDIR)/evaluation/judge/.venv/bin/python" evaluation/run_ragas.py --mode audit
+
+test-security:
+	ALLOW_EXTERNAL_LLM=false $(UV) run --directory "$(BACKEND_DIR)" pytest -m "integration_core or milvus" -p no:cacheprovider tests/integration
+
+web:
+	npm --prefix "$(ROOT_DIR)/frontend" run dev

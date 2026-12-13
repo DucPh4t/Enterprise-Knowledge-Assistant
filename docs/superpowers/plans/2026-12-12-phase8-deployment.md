@@ -1,3 +1,5 @@
+> Historical planning draft; superseded by [approved plan](2026-12-13-phase8-deployment-observability.md). Do not execute this older draft.
+
 # Phase 8 Deployment, Observability & Portfolio Release Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task; use superpowers:subagent-driven-development only if the user explicitly chooses delegation. Steps use checkbox (`- [ ]`) syntax for tracking.

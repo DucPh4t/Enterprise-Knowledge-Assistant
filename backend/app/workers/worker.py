@@ -18,6 +18,7 @@ from sqlalchemy.orm import Session, sessionmaker
 from app.core.config import Settings, get_settings
 from app.core.errors import DomainErrorCode, ServiceUnavailableError
 from app.db.models import Chunk, Document, DocumentVersion, IndexGeneration, IngestionJob
+from app.db.retry import retry_transaction
 from app.domain.rag import AuthoritativeChunk
 from app.ingestion.chunker import (
     ChunkConfig,
@@ -95,6 +96,7 @@ def heartbeat_job(
         return int(getattr(res, "rowcount", 0) or 0) == 1
 
 
+@retry_transaction
 def claim_next_job(
     session_factory: sessionmaker[Session],
     *,
@@ -563,7 +565,14 @@ def main() -> int:
         timeout_seconds=float(settings.model_service_timeout_seconds),
         batch_size=settings.model_batch_size,
     )
-    tokenizer = HfTokenizerProvider(settings.embedding_model)
+    from app.core.deploy_test import fake_deploy_models
+    from app.ingestion.chunker import WhitespaceTokenizer
+
+    tokenizer = (
+        WhitespaceTokenizer()
+        if fake_deploy_models(settings)
+        else HfTokenizerProvider(settings.embedding_model)
+    )
     worker = IngestionWorker(
         session_factory=sf,
         storage=storage,
@@ -572,8 +581,13 @@ def main() -> int:
         tokenizer=tokenizer,
         settings=settings,
     )
+    from app.observability.metrics import metrics, start_private_listener
+
+    start_private_listener()
     while True:
         worked = worker.run_once()
+        metrics.poll.set(time.time())
+        metrics.loop.set(time.time())
         if not worked:
             time.sleep(settings.worker_poll_seconds)
     return 0
