@@ -53,7 +53,9 @@ Local real integration:155PASS on fresh disposable PG/Redis/Milvus after remedia
 Earlier dev-infra failures are retained with hash/result; not silently relabeled.
 Host real Milvus targeted4PASS; codec/native import/security boundaries passed.
 Clean Linuxamd64 emulated and arm64 runtime builds passed safe-native identity checks;
-architecture-native CI results must be read separately on the final PR head.
+architecture-native codec/Milvus CI passed on3194d0c for both architectures.
+Read [PR7 Checks](https://github.com/DucPh4t/Enterprise-Knowledge-Assistant/pull/7/checks)
+for the exact final head; do not extrapolate an earlier head to a later commit.
 
 Original frozen corpus/benchmark, annotations, official evaluator/results and231raw
 run paths are unchanged. Original282source bytes remain in the external historical

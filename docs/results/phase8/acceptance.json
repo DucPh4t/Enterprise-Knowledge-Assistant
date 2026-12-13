@@ -11,8 +11,10 @@
   "gates": [
     {
       "id": "A08-1",
-      "status": "LOCAL_PASS_CI_PENDING",
-      "evidence": "acceptance.md"
+      "status": "PASS_VALIDATED_SOURCE",
+      "evidence": "acceptance.md",
+      "validated_code_commit": "3194d0cc6dbf6d46f257dc232a8a7bd6690acb01",
+      "ci_job_id": 151002766788
     },
     {
       "id": "A08-2",
@@ -31,7 +33,7 @@
     },
     {
       "id": "A08-5",
-      "status": "PENDING_FINAL_HEAD_CI",
+      "status": "SEE_EXACT_HEAD_PR_CHECKS",
       "evidence": "acceptance.md"
     },
     {
@@ -64,5 +66,7 @@
     "final pushed-head CI",
     "owner acceptance"
   ],
-  "dependency_metadata_exception": "ADR0009: only original PyMilvus orjson Requires-Dist replaced through upstream-supported uv exclusion + official compatibility extra"
+  "dependency_metadata_exception": "ADR0009: only original PyMilvus orjson Requires-Dist replaced through upstream-supported uv exclusion + official compatibility extra",
+  "ci_checks_url": "https://github.com/DucPh4t/Enterprise-Knowledge-Assistant/pull/7/checks",
+  "status_scope": "Commit-preparation snapshot. Final exact-head CI conclusion is checked after push and linked from PR; this file does not self-attest a future run."
 }

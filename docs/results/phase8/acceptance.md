@@ -1,19 +1,24 @@
 # Phase 8 acceptance report
 
-Status: **IMPLEMENTED — RELEASE INCOMPLETE / awaiting final-head CI and human review**.
+Status: **IMPLEMENTED — RELEASE INCOMPLETE / human release review required**.
+This table is the commit-preparation snapshot. Latest exact-head CI evidence is
+the [PR #7 Checks](https://github.com/DucPh4t/Enterprise-Knowledge-Assistant/pull/7/checks);
+do not infer a new head PASS from an older successful run.
 No paid inference, benchmark rerun, merge, tag or public deployment. User chose MIT.
-[Implementation](../../implementation/phase-8.md), [plan](../../superpowers/plans/2026-12-13-phase8-deployment-observability.md).
+[Implementation](../../implementation/phase-8.md), [plan](../../superpowers/plans/2026-12-13-phase8-deployment-observability.md),
+[Phase0–8 / SEC01–78 traceability](traceability.md),
+[declared license inventory](license-inventory.json).
 
 |Gate|State at commit preparation|Actual evidence and scope|
 |---|---|---|
-|A08-1 clean checkout bootstrap|LOCAL PASS; clean-runner CI pending|Multi-stage builds, explicit migration/bootstrap, packaged fake-provider stack; clean exported source regressions and CI receipt to be checked at head|
+|A08-1 clean checkout bootstrap|PASS on validated source; final-head checks linked above|Multi-stage builds, explicit migration/bootstrap, packaged fake-provider stack; clean exported source regressions; actual fresh runner packaged flow passed on3194d0c (run49089568148/job151002766788)|
 |A08-2 upload→ingest→chat|PARTIAL / live DeepSeek NOT_RUN|proxy-smoke.json, deployed-browser.log: actual Nginx/SPA/auth/worker/PG/Milvus/SSE/citations with fake providers; no live API permission|
 |A08-3 reject insecure nonlocal|PASS within local TLS test scope|tls-config-check.json, tls-smoke.json, proxy-boundary.json plus negative contract tests; self-signed loopback certificate, not public deployment|
 |A08-4 backup/restore|PASS|backup.log/restore-d.log: PG identity+ACL snapshot/binary hashes/replacement index verified in new namespace, writers not started before explicit operator switch|
-|A08-5 PR + full CI|PENDING final head|Split workflows, actual platform/packaged jobs; no PASS until observed runs on pushed SHA|
+|A08-5 PR + full CI|SEE exact-head PR Checks|Split workflows, actual platform/packaged jobs; no PASS until observed runs on pushed SHA|
 |A08-6 safe observability|PASS local scope|Actual private metrics; promtool9rules and alert tests; failure/staleness/labels/hostports/RPC deadline regression|
 |A08-7 reproducible README/portfolio|LOCAL CHECKED; review pending|Runbooks, license/notices, packaged UI/browser, synthetic demo; final fresh-runner build confirmation pending|
-|A08-8 all mandatory gates|BLOCKED|A08-2 live subcase, A08-5 final CI and final owner review still open; no blanket DONE/v1 claim|
+|A08-8 all mandatory gates|BLOCKED|A08-2 live subcase and final owner review remain open; A08-5 must have successful exact-head CI; no blanket DONE/v1 claim|
 
 ## Regression evidence
 

@@ -26,6 +26,14 @@
       "sha256": "377147775cce30b799ffb6326387509e3e561fb73b0ac29947a4d0b22780b363",
       "bytes": 409
     },
+    "docs/results/phase8/verification/ci-portability-lint.log": {
+      "sha256": "0dc9941887d04606f1d34164f71e87e0523c66b1c9377369c934767f242bddf8",
+      "bytes": 1518
+    },
+    "docs/results/phase8/verification/ci-portability-tests.log": {
+      "sha256": "c0d1680563c3b44ed950e6c5ba65832bf8fce6acf687994915e6a96b357a2ea9",
+      "bytes": 99
+    },
     "docs/results/phase8/verification/clean-source.json": {
       "sha256": "55d467ca3c4867655ffda0251858d73f6ef2b923f4300b3b01b7d969d8c7fd6a",
       "bytes": 623
@@ -54,6 +62,10 @@
       "sha256": "7a0c7a26a24040bd9fd79b56913decda758fa5fb344fdab86ddc37d91d74f9bb",
       "bytes": 409
     },
+    "docs/results/phase8/verification/grafana-platforms.json": {
+      "sha256": "379deedead650665906d156cdb8509f5dd722aa4b7452bd717a446f13ced3863",
+      "bytes": 361
+    },
     "docs/results/phase8/verification/integration-all.log": {
       "sha256": "29bed8b0388b9e0ac6a7084497f435c84173ad6377a07508a2f6074d4b5f17dd",
       "bytes": 461
@@ -65,6 +77,10 @@
     "docs/results/phase8/verification/lint-release-final.log": {
       "sha256": "0dc9941887d04606f1d34164f71e87e0523c66b1c9377369c934767f242bddf8",
       "bytes": 1518
+    },
+    "docs/results/phase8/verification/optional-image-pin-tests.log": {
+      "sha256": "1325a0f72cdd42f97f3c8930fd6c71dffe58bb38021eb829f2a3131a98ef5332",
+      "bytes": 98
     },
     "docs/results/phase8/verification/phase7-preservation.json": {
       "sha256": "996c8995af6cd589634026649d1e78744d4576c1d9216ce5c61c042c5681f5dd",

@@ -1,0 +1,80 @@
+{
+  "scope": "Observed CI at report preparation; later commits require their own Checks conclusion",
+  "head_commit": "3194d0cc6dbf6d46f257dc232a8a7bd6690acb01",
+  "jobs": [
+    {
+      "run_id": 49089568127,
+      "id": 151002766751,
+      "name": "Real PG and Redis core integrations",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/DucPh4t/Enterprise-Knowledge-Assistant/actions/runs/49089568127/job/151002766751"
+    },
+    {
+      "run_id": 49089568127,
+      "id": 151002766895,
+      "name": "Backend lint, mypy & model-free unit tests",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/DucPh4t/Enterprise-Knowledge-Assistant/actions/runs/49089568127/job/151002766895"
+    },
+    {
+      "run_id": 49089568127,
+      "id": 151002766900,
+      "name": "Isolated Ragas native metrics (mock transport only)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/DucPh4t/Enterprise-Knowledge-Assistant/actions/runs/49089568127/job/151002766900"
+    },
+    {
+      "run_id": 49089568127,
+      "id": 151002766994,
+      "name": "Frontend types, units and build",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/DucPh4t/Enterprise-Knowledge-Assistant/actions/runs/49089568127/job/151002766994"
+    },
+    {
+      "run_id": 49089568313,
+      "id": 151002767163,
+      "name": "Safe codec and real Milvus on ubuntu-24.04-arm",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/DucPh4t/Enterprise-Knowledge-Assistant/actions/runs/49089568313/job/151002767163"
+    },
+    {
+      "run_id": 49089568313,
+      "id": 151002767324,
+      "name": "Safe codec and real Milvus on ubuntu-24.04",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/DucPh4t/Enterprise-Knowledge-Assistant/actions/runs/49089568313/job/151002767324"
+    },
+    {
+      "run_id": 49089568313,
+      "id": 151002767335,
+      "name": "scans",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/DucPh4t/Enterprise-Knowledge-Assistant/actions/runs/49089568313/job/151002767335"
+    },
+    {
+      "run_id": 49089568148,
+      "id": 151002766788,
+      "name": "Clean packaged Compose proxy and restore",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/DucPh4t/Enterprise-Knowledge-Assistant/actions/runs/49089568148/job/151002766788"
+    },
+    {
+      "run_id": 49089568148,
+      "id": 151002767028,
+      "name": "Full Milvus, security and browser acceptance",
+      "status": "in_progress",
+      "conclusion": null,
+      "url": "https://github.com/DucPh4t/Enterprise-Knowledge-Assistant/actions/runs/49089568148/job/151002767028"
+    }
+  ],
+  "paid_api_calls": 0,
+  "benchmarks_rerun": false
+}
