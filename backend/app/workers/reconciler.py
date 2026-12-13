@@ -174,6 +174,7 @@ class Reconciler:
                 filter="",
                 output_fields=["index_generation_id"],
                 limit=10000,
+                timeout=self._milvus._cfg.timeout_seconds,
             )
         except Exception:
             if strict:
@@ -279,7 +280,7 @@ def main() -> int:
     from app.observability.collector import collect_snapshot
     from app.observability.metrics import metrics, start_private_listener
 
-    start_private_listener()
+    start_private_listener(role="reconciler")
     while True:
         rec.run_cycle()
         metrics.loop.set(time.time())

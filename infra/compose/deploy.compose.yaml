@@ -138,6 +138,7 @@ services:
       API_WORKERS: '1'
       MILVUS_COLLECTION: ${EKA_MILVUS_COLLECTION:-eka_deploy_chunks_v1}
       EKA_METRICS_BIND_HOST: 0.0.0.0
+      EKA_METRICS_PORT: '9100'
       HF_HOME: /models
       HF_HUB_OFFLINE: '1'
       TRANSFORMERS_OFFLINE: '1'
@@ -194,6 +195,7 @@ services:
       API_WORKERS: '1'
       MILVUS_COLLECTION: ${EKA_MILVUS_COLLECTION:-eka_deploy_chunks_v1}
       EKA_METRICS_BIND_HOST: 0.0.0.0
+      EKA_METRICS_PORT: '9100'
       HF_HOME: /models
       HF_HUB_OFFLINE: '1'
       TRANSFORMERS_OFFLINE: '1'
@@ -257,6 +259,7 @@ services:
       API_WORKERS: '1'
       MILVUS_COLLECTION: ${EKA_MILVUS_COLLECTION:-eka_deploy_chunks_v1}
       EKA_METRICS_BIND_HOST: 0.0.0.0
+      EKA_METRICS_PORT: '9100'
       HF_HOME: /models
       HF_HUB_OFFLINE: '1'
       TRANSFORMERS_OFFLINE: '1'
@@ -303,6 +306,7 @@ services:
       ALLOW_EXTERNAL_LLM: 'false'
       ALLOW_EXTERNAL_JUDGE: 'false'
       EKA_METRICS_BIND_HOST: 0.0.0.0
+      EKA_METRICS_PORT: '9100'
       HF_HOME: /models
       HF_HUB_OFFLINE: '1'
       TRANSFORMERS_OFFLINE: '1'
@@ -361,6 +365,7 @@ services:
       API_WORKERS: '1'
       MILVUS_COLLECTION: ${EKA_MILVUS_COLLECTION:-eka_deploy_chunks_v1}
       EKA_METRICS_BIND_HOST: 0.0.0.0
+      EKA_METRICS_PORT: '9100'
       HF_HOME: /models
       HF_HUB_OFFLINE: '1'
       TRANSFORMERS_OFFLINE: '1'
@@ -417,6 +422,7 @@ services:
       API_WORKERS: '1'
       MILVUS_COLLECTION: ${EKA_MILVUS_COLLECTION:-eka_deploy_chunks_v1}
       EKA_METRICS_BIND_HOST: 0.0.0.0
+      EKA_METRICS_PORT: '9100'
       HF_HOME: /models
       HF_HUB_OFFLINE: '1'
       TRANSFORMERS_OFFLINE: '1'
@@ -476,6 +482,7 @@ services:
       API_WORKERS: '1'
       MILVUS_COLLECTION: ${EKA_MILVUS_COLLECTION:-eka_deploy_chunks_v1}
       EKA_METRICS_BIND_HOST: 0.0.0.0
+      EKA_METRICS_PORT: '9100'
       HF_HOME: /models
       HF_HUB_OFFLINE: '1'
       TRANSFORMERS_OFFLINE: '1'

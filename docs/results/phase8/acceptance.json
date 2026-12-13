@@ -1,0 +1,68 @@
+{
+  "status": "INCOMPLETE",
+  "base_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+  "implementation_branch": "codex/phase8-deployment",
+  "security_commit": "a286ea97e181ecb3ac2a30acb3c194304d009eb2",
+  "paid_api_calls": 0,
+  "benchmarks_rerun": false,
+  "merged": false,
+  "tagged": false,
+  "public_deployment": false,
+  "gates": [
+    {
+      "id": "A08-1",
+      "status": "LOCAL_PASS_CI_PENDING",
+      "evidence": "acceptance.md"
+    },
+    {
+      "id": "A08-2",
+      "status": "PARTIAL_LIVE_NOT_RUN",
+      "evidence": "acceptance.md"
+    },
+    {
+      "id": "A08-3",
+      "status": "PASS_LOCAL_TLS_SCOPE",
+      "evidence": "acceptance.md"
+    },
+    {
+      "id": "A08-4",
+      "status": "PASS",
+      "evidence": "acceptance.md"
+    },
+    {
+      "id": "A08-5",
+      "status": "PENDING_FINAL_HEAD_CI",
+      "evidence": "acceptance.md"
+    },
+    {
+      "id": "A08-6",
+      "status": "PASS_LOCAL_SCOPE",
+      "evidence": "acceptance.md"
+    },
+    {
+      "id": "A08-7",
+      "status": "LOCAL_CHECKED_REVIEW_PENDING",
+      "evidence": "acceptance.md"
+    },
+    {
+      "id": "A08-8",
+      "status": "BLOCKED",
+      "evidence": "acceptance.md"
+    }
+  ],
+  "local_tests": {
+    "evaluator": 62,
+    "backend": 251,
+    "backend_opt_in_skipped": 1,
+    "frontend": 45,
+    "fresh_full_integration": 155,
+    "chromium_regression": 21,
+    "packaged_browser": 1
+  },
+  "unresolved_release_gates": [
+    "live DeepSeek deployed smoke not authorized",
+    "final pushed-head CI",
+    "owner acceptance"
+  ],
+  "dependency_metadata_exception": "ADR0009: only original PyMilvus orjson Requires-Dist replaced through upstream-supported uv exclusion + official compatibility extra"
+}

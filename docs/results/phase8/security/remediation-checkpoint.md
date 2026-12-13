@@ -19,8 +19,8 @@ any additional missing/incompatible dependency and unknown codec/model versions.
 
 The first full postreplacement run on old development infra failed with Milvus
 rate/flush/load timeouts, some session expiry and missing-ingestion downstream
-assertions; failures are preserved, not hidden. A full fresh disposable-infrastructure
-run and architecture-native CI are required before final security acceptance.
+assertions; failures are preserved, not hidden. The subsequent full fresh disposable-infrastructure run passed155tests;
+architecture-native final-head CI is still required before final security acceptance.
 Linuxamd64/arm64 image builds/import checks are tracked separately; emulator results
 are not claimed as native x86 hardware results. No frozen benchmark, annotations,
 Phase7 result, generation output or original execution fingerprint was modified.

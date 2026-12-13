@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "scope": "Local pre-push receipts; CI verifies exact pushed head separately",
+  "files": {
+    "docs/results/phase8/verification/actual-reconciler-metrics.txt": {
+      "sha256": "9caa119096be5726930e9c1ab7b39da911422de58ab141895d8402a76cb75f38",
+      "bytes": 1946
+    },
+    "docs/results/phase8/verification/all-units-release.log": {
+      "sha256": "8a39174dc2342c95d7785d95ab13e4f6a293a7ca6180b6df8904a6ac40b1de51",
+      "bytes": 2578
+    },
+    "docs/results/phase8/verification/backup.log": {
+      "sha256": "68053309596790dc3524cb76825facc6d68de31567b75102fcaf92912f113a50",
+      "bytes": 73
+    },
+    "docs/results/phase8/verification/base-image-platforms.json": {
+      "sha256": "6f29f718f05b2eaba164e38d2a4bbd52f250c43e0389b535d50bbe6d7c9fa320",
+      "bytes": 681
+    },
+    "docs/results/phase8/verification/browser-regression.log": {
+      "sha256": "ac960a881925d6f6b55f2b4a88cb908e88f30749b790c0c1f8951e57036500ef",
+      "bytes": 54357
+    },
+    "docs/results/phase8/verification/build-release-final.log": {
+      "sha256": "377147775cce30b799ffb6326387509e3e561fb73b0ac29947a4d0b22780b363",
+      "bytes": 409
+    },
+    "docs/results/phase8/verification/clean-source.json": {
+      "sha256": "55d467ca3c4867655ffda0251858d73f6ef2b923f4300b3b01b7d969d8c7fd6a",
+      "bytes": 623
+    },
+    "docs/results/phase8/verification/demo-receipt.json": {
+      "sha256": "14292dcb505bceb97bc91032b03c2f7445bbf03d71c4f5c8d18f4b6f16dc9eab",
+      "bytes": 493
+    },
+    "docs/results/phase8/verification/deployed-browser.log": {
+      "sha256": "0241f76751c881d2b5280cbe0a17b3439c95e2d069120c19e795903fea4f5bde",
+      "bytes": 424
+    },
+    "docs/results/phase8/verification/failed-integration-attempt.json": {
+      "sha256": "3989f81a3a85421137326684a3c0240de236a2f6077bce4957c6107007430e0f",
+      "bytes": 442
+    },
+    "docs/results/phase8/verification/fresh-source-backend-units.log": {
+      "sha256": "30a1aa43387eeb280b500f090c841a9e284d4da1b5b20bd69af7f6c540e420f1",
+      "bytes": 1182
+    },
+    "docs/results/phase8/verification/fresh-source-evaluator.log": {
+      "sha256": "2900e4879bb24b64953441f524deb40d892c33062e7b138f130997edc52de731",
+      "bytes": 848
+    },
+    "docs/results/phase8/verification/frontend-build-final.log": {
+      "sha256": "7a0c7a26a24040bd9fd79b56913decda758fa5fb344fdab86ddc37d91d74f9bb",
+      "bytes": 409
+    },
+    "docs/results/phase8/verification/integration-all.log": {
+      "sha256": "29bed8b0388b9e0ac6a7084497f435c84173ad6377a07508a2f6074d4b5f17dd",
+      "bytes": 461
+    },
+    "docs/results/phase8/verification/lint-initial-failed.log": {
+      "sha256": "a6fef103da183e19aacccf62881efe6f82d942d258895e91881007baa2656099",
+      "bytes": 1037
+    },
+    "docs/results/phase8/verification/lint-release-final.log": {
+      "sha256": "0dc9941887d04606f1d34164f71e87e0523c66b1c9377369c934767f242bddf8",
+      "bytes": 1518
+    },
+    "docs/results/phase8/verification/phase7-preservation.json": {
+      "sha256": "996c8995af6cd589634026649d1e78744d4576c1d9216ce5c61c042c5681f5dd",
+      "bytes": 246
+    },
+    "docs/results/phase8/verification/promtool-test.log": {
+      "sha256": "8289a4919870ab5b28f5e90a86b4af3cdbd8c244516c02fca90d6e3f289a6711",
+      "bytes": 11
+    },
+    "docs/results/phase8/verification/promtool.log": {
+      "sha256": "b7cc71633fadeba4fcfe17022d6ebe8f5bdec11552560aa440c2622532f2a2e4",
+      "bytes": 1352
+    },
+    "docs/results/phase8/verification/proxy-boundary.json": {
+      "sha256": "11a2ca1271a60dbb9d1e5316c9e63d808e175520f5826630718034aae1962b6d",
+      "bytes": 207
+    },
+    "docs/results/phase8/verification/proxy-smoke.json": {
+      "sha256": "b4b43d56899edf731786ee48d9b5e856e592ede947a6e567df04e9e0e8e3289b",
+      "bytes": 479
+    },
+    "docs/results/phase8/verification/real-models-offline.log": {
+      "sha256": "27aea06b835269f7a10848d125cb3b63328e464eff9bff9d806dc352975ba3e9",
+      "bytes": 689
+    },
+    "docs/results/phase8/verification/restore-d.log": {
+      "sha256": "7a0107ad24a126d9ea68e0c270bb7bc45602e8637e76af1961ad39f3cbaf4e63",
+      "bytes": 206
+    },
+    "docs/results/phase8/verification/review-findings-green.log": {
+      "sha256": "cfc14fd2dc11c362cccf5421245ca5ab0e9d286b54a604a80bd2dd5522f6feb9",
+      "bytes": 80
+    },
+    "docs/results/phase8/verification/review-findings-red.log": {
+      "sha256": "32ef8de3a53c451c401dd091149aaf857ac22c16a82daa572508e3ab255d23be",
+      "bytes": 2789
+    },
+    "docs/results/phase8/verification/secret-scan-final-summary.json": {
+      "sha256": "a9fd247123786d9a345a8965a799b68b50ea19127dc1cc432da74993dffafcc7",
+      "bytes": 222
+    },
+    "docs/results/phase8/verification/security-codec-boundaries.log": {
+      "sha256": "ecf57d762b443151696ef4727347520d0d5715719bac1e0cd93caddf627ffa61",
+      "bytes": 80
+    },
+    "docs/results/phase8/verification/security-fresh-integration.log": {
+      "sha256": "42aa35cd526977886f761e6c71b2235ea00b5fd54d81f2f7470ec3417585c150",
+      "bytes": 995
+    },
+    "docs/results/phase8/verification/security-linux-amd64-release.json": {
+      "sha256": "7c1d6b1b1aab7b4bbbd792a610d47a31a1bb91267c90222f5c5964c46b12dae5",
+      "bytes": 532
+    },
+    "docs/results/phase8/verification/security-linux-arm64-release.json": {
+      "sha256": "7c1d6b1b1aab7b4bbbd792a610d47a31a1bb91267c90222f5c5964c46b12dae5",
+      "bytes": 532
+    },
+    "docs/results/phase8/verification/tls-config-check.json": {
+      "sha256": "7bb48e8a06d6d0e1fbc47522f97008c443b968bd812cd52676eb0ebd426a0827",
+      "bytes": 33
+    },
+    "docs/results/phase8/verification/tls-smoke.json": {
+      "sha256": "076ec3287f988927d4e77b09ae7e5e716e41ea24d7a038b6c5753b0ac4fe1d98",
+      "bytes": 257
+    },
+    "docs/results/phase8/verification/units-final-code.log": {
+      "sha256": "462f1e88c41dd5a023f3809c69481a581fcc2f2fda15fcf183e01fb237feca99",
+      "bytes": 2044
+    },
+    "docs/results/phase8/verification/units-release-final.log": {
+      "sha256": "92b57f3b32131413c904da352a4fb89e01b99722cb6df4684bb76629703f1fde",
+      "bytes": 2578
+    }
+  }
+}

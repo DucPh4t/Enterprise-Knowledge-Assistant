@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "body_limit_bytes": 22020096,
+  "at_limit_http": 401,
+  "one_byte_over_http": 413,
+  "scope": "proxy boundary, unauthenticated fixture; no document mutation",
+  "paid_api_calls": 0
+}

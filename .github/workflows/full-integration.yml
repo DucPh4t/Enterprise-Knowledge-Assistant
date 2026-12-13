@@ -13,7 +13,7 @@ jobs:
     if: github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'full-integration')
     name: Full Milvus, security and browser acceptance
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     env:
       APP_ENV: test
       ALLOW_EXTERNAL_LLM: "false"
@@ -55,3 +55,29 @@ jobs:
         run: |
           docker compose -f infra/compose/milvus.compose.yaml down -v
           docker compose -f infra/compose/core.compose.yaml down -v
+
+  packaged-deployment:
+    if: github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'full-integration')
+    name: Clean packaged Compose proxy and restore
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ALLOW_EXTERNAL_LLM: 'false'
+      ALLOW_EXTERNAL_JUDGE: 'false'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: astral-sh/setup-uv@e58605a9b6da7c637471fab8847a5e5a6b8df081
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - run: uv sync --directory backend --python 3.12 --group dev --group corpus --frozen
+      - run: npm --prefix frontend ci
+      - run: cd frontend && npx playwright install --with-deps chromium
+      - name: Actual proxy upload, worker, cited SSE, browser and disposable restore
+        run: backend/.venv/bin/python scripts/phase8/ci_deployment.py
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: packaged-runtime-receipt
+          path: docs/results/phase8/ci/packaged-runtime-receipt.json
+          if-no-files-found: ignore

@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "scope": "loopback self-signed TLS, fake provider",
+  "secure_cookie": true,
+  "http_only": true,
+  "hsts": true,
+  "bad_origin_rejected": true,
+  "private_metrics_denied": true,
+  "paid_api_calls": 0,
+  "public_deployment": false
+}

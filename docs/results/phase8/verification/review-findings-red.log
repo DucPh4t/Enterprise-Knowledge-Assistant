@@ -1,0 +1,54 @@
+...FF.......F                                                            [100%]
+=================================== FAILURES ===================================
+______ test_host_daemons_have_distinct_metrics_ports_and_compose_override ______
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10ab96210>
+
+    def test_host_daemons_have_distinct_metrics_ports_and_compose_override(monkeypatch):
+>       from app.observability.metrics import listener_port
+E       ImportError: cannot import name 'listener_port' from 'app.observability.metrics' (/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/backend/app/observability/metrics.py)
+
+backend/tests/unit/test_phase8_observability.py:58: ImportError
+____________ test_unknown_generation_scan_has_explicit_rpc_deadline ____________
+
+    def test_unknown_generation_scan_has_explicit_rpc_deadline():
+        from types import SimpleNamespace
+        from unittest.mock import Mock
+        from app.workers.reconciler import Reconciler
+    
+        client = Mock()
+        client.query.return_value = []
+        store = SimpleNamespace(
+            _client=client,
+            _cfg=SimpleNamespace(collection="unit", timeout_seconds=3),
+            load=lambda: None,
+        )
+        rec = Reconciler(session_factory=None, storage=None, milvus=store)
+        assert rec.find_unknown_milvus_generations(strict=True) == []
+>       assert client.query.call_args.kwargs["timeout"] == 3
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'timeout'
+
+backend/tests/unit/test_phase8_observability.py:81: KeyError
+__________ test_advisory_audit_covers_every_deployed_dependency_group __________
+
+    def test_advisory_audit_covers_every_deployed_dependency_group():
+        from pathlib import Path
+        import re
+    
+        root = Path(__file__).resolve().parents[3]
+        docker = (root / "backend/Dockerfile").read_text()
+        workflow = (root / ".github/workflows/security-scans.yml").read_text()
+        deployed = set(re.findall(r"--group\s+(\w+)", docker))
+        audited = set(re.findall(r"--group\s+(\w+)", workflow))
+>       assert deployed <= audited
+E       AssertionError: assert {'corpus', 'models'} <= {'corpus', 'dev'}
+E         
+E         Extra items in the left set:
+E         'models'
+
+backend/tests/unit/test_dependency_security.py:121: AssertionError
+=========================== short test summary info ============================
+FAILED backend/tests/unit/test_phase8_observability.py::test_host_daemons_have_distinct_metrics_ports_and_compose_override
+FAILED backend/tests/unit/test_phase8_observability.py::test_unknown_generation_scan_has_explicit_rpc_deadline
+FAILED backend/tests/unit/test_dependency_security.py::test_advisory_audit_covers_every_deployed_dependency_group

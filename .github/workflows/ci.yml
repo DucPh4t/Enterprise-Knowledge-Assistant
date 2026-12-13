@@ -62,6 +62,11 @@ jobs:
           uv run --directory backend ruff check ../evaluation/ragas ../evaluation/run_ragas.py ../evaluation/judge/tests
           uv run --directory backend ruff format --check ../evaluation/ragas ../evaluation/run_ragas.py ../evaluation/judge/tests
 
+      - name: Deployment operations lint and format
+        run: |
+          uv run --directory backend ruff check --config pyproject.toml ../scripts/check_deploy_config.py ../scripts/stack_backup.py ../scripts/deploy_stack.py ../scripts/verify_release.py ../scripts/phase8
+          uv run --directory backend ruff format --check --config pyproject.toml ../scripts/check_deploy_config.py ../scripts/stack_backup.py ../scripts/deploy_stack.py ../scripts/verify_release.py ../scripts/phase8
+
       - name: Mypy strict check (core app)
         run: uv run --directory backend mypy app
 

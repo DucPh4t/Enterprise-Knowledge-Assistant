@@ -111,7 +111,16 @@ def record_deadlock_retry() -> None:
     metrics.deadlocks.inc()
 
 
-def start_private_listener(port: int = 9100) -> ThreadingHTTPServer:
+def listener_port(role: str) -> int:
+    if role not in {"worker", "reconciler"}:
+        raise ValueError("Unknown service role")
+    port = int(os.environ.get("EKA_METRICS_PORT", "9101" if role == "worker" else "9102"))
+    if not 1 <= port <= 65535:
+        raise ValueError("Metrics port outside range")
+    return port
+
+
+def start_private_listener(*, role: str = "worker") -> ThreadingHTTPServer:
     """Only attach to private Compose network; deployment never publishes this port."""
 
     class Handler(BaseHTTPRequestHandler):
@@ -136,7 +145,7 @@ def start_private_listener(port: int = 9100) -> ThreadingHTTPServer:
             pass  # Never log raw request URLs.
 
     server = ThreadingHTTPServer(
-        (os.environ.get("EKA_METRICS_BIND_HOST", "127.0.0.1"), port), Handler
+        (os.environ.get("EKA_METRICS_BIND_HOST", "127.0.0.1"), listener_port(role)), Handler
     )
     threading.Thread(target=server.serve_forever, daemon=True).start()
     return server

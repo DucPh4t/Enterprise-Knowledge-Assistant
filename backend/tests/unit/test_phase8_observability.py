@@ -52,3 +52,31 @@ def test_model_scheduler_snapshot_is_safe_and_initially_empty():
 
     scheduler = PriorityInferenceScheduler()
     assert asyncio.run(scheduler.queue_depths()) == {"interactive": 0, "ingest": 0}
+
+
+def test_host_daemons_have_distinct_metrics_ports_and_compose_override(monkeypatch):
+    from app.observability.metrics import listener_port
+
+    monkeypatch.delenv("EKA_METRICS_PORT", raising=False)
+    assert listener_port("worker") == 9101
+    assert listener_port("reconciler") == 9102
+    monkeypatch.setenv("EKA_METRICS_PORT", "9100")
+    assert listener_port("worker") == listener_port("reconciler") == 9100
+
+
+def test_unknown_generation_scan_has_explicit_rpc_deadline():
+    from types import SimpleNamespace
+    from unittest.mock import Mock
+
+    from app.workers.reconciler import Reconciler
+
+    client = Mock()
+    client.query.return_value = []
+    store = SimpleNamespace(
+        _client=client,
+        _cfg=SimpleNamespace(collection="unit", timeout_seconds=3),
+        load=lambda: None,
+    )
+    rec = Reconciler(session_factory=None, storage=None, milvus=store)
+    assert rec.find_unknown_milvus_generations(strict=True) == []
+    assert client.query.call_args.kwargs["timeout"] == 3

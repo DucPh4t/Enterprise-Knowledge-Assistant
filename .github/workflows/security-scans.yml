@@ -17,6 +17,11 @@ jobs:
         run: |
           uv export --directory backend --frozen --no-dev --group corpus --group models --no-emit-project --no-hashes --format requirements-txt > /tmp/eka-requirements.txt
           uvx --from pip-audit==2.9.0 pip-audit -r /tmp/eka-requirements.txt --no-deps --disable-pip
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "24"
+      - name: Audit frontend runtime and build dependencies
+        run: npm --prefix frontend audit --audit-level=low
       - name: Scan current Git tree for secrets
         run: |
           mkdir -p /tmp/eka-scan

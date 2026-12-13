@@ -8,10 +8,12 @@ Primary Phase7 evaluation and the Ragas TEST supplement are human-accepted with
 the documented limitations. The [integrated evaluation report](docs/results/evaluation.md)
 covers R0–R5 retrieval,120single-turn/90multi-turn human ratings, accepted Luna C/F/CR,
 security and latency/resources. The [final acceptance/release report](docs/results/phase7-final/acceptance-report.md)
-records cleanup, verification and remaining pre-merge review. Historical evidence
+records cleanup, verification and the accepted limitations. Historical evidence
 and exact original execution sources are retained in the
-[immutable archive and migration manifest](docs/archive/README.md). This cleanup
-has not been merged; Phase8 implementation has not started.
+[immutable archive and migration manifest](docs/archive/README.md). Phase7 was merged in [PR #6](https://github.com/DucPh4t/Enterprise-Knowledge-Assistant/pull/6)
+at `646f140`. Phase8 deployment/observability is implemented on a review branch;
+release remains incomplete pending final CI, a separately authorized live smoke
+and owner acceptance. See the [Phase8 gates](docs/results/phase8/acceptance.md).
 
 ## Quickstart (Local Host)
 
@@ -76,5 +78,23 @@ make test-ragas    # strict schemas/quota/resume/migration tests with mock trans
 Canonical implementation: `evaluation/ragas`, single CLI `evaluation/run_ragas.py`.
 [Acceptance/release review](docs/results/phase7-final/acceptance-report.md),
 [protocol](docs/results/ragas/protocol.md), [source archive/migration](docs/archive/README.md).
-Frozen data, annotations and raw execution evidence are preserved. No merge or
-Phase8 implementation is included in this finalization.
+Frozen data, annotations and raw execution evidence are preserved. Phase8 does
+not change those measurements or the selected retrieval configuration.
+
+## Packaged deployment (Phase8)
+
+Follow the [deployment runbook](docs/runbooks/deployment.md) for private environment
+setup, cached models, explicit migrations/admin bootstrap and same-origin proxy.
+The fake-provider acceptance profile is explicit; it never substitutes for a
+configured real provider. HTTP binds loopback; nonlocal use requires TLS, Secure
+cookies, exact origins and a configured trusted proxy. Private services and metrics
+have no published ports.
+
+[Clean-checkout verification](docs/runbooks/clean-checkout.md),
+[backup/isolated restore](docs/runbooks/backup-restore.md),
+[implementation](docs/implementation/phase-8.md),
+[security remediation/limitations](docs/adr/0009-temporary-json-security-compatibility.md),
+[acceptance evidence](docs/results/phase8/acceptance.md). The deployment demo uses
+synthetic fixtures and fake providers; it is not a quality benchmark. Code is
+[MIT licensed](LICENSE); dependencies and models retain their
+[own licenses](THIRD_PARTY_NOTICES.md). No public release or tag is claimed.

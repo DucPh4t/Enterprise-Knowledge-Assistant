@@ -1,0 +1,18 @@
+{
+  "status": "PASS_LOCAL_SYNTHETIC",
+  "scope": "Packaged TLS SPA; fake models and fake generation; not a quality benchmark",
+  "path": ".local/phase8/demo/eka-phase8-synthetic-demo.webm",
+  "tracked_in_git": false,
+  "bytes": 8486903,
+  "sha256": "7b9feac21b25283d64f0b321c87459f650da91a7fabfcdfb5dcae003900ab653",
+  "duration_seconds": 131.16,
+  "width": 1440,
+  "height": 900,
+  "inspected_frames_seconds": [
+    25,
+    65,
+    115
+  ],
+  "paid_api_calls": 0,
+  "network_traces": false
+}

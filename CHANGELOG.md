@@ -4,6 +4,22 @@ All notable changes to Enterprise Knowledge Assistant (EKA) are documented here.
 
 ## [Unreleased]
 
+### Phase 8 — Private deployment, operations and security remediation
+
+- Added nonroot multi-stage images, private deployment Compose, same-origin
+  Nginx/SSE/TLS boundaries, explicit migrations/bootstrap and cached model service.
+- Added closed-label private metrics, failure/staleness alerts, bounded DB-only
+  deadlock retry and isolated backup/restore with ACL/binary/index verification.
+- Added clean packaged browser/restore CI, native Linux amd64/arm64 SDK checks,
+  full dependency-group audit and exact-source secret-finding classification.
+- Removed the vulnerable orjson distribution using the reviewed upstream
+  meteorjson compatibility extra; retained PyMilvus/Milvus and retrieval contracts.
+  Upgraded deployed Pillow to its official security-fixed release. The original
+  PyMilvus dependency-name metadata exception remains explicit in ADR0009.
+- Preserved frozen corpus/benchmark, annotations, raw evidence and Phase7 results.
+  No inference API or benchmark rerun. User selected MIT. Implementation awaits
+  final CI/owner review; live smoke, merge, tag and public deployment are not done.
+
 ### Phase 7 — Final evaluation and canonical evaluator
 
 - Recorded actual user T8 acceptance after final source/gate checks; sole official

@@ -72,7 +72,8 @@ LLM or model warmup.
 Optional `monitoring` profile runs Prometheus; `grafana` is separate and refuses a
 password shorter than16characters. Neither publishes a host port. Use private
 operator access, not a public proxy route; `/internal/metrics` and `/metrics` return
-404 through Nginx. Scrape API, sidecar, worker, reconciler independently; labels
+404 through Nginx. Host worker/reconciler use distinct loopback ports9101/9102; Compose explicitly
+overrides9100 inside each private container network namespace. Scrape API, sidecar, worker, reconciler independently; labels
 are fixed/low-cardinality, never prompt/user/file/UUID values.
 
 The reconciler caches operational snapshots. Failed DB/index collection retains

@@ -1,0 +1,20 @@
+"/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/backend/.venv/bin/ruff" check evaluation/ragas evaluation/run_ragas.py evaluation/judge/tests
+All checks passed!
+"/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/backend/.venv/bin/ruff" format --check evaluation/ragas evaluation/run_ragas.py evaluation/judge/tests
+32 files already formatted
+"/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/backend/.venv/bin/ruff" check --config backend/pyproject.toml scripts/check_deploy_config.py scripts/stack_backup.py scripts/deploy_stack.py scripts/verify_release.py scripts/phase8
+All checks passed!
+"/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/backend/.venv/bin/ruff" format --check --config backend/pyproject.toml scripts/check_deploy_config.py scripts/stack_backup.py scripts/deploy_stack.py scripts/verify_release.py scripts/phase8
+9 files already formatted
+uv run --directory "/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/backend" ruff check app tests
+All checks passed!
+uv run --directory "/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/backend" ruff format --check app tests
+143 files already formatted
+uv run --directory "/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/backend" mypy app
+pyproject.toml: note: unused section(s): module = ['pymilvus.*']
+Success: no issues found in 85 source files
+npm --prefix "/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/frontend" run typecheck
+
+> eka-frontend@0.1.0 typecheck
+> tsc --noEmit
+

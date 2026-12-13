@@ -133,3 +133,21 @@ def test_deployed_pillow_uses_official_fixed_release_and_basic_codec_is_compatib
     output.seek(0)
     with Image.open(output) as decoded:
         assert decoded.size == (3, 2) and decoded.getpixel((0, 0)) == (1, 2, 3)
+
+
+@pytest.mark.parametrize("size", [63, 64, 127, 128, 511, 512, 1023])
+def test_patched_serializer_handles_boundary_arrays_and_float64_without_corruption(size):
+    codec = require_safe_codec()
+    import numpy as np
+
+    mixed = ["x" * size, -(2**62), 1.7976931348623157e308, 0.0]
+    assert codec.loads(codec.dumps(mixed)) == mixed
+    nested = [1]
+    for _ in range(30):
+        nested = [nested]
+    assert codec.loads(codec.dumps(nested)) == nested
+    floats = np.array(
+        [1.7976931348623157e308, -1.7976931348623157e308, 1.2345678901234567] * size,
+        dtype=np.float64,
+    )
+    assert codec.loads(codec.dumps(floats, option=codec.OPT_SERIALIZE_NUMPY)) == floats.tolist()

@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "baseline": "646f140",
+  "frozen_data_and_official_phase7_sources_changed": [],
+  "captured_raw_paths_verified": 231,
+  "original_protected_manifest_entries": 282,
+  "experiments_rerun": false,
+  "provider_api_calls": 0
+}

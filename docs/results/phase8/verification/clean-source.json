@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "source": "git checkout-index export",
+  "local_runtime_artifacts_present": false,
+  "evaluator_passed": 62,
+  "backend_passed": 251,
+  "backend_opt_in_skipped": 1,
+  "dependencies": "existing locked dependency environments only; source/imports use exported checkout; clean install covered separately by native-image builds and final CI",
+  "note": "An initial invocation explicitly selected backend/tests and accidentally included infrastructure integration cases without a provisioned clean-export stack; that invalid invocation failed and is not counted. Correct unit invocation above passed."
+}

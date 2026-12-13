@@ -583,7 +583,7 @@ def main() -> int:
     )
     from app.observability.metrics import metrics, start_private_listener
 
-    start_private_listener()
+    start_private_listener(role="worker")
     while True:
         worked = worker.run_once()
         metrics.poll.set(time.time())
