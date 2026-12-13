@@ -9,6 +9,7 @@ from __future__ import annotations
 import fcntl
 import hashlib
 import json
+import math
 import os
 import time
 from contextlib import contextmanager
@@ -28,6 +29,36 @@ MAX_OUTPUT = 512
 
 def reject(reason: str):
     return ServiceUnavailableError("Phase8 smoke guard: " + reason)
+
+
+def strict_json(raw):
+    def pairs(items):
+        result = {}
+        for key, value in items:
+            if key in result:
+                raise reject("ambiguous duplicate JSON key")
+            result[key] = value
+        return result
+
+    def invalid(value):
+        raise reject("non-finite JSON value")
+
+    return json.loads(raw, object_pairs_hook=pairs, parse_constant=invalid)
+
+
+def write_trace(path: Path, trace: dict):
+    tmp = path.with_suffix(".tmp")
+    with tmp.open("w") as out:
+        out.write(json.dumps(trace, ensure_ascii=False, indent=2) + "\n")
+        out.flush()
+        os.fsync(out.fileno())
+    tmp.chmod(0o600)
+    os.replace(tmp, path)
+    directory = os.open(path.parent, os.O_RDONLY)
+    try:
+        os.fsync(directory)
+    finally:
+        os.close(directory)
 
 
 class Ledger:
@@ -62,12 +93,17 @@ class Ledger:
                 os.fsync(out.fileno())
             tmp.chmod(0o600)
             os.replace(tmp, self.path)
+            directory = os.open(self.path.parent, os.O_RDONLY)
+            try:
+                os.fsync(directory)
+            finally:
+                os.close(directory)
             fcntl.flock(lock, fcntl.LOCK_UN)
 
     def read(self):
         return json.loads(self.path.read_text())
 
-    def reserve(self, payload: dict) -> int:
+    def reserve(self, payload: dict, *, raw: bytes | None = None) -> int:
         if self.path.with_name("egress-closed").exists():
             raise reject("operator closed smoke egress")
         if (
@@ -78,7 +114,26 @@ class Ledger:
             or payload.get("thinking") != {"type": "disabled"}
             or not isinstance(payload.get("messages"), list)
             or not payload["messages"]
-            or any(not isinstance(m.get("content"), str) for m in payload["messages"])
+            or any(
+                not isinstance(m, dict)
+                or set(m) != {"role", "content"}
+                or m["role"] not in {"system", "user", "assistant"}
+                or not isinstance(m["content"], str)
+                for m in payload["messages"]
+            )
+            or (
+                "response_format" in payload
+                and payload["response_format"] != {"type": "json_object"}
+            )
+            or (
+                "temperature" in payload
+                and (
+                    type(payload["temperature"]) not in {int, float}
+                    or not math.isfinite(payload["temperature"])
+                    or not 0 <= payload["temperature"] <= 2
+                )
+            )
+            or ("seed" in payload and type(payload["seed"]) is not int)
             or set(payload)
             - {
                 "model",
@@ -92,7 +147,13 @@ class Ledger:
             }
         ):
             raise reject("request outside approved scope")
-        serialized = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode()
+        serialized = (
+            raw
+            if raw is not None
+            else json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode()
+        )
+        if raw is not None and strict_json(raw) != payload:
+            raise reject("raw request mismatch")
         # Byte-level conservative proxy plus framing margin; never BGE-token count.
         reservation = len(serialized) + 1024 + 64 * len(payload["messages"])
         if reservation > MAX_INPUT_RESERVATION:
@@ -204,8 +265,8 @@ class GuardTransport(httpx.AsyncBaseTransport):
         ):
             raise reject("route is not approved")
         raw = await request.aread()
-        payload = json.loads(raw)
-        attempt = self.ledger.reserve(payload)
+        payload = strict_json(raw)
+        attempt = self.ledger.reserve(payload, raw=raw)
         started = time.perf_counter()
         trace = {
             "attempt_id": attempt,
@@ -213,7 +274,10 @@ class GuardTransport(httpx.AsyncBaseTransport):
             "endpoint": str(request.url),
             "headers_recorded": False,
         }
+        response = None
+        trace_path = self.ledger.path.parent / f"attempt-{attempt}.json"
         try:
+            write_trace(trace_path, trace)  # A write failure cannot spend a request.
             response = await self.inner.handle_async_request(request)
             body = await response.aread()
             trace.update(
@@ -221,6 +285,7 @@ class GuardTransport(httpx.AsyncBaseTransport):
                 latency_ms=(time.perf_counter() - started) * 1000,
                 response_text=body.decode("utf-8", errors="replace"),
             )
+            write_trace(trace_path, trace)  # Durable context/response precede completion.
             if response.status_code == 200:
                 self.ledger.complete(
                     attempt, json.loads(body), http_status=200, latency_ms=trace["latency_ms"]
@@ -230,16 +295,15 @@ class GuardTransport(httpx.AsyncBaseTransport):
                     attempt, "provider_error_no_usage", http_status=response.status_code
                 )
             await response.aclose()
-            return httpx.Response(
-                response.status_code, content=body, headers=response.headers, request=request
-            )
+            # aread() already decodes content encoding and caches bytes. Returning a
+            # reconstructed response with the original gzip header would decode twice.
+            return response
         except BaseException:
             self.ledger.unknown(attempt, "interrupted_or_transport_or_invalid_response")
             raise
         finally:
-            path = self.ledger.path.parent / f"attempt-{attempt}.json"
-            path.write_text(json.dumps(trace, ensure_ascii=False, indent=2) + "\n")
-            path.chmod(0o600)
+            if response is not None:
+                await response.aclose()
 
     async def aclose(self):
         await self.inner.aclose()

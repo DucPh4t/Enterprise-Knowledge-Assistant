@@ -179,3 +179,123 @@ def test_operator_egress_closure_is_durable_and_never_resets_attempts(tmp_path):
     with pytest.raises(ServiceUnavailableError, match="closed"):
         g.reserve(payload())
     assert len(g.read()["attempts"]) == 1
+
+
+def test_compressed_provider_response_is_decoded_once_and_usage_recorded(tmp_path):
+    import asyncio
+    import gzip
+
+    async def check():
+        g = ledger(tmp_path)
+        body = {
+            "model": "deepseek-flash",
+            "usage": usage(),
+            "choices": [{"message": {"content": "synthetic"}}],
+        }
+        compressed = gzip.compress(json.dumps(body).encode())
+
+        class CompressedTransport(httpx.AsyncBaseTransport):
+            async def handle_async_request(self, request):
+                return httpx.Response(
+                    200, headers={"content-encoding": "gzip"}, stream=httpx.ByteStream(compressed)
+                )
+
+        async with httpx.AsyncClient(
+            transport=module().GuardTransport(g, inner=CompressedTransport())
+        ) as client:
+            response = await client.post(
+                "https://api.deepseek.com/chat/completions", json=payload()
+            )
+            assert response.json() == body
+        assert g.read()["attempts"][-1]["status"] == "completed"
+
+    asyncio.run(check())
+
+
+@pytest.mark.parametrize(
+    "mutation", ["message_extra", "bad_role", "response_schema", "nan_temperature", "bad_seed"]
+)
+def test_nested_payload_scope_is_strict_before_any_reservation(tmp_path, mutation):
+    g = ledger(tmp_path)
+    p = payload()
+    if mutation == "message_extra":
+        p["messages"][0]["tool_calls"] = []
+    if mutation == "bad_role":
+        p["messages"][0]["role"] = "tool"
+    if mutation == "response_schema":
+        p["response_format"] = {"type": "other"}
+    if mutation == "nan_temperature":
+        p["temperature"] = float("nan")
+    if mutation == "bad_seed":
+        p["seed"] = True
+    with pytest.raises(ServiceUnavailableError):
+        g.reserve(p)
+    assert len(g.read()["attempts"]) == 1
+
+
+def test_duplicate_json_keys_rejected_before_network_and_original_byte_hash_reserved(tmp_path):
+    import asyncio
+    import hashlib
+
+    async def check():
+        g = ledger(tmp_path)
+        seen = []
+
+        def handler(request):
+            row = g.read()["attempts"][-1]
+            assert row["payload_sha256"] == hashlib.sha256(request.content).hexdigest()
+            seen.append(True)
+            return httpx.Response(200, json={"model": "deepseek-flash", "usage": usage()})
+
+        async with httpx.AsyncClient(
+            transport=module().GuardTransport(g, inner=httpx.MockTransport(handler))
+        ) as c:
+            with pytest.raises(ServiceUnavailableError):
+                await c.post(
+                    "https://api.deepseek.com/chat/completions",
+                    content=b'{"model":"other","model":"deepseek-flash"}',
+                )
+            assert not seen and len(g.read()["attempts"]) == 1
+            raw = json.dumps(payload(), indent=4).encode()
+            r = await c.post("https://api.deepseek.com/chat/completions", content=raw)
+            assert r.status_code == 200 and len(seen) == 1
+
+    asyncio.run(check())
+
+
+def test_trace_is_durable_before_ledger_completion_and_failure_preserves_reservation(
+    tmp_path, monkeypatch
+):
+    import asyncio
+
+    async def check():
+        g = ledger(tmp_path)
+        original = g.complete
+
+        def completed(attempt_id, response, **kwargs):
+            trace = json.loads(g.path.with_name("attempt-" + str(attempt_id) + ".json").read_text())
+            assert trace["response_text"]
+            return original(attempt_id, response, **kwargs)
+
+        monkeypatch.setattr(g, "complete", completed)
+        inner = httpx.MockTransport(
+            lambda request: httpx.Response(200, json={"model": "deepseek-flash", "usage": usage()})
+        )
+        mod = module()
+        async with httpx.AsyncClient(transport=mod.GuardTransport(g, inner=inner)) as c:
+            assert (
+                await c.post("https://api.deepseek.com/chat/completions", json=payload())
+            ).status_code == 200
+
+        def fail_write(*args):
+            raise OSError("synthetic disk full")
+
+        monkeypatch.setattr(mod, "write_trace", fail_write)
+        async with httpx.AsyncClient(transport=mod.GuardTransport(g, inner=inner)) as c:
+            with pytest.raises(OSError):
+                await c.post("https://api.deepseek.com/chat/completions", json=payload())
+        assert g.read()["attempts"][-1]["status"] == "unknown"
+        with pytest.raises(ServiceUnavailableError, match="unresolved"):
+            g.reserve(payload())
+
+    asyncio.run(check())
