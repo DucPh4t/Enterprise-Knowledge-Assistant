@@ -1,25 +1,30 @@
 # Phase 8 final acceptance evidence
 
-**Implementation and local technical verification complete; final-head CI and owner
-review are resolved separately.** This committed document is the preparation
-snapshot. Read [PR #7 Checks](https://github.com/DucPh4t/Enterprise-Knowledge-Assistant/pull/7/checks)
-for the exact final head, not a previous commit's successful run. No merge, tag,
-public deployment or fabricated human acceptance is performed.
+**Human-accepted on 2026-12-13 by the repository owner**, explicitly including
+ADR0009, ADR0010 and the resource/model limitations below. Technical preparation
+was AI-assisted; this release decision is human-confirmed. No human rubric or
+corpus review entry is created by this decision.
+
+Baseline `528ff88` has nine completed/successful checks. Any finalization commit
+must independently pass all nine checks before PR7 merge. See
+[exact-head PR checks](https://github.com/DucPh4t/Enterprise-Knowledge-Assistant/pull/7/checks)
+and [release record](release-v1.md). Merge/tag completion is established by the
+remote Git/Actions receipts, not preclaimed inside this commit.
 
 [Implementation](../../implementation/phase-8.md), [approved plan](../../superpowers/plans/2026-12-13-phase8-deployment-observability.md),
 [live/resource report](live/report.md), [Phase0–8 / SEC01–78 traceability](traceability.md),
 [license inventory](license-inventory.json).
 
-|Gate|Technical evidence at preparation|Evidence and limits|
+|Gate|Acceptance disposition|Evidence and limits|
 |---|---|---|
-|A08-1 clean checkout bootstrap|PASS validated source; final-head packaged CI required|Real clean-runner build/migrate/admin/proxy/restore evidence at3194d0c andead4cae; final CI uses explicit required model/thinking env. Live isolated real-model stack also booted; original setup failures retained.|
+|A08-1 clean checkout bootstrap|PASS; finalization-head packaged CI interlock|Real clean-runner build/migrate/admin/proxy/restore evidence at3194d0c andead4cae; final CI uses explicit required model/thinking env. Live isolated real-model stack also booted; original setup failures retained.|
 |A08-2 live upload→ingest→chat|PASS, owner-authorized profile|Three actual DeepSeek Flash cases (answerable/unanswerable/ACL) through real BGE/Milvus/R3/SSE/citations;4totalHTTPattempts incl.metadata,0retries. Historical Phase7 model/results unchanged.|
 |A08-3 reject insecure nonlocal|PASS within local TLS scope|Production secure cookies/exact origins/trusted proxy, private services/metrics,22MB boundary and negative startup tests. Loopback self-signed TLS, not public hosting.|
 |A08-4 backup/restore|PASS|Disposable PG identities/ACL/binary hashes and explicit verified replacement-index rebuild. No original/active/nonempty collection overwritten; writers not switched prematurely. Final CI repeats packaged roundtrip.|
-|A08-5 PR + full CI|REQUIRES exact-head external conclusion|Default PG/Redis/unit/frontend, full155cross-store/21browser, packaged Compose/restore, native amd64/arm64 and strict audits. All9checks must complete successfully on final pushed SHA; report outcome in PR/handoff, not before observation.|
+|A08-5 PR + full CI|PASS at528ff88; finalization head must independently repass|Default PG/Redis/unit/frontend, full155cross-store/21browser, packaged Compose/restore, native amd64/arm64 and strict audits. All9checks must complete successfully on final pushed SHA; report outcome in PR/handoff, not before observation.|
 |A08-6 safe observability|PASS local scope|Closed labels, private endpoints, failed/stale collection behavior, bounded scan/RPC/retry tests, actual metrics and promtool9rules/alert tests. Resource logs are private synthetic operator artifacts, not public sensitive labels.|
-|A08-7 reproducible README/portfolio|PASS with stated scope|Runbooks, MIT/third-party inventory, clean checkout, actual measured results/hardware/limitations and inspected131.16s synthetic demo. Image/model preparation documented; no unmeasured cloud/CV claim.|
-|A08-8 mandatory technical gates|PENDING only final-head A08-5 verification; owner release acceptance separate|Phase0–7 accepted evidence retained; all78security IDs accounted for. Current live/model-migration/resource/integrity evidence completes prior gaps. Conditional tag/public release is not authorized.|
+|A08-7 reproducible README/portfolio|PASS with stated scope|Runbooks, MIT/third-party inventory, clean checkout and actual measured results/hardware/limitations. Historical inspected131.16s synthetic test recording remains evidence; owner will record the real portfolio demo later, with no placeholder link. Image/model preparation documented; no unmeasured cloud/CV claim.|
+|A08-8 mandatory technical gates|HUMAN ACCEPTED with documented limits; finalization-head CI interlock|Phase0–7 accepted evidence retained; all78security IDs accounted for. Current live/model-migration/resource/integrity evidence completes prior gaps. Owner authorized merge and annotated release tags after CI; public cloud deployment remains excluded.|
 
 ## Latest evidence
 
@@ -70,8 +75,10 @@ qualification in owner release acceptance.
 
 ## Final owner handoff
 
-Technical readiness is concluded only after all exact-head checks succeed. Updating
-this report, automated smoke PASS and approved configuration decisions are not a
-Human Review accept entry. No human rubric/review_log entry was added. PR stays
-Draft for owner final review; merge/tag/public release/cloud deployment require
-separate instructions. The completed smoke approval is closed and cannot be reused.
+The owner explicitly accepted Phase8 and authorized PR7 merge, local main sync,
+annotated `phase-8-complete`/`v1.0` tags and safe merged-branch cleanup on2026-12-13.
+Phase0–7 accepted evidence is unchanged. Complete the exact-head CI interlock before
+merge and verify pushed main/tag SHAs afterward; receipts are linked in the final
+handoff. No further inference API, benchmark, cloud deployment or Phase9 is included.
+The completed smoke approval is closed and cannot be reused. The owner will record
+the actual demo later; no placeholder/video fabrication is part of this release.

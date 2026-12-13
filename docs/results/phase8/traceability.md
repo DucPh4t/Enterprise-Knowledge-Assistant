@@ -15,7 +15,7 @@ new live deployment claim.
 |5 / A05 gates|[Phase5](../../implementation/phase-5.md)|Core/full auth, ACL, refresh/replay/rate/session regressions; no fabricated human review|
 |6 / A06-1–15|[Phase6](../../implementation/phase-6.md)|SSE/auth/security integrations and21browser cases; separate1packaged case|
 |7 / A07-1–16 + Ragas T8|[Final gates](../phase7-final/gates.md), [integrated results](../evaluation.md)|Read-only captured audit; original denominators/ratings/CIs/provenance unchanged|
-|8 / A08-1–8|[Current gate report](acceptance.md)|Actual3-case DeepSeek Flash smoke PASS (live/report.md); model migration owner-approved, final-head CI/owner acceptance required|
+|8 / A08-1–8|[Current gate report](acceptance.md)|Actual3-case DeepSeek Flash smoke PASS (live/report.md); model migration and final Phase8 acceptance human-confirmed on2026-12-13; finalization-head CI interlock remains|
 
 ## SEC01–SEC78
 
@@ -33,4 +33,4 @@ imports and dependency/secret audits. These checks supplement existing security
 gates; they do not create unapproved product features or change frozen results.
 
 A08-8 technical evidence now includes the approved live smoke; final-head CI must
-be observed before technical readiness. Owner final acceptance remains separate. No tag or public deployment is authorized.
+be observed before technical readiness. Owner accepted the documented limits and authorized merge/release tags on2026-12-13. Finalization-head CI must independently pass before merge. Public cloud deployment remains outside scope.

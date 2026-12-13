@@ -1,4 +1,4 @@
-# Enterprise Knowledge Assistant (EKA)
+# Enterprise Knowledge Assistant (EKA) — v1.0
 
 Bilingual (Vietnamese/English) Enterprise RAG assistant for the synthetic organization **EKA Tech**, built following [ENTERPRISE_RAG_IMPLEMENTATION_SPEC_V1_6.md](ENTERPRISE_RAG_IMPLEMENTATION_SPEC_V1_6.md).
 
@@ -11,9 +11,12 @@ security and latency/resources. The [final acceptance/release report](docs/resul
 records cleanup, verification and the accepted limitations. Historical evidence
 and exact original execution sources are retained in the
 [immutable archive and migration manifest](docs/archive/README.md). Phase7 was merged in [PR #6](https://github.com/DucPh4t/Enterprise-Knowledge-Assistant/pull/6)
-at `646f140`. Phase8 deployment/observability is implemented on a review branch;
-the separately approved real DeepSeek smoke passed3/3cases. Final-head CI and owner
-release review are tracked separately. See the [Phase8 gates](docs/results/phase8/acceptance.md).
+at `646f140`. Phase0–8 are human-accepted; Phase8 acceptance on2026-12-13 explicitly
+includes the documented security packaging, memory/swap and model limitations.
+The approved real DeepSeek smoke passed3/3cases. See the
+[Phase8 gates](docs/results/phase8/acceptance.md), [v1.0 release record](docs/results/phase8/release-v1.md),
+[architecture](docs/architecture.md) and [start/login/demo guide](docs/runbooks/demo.md).
+Release completion is verified against exact-SHA CI, PR7 merge and annotated tags.
 
 ## Quickstart (Local Host)
 
@@ -54,7 +57,7 @@ The optional live retrieval check uses a fresh fixture server: start `make model
 - **Unit tests & CI:** 100% model-free and offline (`ALLOW_EXTERNAL_LLM=false`, fake providers).
 - **Synthetic corpus only:** No real employee/company data or PII may ever be committed or sent to external APIs.
 - **Local retrieval models (Phase 1+):** `BAAI/bge-m3` (MIT) and `BAAI/bge-reranker-v2-m3` (Apache-2.0) require an initial download on first use and are cached locally.
-- **Generation LLM (Phase 2+):** DeepSeek API (`deepseek-chat`) via `DEEPSEEK_API_KEY` on authorized synthetic corpus only, gated by `ALLOW_EXTERNAL_LLM` and `LLM_MAX_COST_USD_PER_RUN`.
+- **Generation LLM:** release deployment uses explicitly selected `deepseek-flash`, thinking disabled ([ADR0010](docs/adr/0010-explicit-deployment-deepseek-model.md)); historical Phase7 `deepseek-chat` measurements remain unchanged. Inference requires `DEEPSEEK_API_KEY`, explicit synthetic approval, `ALLOW_EXTERNAL_LLM` and cost controls. The start/demo guide defaults to fake generation with real local retrieval and no paid API.
 
 ## Documentation
 
@@ -94,11 +97,14 @@ have no published ports.
 [backup/isolated restore](docs/runbooks/backup-restore.md),
 [implementation](docs/implementation/phase-8.md),
 [security remediation/limitations](docs/adr/0009-temporary-json-security-compatibility.md),
-[acceptance evidence](docs/results/phase8/acceptance.md). The deployment video uses
-synthetic fixtures/fake providers; [final real-provider smoke/resources](docs/results/phase8/live/report.md)
+[acceptance evidence](docs/results/phase8/acceptance.md). The owner will record an actual
+portfolio demo later; no placeholder video link is published. Historical synthetic
+test-recording evidence is retained. [Final real-provider smoke/resources](docs/results/phase8/live/report.md)
 are recorded separately (3/3cases,4totalHTTPattempts,0retries). Release model/thinking
 are explicit env choices per [ADR0010](docs/adr/0010-explicit-deployment-deepseek-model.md).
 Warm idle3.49GiB and sampled retrieval peak4.49GiB were measured on Docker Desktop
 ARM64/two-vCPU affinity; swap was used. Actual cloud2OCPU/12GB was not measured. Code is
 [MIT licensed](LICENSE); dependencies and models retain their
-[own licenses](THIRD_PARTY_NOTICES.md). No public release or tag is claimed.
+[own licenses](THIRD_PARTY_NOTICES.md). Generic `pip check` still FAILS one documented
+PyMilvus dependency-name metadata exception ([ADR0009](docs/adr/0009-temporary-json-security-compatibility.md));
+the explicit runtime/dependency verifier passes. No cloud24/7 deployment or Phase9 is included.

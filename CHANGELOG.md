@@ -2,7 +2,21 @@
 
 All notable changes to Enterprise Knowledge Assistant (EKA) are documented here.
 
-## [Unreleased]
+## [1.0] — 2026-12-13
+
+- Owner explicitly accepted Phase8 and Phase0–8 completion, including ADR0009,
+  ADR0010, worker memory pressure/swap and conditional cloud feasibility limits.
+- Final release requires nine successful checks on the exact finalization head;
+  PR7 merge/main synchronization and annotated phase-8-complete/v1.0 tags are
+  authorized. Actual receipts are published in the PR/Actions/tags and handoff.
+- Added architecture and safe start/login/manual-demo guidance. The owner will
+  record the real portfolio video later; no placeholder link or fabricated video.
+- Preserve all Phase7 measurements, annotations and historical execution evidence.
+  No inference calls, benchmark reruns, public cloud deployment or Phase9.
+
+The sections below are chronological implementation records and retain the scope
+and pending/complete state at the time each change was made.
+
 
 ### Phase 8 — Approved final live verification and release model selection
 

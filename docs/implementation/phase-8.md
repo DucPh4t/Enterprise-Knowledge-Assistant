@@ -3,7 +3,7 @@
 Date2026-12-13. SPEC V1.6 unchanged. Branch `codex/phase8-deployment`, based on
 accepted Phase7 merge646f140. [Approved plan](../superpowers/plans/2026-12-13-phase8-deployment-observability.md).
 Implementation and the separately approved final live smoke are complete.
-Exact final-head CI and owner release acceptance are tracked in Draft PR7.
+Owner explicitly accepted Phase8 with recorded limitations on2026-12-13 and authorized PR7 merge/release after exact-head CI. [Release record](../results/phase8/release-v1.md).
 Live usage was3synthetic DeepSeek completion calls plus1metadata GET; no Luna,
 Phase7 TEST rerun, merge, tag or public deployment.
 
@@ -76,4 +76,4 @@ Release provider payload equivalence to all3actual requests passed offline. No n
 image is misrepresented as the past execution image. Warm idle3.489GiB, sampled
 retrieval/rerank peak4.492GiB on two shared virtual CPU cores; swap/memory-pressure
 limits are disclosed. Cloud2OCPU/12GB remains a forecast, not measured deployment.
-No `v1.0` tag/public release/merge. Final SHA/CI is recorded after observation.
+Release tags/merge are authorized after final exact-head CI; their actual SHAs and status are recorded in the remote PR/Actions/tag receipts and final handoff. Public cloud deployment remains excluded.

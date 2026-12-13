@@ -26,7 +26,7 @@ config expands secrets, so never print/upload the full resolved config.
 # Offline acceptance profile; explicitly synthetic/fake local models and LLM.
 make demo-up DEPLOY_ARGS='--env-file .local/deploy.env --project eka-deploy --test-profile'
 # Admin bootstrap reads BOOTSTRAP_ADMIN_* env or prompts, never CLI arguments.
-docker compose --env-file .local/deploy.env -f infra/compose/deploy.compose.yaml -f infra/compose/deploy.test.compose.yaml --profile tools run --rm bootstrap-admin
+docker compose --project-name eka-deploy --env-file .local/deploy.env -f infra/compose/deploy.compose.yaml -f infra/compose/deploy.test.compose.yaml --profile tools run --rm bootstrap-admin
 make demo-down DEPLOY_ARGS='--env-file .local/deploy.env --project eka-deploy --test-profile'
 ```
 
@@ -101,3 +101,7 @@ The final bounded live smoke was separately approved and is now complete;
 [results/resources](../results/phase8/live/report.md). Any future live run needs a new
 calls/tokens/USD scope, synthetic acknowledgment and runtime key. `demo-up`, `verify` and CI disable paid inference.
 Never interpret a healthy fake stack as proof of live DeepSeek operation.
+
+For the accepted release, follow the [start/login/manual recording guide](demo.md).
+The owner will provide the actual portfolio video later; historical synthetic test
+recording is retained separately and is not presented as a new live demo.
