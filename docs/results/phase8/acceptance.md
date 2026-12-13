@@ -22,7 +22,7 @@ No paid inference, benchmark rerun, merge, tag or public deployment. User chose 
 
 ## Regression evidence
 
-Final local checks: **62 evaluator, 251 backend (1 opt-in skip), 45 frontend tests PASS**; lint/typecheck and frontend build PASS. All test logs retain exact populations. Prior Phase7 values/grades were not changed.
+Final local checks: **62 evaluator, 264 backend (1 opt-in skip), 45 frontend tests PASS**; lint/typecheck and frontend build PASS. All test logs retain exact populations. Prior Phase7 values/grades were not changed.
 The latest local full fresh infrastructure run after native JSON replacement passed
 **155tests** in858.86s with1upstream deprecation warning. Before replacement155also
 passed; the first postreplacement run on old development dependencies failed with
@@ -47,7 +47,7 @@ is explicitly separate. Synthetic smoke values are not new benchmark/quality cla
 [ADR0009](../../../docs/adr/0009-temporary-json-security-compatibility.md).
 Release dependency scope includes all Python image groups core/corpus/models and
 frontend runtime/build closure. Four originalorjson+42Pillow advisories are retained;
-latest audit has0findings/0skips. Generic pip metadata's original PyMilvus Requires-Dist
+complete advisory audit has0findings/0skips. Earlier Linux scanner process-success skipped the CPU build and is not accepted as full coverage; see the [strict coverage correction](security/audit-coverage.md). Generic pip metadata's original PyMilvus Requires-Dist
 name remains a documented compatibility exception; native distribution is absent,
 safe replacement identity and every other active requirement are verified. No
 unverified runtime monkey patch or advisory ignore is used.

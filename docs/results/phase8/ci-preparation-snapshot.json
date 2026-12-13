@@ -76,5 +76,6 @@
     }
   ],
   "paid_api_calls": 0,
-  "benchmarks_rerun": false
+  "benchmarks_rerun": false,
+  "coverage_correction": "Earlier process-success dependency scans skipped Linux torch+cpu; they are not accepted as complete Linux coverage. See security/audit-coverage.md and final exact-head strict coverage gate."
 }

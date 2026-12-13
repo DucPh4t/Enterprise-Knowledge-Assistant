@@ -39,7 +39,9 @@ commit applied to Phase8 without merging main or changing SDK/adapter architectu
 PyMilvus remains2.6.18/Milvus2.6.11. Native orjson3.13.0 is physically absent;
 meteorjson3.13.0/official compatibility0.1.0 supplies existing imports. Four original
 orjson findings and42Pillow findings are retained; Pillow uses official fixed13.0.0.
-Full deployed dependency audit now0advisories/0skipped, frontend audit0. No scanner
+Full deployed dependency audit now0advisories/0skipped, frontend audit0.
+[Linux CPU coverage correction](../results/phase8/security/audit-coverage.md) records
+why earlier exit0 scans were incomplete and adds fail-closed91-package verification. No scanner
 ignore or downgrade was used. Generic pip-check still reports original Requires-Dist
 name; runtime verifier explicitly validates this documented substitute and rejects
 any other unmet requirement. This is a packaging limitation, not a pip-check PASS.

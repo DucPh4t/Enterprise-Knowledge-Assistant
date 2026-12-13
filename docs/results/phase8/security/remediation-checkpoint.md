@@ -30,4 +30,6 @@ classifications (SHA256 provenance, deliberate canaries/redaction fixture, metri
 configuration text). No scanner rule/path is disabled; new/changed findings fail.
 Classification is AI-assisted code review, not a fabricated human acceptance.
 
+Linux CPU scan coverage was corrected separately: [binding/strict audit](audit-coverage.md). Earlier Linux process-success with1skipped package is not accepted as complete.
+
 Release gate: BLOCKED pending remaining regression/CI and final verification.

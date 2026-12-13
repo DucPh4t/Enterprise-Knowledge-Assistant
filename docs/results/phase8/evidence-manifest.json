@@ -138,6 +138,22 @@
       "sha256": "7c1d6b1b1aab7b4bbbd792a610d47a31a1bb91267c90222f5c5964c46b12dae5",
       "bytes": 532
     },
+    "docs/results/phase8/verification/strict-final-build.log": {
+      "sha256": "b5d2242cb311f9df373c6c054f6f6ce837e277ab6948155e7e1e4b0ac8a84f85",
+      "bytes": 409
+    },
+    "docs/results/phase8/verification/strict-final-captured-evaluation.log": {
+      "sha256": "ba40567971192a714c90d8eac4ca091c99422c657fbcae1db8527a90ddd7a636",
+      "bytes": 676
+    },
+    "docs/results/phase8/verification/strict-final-lint.log": {
+      "sha256": "247465f5f81190c653bba13adcc1e414ade3c4e78cb9ec4188579ed878ec7b8f",
+      "bytes": 1519
+    },
+    "docs/results/phase8/verification/strict-final-units.log": {
+      "sha256": "845bc3068cc4f5ee8352f850cb8b3ca46cfeb027c1fc30308d7ed157b3880845",
+      "bytes": 2578
+    },
     "docs/results/phase8/verification/tls-config-check.json": {
       "sha256": "7bb48e8a06d6d0e1fbc47522f97008c443b968bd812cd52676eb0ebd426a0827",
       "bytes": 33

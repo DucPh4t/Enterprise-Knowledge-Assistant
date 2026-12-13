@@ -54,7 +54,7 @@
   ],
   "local_tests": {
     "evaluator": 62,
-    "backend": 251,
+    "backend": 264,
     "backend_opt_in_skipped": 1,
     "frontend": 45,
     "fresh_full_integration": 155,
@@ -68,5 +68,6 @@
   ],
   "dependency_metadata_exception": "ADR0009: only original PyMilvus orjson Requires-Dist replaced through upstream-supported uv exclusion + official compatibility extra",
   "ci_checks_url": "https://github.com/DucPh4t/Enterprise-Knowledge-Assistant/pull/7/checks",
-  "status_scope": "Commit-preparation snapshot. Final exact-head CI conclusion is checked after push and linked from PR; this file does not self-attest a future run."
+  "status_scope": "Commit-preparation snapshot. Final exact-head CI conclusion is checked after push and linked from PR; this file does not self-attest a future run.",
+  "linux_advisory_coverage": "91 packages, zero vulnerable/skipped public-identity records; official CPU build mapping source/hash-bound; final CI enforces inventory equality"
 }

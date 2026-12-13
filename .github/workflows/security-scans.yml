@@ -15,8 +15,19 @@ jobs:
       - uses: astral-sh/setup-uv@e58605a9b6da7c637471fab8847a5e5a6b8df081
       - name: Audit locked runtime dependencies
         run: |
-          uv export --directory backend --frozen --no-dev --group corpus --group models --no-emit-project --no-hashes --format requirements-txt > /tmp/eka-requirements.txt
-          uvx --from pip-audit==2.9.0 pip-audit -r /tmp/eka-requirements.txt --no-deps --disable-pip
+          mkdir -p /tmp/eka-dependency-audit
+          uv export --directory backend --frozen --no-dev --group corpus --group models --no-emit-project --no-hashes --format requirements-txt > /tmp/eka-dependency-audit/locked.txt
+          uvx --from pip-audit==2.9.0 pip-audit -r /tmp/eka-dependency-audit/locked.txt --no-deps --disable-pip --format json --output /tmp/eka-dependency-audit/raw.json
+          uv run --no-project --python 3.12 --with packaging==26.4 python scripts/phase8/dependency_audit.py prepare --requirements /tmp/eka-dependency-audit/locked.txt --output /tmp/eka-dependency-audit/lookup.txt --proof /tmp/eka-dependency-audit/identity.json
+          uvx --from pip-audit==2.9.0 pip-audit -r /tmp/eka-dependency-audit/lookup.txt --no-deps --disable-pip --strict --format json --output /tmp/eka-dependency-audit/complete.json
+          uv run --no-project --python 3.12 --with packaging==26.4 python scripts/phase8/dependency_audit.py verify --requirements /tmp/eka-dependency-audit/lookup.txt --report /tmp/eka-dependency-audit/complete.json --output /tmp/eka-dependency-audit/coverage.json
+      - name: Retain raw and complete dependency audit evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dependency-audit-coverage
+          path: /tmp/eka-dependency-audit/
+          retention-days: 14
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: "24"

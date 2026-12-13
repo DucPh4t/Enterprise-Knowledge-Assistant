@@ -16,6 +16,8 @@ All notable changes to Enterprise Knowledge Assistant (EKA) are documented here.
   meteorjson compatibility extra; retained PyMilvus/Milvus and retrieval contracts.
   Upgraded deployed Pillow to its official security-fixed release. The original
   PyMilvus dependency-name metadata exception remains explicit in ADR0009.
+- Closed a Linux CPU audit coverage gap: official source/hash-bound advisory identity
+  lookup and strict exact-package/zero-skip validation; retain original incomplete scan.
 - Preserved frozen corpus/benchmark, annotations, raw evidence and Phase7 results.
   No inference API or benchmark rerun. User selected MIT. Implementation awaits
   final CI/owner review; live smoke, merge, tag and public deployment are not done.

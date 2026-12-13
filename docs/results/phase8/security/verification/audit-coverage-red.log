@@ -1,0 +1,290 @@
+FFFFFFFFFF                                                               [100%]
+=================================== FAILURES ===================================
+_ test_cpu_advisory_lookup_binds_official_locked_build_and_preserves_all_packages _
+
+    def test_cpu_advisory_lookup_binds_official_locked_build_and_preserves_all_packages():
+        raw = 'torch==2.15.0+cpu ; sys_platform == "linux"\ntorch==2.15.0 ; sys_platform != "linux"\nhttpx==0.29.0\n'
+>       prepared, proof = module().prepare(raw, lock(), environment={"sys_platform": "linux"})
+                          ^^^^^^^^
+
+backend/tests/unit/test_dependency_audit.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+backend/tests/unit/test_dependency_audit.py:15: in module
+    spec.loader.exec_module(mod)
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x109242a50>
+path = '/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/scripts/phase8/dependency_audit.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/scripts/phase8/dependency_audit.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_ test_cpu_lookup_refuses_unverified_source_or_unbound_public_version[registry] _
+
+mutation = 'registry'
+
+    @pytest.mark.parametrize("mutation", ["registry", "wheel", "hash", "public_version"])
+    def test_cpu_lookup_refuses_unverified_source_or_unbound_public_version(mutation):
+        data = lock()
+        if mutation == "registry": data["package"][0]["source"]["registry"] = "https://example.invalid"
+        if mutation == "wheel": data["package"][0]["wheels"][0]["url"] = "https://example.invalid/torch.whl"
+        if mutation == "hash": data["package"][0]["wheels"][0]["hash"] = "missing"
+        if mutation == "public_version": data["package"].pop()
+>       with pytest.raises(ValueError): module().prepare("torch==2.15.0+cpu\n", data)
+                                        ^^^^^^^^
+
+backend/tests/unit/test_dependency_audit.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+backend/tests/unit/test_dependency_audit.py:15: in module
+    spec.loader.exec_module(mod)
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x1092420f0>
+path = '/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/scripts/phase8/dependency_audit.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/scripts/phase8/dependency_audit.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+__ test_cpu_lookup_refuses_unverified_source_or_unbound_public_version[wheel] __
+
+mutation = 'wheel'
+
+    @pytest.mark.parametrize("mutation", ["registry", "wheel", "hash", "public_version"])
+    def test_cpu_lookup_refuses_unverified_source_or_unbound_public_version(mutation):
+        data = lock()
+        if mutation == "registry": data["package"][0]["source"]["registry"] = "https://example.invalid"
+        if mutation == "wheel": data["package"][0]["wheels"][0]["url"] = "https://example.invalid/torch.whl"
+        if mutation == "hash": data["package"][0]["wheels"][0]["hash"] = "missing"
+        if mutation == "public_version": data["package"].pop()
+>       with pytest.raises(ValueError): module().prepare("torch==2.15.0+cpu\n", data)
+                                        ^^^^^^^^
+
+backend/tests/unit/test_dependency_audit.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+backend/tests/unit/test_dependency_audit.py:15: in module
+    spec.loader.exec_module(mod)
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x1092439b0>
+path = '/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/scripts/phase8/dependency_audit.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/scripts/phase8/dependency_audit.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+__ test_cpu_lookup_refuses_unverified_source_or_unbound_public_version[hash] ___
+
+mutation = 'hash'
+
+    @pytest.mark.parametrize("mutation", ["registry", "wheel", "hash", "public_version"])
+    def test_cpu_lookup_refuses_unverified_source_or_unbound_public_version(mutation):
+        data = lock()
+        if mutation == "registry": data["package"][0]["source"]["registry"] = "https://example.invalid"
+        if mutation == "wheel": data["package"][0]["wheels"][0]["url"] = "https://example.invalid/torch.whl"
+        if mutation == "hash": data["package"][0]["wheels"][0]["hash"] = "missing"
+        if mutation == "public_version": data["package"].pop()
+>       with pytest.raises(ValueError): module().prepare("torch==2.15.0+cpu\n", data)
+                                        ^^^^^^^^
+
+backend/tests/unit/test_dependency_audit.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+backend/tests/unit/test_dependency_audit.py:15: in module
+    spec.loader.exec_module(mod)
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x109258980>
+path = '/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/scripts/phase8/dependency_audit.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/scripts/phase8/dependency_audit.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_ test_cpu_lookup_refuses_unverified_source_or_unbound_public_version[public_version] _
+
+mutation = 'public_version'
+
+    @pytest.mark.parametrize("mutation", ["registry", "wheel", "hash", "public_version"])
+    def test_cpu_lookup_refuses_unverified_source_or_unbound_public_version(mutation):
+        data = lock()
+        if mutation == "registry": data["package"][0]["source"]["registry"] = "https://example.invalid"
+        if mutation == "wheel": data["package"][0]["wheels"][0]["url"] = "https://example.invalid/torch.whl"
+        if mutation == "hash": data["package"][0]["wheels"][0]["hash"] = "missing"
+        if mutation == "public_version": data["package"].pop()
+>       with pytest.raises(ValueError): module().prepare("torch==2.15.0+cpu\n", data)
+                                        ^^^^^^^^
+
+backend/tests/unit/test_dependency_audit.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+backend/tests/unit/test_dependency_audit.py:15: in module
+    spec.loader.exec_module(mod)
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x109258500>
+path = '/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/scripts/phase8/dependency_audit.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/scripts/phase8/dependency_audit.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_ test_unreviewed_builds_unpinned_or_direct_urls_cannot_silently_pass[torch==2.15.0+unreviewed] _
+
+raw = 'torch==2.15.0+unreviewed'
+
+    @pytest.mark.parametrize("raw", ["torch==2.15.0+unreviewed", "other==1.0+cpu", "torch>=2.15.0", "other @ https://example.invalid/file.whl"])
+    def test_unreviewed_builds_unpinned_or_direct_urls_cannot_silently_pass(raw):
+>       with pytest.raises(ValueError): module().prepare(raw, lock())
+                                        ^^^^^^^^
+
+backend/tests/unit/test_dependency_audit.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+backend/tests/unit/test_dependency_audit.py:15: in module
+    spec.loader.exec_module(mod)
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x1092416a0>
+path = '/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/scripts/phase8/dependency_audit.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/scripts/phase8/dependency_audit.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_ test_unreviewed_builds_unpinned_or_direct_urls_cannot_silently_pass[other==1.0+cpu] _
+
+raw = 'other==1.0+cpu'
+
+    @pytest.mark.parametrize("raw", ["torch==2.15.0+unreviewed", "other==1.0+cpu", "torch>=2.15.0", "other @ https://example.invalid/file.whl"])
+    def test_unreviewed_builds_unpinned_or_direct_urls_cannot_silently_pass(raw):
+>       with pytest.raises(ValueError): module().prepare(raw, lock())
+                                        ^^^^^^^^
+
+backend/tests/unit/test_dependency_audit.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+backend/tests/unit/test_dependency_audit.py:15: in module
+    spec.loader.exec_module(mod)
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x109240920>
+path = '/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/scripts/phase8/dependency_audit.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/scripts/phase8/dependency_audit.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_ test_unreviewed_builds_unpinned_or_direct_urls_cannot_silently_pass[torch>=2.15.0] _
+
+raw = 'torch>=2.15.0'
+
+    @pytest.mark.parametrize("raw", ["torch==2.15.0+unreviewed", "other==1.0+cpu", "torch>=2.15.0", "other @ https://example.invalid/file.whl"])
+    def test_unreviewed_builds_unpinned_or_direct_urls_cannot_silently_pass(raw):
+>       with pytest.raises(ValueError): module().prepare(raw, lock())
+                                        ^^^^^^^^
+
+backend/tests/unit/test_dependency_audit.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+backend/tests/unit/test_dependency_audit.py:15: in module
+    spec.loader.exec_module(mod)
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x1092597f0>
+path = '/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/scripts/phase8/dependency_audit.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/scripts/phase8/dependency_audit.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_ test_unreviewed_builds_unpinned_or_direct_urls_cannot_silently_pass[other @ https://example.invalid/file.whl] _
+
+raw = 'other @ https://example.invalid/file.whl'
+
+    @pytest.mark.parametrize("raw", ["torch==2.15.0+unreviewed", "other==1.0+cpu", "torch>=2.15.0", "other @ https://example.invalid/file.whl"])
+    def test_unreviewed_builds_unpinned_or_direct_urls_cannot_silently_pass(raw):
+>       with pytest.raises(ValueError): module().prepare(raw, lock())
+                                        ^^^^^^^^
+
+backend/tests/unit/test_dependency_audit.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+backend/tests/unit/test_dependency_audit.py:15: in module
+    spec.loader.exec_module(mod)
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x10925acf0>
+path = '/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/scripts/phase8/dependency_audit.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/scripts/phase8/dependency_audit.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_ test_complete_report_requires_all_exact_expected_packages_and_zero_vulnerabilities _
+
+    def test_complete_report_requires_all_exact_expected_packages_and_zero_vulnerabilities():
+        report = {"dependencies": [{"name": "torch", "version": "2.15.0", "vulns": []}, {"name": "httpx", "version": "0.29.0", "vulns": []}]}
+>       result = module().verify(report, "torch==2.15.0\nhttpx==0.29.0\n")
+                 ^^^^^^^^
+
+backend/tests/unit/test_dependency_audit.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+backend/tests/unit/test_dependency_audit.py:15: in module
+    spec.loader.exec_module(mod)
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x10925a5d0>
+path = '/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/scripts/phase8/dependency_audit.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/scripts/phase8/dependency_audit.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+=========================== short test summary info ============================
+FAILED backend/tests/unit/test_dependency_audit.py::test_cpu_advisory_lookup_binds_official_locked_build_and_preserves_all_packages
+FAILED backend/tests/unit/test_dependency_audit.py::test_cpu_lookup_refuses_unverified_source_or_unbound_public_version[registry]
+FAILED backend/tests/unit/test_dependency_audit.py::test_cpu_lookup_refuses_unverified_source_or_unbound_public_version[wheel]
+FAILED backend/tests/unit/test_dependency_audit.py::test_cpu_lookup_refuses_unverified_source_or_unbound_public_version[hash]
+FAILED backend/tests/unit/test_dependency_audit.py::test_cpu_lookup_refuses_unverified_source_or_unbound_public_version[public_version]
+FAILED backend/tests/unit/test_dependency_audit.py::test_unreviewed_builds_unpinned_or_direct_urls_cannot_silently_pass[torch==2.15.0+unreviewed]
+FAILED backend/tests/unit/test_dependency_audit.py::test_unreviewed_builds_unpinned_or_direct_urls_cannot_silently_pass[other==1.0+cpu]
+FAILED backend/tests/unit/test_dependency_audit.py::test_unreviewed_builds_unpinned_or_direct_urls_cannot_silently_pass[torch>=2.15.0]
+FAILED backend/tests/unit/test_dependency_audit.py::test_unreviewed_builds_unpinned_or_direct_urls_cannot_silently_pass[other @ https://example.invalid/file.whl]
+FAILED backend/tests/unit/test_dependency_audit.py::test_complete_report_requires_all_exact_expected_packages_and_zero_vulnerabilities
+10 failed in 0.04s
