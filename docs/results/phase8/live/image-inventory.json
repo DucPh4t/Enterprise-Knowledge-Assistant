@@ -1,0 +1,87 @@
+{
+  "scope": "Unique image identities; virtual image sizes as reported by Docker CLI, shared layers overlap",
+  "images": [
+    {
+      "image_id": "sha256:80216c33f29640103324aeea3f6e410812b0372765e0144685f492d5246cb383",
+      "architecture": "arm64",
+      "services": [
+        "eka-p8-live-worker-1",
+        "eka-p8-live-model-service-1"
+      ],
+      "docker_image_list_sizes": [
+        "1.78GB"
+      ]
+    },
+    {
+      "image_id": "sha256:a868cd9c3f373131b1e0bf5ff600959f932cae0eb9dfdffb83bba69f5f36acb7",
+      "architecture": "arm64",
+      "services": [
+        "eka-p8-live-reconciler-1",
+        "eka-p8-live-api-1"
+      ],
+      "docker_image_list_sizes": [
+        "539MB"
+      ]
+    },
+    {
+      "image_id": "sha256:3455a2ebc89e2bdbedd0e6068dbf2021e608aaac0b36796970e0f64b90c1ce94",
+      "architecture": "arm64",
+      "services": [
+        "eka-p8-live-web-1"
+      ],
+      "docker_image_list_sizes": [
+        "76.6MB"
+      ]
+    },
+    {
+      "image_id": "sha256:1db6370509d9eb8de6d5d0dfe3c1555810b422301a0830c7fe352a595fa377ed",
+      "architecture": "arm64",
+      "services": [
+        "eka-p8-live-milvus-1"
+      ],
+      "docker_image_list_sizes": [
+        "3.64GB"
+      ]
+    },
+    {
+      "image_id": "sha256:a0aa83bb6b608d6d3471e79745b6be0fd25f09d1ae6a2ad87bb4b0074816ffbf",
+      "architecture": "arm64",
+      "services": [
+        "eka-p8-live-postgres-1"
+      ],
+      "docker_image_list_sizes": [
+        "426MB"
+      ]
+    },
+    {
+      "image_id": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe",
+      "architecture": "arm64",
+      "services": [
+        "eka-p8-live-redis-1"
+      ],
+      "docker_image_list_sizes": [
+        "58.8MB"
+      ]
+    },
+    {
+      "image_id": "sha256:d0a641d5fbcc89678c931a61b7de7b8a1cf097149f135c9c73bc81d076a1494b",
+      "architecture": "arm64",
+      "services": [
+        "eka-p8-live-etcd-1"
+      ],
+      "docker_image_list_sizes": [
+        "82.8MB"
+      ]
+    },
+    {
+      "image_id": "sha256:1dce27c494a16bae114774f1cec295493f3613142713130c2d22dd5696be6ad3",
+      "architecture": "arm64",
+      "services": [
+        "eka-p8-live-minio-1"
+      ],
+      "docker_image_list_sizes": [
+        "233MB"
+      ]
+    }
+  ]
+}

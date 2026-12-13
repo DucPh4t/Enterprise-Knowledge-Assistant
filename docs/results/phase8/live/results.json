@@ -1,0 +1,309 @@
+{
+  "status": "PASS",
+  "scope": "Captured synthetic smoke/offline audit; not Phase7 quality benchmark or actual cloud deployment",
+  "evidence_files_verified": 53,
+  "http_attempts": 4,
+  "generation_attempts": 3,
+  "retries": 0,
+  "unknown_usage": 0,
+  "reserved_upper_usd": "0.02369136",
+  "flash_offpeak_estimated_usd": "0.000207372",
+  "flash_peak_estimated_usd": "0.000414744",
+  "prompt_tokens": 2082,
+  "completion_tokens": 76,
+  "cached_prompt_tokens": 1024,
+  "reasoning_tokens": "NOT_REPORTED_BY_PROVIDER; thinking explicitly disabled",
+  "latency": {
+    "n": 3,
+    "concurrency": 1,
+    "end_to_end_min_ms": 3079.109917045571,
+    "end_to_end_median_ms": 4230.417207989376,
+    "end_to_end_max_ms": 8775.870417011902,
+    "p95": "NOT_ESTIMATED: n=3"
+  },
+  "cases": [
+    {
+      "id": "answerable",
+      "status": "PASS",
+      "expected": "answered",
+      "attempt_ids": [
+        2
+      ],
+      "end_to_end_ms": 8775.870417011902,
+      "sse_client_first_delta_ms": 8761.593834031373,
+      "deepseek_http_ms": 866.8350419902708,
+      "pre_egress_ms": 7823.006868362427
+    },
+    {
+      "id": "unanswerable",
+      "status": "PASS",
+      "expected": "insufficient_evidence",
+      "attempt_ids": [
+        3
+      ],
+      "end_to_end_ms": 4230.417207989376,
+      "sse_client_first_delta_ms": 4218.868500029203,
+      "deepseek_http_ms": 722.4510840023868,
+      "pre_egress_ms": 3426.2616634368896
+    },
+    {
+      "id": "acl-denied",
+      "status": "PASS",
+      "expected": "insufficient_evidence",
+      "attempt_ids": [
+        4
+      ],
+      "end_to_end_ms": 3079.109917045571,
+      "sse_client_first_delta_ms": 3063.9410000294447,
+      "deepseek_http_ms": 404.1457079874817,
+      "pre_egress_ms": 2613.508939743042
+    }
+  ],
+  "closed_egress_control": "PASS_ZERO_EXTRA_HTTP_ATTEMPTS",
+  "resource_windows": {
+    "idle_cold": {
+      "full_cohort_samples": 43,
+      "excluded_partial_samples": 0,
+      "sampled_stack_peak_memory_bytes": 1577772379,
+      "stack_memory_mean_bytes": 1566430104.0697675,
+      "cpu_mean_percent_one_core_100": 13.183023255813954,
+      "cpu_max_percent_one_core_100": 30.61
+    },
+    "ingestion_public": {
+      "full_cohort_samples": 12,
+      "excluded_partial_samples": 0,
+      "sampled_stack_peak_memory_bytes": 3622735703,
+      "stack_memory_mean_bytes": 2695598086.25,
+      "cpu_mean_percent_one_core_100": 80.35083333333333,
+      "cpu_max_percent_one_core_100": 140.53
+    },
+    "ingestion_restricted": {
+      "full_cohort_samples": 22,
+      "excluded_partial_samples": 0,
+      "sampled_stack_peak_memory_bytes": 3689484905,
+      "stack_memory_mean_bytes": 3655847683.318182,
+      "cpu_mean_percent_one_core_100": 21.341363636363635,
+      "cpu_max_percent_one_core_100": 138.84
+    },
+    "idle_warm": {
+      "full_cohort_samples": 44,
+      "excluded_partial_samples": 0,
+      "sampled_stack_peak_memory_bytes": 3877527089,
+      "stack_memory_mean_bytes": 3746677387.181818,
+      "cpu_mean_percent_one_core_100": 13.746363636363636,
+      "cpu_max_percent_one_core_100": 62.370000000000005
+    },
+    "retrieval_reranking_answerable": {
+      "full_cohort_samples": 3,
+      "excluded_partial_samples": 0,
+      "sampled_stack_peak_memory_bytes": 4822990319,
+      "stack_memory_mean_bytes": 3744842029.3333335,
+      "cpu_mean_percent_one_core_100": 136.43666666666667,
+      "cpu_max_percent_one_core_100": 169.07
+    },
+    "retrieval_reranking_unanswerable": {
+      "full_cohort_samples": 1,
+      "excluded_partial_samples": 0,
+      "sampled_stack_peak_memory_bytes": 3549530419,
+      "stack_memory_mean_bytes": 3549530419,
+      "cpu_mean_percent_one_core_100": 191.56,
+      "cpu_max_percent_one_core_100": 191.56
+    },
+    "retrieval_reranking_acl-denied": {
+      "full_cohort_samples": 1,
+      "excluded_partial_samples": 0,
+      "sampled_stack_peak_memory_bytes": 3550828555,
+      "stack_memory_mean_bytes": 3550828555,
+      "cpu_mean_percent_one_core_100": 193.42,
+      "cpu_max_percent_one_core_100": 193.42
+    }
+  },
+  "model_revisions": {
+    "embedding_model": "BAAI/bge-m3",
+    "embedding_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "reranker_model": "BAAI/bge-reranker-v2-m3",
+    "reranker_revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+    "device": "cpu",
+    "dtype": "float32",
+    "batch_size": 8,
+    "dimension": 1024
+  },
+  "disk": {
+    "scope": "Read-only file logical byte sizes, not allocated filesystem blocks; model snapshots symlinks not double-counted",
+    "bytes_by_volume_or_model_cache": {
+      "eka-p8-live_model-cache": 0,
+      "eka-p8-live_documents": 1832,
+      "eka-p8-live_pg-data": 49913565,
+      "eka-p8-live_minio-data": 334868,
+      "eka-p8-live_redis-data": 5854,
+      "models--BAAI--bge-reranker-v2-m3": 67078789,
+      "eka-p8-live_etcd-data": 144801792,
+      "models--BAAI--bge-m3": 335226560,
+      "eka-p8-live_milvus-data": 13404,
+      "eka-p8-live_smoke-state": 20695
+    },
+    "stack_volume_bytes": 195092010,
+    "initial_model_bytes_excluding_symlinks_invalid_for_capacity": 402305349,
+    "note": "Initial model-dir walk skipped blob symlinks into shared cache and understated required storage. Corrected model total follows referenced files and deduplicates target inode, counting each physical logical file once. Legacy incomplete files included, no download occurred during run.",
+    "model_cache_inventory": [
+      {
+        "model_cache": "models--BAAI--bge-m3",
+        "referenced_unique_file_bytes": 4899604005,
+        "additional_unique_bytes_across_both_models": 4899604005,
+        "logical_paths_before_dedup": 9464000084,
+        "old_incomplete_file_bytes": 335207846,
+        "largest_files": [
+          {
+            "bytes": 2271145830,
+            "example_path": "models--BAAI--bge-m3/blobs/b5e0ce3470abf5ef3831aa1bd5553b486803e83251590ab7ff35a117cf6aad38",
+            "resolved_path_within_hub": true
+          },
+          {
+            "bytes": 2271064456,
+            "example_path": "models--BAAI--bge-m3/blobs/993b2248881724788dcab8c644a91dfd63584b6e5604ff2037cb5541e1e38e7e",
+            "resolved_path_within_hub": true
+          },
+          {
+            "bytes": 335207846,
+            "example_path": "models--BAAI--bge-m3/blobs/993b2248881724788dcab8c644a91dfd63584b6e5604ff2037cb5541e1e38e7e.84418449.incomplete",
+            "resolved_path_within_hub": true
+          },
+          {
+            "bytes": 17098108,
+            "example_path": "models--BAAI--bge-m3/blobs/21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+            "resolved_path_within_hub": true
+          },
+          {
+            "bytes": 5069051,
+            "example_path": "models--BAAI--bge-m3/blobs/cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+            "resolved_path_within_hub": true
+          }
+        ]
+      },
+      {
+        "model_cache": "models--BAAI--bge-reranker-v2-m3",
+        "referenced_unique_file_bytes": 2360317965,
+        "additional_unique_bytes_across_both_models": 2355248914,
+        "logical_paths_before_dedup": 4653560073,
+        "old_incomplete_file_bytes": 67075817,
+        "largest_files": [
+          {
+            "bytes": 2271071852,
+            "example_path": "models--BAAI--bge-reranker-v2-m3/blobs/d9e3e081faff1eefb84019509b2f5558fd74c1a05a2c7db22f74174fcedb5286",
+            "resolved_path_within_hub": true
+          },
+          {
+            "bytes": 67075817,
+            "example_path": "models--BAAI--bge-reranker-v2-m3/blobs/d9e3e081faff1eefb84019509b2f5558fd74c1a05a2c7db22f74174fcedb5286.51f6db62.incomplete",
+            "resolved_path_within_hub": true
+          },
+          {
+            "bytes": 17098273,
+            "example_path": "models--BAAI--bge-reranker-v2-m3/blobs/69564b696052886ed0ac63fa393e928384e0f8caada38c1f4864a9bfbf379c15",
+            "resolved_path_within_hub": true
+          },
+          {
+            "bytes": 5069051,
+            "example_path": "models--BAAI--bge-reranker-v2-m3/blobs/cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+            "resolved_path_within_hub": true
+          },
+          {
+            "bytes": 1173,
+            "example_path": "models--BAAI--bge-reranker-v2-m3/blobs/328a00a9a560aadcf2a3064f917517359eb3cc26",
+            "resolved_path_within_hub": true
+          }
+        ]
+      }
+    ],
+    "two_model_cache_referenced_unique_bytes": 7254852919
+  },
+  "swap_counters": [
+    {
+      "name": "eka-p8-live-worker-1",
+      "swap_cgroup": {
+        "memory.swap.current": "124854272\n",
+        "memory.swap.peak": "124854272\n",
+        "memory.swap.max": "805306368\n",
+        "memory.swap.events": "high 0\nmax 0\nfail 0\n"
+      }
+    },
+    {
+      "name": "eka-p8-live-reconciler-1",
+      "swap_cgroup": {
+        "memory.swap.current": "20144128\n",
+        "memory.swap.peak": "20144128\n",
+        "memory.swap.max": "268435456\n",
+        "memory.swap.events": "high 0\nmax 0\nfail 0\n"
+      }
+    },
+    {
+      "name": "eka-p8-live-web-1",
+      "swap_cgroup": {
+        "memory.swap.current": "0\n",
+        "memory.swap.peak": "0\n",
+        "memory.swap.max": "67108864\n",
+        "memory.swap.events": "high 0\nmax 0\nfail 0\n"
+      }
+    },
+    {
+      "name": "eka-p8-live-model-service-1",
+      "swap_cgroup": {
+        "memory.swap.current": "851968\n",
+        "memory.swap.peak": "851968\n",
+        "memory.swap.max": "4294967296\n",
+        "memory.swap.events": "high 0\nmax 0\nfail 0\n"
+      }
+    },
+    {
+      "name": "eka-p8-live-api-1",
+      "swap_cgroup": {
+        "memory.swap.current": "21864448\n",
+        "memory.swap.peak": "21864448\n",
+        "memory.swap.max": "536870912\n",
+        "memory.swap.events": "high 0\nmax 0\nfail 0\n"
+      }
+    },
+    {
+      "name": "eka-p8-live-milvus-1",
+      "swap_cgroup": {
+        "memory.swap.current": "5398528\n",
+        "memory.swap.peak": "5402624\n",
+        "memory.swap.max": "1073741824\n",
+        "memory.swap.events": "high 0\nmax 0\nfail 1\n"
+      }
+    },
+    {
+      "name": "eka-p8-live-postgres-1",
+      "swap_cgroup": {
+        "memory.swap.current": "6705152\n",
+        "memory.swap.peak": "6705152\n",
+        "memory.swap.max": "268435456\n",
+        "memory.swap.events": "high 0\nmax 0\nfail 0\n"
+      }
+    },
+    {
+      "name": "eka-p8-live-redis-1",
+      "swap_cgroup": {
+        "memory.swap.current": "0\n",
+        "memory.swap.peak": "0\n",
+        "memory.swap.max": "134217728\n",
+        "memory.swap.events": "high 0\nmax 0\nfail 0\n"
+      }
+    },
+    {
+      "name": "eka-p8-live-etcd-1",
+      "swap_cgroup": {
+        "availability": "UNAVAILABLE_NO_SHELL"
+      }
+    },
+    {
+      "name": "eka-p8-live-minio-1",
+      "swap_cgroup": {
+        "memory.swap.current": "6807552\n",
+        "memory.swap.peak": "6807552\n",
+        "memory.swap.max": "402653184\n",
+        "memory.swap.events": "high 0\nmax 0\nfail 3\n"
+      }
+    }
+  ]
+}

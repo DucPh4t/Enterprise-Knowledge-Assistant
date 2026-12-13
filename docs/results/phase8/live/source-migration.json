@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "original_provenance_rewritten": false,
+  "frozen_evidence_modified": false,
+  "changes": [
+    {
+      "path": "backend/app/core/config.py",
+      "live_application_commit": "ead4cae9d3075c6c823abea8e7f165c948deb77f",
+      "live_application_sha256": "5e5ff24c7986f9fe84673c19e63f0feba402dd6c59417f6d74749e429049aa7d",
+      "release_candidate_sha256": "a3109cd0b26eb791d67b1602119b5937ded8ee368ea4dcfd3520eea3c008279a",
+      "reason": "Owner-approved explicit deployment model/thinking settings; previous None/default payload unchanged; three actual smoke payloads exact-equality regression"
+    },
+    {
+      "path": "backend/app/providers/llm.py",
+      "live_application_commit": "ead4cae9d3075c6c823abea8e7f165c948deb77f",
+      "live_application_sha256": "0f9035a1bd177a1b897bd134b74739f1aab3e23b5765b37820d1b0108265e375",
+      "release_candidate_sha256": "f716760f2396f84390b078560fda53b9e56a160628176dd64c2c2ccf355b388a",
+      "reason": "Owner-approved explicit deployment model/thinking settings; previous None/default payload unchanged; three actual smoke payloads exact-equality regression"
+    }
+  ]
+}

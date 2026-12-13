@@ -143,7 +143,8 @@ services:
       HF_HUB_OFFLINE: '1'
       TRANSFORMERS_OFFLINE: '1'
       LLM_BASE_URL: https://api.deepseek.com
-      LLM_MODEL: deepseek-chat
+      LLM_MODEL: ${EKA_DEPLOY_LLM_MODEL:?Choose and validate the release DeepSeek model}
+      LLM_THINKING_MODE: ${EKA_DEPLOY_LLM_THINKING_MODE:?Set explicit release thinking mode}
     volumes:
     - documents:/data/documents
     - ${EKA_MODEL_CACHE:-model-cache}:/models:ro

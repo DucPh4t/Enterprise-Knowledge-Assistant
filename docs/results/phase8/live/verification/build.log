@@ -1,0 +1,13 @@
+
+> eka-frontend@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 103 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.46 kB │ gzip:   0.31 kB
+dist/assets/index-CAyZeoVw.css   11.03 kB │ gzip:   3.12 kB
+dist/assets/index-Bt80VJ0U.js   345.72 kB │ gzip: 108.04 kB
+✓ built in 500ms

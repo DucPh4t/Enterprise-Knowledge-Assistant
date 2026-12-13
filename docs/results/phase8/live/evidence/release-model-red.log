@@ -1,0 +1,71 @@
+..FFF                                                                    [100%]
+=================================== FAILURES ===================================
+_ test_release_model_and_thinking_are_explicit_without_rewriting_historical_defaults _
+
+    def test_release_model_and_thinking_are_explicit_without_rewriting_historical_defaults():
+        from app.domain.rag import GenerationConfig, LLMMessage
+        from app.providers.llm import DeepSeekLLMProvider
+    
+        old = Settings(_env_file=None)
+        assert old.llm_model == "deepseek-chat"
+        provider = DeepSeekLLMProvider(api_key="synthetic-test-only")
+        assert "thinking" not in provider._build_payload(
+            [LLMMessage(role="user", content="synthetic")], GenerationConfig()
+        )
+        settings = Settings(_env_file=None, llm_model="deepseek-flash", llm_thinking_mode="disabled")
+        p = DeepSeekLLMProvider.from_settings(settings)
+        payload = p._build_payload(
+            [LLMMessage(role="user", content="synthetic")], GenerationConfig(model="deepseek-flash")
+        )
+>       assert payload["model"] == "deepseek-flash" and payload["thinking"] == {"type": "disabled"}
+                                                        ^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'thinking'
+
+backend/tests/unit/test_phase8_runtime_guards.py:46: KeyError
+_ test_release_provider_payload_matches_all_three_captured_live_requests_offline _
+
+    def test_release_provider_payload_matches_all_three_captured_live_requests_offline():
+        import json
+        from pathlib import Path
+        from app.domain.rag import GenerationConfig, LLMMessage
+        from app.providers.llm import DeepSeekLLMProvider
+    
+        root = Path(__file__).resolve().parents[3]
+        settings = Settings(_env_file=None, llm_model="deepseek-flash", llm_thinking_mode="disabled")
+        provider = DeepSeekLLMProvider.from_settings(settings)
+        for attempt in (2, 3, 4):
+            captured = json.loads(
+                (root / f"docs/results/phase8/live/evidence/state-attempt-{attempt}.json").read_text()
+            )["request_payload"]
+            cfg = GenerationConfig(
+                model=captured["model"],
+                temperature=captured["temperature"],
+                max_tokens=captured["max_tokens"],
+                seed=captured["seed"],
+            )
+            actual = provider._build_payload([LLMMessage(**m) for m in captured["messages"]], cfg)
+>           assert actual == captured
+E           AssertionError: assert {'model': 'de...ns': 512, ...} == {'model': 'de...ns': 512, ...}
+E             
+E             Omitting 7 identical items, use -vv to show
+E             Right contains 1 more item:
+E             {'thinking': {'type': 'disabled'}}
+E             Use -v to get more diff
+
+backend/tests/unit/test_phase8_runtime_guards.py:71: AssertionError
+_ test_deploy_release_model_requires_explicit_configuration_in_example_and_ci __
+
+    def test_deploy_release_model_requires_explicit_configuration_in_example_and_ci():
+        from pathlib import Path
+    
+        root = Path(__file__).resolve().parents[3]
+        compose = (root / "infra/compose/deploy.compose.yaml").read_text()
+>       assert "LLM_MODEL: ${EKA_DEPLOY_LLM_MODEL:?" in compose
+E       AssertionError: assert 'LLM_MODEL: ${EKA_DEPLOY_LLM_MODEL:?' in 'name: ${EKA_PROJECT_NAME:-eka-deploy}\nservices:\n  postgres:\n    image: postgres:16-alpine@sha256:a0aa83bb6b608d6d3...a-data: null\nnetworks:\n  private:\n    ipam:\n      config:\n      - subnet: ${EKA_DEPLOY_SUBNET:-172.29.240.0/24}\n'
+
+backend/tests/unit/test_phase8_runtime_guards.py:79: AssertionError
+=========================== short test summary info ============================
+FAILED backend/tests/unit/test_phase8_runtime_guards.py::test_release_model_and_thinking_are_explicit_without_rewriting_historical_defaults
+FAILED backend/tests/unit/test_phase8_runtime_guards.py::test_release_provider_payload_matches_all_three_captured_live_requests_offline
+FAILED backend/tests/unit/test_phase8_runtime_guards.py::test_deploy_release_model_requires_explicit_configuration_in_example_and_ci
+3 failed, 2 passed in 0.94s

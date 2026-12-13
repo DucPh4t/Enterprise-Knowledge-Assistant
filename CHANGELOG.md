@@ -4,6 +4,21 @@ All notable changes to Enterprise Knowledge Assistant (EKA) are documented here.
 
 ## [Unreleased]
 
+### Phase 8 — Approved final live verification and release model selection
+
+- Completed3synthetic real DeepSeek Flash cases through deployed real BGE/Milvus/R3,
+  ACL, validated SSE and exact citations.4/5totalHTTPattempts includingmetadata,
+  0retries; per-attempt durable reservations; estimated off-peakUSD0.000207372.
+  Egress closed and tested without another provider call. No Luna/Phase7 rerun.
+- Owner approved explicit release model/thinking env after current API metadata;
+  optional provider thinking setting preserves historical absent/default payload.
+  Exact payload equality to all3captured actual requests verified offline. ADR0010.
+- Recorded ten native LinuxARM64 services on shared two-vCPU affinity: warm idle
+  3.49GiB, sampled retrieval/rerank peak4.49GiB, with swap and worker pressure disclosed.
+  Cloud2OCPU/12GB assessment is conditional, not a measured cloud result.
+- Preserved original282/627archive bindings and231raw Phase7 files; no regrading,
+  threshold/config retuning, merge, tag or public deploy. Final CI/owner review separate.
+
 ### Phase 8 — Private deployment, operations and security remediation
 
 - Added nonroot multi-stage images, private deployment Compose, same-origin

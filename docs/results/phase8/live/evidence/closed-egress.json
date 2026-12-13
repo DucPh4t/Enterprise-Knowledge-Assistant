@@ -1,0 +1,295 @@
+{
+  "before_ledger": {
+    "schema": 1,
+    "approved_max_all_deepseek_http_attempts": 5,
+    "approved_max_usd": "0.10",
+    "attempts": [
+      {
+        "id": 1,
+        "operation": "GET /models",
+        "status": "completed",
+        "upper_cost_usd": "0",
+        "reserved_at": 1797155288.784402,
+        "http_status": 200,
+        "result": {
+          "http_status": 200,
+          "model_ids": [
+            "deepseek-flash",
+            "deepseek-v4-pro"
+          ],
+          "generation_requests": 0,
+          "key_recorded": false,
+          "latency_ms": 594.843
+        }
+      },
+      {
+        "id": 2,
+        "operation": "POST /chat/completions",
+        "status": "completed",
+        "reserved_at_epoch": 1797156523.249868,
+        "input_reservation": 4457,
+        "output_reservation": 512,
+        "upper_cost_usd": "0.00791076",
+        "payload_sha256": "f0caef0be2512bc3595248cb4424cb32d498862bdbb5f345cdd4d6bf09204a06",
+        "http_status": 200,
+        "latency_ms": 866.8350419902708,
+        "usage": {
+          "prompt_tokens": 696,
+          "completion_tokens": 38,
+          "total_tokens": 734,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 696
+        },
+        "response_model": "deepseek-flash",
+        "conservative_usage_cost_usd": "0.0010692",
+        "flash_peak_estimated_usd": "0.0002544",
+        "flash_offpeak_estimated_usd": "0.0001272"
+      },
+      {
+        "id": 3,
+        "operation": "POST /chat/completions",
+        "status": "completed",
+        "reserved_at_epoch": 1797156541.3298626,
+        "input_reservation": 4447,
+        "output_reservation": 512,
+        "upper_cost_usd": "0.00789756",
+        "payload_sha256": "fe625e6e2b81cf96be42744018903be2c2a5504a66f01b3defe7da4f89f34910",
+        "http_status": 200,
+        "latency_ms": 722.4510840023868,
+        "usage": {
+          "prompt_tokens": 695,
+          "completion_tokens": 19,
+          "total_tokens": 714,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 183
+        },
+        "response_model": "deepseek-flash",
+        "conservative_usage_cost_usd": "0.00099264",
+        "flash_peak_estimated_usd": "0.000080772",
+        "flash_offpeak_estimated_usd": "0.000040386"
+      },
+      {
+        "id": 4,
+        "operation": "POST /chat/completions",
+        "status": "completed",
+        "reserved_at_epoch": 1797156566.607981,
+        "input_reservation": 4436,
+        "output_reservation": 512,
+        "upper_cost_usd": "0.00788304",
+        "payload_sha256": "15126ca9c0d9ba8512ce1f215495a516137be3de7a574f5e4d5d1150f94717da",
+        "http_status": 200,
+        "latency_ms": 404.1457079874817,
+        "usage": {
+          "prompt_tokens": 691,
+          "completion_tokens": 19,
+          "total_tokens": 710,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 179
+        },
+        "response_model": "deepseek-flash",
+        "conservative_usage_cost_usd": "0.00098736",
+        "flash_peak_estimated_usd": "0.000079572",
+        "flash_offpeak_estimated_usd": "0.000039786"
+      }
+    ],
+    "scope": "Phase8 synthetic deployed smoke only; no Luna/benchmark",
+    "fingerprint": "d0ae8cebf338e0329b1e13462a1880e6cf80c4309655c5886ff066565ebc2ce1",
+    "pre_egress_code_migrations": [
+      {
+        "old_fingerprint": "ddb901c5460a400631ba2dbd6821c1cfc5a7e5717ba0c0b72a5c670df45f5cb7",
+        "new_fingerprint": "d0ae8cebf338e0329b1e13462a1880e6cf80c4309655c5886ff066565ebc2ce1",
+        "reason": "Independent pre-egress review fixes; original metadata GET only, zero POSTs; no attempt/cost reset",
+        "before_ledger_sha256": "6268e6778548b6f0c6a900da76b84f1ed23b34c3d69828df66cf6ba92471b148",
+        "at_epoch": 1797156475.1358428
+      }
+    ]
+  },
+  "started_at_epoch": 1797156600.7932081,
+  "id": "closed-egress",
+  "question": "How many annual leave days are stated in the synthetic Phase8 leave policy?",
+  "conversation_id": "e99333e3-e637-4573-96fd-55e542149e29",
+  "client_request_id": "80acbe72-7f49-4172-8eac-f0037508a118",
+  "expected_status": "error",
+  "frames": [
+    {
+      "event": "meta",
+      "data": {
+        "request_id": "b115f3f4-ac10-4df1-9699-eb2882c4dfc5",
+        "message_id": "be606f6d-051f-4120-ae99-79c505891d23",
+        "turn_index": 2,
+        "client_request_id": "80acbe72-7f49-4172-8eac-f0037508a118",
+        "visibility_status": "visible"
+      },
+      "received_ms": 14.898749999701977
+    },
+    {
+      "event": "progress",
+      "data": {
+        "stage": "retrieving"
+      },
+      "received_ms": 15.270458941813558
+    },
+    {
+      "event": "progress",
+      "data": {
+        "stage": "generating"
+      },
+      "received_ms": 3456.7412919714116
+    },
+    {
+      "event": "error",
+      "data": {
+        "code": "SERVICE_UNAVAILABLE",
+        "message": "Phase8 smoke guard: operator closed smoke egress",
+        "message_id": "be606f6d-051f-4120-ae99-79c505891d23"
+      },
+      "received_ms": 3462.548208946828
+    }
+  ],
+  "concurrency": 1,
+  "http_status": 200,
+  "headers_ms": 14.764249965082854,
+  "end_to_end_ms": 3463.55045895325,
+  "after_ledger": {
+    "schema": 1,
+    "approved_max_all_deepseek_http_attempts": 5,
+    "approved_max_usd": "0.10",
+    "attempts": [
+      {
+        "id": 1,
+        "operation": "GET /models",
+        "status": "completed",
+        "upper_cost_usd": "0",
+        "reserved_at": 1797155288.784402,
+        "http_status": 200,
+        "result": {
+          "http_status": 200,
+          "model_ids": [
+            "deepseek-flash",
+            "deepseek-v4-pro"
+          ],
+          "generation_requests": 0,
+          "key_recorded": false,
+          "latency_ms": 594.843
+        }
+      },
+      {
+        "id": 2,
+        "operation": "POST /chat/completions",
+        "status": "completed",
+        "reserved_at_epoch": 1797156523.249868,
+        "input_reservation": 4457,
+        "output_reservation": 512,
+        "upper_cost_usd": "0.00791076",
+        "payload_sha256": "f0caef0be2512bc3595248cb4424cb32d498862bdbb5f345cdd4d6bf09204a06",
+        "http_status": 200,
+        "latency_ms": 866.8350419902708,
+        "usage": {
+          "prompt_tokens": 696,
+          "completion_tokens": 38,
+          "total_tokens": 734,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 696
+        },
+        "response_model": "deepseek-flash",
+        "conservative_usage_cost_usd": "0.0010692",
+        "flash_peak_estimated_usd": "0.0002544",
+        "flash_offpeak_estimated_usd": "0.0001272"
+      },
+      {
+        "id": 3,
+        "operation": "POST /chat/completions",
+        "status": "completed",
+        "reserved_at_epoch": 1797156541.3298626,
+        "input_reservation": 4447,
+        "output_reservation": 512,
+        "upper_cost_usd": "0.00789756",
+        "payload_sha256": "fe625e6e2b81cf96be42744018903be2c2a5504a66f01b3defe7da4f89f34910",
+        "http_status": 200,
+        "latency_ms": 722.4510840023868,
+        "usage": {
+          "prompt_tokens": 695,
+          "completion_tokens": 19,
+          "total_tokens": 714,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 183
+        },
+        "response_model": "deepseek-flash",
+        "conservative_usage_cost_usd": "0.00099264",
+        "flash_peak_estimated_usd": "0.000080772",
+        "flash_offpeak_estimated_usd": "0.000040386"
+      },
+      {
+        "id": 4,
+        "operation": "POST /chat/completions",
+        "status": "completed",
+        "reserved_at_epoch": 1797156566.607981,
+        "input_reservation": 4436,
+        "output_reservation": 512,
+        "upper_cost_usd": "0.00788304",
+        "payload_sha256": "15126ca9c0d9ba8512ce1f215495a516137be3de7a574f5e4d5d1150f94717da",
+        "http_status": 200,
+        "latency_ms": 404.1457079874817,
+        "usage": {
+          "prompt_tokens": 691,
+          "completion_tokens": 19,
+          "total_tokens": 710,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 179
+        },
+        "response_model": "deepseek-flash",
+        "conservative_usage_cost_usd": "0.00098736",
+        "flash_peak_estimated_usd": "0.000079572",
+        "flash_offpeak_estimated_usd": "0.000039786"
+      }
+    ],
+    "scope": "Phase8 synthetic deployed smoke only; no Luna/benchmark",
+    "fingerprint": "d0ae8cebf338e0329b1e13462a1880e6cf80c4309655c5886ff066565ebc2ce1",
+    "pre_egress_code_migrations": [
+      {
+        "old_fingerprint": "ddb901c5460a400631ba2dbd6821c1cfc5a7e5717ba0c0b72a5c670df45f5cb7",
+        "new_fingerprint": "d0ae8cebf338e0329b1e13462a1880e6cf80c4309655c5886ff066565ebc2ce1",
+        "reason": "Independent pre-egress review fixes; original metadata GET only, zero POSTs; no attempt/cost reset",
+        "before_ledger_sha256": "6268e6778548b6f0c6a900da76b84f1ed23b34c3d69828df66cf6ba92471b148",
+        "at_epoch": 1797156475.1358428
+      }
+    ]
+  },
+  "new_provider_attempts": [],
+  "actual_provider_traces": [],
+  "answer": "",
+  "terminal": {
+    "event": "error",
+    "data": {
+      "code": "SERVICE_UNAVAILABLE",
+      "message": "Phase8 smoke guard: operator closed smoke egress",
+      "message_id": "be606f6d-051f-4120-ae99-79c505891d23"
+    },
+    "received_ms": 3462.548208946828
+  },
+  "citations": [],
+  "checks": {
+    "sse_error_no_done": true,
+    "guard_service_unavailable": true,
+    "ledger_unchanged": true
+  },
+  "status": "PASS"
+}

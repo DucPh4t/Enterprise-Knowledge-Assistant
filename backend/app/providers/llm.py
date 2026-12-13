@@ -9,7 +9,7 @@ import re
 import time
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
-from typing import Any, Protocol
+from typing import Any, Literal, Protocol
 from urllib.parse import urlparse
 
 import httpx
@@ -139,6 +139,7 @@ class DeepSeekLLMProvider:
         max_retries: int = 2,
         backoff_base_seconds: float = 0.5,
         transport: httpx.AsyncBaseTransport | None = None,
+        thinking_mode: Literal["enabled", "disabled"] | None = None,
     ) -> None:
         self._api_key = api_key.strip()
         self._base_url = base_url.rstrip("/")
@@ -148,6 +149,7 @@ class DeepSeekLLMProvider:
         self._max_retries = max(max_retries, 0)
         self._backoff_base_seconds = max(backoff_base_seconds, 0.0)
         self._transport = transport
+        self._thinking_mode = thinking_mode
 
     @property
     def cost_tracker(self) -> CostTracker:
@@ -169,6 +171,7 @@ class DeepSeekLLMProvider:
             allow_external_llm=settings.allow_external_llm,
             cost_tracker=tracker,
             transport=transport,
+            thinking_mode=settings.llm_thinking_mode,
         )
 
     def _validate_ready_for_call(self) -> None:
@@ -205,6 +208,8 @@ class DeepSeekLLMProvider:
             "stream": False,
             "seed": config.seed,
         }
+        if self._thinking_mode is not None:
+            payload["thinking"] = {"type": self._thinking_mode}
         if config.json_mode:
             payload["response_format"] = {"type": "json_object"}
         return payload

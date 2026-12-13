@@ -1,79 +1,77 @@
-# Phase 8 acceptance report
+# Phase 8 final acceptance evidence
 
-Status: **IMPLEMENTED — RELEASE INCOMPLETE / human release review required**.
-This table is the commit-preparation snapshot. Latest exact-head CI evidence is
-the [PR #7 Checks](https://github.com/DucPh4t/Enterprise-Knowledge-Assistant/pull/7/checks);
-do not infer a new head PASS from an older successful run.
-No paid inference, benchmark rerun, merge, tag or public deployment. User chose MIT.
-[Implementation](../../implementation/phase-8.md), [plan](../../superpowers/plans/2026-12-13-phase8-deployment-observability.md),
-[Phase0–8 / SEC01–78 traceability](traceability.md),
-[declared license inventory](license-inventory.json).
+**Implementation and local technical verification complete; final-head CI and owner
+review are resolved separately.** This committed document is the preparation
+snapshot. Read [PR #7 Checks](https://github.com/DucPh4t/Enterprise-Knowledge-Assistant/pull/7/checks)
+for the exact final head, not a previous commit's successful run. No merge, tag,
+public deployment or fabricated human acceptance is performed.
 
-|Gate|State at commit preparation|Actual evidence and scope|
+[Implementation](../../implementation/phase-8.md), [approved plan](../../superpowers/plans/2026-12-13-phase8-deployment-observability.md),
+[live/resource report](live/report.md), [Phase0–8 / SEC01–78 traceability](traceability.md),
+[license inventory](license-inventory.json).
+
+|Gate|Technical evidence at preparation|Evidence and limits|
 |---|---|---|
-|A08-1 clean checkout bootstrap|PASS on validated source; final-head checks linked above|Multi-stage builds, explicit migration/bootstrap, packaged fake-provider stack; clean exported source regressions; actual fresh runner packaged flow passed on3194d0c (run49089568148/job151002766788)|
-|A08-2 upload→ingest→chat|PARTIAL / live DeepSeek NOT_RUN|proxy-smoke.json, deployed-browser.log: actual Nginx/SPA/auth/worker/PG/Milvus/SSE/citations with fake providers; no live API permission|
-|A08-3 reject insecure nonlocal|PASS within local TLS test scope|tls-config-check.json, tls-smoke.json, proxy-boundary.json plus negative contract tests; self-signed loopback certificate, not public deployment|
-|A08-4 backup/restore|PASS|backup.log/restore-d.log: PG identity+ACL snapshot/binary hashes/replacement index verified in new namespace, writers not started before explicit operator switch|
-|A08-5 PR + full CI|SEE exact-head PR Checks|Split workflows, actual platform/packaged jobs; no PASS until observed runs on pushed SHA|
-|A08-6 safe observability|PASS local scope|Actual private metrics; promtool9rules and alert tests; failure/staleness/labels/hostports/RPC deadline regression|
-|A08-7 reproducible README/portfolio|LOCAL CHECKED; review pending|Runbooks, license/notices, packaged UI/browser, synthetic demo; final fresh-runner build confirmation pending|
-|A08-8 all mandatory gates|BLOCKED|A08-2 live subcase and final owner review remain open; A08-5 must have successful exact-head CI; no blanket DONE/v1 claim|
+|A08-1 clean checkout bootstrap|PASS validated source; final-head packaged CI required|Real clean-runner build/migrate/admin/proxy/restore evidence at3194d0c andead4cae; final CI uses explicit required model/thinking env. Live isolated real-model stack also booted; original setup failures retained.|
+|A08-2 live upload→ingest→chat|PASS, owner-authorized profile|Three actual DeepSeek Flash cases (answerable/unanswerable/ACL) through real BGE/Milvus/R3/SSE/citations;4totalHTTPattempts incl.metadata,0retries. Historical Phase7 model/results unchanged.|
+|A08-3 reject insecure nonlocal|PASS within local TLS scope|Production secure cookies/exact origins/trusted proxy, private services/metrics,22MB boundary and negative startup tests. Loopback self-signed TLS, not public hosting.|
+|A08-4 backup/restore|PASS|Disposable PG identities/ACL/binary hashes and explicit verified replacement-index rebuild. No original/active/nonempty collection overwritten; writers not switched prematurely. Final CI repeats packaged roundtrip.|
+|A08-5 PR + full CI|REQUIRES exact-head external conclusion|Default PG/Redis/unit/frontend, full155cross-store/21browser, packaged Compose/restore, native amd64/arm64 and strict audits. All9checks must complete successfully on final pushed SHA; report outcome in PR/handoff, not before observation.|
+|A08-6 safe observability|PASS local scope|Closed labels, private endpoints, failed/stale collection behavior, bounded scan/RPC/retry tests, actual metrics and promtool9rules/alert tests. Resource logs are private synthetic operator artifacts, not public sensitive labels.|
+|A08-7 reproducible README/portfolio|PASS with stated scope|Runbooks, MIT/third-party inventory, clean checkout, actual measured results/hardware/limitations and inspected131.16s synthetic demo. Image/model preparation documented; no unmeasured cloud/CV claim.|
+|A08-8 mandatory technical gates|PENDING only final-head A08-5 verification; owner release acceptance separate|Phase0–7 accepted evidence retained; all78security IDs accounted for. Current live/model-migration/resource/integrity evidence completes prior gaps. Conditional tag/public release is not authorized.|
 
-## Regression evidence
+## Latest evidence
 
-Final local checks: **62 evaluator, 264 backend (1 opt-in skip), 45 frontend tests PASS**; lint/typecheck and frontend build PASS. All test logs retain exact populations. Prior Phase7 values/grades were not changed.
-The latest local full fresh infrastructure run after native JSON replacement passed
-**155tests** in858.86s with1upstream deprecation warning. Before replacement155also
-passed; the first postreplacement run on old development dependencies failed with
-Milvus flush/load/rate-limit and timing-related downstream assertions. It remains
-recorded as failed; targeted4Milvus/1session and clean full155separate runs are the
-subsequent evidence. No timeouts/benchmark thresholds were loosened to obtain PASS.
+Local `make verify` PASS:62evaluator,297backend (1opt-in Linux memory-probe skip),
+45frontend, lint/format/mypy/typecheck/build and read-only evaluation/live audits.
+Independent pre-egress review findings were reproduced and fixed before any POST;
+actual release provider payloads exactly match all3captured live requests offline.
+Full local fresh integration155PASS; existing Chromium21and packaged1PASS. Required
+final-head remote checks are external evidence, linked above. Original failed
+attempts remain preserved; no acceptance/test threshold was loosened.
 
-Native JSON security tests verify absence of unsafe distribution, official codec
-identity in three import orders/fresh interpreter, key-cache regression, released
-memoryview rejection, strict error/Unicode/numeric/schema behavior and boundary
-arrays/float64. The SDK and retrieval/score/filter contracts remain in their existing
-unit/real-Milvus integration tests, using synthetic fixtures rather than frozen TEST.
+[Live result](live/results.json):4/5totalDeepSeekHTTPattempts,3generation,0retry,
+known usage2082prompt/76completion,USD0.02369136full reservation. Off-peak estimated
+USD0.000207372, not an invoice. Egress closed; explicit SSE unavailable control had
+zero new provider attempts. No Luna, no Phase7 benchmark rerun or regrading.
 
-Local Chromium:21existing regression cases plus1packaged SPA/Nginx case. Model cache
-compatibility smoke used BGE/reranker CPU in network-none Docker with zero downloads
-and no generation call. Linuxamd64 runtime was emulated locally; native platform CI
-is explicitly separate. Synthetic smoke values are not new benchmark/quality claims.
+Resource result: actual LinuxARM64 containers on Docker Desktop, all10services on
+CPU affinity0,1 in a7.65GiB VM. Warm idle mean3.489GiB, sampled ingestion peak3.436GiB,
+retrieval/reranking peak4.492GiB; no OOM/restart. Worker hit768MiB ceiling; readable
+swap current178MiB. **Cloud2OCPU/12GB feasibility is a conditional forecast**, not
+an actual cloud/swap-free/full-corpus capacity acceptance. Full scopes in live report.
 
-## Security and package integrity
+## Security exception and integrity
 
-[Detailed investigation](security/investigation.md), [original/final audits](security/verification/),
-[ADR0009](../../../docs/adr/0009-temporary-json-security-compatibility.md).
-Release dependency scope includes all Python image groups core/corpus/models and
-frontend runtime/build closure. Four originalorjson+42Pillow advisories are retained;
-complete advisory audit has0findings/0skips. Earlier Linux scanner process-success skipped the CPU build and is not accepted as full coverage; see the [strict coverage correction](security/audit-coverage.md). Generic pip metadata's original PyMilvus Requires-Dist
-name remains a documented compatibility exception; native distribution is absent,
-safe replacement identity and every other active requirement are verified. No
-unverified runtime monkey patch or advisory ignore is used.
+[Investigation](security/investigation.md), [strict audit coverage correction](security/audit-coverage.md),
+[ADR0009](../../adr/0009-temporary-json-security-compatibility.md).
+Native vulnerable orjson absent; meteorjson/official compatibility identity verified;
+Pillow official fixed13.0.0. All deployed core/corpus/models groups audited. Original
+fourorjson+42Pillow advisories retained; strict Linux public-identity closure91packages,
+0knownadvisories/0skips, no ignored vulnerabilities. Raw secret scan findings are
+individually source-bound; never represented as zero raw findings or broadly ignored.
 
-All72original secret scanner findings were preserved and classified individually
-as integrity digests, intentional synthetic canary/redaction fixture strings or
-metric config text. They are not represented as a raw zero-finding scan. Exact line
-hash/rule/path review bindings reject new/changed findings; no broad path exclusion.
-These dispositions are AI-assisted technical review, not invented human attestations.
+**Generic pip check FAILS one documented PyMilvus Requires-Dist name mismatch.**
+The explicit uv substitution/runtime contract verifier passes with no other metadata
+error. Do not relabel pip-check PASS, fake distribution metadata or waive the
+exception silently. Meteorjson maintenance review deadline2027-05-31 remains.
 
-[Phase7 preservation receipt](verification/phase7-preservation.json): no changes to
-frozen data, actual grades, official evaluator/results or SPEC;231raw execution paths
-match original hashes. External627-file historical archive remains outside active
-repo/Git. Never rewrite original execution fingerprint to current deployment code.
+[Fresh integrity receipt](live/phase7-integrity.json): external627-member archive and
+all282original protected hash bindings verified;231raw execution paths unchanged;
+frozen data, annotations, official evaluator/results and SPEC unchanged. Current
+provider source changed only for owner-approved release thinking/model config;
+[source migration](live/source-migration.json) preserves original experiment bytes.
+[ADR0010](../../adr/0010-explicit-deployment-deepseek-model.md) records model availability,
+explicit release migration and limits on transferring historical quality/security
+probe claims. SEC19/20live injection results retain their old-model scope; this
+three-case Flash smoke is not an exhaustive new model-safety evaluation. Keep that
+qualification in owner release acceptance.
 
-## Synthetic demo
+## Final owner handoff
 
-A131.16-second packaged TLS/SPA recording was inspected at25/65/115seconds.
-It uses fake providers and a disposable policy, with no network trace capture.
-The ignored local video is not committed; [receipt/hash](verification/demo-receipt.json)
-records its scope. It demonstrates navigation/citations/history, not model quality.
-
-## Remaining explicit approvals
-
-No additional approval is needed to review this Draft PR. A bounded live deployed
-DeepSeek smoke would require a separately reviewed request/token/USD cap first;
-this work makes0paid calls. Merge, tagv1.0, public release/cloud deployment and
-removing evidence/volumes are not authorized. Keep Phase8 release IN_PROGRESS until
-mandatory gates have real evidence and the user accepts it.
+Technical readiness is concluded only after all exact-head checks succeed. Updating
+this report, automated smoke PASS and approved configuration decisions are not a
+Human Review accept entry. No human rubric/review_log entry was added. PR stays
+Draft for owner final review; merge/tag/public release/cloud deployment require
+separate instructions. The completed smoke approval is closed and cannot be reused.

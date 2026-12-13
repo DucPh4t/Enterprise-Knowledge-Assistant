@@ -11,6 +11,13 @@ tokenizer. Runtime application images contain no model weights, judge or secrets
 Prepare ignored `.local/deploy.env` from `infra/compose/deploy.env.example` with
 private PG/MinIO/JWT secrets (JWT>=32bytes). Restrict directory0700/file0600. Do not
 use placeholder passwords, include API keys in argv/build args, or commit the file.
+Set `EKA_DEPLOY_LLM_MODEL=deepseek-flash` and `EKA_DEPLOY_LLM_THINKING_MODE=disabled`
+for the approved release (both required, no fallback; [ADR0010](../adr/0010-explicit-deployment-deepseek-model.md)).
+Historical host/benchmark defaults are unchanged. Current DeepSeek rates differ
+from the historical cost tracker defaults: the closed Phase8 live harness used
+its own conservative upper rates and per-attempt reservations. Do not reuse its
+approval/ledger for later traffic.
+
 Use `scripts/check_deploy_config.py` against resolved JSON kept **private**: Compose
 config expands secrets, so never print/upload the full resolved config.
 
@@ -47,7 +54,8 @@ same database with different filesystem roots.
 
 Use the TLS override with actual runtime certificate files (`cert.pem`,`key.pem`),
 `EKA_PUBLIC_ORIGIN=https://...`, explicit proxy IP, non-placeholder secrets and
-secure cookies. `EKA_TLS_BIND` stays loopback unless an operator explicitly chooses
+secure cookies (`REFRESH_COOKIE_SECURE=true` in the env applies to workers/tools
+as well as API). `EKA_TLS_BIND` stays loopback unless an operator explicitly chooses
 another interface. No nonlocal service is launched by ordinary offline tests.
 
 ```sh
@@ -88,6 +96,7 @@ Optional [Grafana licensing](https://grafana.com/licensing/) and
 [Redis7.4 terms](https://redis.io/legal/licenses/) remain separate from the repository
 MIT license; see [third-party notices](../../THIRD_PARTY_NOTICES.md).
 
-Live DeepSeek smoke needs a separately approved calls/tokens/USD cap, synthetic
-acknowledgment and runtime key. `demo-up`, `verify` and CI disable paid inference.
+The final bounded live smoke was separately approved and is now complete;
+[results/resources](../results/phase8/live/report.md). Any future live run needs a new
+calls/tokens/USD scope, synthetic acknowledgment and runtime key. `demo-up`, `verify` and CI disable paid inference.
 Never interpret a healthy fake stack as proof of live DeepSeek operation.

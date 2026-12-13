@@ -84,6 +84,8 @@ class Settings(BaseSettings):
     llm_provider: Literal["deepseek", "ollama", "fake"] = "deepseek"
     llm_base_url: str = "https://api.deepseek.com"
     llm_model: str = "deepseek-chat"
+    # Explicit deployment choice; None preserves historical request payloads.
+    llm_thinking_mode: Literal["enabled", "disabled"] | None = None
     deepseek_api_key: SecretStr = SecretStr("CHANGE_ME")
     llm_context_window: int = Field(default=65536, gt=0)
     allow_external_llm: bool = True

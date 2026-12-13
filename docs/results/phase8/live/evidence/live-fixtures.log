@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/.local/phase8/live-final/cases.py", line 98, in <module>
+    if op=='setup':setup()
+                   ^^^^^^^
+  File "/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/.local/phase8/live-final/cases.py", line 28, in setup
+    r=admin.post('/api/v1/admin/users',json={'email':'general-smoke@example.test','display_name':'Synthetic General Employee','password':password,'role':'employee','group_ids':[allgroup]});assert r.status_code==201,('user',r.status_code)
+                                                                                                                                                                                                    ^^^^^^^^^^^^^^^^^^
+AssertionError: ('user', 422)

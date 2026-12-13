@@ -1,0 +1,89 @@
+[
+  {
+    "name": "eka-p8-live-worker-1",
+    "swap_cgroup": {
+      "memory.swap.current": "124854272\n",
+      "memory.swap.peak": "124854272\n",
+      "memory.swap.max": "805306368\n",
+      "memory.swap.events": "high 0\nmax 0\nfail 0\n"
+    }
+  },
+  {
+    "name": "eka-p8-live-reconciler-1",
+    "swap_cgroup": {
+      "memory.swap.current": "20144128\n",
+      "memory.swap.peak": "20144128\n",
+      "memory.swap.max": "268435456\n",
+      "memory.swap.events": "high 0\nmax 0\nfail 0\n"
+    }
+  },
+  {
+    "name": "eka-p8-live-web-1",
+    "swap_cgroup": {
+      "memory.swap.current": "0\n",
+      "memory.swap.peak": "0\n",
+      "memory.swap.max": "67108864\n",
+      "memory.swap.events": "high 0\nmax 0\nfail 0\n"
+    }
+  },
+  {
+    "name": "eka-p8-live-model-service-1",
+    "swap_cgroup": {
+      "memory.swap.current": "851968\n",
+      "memory.swap.peak": "851968\n",
+      "memory.swap.max": "4294967296\n",
+      "memory.swap.events": "high 0\nmax 0\nfail 0\n"
+    }
+  },
+  {
+    "name": "eka-p8-live-api-1",
+    "swap_cgroup": {
+      "memory.swap.current": "21864448\n",
+      "memory.swap.peak": "21864448\n",
+      "memory.swap.max": "536870912\n",
+      "memory.swap.events": "high 0\nmax 0\nfail 0\n"
+    }
+  },
+  {
+    "name": "eka-p8-live-milvus-1",
+    "swap_cgroup": {
+      "memory.swap.current": "5398528\n",
+      "memory.swap.peak": "5402624\n",
+      "memory.swap.max": "1073741824\n",
+      "memory.swap.events": "high 0\nmax 0\nfail 1\n"
+    }
+  },
+  {
+    "name": "eka-p8-live-postgres-1",
+    "swap_cgroup": {
+      "memory.swap.current": "6705152\n",
+      "memory.swap.peak": "6705152\n",
+      "memory.swap.max": "268435456\n",
+      "memory.swap.events": "high 0\nmax 0\nfail 0\n"
+    }
+  },
+  {
+    "name": "eka-p8-live-redis-1",
+    "swap_cgroup": {
+      "memory.swap.current": "0\n",
+      "memory.swap.peak": "0\n",
+      "memory.swap.max": "134217728\n",
+      "memory.swap.events": "high 0\nmax 0\nfail 0\n"
+    }
+  },
+  {
+    "name": "eka-p8-live-etcd-1",
+    "swap_cgroup": {
+      "availability": "UNAVAILABLE_NO_SHELL"
+    }
+  },
+  {
+    "name": "eka-p8-live-minio-1",
+    "swap_cgroup": {
+      "memory.swap.current": "6807552\n",
+      "memory.swap.peak": "6807552\n",
+      "memory.swap.max": "402653184\n",
+      "memory.swap.events": "high 0\nmax 0\nfail 3\n"
+    }
+  }
+]

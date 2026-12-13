@@ -12,8 +12,8 @@ records cleanup, verification and the accepted limitations. Historical evidence
 and exact original execution sources are retained in the
 [immutable archive and migration manifest](docs/archive/README.md). Phase7 was merged in [PR #6](https://github.com/DucPh4t/Enterprise-Knowledge-Assistant/pull/6)
 at `646f140`. Phase8 deployment/observability is implemented on a review branch;
-release remains incomplete pending final CI, a separately authorized live smoke
-and owner acceptance. See the [Phase8 gates](docs/results/phase8/acceptance.md).
+the separately approved real DeepSeek smoke passed3/3cases. Final-head CI and owner
+release review are tracked separately. See the [Phase8 gates](docs/results/phase8/acceptance.md).
 
 ## Quickstart (Local Host)
 
@@ -94,7 +94,11 @@ have no published ports.
 [backup/isolated restore](docs/runbooks/backup-restore.md),
 [implementation](docs/implementation/phase-8.md),
 [security remediation/limitations](docs/adr/0009-temporary-json-security-compatibility.md),
-[acceptance evidence](docs/results/phase8/acceptance.md). The deployment demo uses
-synthetic fixtures and fake providers; it is not a quality benchmark. Code is
+[acceptance evidence](docs/results/phase8/acceptance.md). The deployment video uses
+synthetic fixtures/fake providers; [final real-provider smoke/resources](docs/results/phase8/live/report.md)
+are recorded separately (3/3cases,4totalHTTPattempts,0retries). Release model/thinking
+are explicit env choices per [ADR0010](docs/adr/0010-explicit-deployment-deepseek-model.md).
+Warm idle3.49GiB and sampled retrieval peak4.49GiB were measured on Docker Desktop
+ARM64/two-vCPU affinity; swap was used. Actual cloud2OCPU/12GB was not measured. Code is
 [MIT licensed](LICENSE); dependencies and models retain their
 [own licenses](THIRD_PARTY_NOTICES.md). No public release or tag is claimed.

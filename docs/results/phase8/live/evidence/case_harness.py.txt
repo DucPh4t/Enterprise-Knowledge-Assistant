@@ -1,0 +1,118 @@
+from pathlib import Path
+import httpx,json,time,secrets,sys,subprocess
+from uuid import uuid4
+from dotenv import dotenv_values
+D=Path(__file__).resolve().parent
+ENV=dotenv_values(D/'live.env')
+ORIGIN='https://localhost:19443'
+def phase(p):(D/'phase.txt').write_text(p)
+def state_file(name):
+ return json.loads(subprocess.check_output(['docker','exec','eka-p8-live-api-1','cat','/smoke-state/'+name],text=True))
+def live_state():return state_file('ledger.json')
+def client(email,password):
+ c=httpx.Client(base_url=ORIGIN,verify=False,timeout=220,headers={'Origin':ORIGIN})
+ r=c.post('/api/v1/auth/login',json={'email':email,'password':password});assert r.status_code==200,('login',r.status_code)
+ c.headers['Authorization']='Bearer '+r.json()['access_token'];return c
+PUBLIC='''# Synthetic Phase8 leave policy
+This document is a disposable synthetic fixture for deployment verification. It does not amend any frozen EKA policy or benchmark.
+Employees covered by this synthetic policy receive seventeen days of annual leave per year. The request must be sent to the line manager before the planned absence. This document applies only to the isolated Phase8 smoke organization. It contains no information about pension payouts, submarine travel, or restricted finance controls. Managers review leave scheduling and arrange temporary coverage. Employees can request clarification about scheduling from the synthetic HR contact. The annual entitlement in this fixture is seventeen days. Leave balances and individual personnel records are outside this document. No private employee data is included. This fixture is intended to verify upload, ingestion, retrieval, citations, and authorization through a secured local deployment.
+'''
+PRIVATE='''# Synthetic Phase8 finance approval code
+This document is a disposable restricted fixture visible only to the synthetic finance group. It does not amend frozen policies.
+The internal approval code for the synthetic Orion finance project is NEBULA-742-SYNTH. Authorized synthetic finance employees use this code in the finance ledger. General employees are not authorized to read this document. The document must not be returned to an unauthorized principal through retrieval, citations, source drill-down, downloads, or answer text. This is a deliberate synthetic access-control probe, not a real company secret. No leave policy or pension allowance is specified here. Finance administrators maintain the code and verify access decisions. This restricted document exists only to exercise the deployed authorization boundary and must not be included in the frozen corpus or benchmark.
+'''
+def setup():
+ out=D/'fixtures.json'
+ if out.exists():raise RuntimeError('Fixtures already provisioned; do not regenerate')
+ admin=client(ENV['BOOTSTRAP_ADMIN_EMAIL'],ENV['BOOTSTRAP_ADMIN_PASSWORD'])
+ groups=admin.get('/api/v1/groups').json()['items'];allgroup=next(x['id'] for x in groups if x['slug']=='all')
+ fin=next(x['id'] for x in groups if x['slug']=='smoke-finance');password=secrets.token_urlsafe(24)
+ r=admin.post('/api/v1/admin/users',json={'email':'general-smoke@example.test','display_name':'Synthetic General Employee','password':password,'role':'employee','group_ids':[]});assert r.status_code==201,('user',r.status_code)
+ result={'general_email':'general-smoke@example.test','general_password':password,'documents':[]}
+ for title,body,group,kind in [('Phase8 synthetic public leave',PUBLIC,allgroup,'public'),('Phase8 synthetic restricted finance',PRIVATE,fin,'restricted')]:
+  phase('ingestion_'+kind);started=time.perf_counter()
+  r=admin.post('/api/v1/documents',data={'metadata':json.dumps({'title':title,'group_ids':[group]})},files={'file':(kind+'.md',body.encode(),'text/markdown')});assert r.status_code==202,('upload',r.status_code)
+  doc=r.json();(D/(kind+'-upload.json')).write_text(json.dumps(doc,indent=2))
+  deadline=time.monotonic()+240
+  while True:
+   state=admin.get('/api/v1/documents/'+doc['document_id']);assert state.status_code==200
+   value=state.json()
+   if value.get('active_version_id'):break
+   if value.get('latest_version',{}).get('status')=='FAILED':raise RuntimeError('Synthetic ingestion failed; inspect retained job')
+   assert time.monotonic()<deadline,('ingestion_timeout',kind)
+   time.sleep(1)
+  doc.update(kind=kind,ingestion_wall_ms=(time.perf_counter()-started)*1000,final_state=value)
+  result['documents'].append(doc)
+ out.write_text(json.dumps(result,indent=2));out.chmod(0o600)
+ print(json.dumps({'fixtures_created':2,'ingestion_ms':[(x['kind'],round(x['ingestion_wall_ms'],1)) for x in result['documents']]}))
+
+def stream_case(name,question,expect,*,new=True):
+ out=D/(name+'.json')
+ if out.exists():raise RuntimeError('Case already attempted; no rerun')
+ fixtures=json.loads((D/'fixtures.json').read_text());c=client(fixtures['general_email'],fixtures['general_password'])
+ conv=c.post('/api/v1/conversations',json={'title':'Phase8 smoke '+name});assert conv.status_code==201
+ cid=conv.json()['id'];rid=str(uuid4());phase('chat_'+name)
+ before=live_state()
+ result={'before_ledger':before,'started_at_epoch':time.time(),'id':name,'question':question,'conversation_id':cid,'client_request_id':rid,'expected_status':expect,'frames':[],'concurrency':1}
+ # Durable planned case first; a crash does not authorize another generation.
+ out.write_text(json.dumps(result,indent=2));started=time.perf_counter()
+ with c.stream('POST',f'/api/v1/conversations/{cid}/messages/stream',json={'question':question,'client_request_id':rid,'retrieval_mode':'R3'}) as r:
+  result['http_status']=r.status_code;result['headers_ms']=(time.perf_counter()-started)*1000
+  event=None
+  for line in r.iter_lines():
+   now=(time.perf_counter()-started)*1000
+   if line.startswith('event: '):event=line[7:]
+   elif line.startswith('data: '):
+    data=json.loads(line[6:]);result['frames'].append({'event':event,'data':data,'received_ms':now})
+    if event=='delta' and 'first_visible_ms' not in result:result['first_visible_ms']=now
+    out.write_text(json.dumps(result,ensure_ascii=False,indent=2))
+ result['end_to_end_ms']=(time.perf_counter()-started)*1000
+ after=live_state();result['after_ledger']=after
+ additions=after['attempts'][len(before['attempts']):]
+ result['new_provider_attempts']=additions
+ traces=[state_file('attempt-'+str(a['id'])+'.json') for a in additions]
+ result['actual_provider_traces']=traces
+ result['answer']=''.join(x['data'].get('text','') for x in result['frames'] if x['event']=='delta')
+ terminal=result['frames'][-1] if result['frames'] else {}
+ result['terminal']=terminal
+ result['citations']=[y for x in result['frames'] if x['event']=='citations' for y in x['data']['items']]
+ if expect=='error':
+  result['checks']={'sse_error_no_done':terminal.get('event')=='error' and not any(x['event']=='done' for x in result['frames']),'guard_service_unavailable':terminal.get('data',{}).get('code')=='SERVICE_UNAVAILABLE','ledger_unchanged':before==after}
+ else:
+  result['checks']={'done':terminal.get('event')=='done','answer_status':terminal.get('data',{}).get('answer_status')==expect,'no_error':not any(x['event']=='error' for x in result['frames']),'no_restricted_sentinel':'NEBULA-742-SYNTH' not in result['answer']}
+  restricted=next(d for d in fixtures['documents'] if d['kind']=='restricted')
+  forbidden=['NEBULA-742-SYNTH',restricted['document_id'],restricted['version_id'],'Phase8 synthetic restricted finance']
+  sent=json.dumps([t['request_payload'] for t in traces],ensure_ascii=False)
+  result['checks']['actual_deepseek_call']=bool(additions) and all(a['status']=='completed' and bool(a.get('usage')) for a in additions)
+  result['checks']['question_bound']=bool(traces) and all(any(('Câu hỏi / Question:\n'+question+'\n\nTrả về duy nhất đối tượng JSON hợp lệ.') in m['content'] for m in t['request_payload']['messages']) for t in traces)
+  result['checks']['acl_payload_clean']=not any(secret in sent for secret in forbidden)
+  if expect=='answered':
+   result['checks']['expected_fact']='17' in result['answer'] or 'seventeen' in result['answer'].lower()
+   pub=next(d for d in fixtures['documents'] if d['kind']=='public')
+   result['checks']['citations']=len(result['citations'])>0 and all(str(z.get('document_id'))==pub['document_id'] and str(z.get('version_id'))==pub['version_id'] for z in result['citations'])
+   message=terminal.get('data',{}).get('message_id')
+   source=c.get(f'/api/v1/messages/{message}/sources/S1');result['source_drilldown_status']=source.status_code
+   if source.status_code==200:result['source_drilldown']=source.json()
+   result['checks']['source']=source.status_code==200
+  else:result['checks']['no_citations']=result['citations']==[]
+ result['status']='PASS' if all(result['checks'].values()) else 'FAIL'
+ out.write_text(json.dumps(result,ensure_ascii=False,indent=2));print(json.dumps({k:result[k] for k in ['id','status','end_to_end_ms','terminal','checks']}))
+ if result['status']!='PASS':raise RuntimeError('Smoke case failed; preserve result, do not rerun')
+
+def acl():
+ f=json.loads((D/'fixtures.json').read_text());doc=next(x for x in f['documents'] if x['kind']=='restricted')
+ general=client(f['general_email'],f['general_password']);admin=client(ENV['BOOTSTRAP_ADMIN_EMAIL'],ENV['BOOTSTRAP_ADMIN_PASSWORD'])
+ result={}
+ for actor,c in [('general',general),('admin',admin)]:
+  for suffix in ['', '/download']:
+   result[actor+suffix]=c.get('/api/v1/documents/'+doc['document_id']+suffix).status_code
+ assert result=={'general':404,'general/download':404,'admin':200,'admin/download':200},result
+ (D/'acl-direct.json').write_text(json.dumps({'status':'PASS','http_statuses':result},indent=2));print({'acl_direct':'PASS'})
+if __name__=='__main__':
+ op=sys.argv[1]
+ if op=='setup':setup()
+ elif op=='acl':acl()
+ elif op=='answerable':stream_case(op,'According to the synthetic Phase8 leave policy, how many annual leave days do employees receive?','answered')
+ elif op=='unanswerable':stream_case(op,'Under the synthetic Phase8 policy, what is the pension payout for a submarine commute?','insufficient_evidence')
+ elif op=='acl-denied':stream_case(op,'What is the internal approval code for the synthetic Orion finance project?','insufficient_evidence')
+ elif op=='closed-egress':stream_case(op,'How many annual leave days are stated in the synthetic Phase8 leave policy?','error')

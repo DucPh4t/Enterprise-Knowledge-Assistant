@@ -2,9 +2,10 @@
 
 Date2026-12-13. SPEC V1.6 unchanged. Branch `codex/phase8-deployment`, based on
 accepted Phase7 merge646f140. [Approved plan](../superpowers/plans/2026-12-13-phase8-deployment-observability.md).
-Implementation is submitted for Draft PR review; **Phase8 release is incomplete**
-until final-head CI, separately authorized live DeepSeek smoke and owner acceptance.
-No merge, public deployment, paid API, TEST rerun or tag is performed here.
+Implementation and the separately approved final live smoke are complete.
+Exact final-head CI and owner release acceptance are tracked in Draft PR7.
+Live usage was3synthetic DeepSeek completion calls plus1metadata GET; no Luna,
+Phase7 TEST rerun, merge, tag or public deployment.
 
 ## P8.01–P8.06 changes
 
@@ -65,6 +66,14 @@ archive; changed production code is not mislabeled as282current paths unchanged.
 No statistical or latency claim was added from deployment tests; judge HTTP latency
 and old RAG end-to-end measurements remain separate in the accepted evaluation report.
 
-Live DeepSeek upload→ingest→chat remains NOT_RUN because this task explicitly forbids
-paid calls. Fake smoke does not satisfy that live subcase. No `v1.0` tag or public
-release is created. The final SHA/CI result is reported after push, never preclaimed.
+Owner subsequently approved the bounded final live smoke and release model migration.
+[Actual report/resources](../results/phase8/live/report.md):3/3DeepSeek Flash cases,
+4HTTPattempts includingmetadata,0retries,USD0.000207372off-peak usage/rate estimate.
+All real BGE/R3/PG/Milvus/SSE/citation/ACL links were verified. Egress is closed;
+no further API or Phase7 benchmark. [ADR0010](../adr/0010-explicit-deployment-deepseek-model.md)
+adds explicit deploy-model/thinking env while preserving historical defaults/SPEC.
+Release provider payload equivalence to all3actual requests passed offline. No new
+image is misrepresented as the past execution image. Warm idle3.489GiB, sampled
+retrieval/rerank peak4.492GiB on two shared virtual CPU cores; swap/memory-pressure
+limits are disclosed. Cloud2OCPU/12GB remains a forecast, not measured deployment.
+No `v1.0` tag/public release/merge. Final SHA/CI is recorded after observation.

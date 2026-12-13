@@ -33,6 +33,8 @@ def main() -> int:
         "EKA_WEB_PORT": "18080",
         "ALLOWED_AUTH_ORIGINS": "http://localhost:18080",
         "LLM_PROVIDER": "fake",
+        "EKA_DEPLOY_LLM_MODEL": "deepseek-flash",
+        "EKA_DEPLOY_LLM_THINKING_MODE": "disabled",
         "ALLOW_EXTERNAL_LLM": "false",
         "ALLOW_EXTERNAL_JUDGE": "false",
         "BOOTSTRAP_ADMIN_EMAIL": "ci-admin@example.test",

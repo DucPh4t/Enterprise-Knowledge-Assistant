@@ -1,0 +1,61 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+____ test_full_stack_windows_reject_partial_cohorts_and_unaligned_peak_sums ____
+
+    def test_full_stack_windows_reject_partial_cohorts_and_unaligned_peak_sums():
+>       mod = module()
+              ^^^^^^^^
+
+backend/tests/unit/test_phase8_live_audit.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+backend/tests/unit/test_phase8_live_audit.py:14: in module
+    spec.loader.exec_module(mod)
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x10cd6af30>
+path = '/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/scripts/phase8/audit_live_results.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/scripts/phase8/audit_live_results.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_________ test_captured_artifact_tampering_and_replaced_manifest_fail __________
+
+tmp_path = PosixPath('/private/var/folders/xb/wpr2fgbj5cvd7jfrf5vzcnr00000gn/T/pytest-of-nguyenducphat/pytest-417/test_captured_artifact_tamperi0')
+
+    def test_captured_artifact_tampering_and_replaced_manifest_fail(tmp_path):
+        import json, hashlib
+    
+        p = tmp_path / "evidence"
+        p.mkdir()
+        (p / "probe.json").write_text("{}")
+        manifest = {"files": {"probe.json": {"sha256": hashlib.sha256(b"{}").hexdigest(), "bytes": 2}}}
+        (tmp_path / "evidence-manifest.json").write_text(json.dumps(manifest))
+>       assert module().verify_manifest(tmp_path) == 1
+               ^^^^^^^^
+
+backend/tests/unit/test_phase8_live_audit.py:80: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+backend/tests/unit/test_phase8_live_audit.py:14: in module
+    spec.loader.exec_module(mod)
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x10cd6b860>
+path = '/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/scripts/phase8/audit_live_results.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)/scripts/phase8/audit_live_results.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+=========================== short test summary info ============================
+FAILED backend/tests/unit/test_phase8_live_audit.py::test_full_stack_windows_reject_partial_cohorts_and_unaligned_peak_sums
+FAILED backend/tests/unit/test_phase8_live_audit.py::test_captured_artifact_tampering_and_replaced_manifest_fail
+2 failed in 0.08s

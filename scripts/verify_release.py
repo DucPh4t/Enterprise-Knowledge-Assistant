@@ -6,6 +6,7 @@ import argparse
 import json
 import os
 import subprocess
+import sys
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -36,6 +37,10 @@ def main() -> int:
         ("units", ["make", "test"]),
         ("build", ["npm", "--prefix", "frontend", "run", "build"]),
         ("captured-evaluation", ["make", "eval"]),
+        (
+            "captured-live-smoke",
+            [sys.executable, str(ROOT / "scripts/phase8/audit_live_results.py")],
+        ),
     ]
     if args.full:
         commands.extend(
@@ -71,7 +76,12 @@ def main() -> int:
         "checks": checks,
         "paid_api_calls": 0,
         "benchmarks_rerun": False,
-        "live_deepseek_deployment": "NOT_RUN: separate approval required",
+        "live_deepseek_execution": "NOT_RUN_BY_THIS_OFFLINE_COMMAND",
+        "captured_live_deepseek_evidence": "VALIDATED"
+        if any(
+            check["id"] == "captured-live-smoke" and check["status"] == "PASS" for check in checks
+        )
+        else "NOT_VALIDATED",
         "v1_tag": "NOT_RUN: separate approval required",
     }
     args.report.write_text(json.dumps(data, indent=2) + "\n")

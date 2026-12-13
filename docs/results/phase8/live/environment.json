@@ -1,0 +1,13 @@
+{
+  "Architecture": "aarch64",
+  "OSType": "linux",
+  "OperatingSystem": "Docker Desktop",
+  "NCPU": 10,
+  "MemTotal": 8217448448,
+  "ServerVersion": "29.0.1",
+  "KernelVersion": "6.12.54-linuxkit",
+  "host_os": "Darwin",
+  "host_architecture": "arm64",
+  "scope": "Actual Docker Desktop VM, not cloud deployment",
+  "all_stack_services_cpu_affinity": "0,1"
+}

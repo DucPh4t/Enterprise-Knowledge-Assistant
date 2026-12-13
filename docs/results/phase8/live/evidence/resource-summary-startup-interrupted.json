@@ -1,0 +1,56 @@
+{
+  "scope": "Docker stats working set (cache excluded), sampled peaks; not guaranteed instantaneous peak",
+  "cpu_definition": "100 percent is one virtual CPU; 200 percent is two",
+  "samples": 466,
+  "phases": {
+    "boot": {
+      "sample_count": 72,
+      "sampled_stack_peak_memory_bytes": 985556579,
+      "stack_memory_mean_bytes": 570165949.6527778,
+      "stack_cpu_mean_percent_one_core_100": 20.4125,
+      "stack_cpu_max_percent_one_core_100": 200.15,
+      "containers": {
+        "eka-p8-live-api-1": {
+          "sampled_peak_memory_bytes": 162843852,
+          "mean_cpu_percent": 11.638823529411765
+        },
+        "eka-p8-live-etcd-1": {
+          "sampled_peak_memory_bytes": 19493027,
+          "mean_cpu_percent": 0.7372222222222222
+        },
+        "eka-p8-live-milvus-1": {
+          "sampled_peak_memory_bytes": 330616012,
+          "mean_cpu_percent": 4.4655172413793105
+        },
+        "eka-p8-live-minio-1": {
+          "sampled_peak_memory_bytes": 156971827,
+          "mean_cpu_percent": 0.2654166666666667
+        },
+        "eka-p8-live-model-service-1": {
+          "sampled_peak_memory_bytes": 70915194,
+          "mean_cpu_percent": 1.4972413793103447
+        },
+        "eka-p8-live-postgres-1": {
+          "sampled_peak_memory_bytes": 38986055,
+          "mean_cpu_percent": 1.3825
+        },
+        "eka-p8-live-reconciler-1": {
+          "sampled_peak_memory_bytes": 111568486,
+          "mean_cpu_percent": 23.27764705882353
+        },
+        "eka-p8-live-redis-1": {
+          "sampled_peak_memory_bytes": 12467568,
+          "mean_cpu_percent": 0.685
+        },
+        "eka-p8-live-web-1": {
+          "sampled_peak_memory_bytes": 4591714,
+          "mean_cpu_percent": 0.18636363636363634
+        },
+        "eka-p8-live-worker-1": {
+          "sampled_peak_memory_bytes": 132435148,
+          "mean_cpu_percent": 18.069411764705883
+        }
+      }
+    }
+  }
+}

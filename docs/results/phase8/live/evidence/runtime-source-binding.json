@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "api_source_files_verified": 85,
+  "api_source_commit": "ead4cae9d3075c6c823abea8e7f165c948deb77f",
+  "source_mismatches": [],
+  "actual_image_identity_checks": {
+    "api": true,
+    "worker": true,
+    "model-service": true,
+    "web": true
+  },
+  "scope": "Application bytes verified independently from the operator guard source; not an in-process cryptographic signature"
+}

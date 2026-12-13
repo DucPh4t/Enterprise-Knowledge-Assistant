@@ -1,0 +1,1 @@
+{"migration": "pre-egress-only", "attempts_before": 1, "attempts_after": 1, "generation_attempts": 0, "caps_preserved": true}

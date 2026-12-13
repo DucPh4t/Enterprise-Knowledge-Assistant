@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "original_history": {
+    "status": "PASS",
+    "protected_n": 282,
+    "archive_members_verified": 627,
+    "archive_sha256": "a6cda439e4ffb6511b41e5377ccf9200a2756c300e779ee25cd71401113c92c6"
+  },
+  "captured_raw_paths_verified": 231,
+  "raw_hash_mismatches": [],
+  "frozen_and_official_phase7_paths_changed": [],
+  "provider_source_change": "live/source-migration.json; actual old execution sources remain in archive",
+  "phase7_experiments_rerun": false,
+  "phase8_deepseek_generation_requests": 3,
+  "luna_calls": 0
+}

@@ -1,0 +1,103 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____ test_compressed_provider_response_is_decoded_once_and_usage_recorded _____
+
+self = <httpx._decoders.GZipDecoder object at 0x1095b4320>
+data = b'{"model": "deepseek-flash", "usage": {"prompt_tokens": 100, "completion_tokens": 20, "total_tokens": 120, "prompt_cache_hit_tokens": 0, "prompt_cache_miss_tokens": 100}, "choices": [{"message": {"content": "synthetic"}}]}'
+
+    def decode(self, data: bytes) -> bytes:
+        try:
+>           return self.decompressor.decompress(data)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           zlib.error: Error -3 while decompressing data: incorrect header check
+
+backend/.venv/lib/python3.12/site-packages/httpx/_decoders.py:97: error
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = PosixPath('/private/var/folders/xb/wpr2fgbj5cvd7jfrf5vzcnr00000gn/T/pytest-of-nguyenducphat/pytest-411/test_compressed_provider_respo0')
+
+    def test_compressed_provider_response_is_decoded_once_and_usage_recorded(tmp_path):
+        import asyncio
+        import gzip
+    
+        async def check():
+            g = ledger(tmp_path)
+            body = {
+                "model": "deepseek-flash",
+                "usage": usage(),
+                "choices": [{"message": {"content": "synthetic"}}],
+            }
+            compressed = gzip.compress(json.dumps(body).encode())
+    
+            class CompressedTransport(httpx.AsyncBaseTransport):
+                async def handle_async_request(self, request):
+                    return httpx.Response(
+                        200, headers={"content-encoding": "gzip"}, stream=httpx.ByteStream(compressed)
+                    )
+    
+            async with httpx.AsyncClient(
+                transport=module().GuardTransport(g, inner=CompressedTransport())
+            ) as client:
+                response = await client.post(
+                    "https://api.deepseek.com/chat/completions", json=payload()
+                )
+                assert response.json() == body
+            assert g.read()["attempts"][-1]["status"] == "completed"
+    
+>       asyncio.run(check())
+
+backend/tests/unit/test_phase8_live_guard.py:212: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+backend/tests/unit/test_phase8_live_guard.py:206: in check
+    response = await client.post(
+backend/.venv/lib/python3.12/site-packages/httpx/_client.py:1859: in post
+    return await self.request(
+backend/.venv/lib/python3.12/site-packages/httpx/_client.py:1540: in request
+    return await self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/.venv/lib/python3.12/site-packages/httpx/_client.py:1629: in send
+    response = await self._send_handling_auth(
+backend/.venv/lib/python3.12/site-packages/httpx/_client.py:1657: in _send_handling_auth
+    response = await self._send_handling_redirects(
+backend/.venv/lib/python3.12/site-packages/httpx/_client.py:1694: in _send_handling_redirects
+    response = await self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/.venv/lib/python3.12/site-packages/httpx/_client.py:1730: in _send_single_request
+    response = await transport.handle_async_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/phase8/live_guard.py:233: in handle_async_request
+    return httpx.Response(
+backend/.venv/lib/python3.12/site-packages/httpx/_models.py:554: in __init__
+    self.read()
+backend/.venv/lib/python3.12/site-packages/httpx/_models.py:881: in read
+    self._content = b"".join(self.iter_bytes())
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/.venv/lib/python3.12/site-packages/httpx/_models.py:898: in iter_bytes
+    decoded = decoder.decode(raw_bytes)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <httpx._decoders.GZipDecoder object at 0x1095b4320>
+data = b'{"model": "deepseek-flash", "usage": {"prompt_tokens": 100, "completion_tokens": 20, "total_tokens": 120, "prompt_cache_hit_tokens": 0, "prompt_cache_miss_tokens": 100}, "choices": [{"message": {"content": "synthetic"}}]}'
+
+    def decode(self, data: bytes) -> bytes:
+        try:
+            return self.decompressor.decompress(data)
+        except zlib.error as exc:
+>           raise DecodingError(str(exc)) from exc
+E           httpx.DecodingError: Error -3 while decompressing data: incorrect header check
+
+backend/.venv/lib/python3.12/site-packages/httpx/_decoders.py:99: DecodingError
+=========================== short test summary info ============================
+FAILED backend/tests/unit/test_phase8_live_guard.py::test_compressed_provider_response_is_decoded_once_and_usage_recorded
+1 failed, 15 deselected in 0.10s
