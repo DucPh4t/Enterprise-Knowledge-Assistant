@@ -7,6 +7,7 @@ import hashlib
 import importlib.util
 import json
 import marshal
+import os
 import re
 import shutil
 import struct
@@ -68,10 +69,18 @@ def _document(root, relative, expected):
 def _git(root, *args):
     try:
         result = subprocess.run(  # noqa: S603 - fixed read-only git commands; no shell or fetch
-            [shutil.which("git") or "/missing/git", "--no-replace-objects", "-C", str(root), *args],
+            [
+                shutil.which("git") or "/missing/git",
+                "--no-lazy-fetch",
+                "--no-replace-objects",
+                "-C",
+                str(root),
+                *args,
+            ],
             capture_output=True,
             check=False,
             timeout=30,
+            env={**os.environ, "GIT_NO_LAZY_FETCH": "1", "GIT_TERMINAL_PROMPT": "0"},
         )
     except (OSError, subprocess.SubprocessError) as exc:
         raise GlobalStopError("Local approval Git evidence unavailable") from exc

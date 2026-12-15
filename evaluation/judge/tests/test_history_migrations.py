@@ -489,3 +489,29 @@ def test_pytest_cache_is_reproduced_from_source_not_ignored(migration_repo):
     cache.write_bytes(cache.read_bytes()[:-1] + b"\xff")
     with pytest.raises(RuntimeError):
         verify_retention(root)
+
+
+def test_missing_git_objects_cannot_trigger_lazy_fetch_or_credential_prompt(tmp_path, monkeypatch):
+    from evaluation.ragas import migrations
+
+    monkeypatch.setenv("GIT_NO_LAZY_FETCH", "0")
+    monkeypatch.setenv("GIT_TERMINAL_PROMPT", "1")
+    seen = []
+
+    def missing_object(command, **kwargs):
+        environment = kwargs.get("env", {})
+        seen.append(
+            {
+                "no_lazy_fetch_flag": "--no-lazy-fetch" in command,
+                "GIT_NO_LAZY_FETCH": environment.get("GIT_NO_LAZY_FETCH"),
+                "GIT_TERMINAL_PROMPT": environment.get("GIT_TERMINAL_PROMPT"),
+            }
+        )
+        return subprocess.CompletedProcess(command, 1, stdout=b"", stderr=b"missing local object")
+
+    monkeypatch.setattr(migrations.subprocess, "run", missing_object)
+    with pytest.raises(RuntimeError):
+        migrations._git(tmp_path, "cat-file", "blob", "absent:source.py")
+    assert seen[0]["no_lazy_fetch_flag"] is True
+    assert seen[0].get("GIT_NO_LAZY_FETCH") == "1"
+    assert seen[0].get("GIT_TERMINAL_PROMPT") == "0"

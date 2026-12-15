@@ -90,10 +90,12 @@ payload reproduced from approved source (including the installed pytest rewrite
 when applicable). Cache contents are never loaded or executed; unsupported caches
 fail rather than receiving a directory/prefix exemption. Original archive verification is mandatory even
 when source migration evidence is otherwise valid. Archived code is read as bytes,
-never imported/executed; the verifier makes no Git/network fetch.
+never imported/executed; the verifier explicitly disables Git lazy-fetch and credential prompts, so missing
+objects fail locally without a network/credential fallback.
 
 The optional command `make ragas-history-audit` requires the original external
-archive, original local raw records and local Git objects for both accepted commits.
+archive, original local raw records and local Git objects for both accepted commits, using Git with
+`--no-lazy-fetch` support. Unsupported Git fails closed.
 Missing prerequisites remain FAIL, not skip/PASS. CI fetches complete Git history
 for the isolated evaluator's real contract test; synthetic regression fixtures
 exercise failure paths without requiring the external archive. The default

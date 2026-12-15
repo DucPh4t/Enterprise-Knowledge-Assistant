@@ -71,12 +71,13 @@
     "original_protected_bindings": 282,
     "archive_members": 627,
     "raw_execution_paths": 231,
-    "status": "PASS_LOCAL_REAL_HISTORY_AND_APPROVED_GIT_OBJECTS"
+    "status": "PASS_LOCAL_REAL_HISTORY_AND_APPROVED_GIT_OBJECTS",
+    "git_lazy_fetch_and_credential_prompts": "DISABLED"
   },
   "verification": {
     "offline_aggregate": "PASS",
-    "evaluator_tests": 100,
-    "new_migration_regressions": 38,
+    "evaluator_tests": 101,
+    "new_migration_regressions": 39,
     "backend_tests": 298,
     "backend_opt_in_skips": 1,
     "frontend_tests": 45,
@@ -87,13 +88,14 @@
     "tsv_original_copies_and_hashes": "PASS_4_READ_ONLY_COPIES_MATCH_FFF80B5",
     "local_links_checked": 18,
     "missing_links": [],
-    "independent_review": "P2 native-shadowing gap reproduced then fixed; reviewer reran38tests and confirmed no remaining blocker",
+    "independent_review": "Native-shadowing P2 fixed and independently tested; final Git no-fetch boundary reviewed with no blocker",
     "exact_final_head_ci": "See PR8 checks after final push; no future PASS preclaimed",
     "source_secret_scan": {
       "raw_findings": 78,
       "unresolved": 0,
       "suppressed": 0
-    }
+    },
+    "git_network_boundary": "PASS_no_lazy_fetch_flag_and_forced_no_fetch_no_prompt_environment"
   },
   "invariants": {
     "release_tag_objects": "UNCHANGED",
@@ -111,6 +113,6 @@
     "previous_pr_head_tracked_bytes": 21662062,
     "current_tracked_file_count": 720,
     "notes": "Original TSV objects remain in commit fff80b5; no official evidence removed. Functional migration contract and regression tests replace local inventory rows.",
-    "current_tracked_logical_bytes": 21047276
+    "current_tracked_logical_bytes": 21048896
   }
 }
