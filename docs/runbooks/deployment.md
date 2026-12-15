@@ -35,6 +35,14 @@ migration→application startup. Admin bootstrap and corpus seed remain explicit
 Fake mode is not fallback: it requires development/test + fake provider + disabled
 external LLM/judge. No live credentials are required or sent in this profile.
 
+The [mode-specific walkthrough](demo.md) uses separate `eka-demo-fake`,
+`eka-demo-local` and `eka-demo-live` projects, env files, collections, ports and
+subnets. The `eka-deploy` commands above illustrate a single profile; do not switch
+that same persistent project between fake and real embeddings. No fake/real index
+compatibility has been established. Use a new namespace or the verified real-data
+rebuild/restore procedure instead. Clear conflicting exported Compose variables
+before using a private env file; shell values take precedence.
+
 Real-model profile omits the test override. Prepare the existing pinned BGE cache
 once and set `EKA_MODEL_CACHE` to its absolute dedicated HF_HOME path, or populate
 the private named model-cache volume. Keep matching model revisions; do not mount
