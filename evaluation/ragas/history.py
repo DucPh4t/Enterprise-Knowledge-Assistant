@@ -79,27 +79,30 @@ def historical_json(root, path):
 
 
 def verify_retention(root):
+    verify_history(root)
     value = history_manifest(root)
+    from .migrations import _file, verify_migrations
+
+    approvals = verify_migrations(root, value)
     raw_paths = [rel for rel in value["files"] if rel.startswith("runs/")]
     for rel in raw_paths:
-        path = root / rel
-        if not path.is_file() or sha(path) != value["files"][rel]:
+        if sha(_file(root, rel)) != value["files"][rel]:
             raise GlobalStopError("Historical raw execution evidence changed: " + rel)
     unchanged = []
     migrated = []
     for rel, h in value["protected282"].items():
-        p = root / rel
-        if p.is_file() and sha(p) == h:
-            unchanged.append(rel)
-        elif rel.startswith(("evaluation/", "docs/results/ragas/")):
-            migrated.append(
-                rel
-            )  # Original byte proof is in the immutable archive, never relabeled.
+        if rel in approvals["historical"]:
+            migrated.append(rel)
         else:
-            raise GlobalStopError("Frozen/raw/human source changed: " + rel)
+            if sha(_file(root, rel)) != h:
+                raise GlobalStopError("Frozen/raw/human source changed: " + rel)
+            unchanged.append(rel)
     return {
-        "protected_n": 282,
+        "status": "PASS",
+        "protected_n": len(value["protected282"]),
         "archived_raw_paths_verified": len(raw_paths),
         "unchanged_active": unchanged,
         "archived_code_or_docs": migrated,
+        "serving_migrations_verified": approvals["serving_migrations_verified"],
+        "serving_source_paths_verified": approvals["serving_source_paths_verified"],
     }

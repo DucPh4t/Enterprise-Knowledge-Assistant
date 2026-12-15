@@ -19,7 +19,6 @@ Existing `.local/deploy.env` users should preserve their service/JWT secrets and
 explicitly set the offline/provider/cache values below instead of recreating it.
 
 ```sh
-cd '/Users/nguyenducphat/Enterprise Knowledge Assistant (EKA)'
 python3 - <<'PY'
 from pathlib import Path
 import os, secrets

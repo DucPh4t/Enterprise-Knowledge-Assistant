@@ -1,0 +1,118 @@
+{
+  "schema": 2,
+  "updated_date": "2026-12-15",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "branch": "feature/repository-polish",
+  "base_release": "v1.0 / 8c9a5f1",
+  "scope": "Repository maintenance, exact historical/source migration verification; no serving behavior change",
+  "initial_inventory": {
+    "file_entries": 57773,
+    "directory_entries": 6606,
+    "original_tracked_files": 715,
+    "tracked_subdirectories": 80,
+    "direct_dependency_declarations_reviewed": 49
+  },
+  "initial_local_cleanup": {
+    "deleted_regenerable_files": 648,
+    "deleted_logical_bytes": 286107155,
+    "moved_agent_records": 288,
+    "moved_agent_bytes_hash_verified": 3530153,
+    "receipt_bound_raw_log_preserved": true,
+    "official_evidence_deleted": 0,
+    "dependencies_removed": 0
+  },
+  "detailed_inventory_retention": {
+    "decision": "LOCAL_ONLY_WORKING_PAPERS",
+    "copies_read_only": true,
+    "original_hashes_verified_against_source_commit": true,
+    "files": [
+      {
+        "original_path": "docs/maintenance/tracked-file-audit.tsv",
+        "retained_path": ".local/repository-polish/retained-tsv/fff80b5b97cfd7c13830780dd61f439579008a95/tracked-file-audit.tsv",
+        "source_commit": "fff80b5b97cfd7c13830780dd61f439579008a95",
+        "bytes": 304799,
+        "sha256": "8c3874fa0bf35d58bd9779e1327679e11fb6dd9d47e73053845c125d32929a5c"
+      },
+      {
+        "original_path": "docs/maintenance/directory-audit.tsv",
+        "retained_path": ".local/repository-polish/retained-tsv/fff80b5b97cfd7c13830780dd61f439579008a95/directory-audit.tsv",
+        "source_commit": "fff80b5b97cfd7c13830780dd61f439579008a95",
+        "bytes": 15159,
+        "sha256": "d23e1c4638edae2325184d86d9fbea47e03629d5a5c82454c4727500aa3dab91"
+      },
+      {
+        "original_path": "docs/maintenance/dependency-audit.tsv",
+        "retained_path": ".local/repository-polish/retained-tsv/fff80b5b97cfd7c13830780dd61f439579008a95/dependency-audit.tsv",
+        "source_commit": "fff80b5b97cfd7c13830780dd61f439579008a95",
+        "bytes": 9745,
+        "sha256": "4b2bcf927cfa3e0b230546cc55becd6217989b42b197c2c885def524fdb71755"
+      },
+      {
+        "original_path": "docs/maintenance/local-file-actions.tsv",
+        "retained_path": ".local/repository-polish/retained-tsv/fff80b5b97cfd7c13830780dd61f439579008a95/local-file-actions.tsv",
+        "source_commit": "fff80b5b97cfd7c13830780dd61f439579008a95",
+        "bytes": 339730,
+        "sha256": "e300e87c9bc8a9eddd52c9cc832d64af705ce8d6f5484ded16aae502dad85e27"
+      }
+    ]
+  },
+  "historical_audit_fix": {
+    "original_manifest_and_archive_modified": false,
+    "prefix_exemptions_removed": true,
+    "migration_contract": "evaluation/ragas/source-migrations.json",
+    "phase7_approved_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+    "phase8_approved_commit": "8c9a5f1cc2d532cffe961e6634eb8cbf5c408450",
+    "explicit_protected_migrations": 51,
+    "archive_only_migrations": 38,
+    "canonical_active_targets": 12,
+    "phase8_protected_serving_replacements": 1,
+    "complete_serving_inventory": 85,
+    "serving_transitions_verified": 15,
+    "original_protected_bindings": 282,
+    "archive_members": 627,
+    "raw_execution_paths": 231,
+    "status": "PASS_LOCAL_REAL_HISTORY_AND_APPROVED_GIT_OBJECTS",
+    "git_lazy_fetch_and_credential_prompts": "DISABLED"
+  },
+  "verification": {
+    "offline_aggregate": "PASS",
+    "evaluator_tests": 101,
+    "new_migration_regressions": 39,
+    "backend_tests": 298,
+    "backend_opt_in_skips": 1,
+    "frontend_tests": 45,
+    "lint_typecheck_build": "PASS",
+    "official_captured_result_audit": "PASS",
+    "historical_audit": "PASS_627_ARCHIVE_282_ORIGINALS_231_RAW_51_EXACT_MIGRATIONS",
+    "full_serving_source_and_generated_code_inventory": "PASS_85_SOURCE_FILES_15_TRANSITIONS",
+    "tsv_original_copies_and_hashes": "PASS_4_READ_ONLY_COPIES_MATCH_FFF80B5",
+    "local_links_checked": 18,
+    "missing_links": [],
+    "independent_review": "Native-shadowing P2 fixed and independently tested; final Git no-fetch boundary reviewed with no blocker",
+    "exact_final_head_ci": "See PR8 checks after final push; no future PASS preclaimed",
+    "source_secret_scan": {
+      "raw_findings": 78,
+      "unresolved": 0,
+      "suppressed": 0
+    },
+    "git_network_boundary": "PASS_no_lazy_fetch_flag_and_forced_no_fetch_no_prompt_environment"
+  },
+  "invariants": {
+    "release_tag_objects": "UNCHANGED",
+    "closed_prs_edited": false,
+    "git_history_rewritten": false,
+    "serving_architecture_changed": false,
+    "api_calls": 0,
+    "benchmarks_rerun": false,
+    "human_annotations_changed": false,
+    "phase9_implemented": false
+  },
+  "artifact_simplification": {
+    "detailed_tsv_files_removed_from_tracked_tree": 4,
+    "original_tsv_bytes_retained_locally": 669433,
+    "previous_pr_head_tracked_bytes": 21662062,
+    "current_tracked_file_count": 720,
+    "notes": "Original TSV objects remain in commit fff80b5; no official evidence removed. Functional migration contract and regression tests replace local inventory rows.",
+    "current_tracked_logical_bytes": 21048896
+  }
+}
