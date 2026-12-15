@@ -21,6 +21,9 @@ jobs:
       LANGCHAIN_TRACING_V2: "false"
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          # Offline approval verification needs the exact accepted Git objects.
+          fetch-depth: 0
       - uses: astral-sh/setup-uv@e58605a9b6da7c637471fab8847a5e5a6b8df081
       - run: uv python install 3.12
       - name: Install isolated locked evaluation dependencies

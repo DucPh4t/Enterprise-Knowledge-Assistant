@@ -1,0 +1,540 @@
+{
+  "schema": 1,
+  "phase7_approved_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+  "phase8_approved_commit": "8c9a5f1cc2d532cffe961e6634eb8cbf5c408450",
+  "phase7_migration_manifest": {
+    "path": "docs/archive/phase7-migration-manifest.json",
+    "sha256": "4dd054a2370d699ee01d9c63928ee4b5e760c0efe2417e6dbea55e8c1daf075f"
+  },
+  "approval_evidence": [
+    {
+      "commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "path": "docs/results/ragas/acceptance.json",
+      "sha256": "3ffd6fef3ae5a6ee55ccbc12b64f487d27b3e6164ae868582731ae547dedb722",
+      "required_status": "HUMAN_ACCEPTED"
+    },
+    {
+      "commit": "8c9a5f1cc2d532cffe961e6634eb8cbf5c408450",
+      "path": "docs/results/phase8/acceptance.json",
+      "sha256": "d5d221abae405b8d3c91cdca0968d818f10db1439f4090b3243904c456f29a36",
+      "required_status": "HUMAN_ACCEPTED_WITH_DOCUMENTED_LIMITATIONS"
+    }
+  ],
+  "historical_migrations": [
+    {
+      "original_path": "backend/app/model_service_main.py",
+      "original_sha256": "6cb427523c15cafcde9f4bf7dcd2ca4220d5d71f0a84f66413c7df264f9d4643",
+      "approved_commit": "8c9a5f1cc2d532cffe961e6634eb8cbf5c408450",
+      "target_kind": "active",
+      "target_path": "backend/app/model_service_main.py",
+      "migrated_sha256": "7f5895d15c54823a412c58dbf0efe2554e358fe437409187ce18b2d5464d10a4"
+    },
+    {
+      "original_path": "docs/results/ragas/dev-calibration-bundle.tar.gz",
+      "original_sha256": "615afa0b8b74a5d0511eaa1af69ba49752d33d99aafb474c47c41ad644c237bd",
+      "approved_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "target_kind": "archive",
+      "target_path": "docs/results/ragas/dev-calibration-bundle.tar.gz",
+      "migrated_sha256": "615afa0b8b74a5d0511eaa1af69ba49752d33d99aafb474c47c41ad644c237bd"
+    },
+    {
+      "original_path": "docs/results/ragas/dev-calibration-results.json",
+      "original_sha256": "f66d3c5d7fb8f9a91ad986a6b41160624530cdcd580ec48c05eaf47a583d29d4",
+      "approved_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "target_kind": "archive",
+      "target_path": "docs/results/ragas/dev-calibration-results.json",
+      "migrated_sha256": "f66d3c5d7fb8f9a91ad986a6b41160624530cdcd580ec48c05eaf47a583d29d4"
+    },
+    {
+      "original_path": "docs/results/ragas/dev-calibration-results.md",
+      "original_sha256": "94689df846128cf9a3655d08653ff5fbd9c73566ee393ced8c3e01d1a791a521",
+      "approved_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "target_kind": "archive",
+      "target_path": "docs/results/ragas/dev-calibration-results.md",
+      "migrated_sha256": "94689df846128cf9a3655d08653ff5fbd9c73566ee393ced8c3e01d1a791a521"
+    },
+    {
+      "original_path": "docs/results/ragas/dev-pilot-bundle.tar.gz",
+      "original_sha256": "558a3af4357f2e6ec2011be932ae3808445cd6709c915a9bda3a506517436d97",
+      "approved_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "target_kind": "archive",
+      "target_path": "docs/results/ragas/dev-pilot-bundle.tar.gz",
+      "migrated_sha256": "558a3af4357f2e6ec2011be932ae3808445cd6709c915a9bda3a506517436d97"
+    },
+    {
+      "original_path": "docs/results/ragas/v2/human-review-001/manifest.json",
+      "original_sha256": "eab25fe6c4b7801b8a5a261b3a4005a9ff7a636bfdc91f354b16bddd33d9d791",
+      "approved_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "target_kind": "archive",
+      "target_path": "docs/results/ragas/v2/human-review-001/manifest.json",
+      "migrated_sha256": "eab25fe6c4b7801b8a5a261b3a4005a9ff7a636bfdc91f354b16bddd33d9d791"
+    },
+    {
+      "original_path": "docs/results/ragas/v2/human-review-002/manifest.json",
+      "original_sha256": "d67f37b962d09050a2c1bca5f9ba6e57cbb7333cf0c0f6834a0e1057d76f851f",
+      "approved_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "target_kind": "archive",
+      "target_path": "docs/results/ragas/v2/human-review-002/manifest.json",
+      "migrated_sha256": "d67f37b962d09050a2c1bca5f9ba6e57cbb7333cf0c0f6834a0e1057d76f851f"
+    },
+    {
+      "original_path": "docs/results/ragas/v2/human-review-003/manifest.json",
+      "original_sha256": "9188bbff87a82db1c6915ef1b882784c7f27b59f4b185fcb5cd83994d070ed67",
+      "approved_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "target_kind": "archive",
+      "target_path": "docs/results/ragas/v2/human-review-003/manifest.json",
+      "migrated_sha256": "9188bbff87a82db1c6915ef1b882784c7f27b59f4b185fcb5cd83994d070ed67"
+    },
+    {
+      "original_path": "docs/results/ragas/v2/human-review-004/manifest.json",
+      "original_sha256": "953dca1feec8c02922a853ebac6276d0928a7e8ef9239ead4d769e63f0feb595",
+      "approved_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "target_kind": "archive",
+      "target_path": "docs/results/ragas/v2/human-review-004/manifest.json",
+      "migrated_sha256": "953dca1feec8c02922a853ebac6276d0928a7e8ef9239ead4d769e63f0feb595"
+    },
+    {
+      "original_path": "docs/results/ragas/v2/implementation-report.md",
+      "original_sha256": "fdcdadd956be5454f989d8ed8d4b68ce818ba0fb445515c05df87c3e3227ee93",
+      "approved_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "target_kind": "archive",
+      "target_path": "docs/results/ragas/v2/implementation-report.md",
+      "migrated_sha256": "fdcdadd956be5454f989d8ed8d4b68ce818ba0fb445515c05df87c3e3227ee93"
+    },
+    {
+      "original_path": "docs/results/ragas/v2/implementation/README-human-review.md",
+      "original_sha256": "2d9593fc4ea9a857db5973df27a96e7e606eeeef992e01dea9de0cf6f3f19657",
+      "approved_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "target_kind": "archive",
+      "target_path": "docs/results/ragas/v2/implementation/README-human-review.md",
+      "migrated_sha256": "2d9593fc4ea9a857db5973df27a96e7e606eeeef992e01dea9de0cf6f3f19657"
+    },
+    {
+      "original_path": "docs/results/ragas/v2/implementation/api_approval.proposed.json",
+      "original_sha256": "c0bcfb96c6a7d3703f17ecf1339a674adb07027130a4b6fcbeef82a3a5e16e08",
+      "approved_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "target_kind": "archive",
+      "target_path": "docs/results/ragas/v2/implementation/api_approval.proposed.json",
+      "migrated_sha256": "c0bcfb96c6a7d3703f17ecf1339a674adb07027130a4b6fcbeef82a3a5e16e08"
+    },
+    {
+      "original_path": "docs/results/ragas/v2/implementation/artifacts-manifest.json",
+      "original_sha256": "0dedd91723ea9c2b939e71c0fa335caf79febe1ed4096ed90415b5b86fa386ba",
+      "approved_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "target_kind": "archive",
+      "target_path": "docs/results/ragas/v2/implementation/artifacts-manifest.json",
+      "migrated_sha256": "0dedd91723ea9c2b939e71c0fa335caf79febe1ed4096ed90415b5b86fa386ba"
+    },
+    {
+      "original_path": "docs/results/ragas/v2/implementation/bge-offline-smoke.json",
+      "original_sha256": "30537714744a097b8a210a60280490cc6e14e709a24fb4da4174b3443aecaff9",
+      "approved_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "target_kind": "archive",
+      "target_path": "docs/results/ragas/v2/implementation/bge-offline-smoke.json",
+      "migrated_sha256": "30537714744a097b8a210a60280490cc6e14e709a24fb4da4174b3443aecaff9"
+    },
+    {
+      "original_path": "docs/results/ragas/v2/implementation/evaluation-lint.log",
+      "original_sha256": "4427e78722f1a1f1b5beb551369194d97ccd95a6bcd2aeb751b35343699a7628",
+      "approved_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "target_kind": "archive",
+      "target_path": "docs/results/ragas/v2/implementation/evaluation-lint.log",
+      "migrated_sha256": "4427e78722f1a1f1b5beb551369194d97ccd95a6bcd2aeb751b35343699a7628"
+    },
+    {
+      "original_path": "docs/results/ragas/v2/implementation/independent-code-review.md",
+      "original_sha256": "a4a164bfefceb0314e0a5324246360cbcc67339c39f7305ce6b99cc98b0d87b9",
+      "approved_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "target_kind": "archive",
+      "target_path": "docs/results/ragas/v2/implementation/independent-code-review.md",
+      "migrated_sha256": "a4a164bfefceb0314e0a5324246360cbcc67339c39f7305ce6b99cc98b0d87b9"
+    },
+    {
+      "original_path": "docs/results/ragas/v2/implementation/integrity-verification.json",
+      "original_sha256": "e364e25885433c372afc5647e7c0687f67f5d09834561c196a6cb1442aebe7eb",
+      "approved_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "target_kind": "archive",
+      "target_path": "docs/results/ragas/v2/implementation/integrity-verification.json",
+      "migrated_sha256": "e364e25885433c372afc5647e7c0687f67f5d09834561c196a6cb1442aebe7eb"
+    },
+    {
+      "original_path": "docs/results/ragas/v2/implementation/isolated-tests.log",
+      "original_sha256": "8c61060d8395ef52d2c068d2a219ce3134ba817e2d04dfd3d099dd8821dfdde0",
+      "approved_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "target_kind": "archive",
+      "target_path": "docs/results/ragas/v2/implementation/isolated-tests.log",
+      "migrated_sha256": "8c61060d8395ef52d2c068d2a219ce3134ba817e2d04dfd3d099dd8821dfdde0"
+    },
+    {
+      "original_path": "docs/results/ragas/v2/implementation/protocol.json",
+      "original_sha256": "750f89448e466b10d483c0df384a38ce68bba345b1a93a9dc517244979665c01",
+      "approved_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "target_kind": "archive",
+      "target_path": "docs/results/ragas/v2/implementation/protocol.json",
+      "migrated_sha256": "750f89448e466b10d483c0df384a38ce68bba345b1a93a9dc517244979665c01"
+    },
+    {
+      "original_path": "docs/results/ragas/v2/implementation/quota.proposed.json",
+      "original_sha256": "01c3d067b858dcaaf7e67cd015763aca8320080009ae6c8a4bb95777ee0bc035",
+      "approved_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "target_kind": "archive",
+      "target_path": "docs/results/ragas/v2/implementation/quota.proposed.json",
+      "migrated_sha256": "01c3d067b858dcaaf7e67cd015763aca8320080009ae6c8a4bb95777ee0bc035"
+    },
+    {
+      "original_path": "docs/results/ragas/v2/implementation/ragas-dev-v2-offline-review.tar.gz",
+      "original_sha256": "86ac74a2581ac688210d03a05e69d9eaecbb9f4222f943364bd9bf714d64213f",
+      "approved_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "target_kind": "archive",
+      "target_path": "docs/results/ragas/v2/implementation/ragas-dev-v2-offline-review.tar.gz",
+      "migrated_sha256": "86ac74a2581ac688210d03a05e69d9eaecbb9f4222f943364bd9bf714d64213f"
+    },
+    {
+      "original_path": "docs/results/ragas/v2/implementation/repository-lint.log",
+      "original_sha256": "931b4eac065223ca9b131eaf5edbe69060af19c2ff9b359462170b2e122614bb",
+      "approved_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "target_kind": "archive",
+      "target_path": "docs/results/ragas/v2/implementation/repository-lint.log",
+      "migrated_sha256": "931b4eac065223ca9b131eaf5edbe69060af19c2ff9b359462170b2e122614bb"
+    },
+    {
+      "original_path": "docs/results/ragas/v2/implementation/repository-tests.log",
+      "original_sha256": "71156e08d683e60ed3ee6f8c613d3bb68aad9b73057166bc8da6632f31c2784b",
+      "approved_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "target_kind": "archive",
+      "target_path": "docs/results/ragas/v2/implementation/repository-tests.log",
+      "migrated_sha256": "71156e08d683e60ed3ee6f8c613d3bb68aad9b73057166bc8da6632f31c2784b"
+    },
+    {
+      "original_path": "docs/results/ragas/v2/integrity-snapshot.json",
+      "original_sha256": "7190cf1a960f6c3b8aa48313093e1d7cbaeab0c2f840a20542017cbd9efc74ad",
+      "approved_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "target_kind": "archive",
+      "target_path": "docs/results/ragas/v2/integrity-snapshot.json",
+      "migrated_sha256": "7190cf1a960f6c3b8aa48313093e1d7cbaeab0c2f840a20542017cbd9efc74ad"
+    },
+    {
+      "original_path": "docs/results/ragas/v2/luna-dev-results/README.md",
+      "original_sha256": "c3cf1cc25f20a74ed83189dbdfdd0f039361a14e280cd6d4f39b28d002e5272b",
+      "approved_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "target_kind": "archive",
+      "target_path": "docs/results/ragas/v2/luna-dev-results/README.md",
+      "migrated_sha256": "c3cf1cc25f20a74ed83189dbdfdd0f039361a14e280cd6d4f39b28d002e5272b"
+    },
+    {
+      "original_path": "docs/results/ragas/v2/luna-dev-results/artifacts-manifest.json",
+      "original_sha256": "31a7d39458487fe4fad74e6926a0bef1a15088bb46991aa014318dec21681a24",
+      "approved_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "target_kind": "archive",
+      "target_path": "docs/results/ragas/v2/luna-dev-results/artifacts-manifest.json",
+      "migrated_sha256": "31a7d39458487fe4fad74e6926a0bef1a15088bb46991aa014318dec21681a24"
+    },
+    {
+      "original_path": "docs/results/ragas/v2/luna-dev-results/calibration_comparison.json",
+      "original_sha256": "44e84c7cf2cca8412b229e93bdf14195dbb4feb8dd1f16ba1b6dc7f5b259168c",
+      "approved_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "target_kind": "archive",
+      "target_path": "docs/results/ragas/v2/luna-dev-results/calibration_comparison.json",
+      "migrated_sha256": "44e84c7cf2cca8412b229e93bdf14195dbb4feb8dd1f16ba1b6dc7f5b259168c"
+    },
+    {
+      "original_path": "docs/results/ragas/v2/luna-dev-results/context_precision_conflicts.json",
+      "original_sha256": "a16ff453bd7f36472a65839bd5aec790cbd698d30b5d899801b56898ef89a755",
+      "approved_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "target_kind": "archive",
+      "target_path": "docs/results/ragas/v2/luna-dev-results/context_precision_conflicts.json",
+      "migrated_sha256": "a16ff453bd7f36472a65839bd5aec790cbd698d30b5d899801b56898ef89a755"
+    },
+    {
+      "original_path": "docs/results/ragas/v2/luna-dev-results/execution-summary.json",
+      "original_sha256": "4c183d1187ef26ce8cd2deefbe9109f21c13605b840ff28b8a58eb9e348cbdfa",
+      "approved_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "target_kind": "archive",
+      "target_path": "docs/results/ragas/v2/luna-dev-results/execution-summary.json",
+      "migrated_sha256": "4c183d1187ef26ce8cd2deefbe9109f21c13605b840ff28b8a58eb9e348cbdfa"
+    },
+    {
+      "original_path": "docs/results/ragas/v2/luna-dev-results/human-pair-availability.json",
+      "original_sha256": "f09be52a23d34a0d258babdf4a686bc139eda1964d73885808bc3faa1af6f70b",
+      "approved_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "target_kind": "archive",
+      "target_path": "docs/results/ragas/v2/luna-dev-results/human-pair-availability.json",
+      "migrated_sha256": "f09be52a23d34a0d258babdf4a686bc139eda1964d73885808bc3faa1af6f70b"
+    },
+    {
+      "original_path": "docs/results/ragas/v2/luna-dev-results/independent-review.md",
+      "original_sha256": "ed9d03647139001b7c39ad8bc49492d7f018f119569c3a43318aed72d5c3bd4a",
+      "approved_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "target_kind": "archive",
+      "target_path": "docs/results/ragas/v2/luna-dev-results/independent-review.md",
+      "migrated_sha256": "ed9d03647139001b7c39ad8bc49492d7f018f119569c3a43318aed72d5c3bd4a"
+    },
+    {
+      "original_path": "docs/results/ragas/v2/luna-dev-results/lint.log",
+      "original_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "approved_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "target_kind": "archive",
+      "target_path": "docs/results/ragas/v2/luna-dev-results/lint.log",
+      "migrated_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "original_path": "docs/results/ragas/v2/luna-dev-results/luna-dev-review-bundle.tar.gz",
+      "original_sha256": "a21263f9111d4edc08d0e80111125bfa0a6ae3fb1fa25c5f5dfd2c6916312d7f",
+      "approved_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "target_kind": "archive",
+      "target_path": "docs/results/ragas/v2/luna-dev-results/luna-dev-review-bundle.tar.gz",
+      "migrated_sha256": "a21263f9111d4edc08d0e80111125bfa0a6ae3fb1fa25c5f5dfd2c6916312d7f"
+    },
+    {
+      "original_path": "docs/results/ragas/v2/luna-dev-results/offline-tests.log",
+      "original_sha256": "d16eaf4463041035c7fcface445cd7ec1c8131691e9e363c29561dc85d919209",
+      "approved_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "target_kind": "archive",
+      "target_path": "docs/results/ragas/v2/luna-dev-results/offline-tests.log",
+      "migrated_sha256": "d16eaf4463041035c7fcface445cd7ec1c8131691e9e363c29561dc85d919209"
+    },
+    {
+      "original_path": "docs/results/ragas/v2/luna-dev-results/protocol.json",
+      "original_sha256": "40d32250c586c2194e3cdd61f8cb685b1b1e07d32711a5922509bdc25996b65c",
+      "approved_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "target_kind": "archive",
+      "target_path": "docs/results/ragas/v2/luna-dev-results/protocol.json",
+      "migrated_sha256": "40d32250c586c2194e3cdd61f8cb685b1b1e07d32711a5922509bdc25996b65c"
+    },
+    {
+      "original_path": "docs/results/ragas/v2/luna-dev-results/quota_snapshot.json",
+      "original_sha256": "64aad5344880486e566cf7237218649fa6563ad3f7846079a5ea9ddc5a52fe6c",
+      "approved_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "target_kind": "archive",
+      "target_path": "docs/results/ragas/v2/luna-dev-results/quota_snapshot.json",
+      "migrated_sha256": "64aad5344880486e566cf7237218649fa6563ad3f7846079a5ea9ddc5a52fe6c"
+    },
+    {
+      "original_path": "evaluation/ragas_contract.py",
+      "original_sha256": "6756ae335f66be7e2e85a4f72a5395d0b2e805b28c25a7654f4b89a93a99f1de",
+      "approved_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "target_kind": "active",
+      "target_path": "evaluation/ragas/data.py",
+      "migrated_sha256": "05b0f72b1decfdaa4d74872c2c8f6b1a885a4d2a58824bbe7833e15d1f228cb2"
+    },
+    {
+      "original_path": "evaluation/ragas_gateway.py",
+      "original_sha256": "8d4d5e230a85c3fee8e0f43e8728018c4034c15d69135589f044404976bc74d2",
+      "approved_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "target_kind": "active",
+      "target_path": "evaluation/ragas/gateway.py",
+      "migrated_sha256": "179d3cb35d067be0411dd27c8715fb7ae65acc28cba0c7dc5ed1dac25ff30e0e"
+    },
+    {
+      "original_path": "evaluation/ragas_v2/__init__.py",
+      "original_sha256": "0670ffffd548a590b8857cde82a4b297e1c5e3363339d9ca03606e199744c8b8",
+      "approved_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "target_kind": "active",
+      "target_path": "evaluation/ragas/__init__.py",
+      "migrated_sha256": "bb677fdfe3946fe36a19fb93332a8390092a4df3eb144859b1550f855dc8dff7"
+    },
+    {
+      "original_path": "evaluation/ragas_v2/budget.py",
+      "original_sha256": "fa46522b5ea328a984d24a6e2210a69f656cf9d7f11ec4311d1524fa673fc9a9",
+      "approved_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "target_kind": "active",
+      "target_path": "evaluation/ragas/budget.py",
+      "migrated_sha256": "f7709cbf69136e47a4ed85ed8806ef6766df0a01d7372904eea83b3c73766abc"
+    },
+    {
+      "original_path": "evaluation/ragas_v2/calibration.py",
+      "original_sha256": "1deeaf3580a17865e4ae7a75942603f1dde8ed72a7b08a1f73fe4c1e70aca49d",
+      "approved_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "target_kind": "active",
+      "target_path": "evaluation/ragas/calibration.py",
+      "migrated_sha256": "dae5fcf77ad898d938f6a39649de4ca11b574d469d8e443af7e388af83943102"
+    },
+    {
+      "original_path": "evaluation/ragas_v2/contracts.py",
+      "original_sha256": "3d6d045b704320c61e44acb9a3ca29514b46cf159c02a286f77d5ce7dfa30937",
+      "approved_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "target_kind": "active",
+      "target_path": "evaluation/ragas/contracts.py",
+      "migrated_sha256": "9878b71320bfadbd38c1a7f2d57768e34757f0bd4aa2d649ee243e9f5950f32b"
+    },
+    {
+      "original_path": "evaluation/ragas_v2/embeddings.py",
+      "original_sha256": "4f0be34ff4a02a48ae781cba86c116485c7b85e5ee6bf60a80b7c4f7dd24bc39",
+      "approved_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "target_kind": "archive",
+      "target_path": "evaluation/ragas_v2/embeddings.py",
+      "migrated_sha256": "4f0be34ff4a02a48ae781cba86c116485c7b85e5ee6bf60a80b7c4f7dd24bc39"
+    },
+    {
+      "original_path": "evaluation/ragas_v2/inputs.py",
+      "original_sha256": "6e67d45c60ff30072cf1392883503e62a245cab2970a0ff36c699da5f744ea94",
+      "approved_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "target_kind": "active",
+      "target_path": "evaluation/ragas/inputs.py",
+      "migrated_sha256": "045b7d83073b70cc35da2bca7fae6a4e147c23338ca100cdc34ea23e3dc9f7b8"
+    },
+    {
+      "original_path": "evaluation/ragas_v2/metrics.py",
+      "original_sha256": "ec808c09858590e970e130199cce889108fd641cfcb97e75c976c1c68d5f4c66",
+      "approved_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "target_kind": "active",
+      "target_path": "evaluation/ragas/metrics.py",
+      "migrated_sha256": "af4ad53a4e8cbb69b8fd0e257610300f21fe6f30e4e196e7469b45eb69ee02a6"
+    },
+    {
+      "original_path": "evaluation/ragas_v2/packets.py",
+      "original_sha256": "e137256f730358d6e6871331583bf97e3639fa6c56b67a3b429c8b71655ade7a",
+      "approved_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "target_kind": "archive",
+      "target_path": "evaluation/ragas_v2/packets.py",
+      "migrated_sha256": "e137256f730358d6e6871331583bf97e3639fa6c56b67a3b429c8b71655ade7a"
+    },
+    {
+      "original_path": "evaluation/ragas_v2/runner.py",
+      "original_sha256": "daa954ae432bdfa25d6f077a4258d274f06e2a8090c7811079b8a2bd4d70c8c7",
+      "approved_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "target_kind": "active",
+      "target_path": "evaluation/ragas/engine.py",
+      "migrated_sha256": "4d1088d88ea8c7e04d9ce82967dba6201eaf7697a76f4e257e219bbe91783467"
+    },
+    {
+      "original_path": "evaluation/ragas_v2/state.py",
+      "original_sha256": "644f2c3fef9c2ee17715c12ba3dd8b5f216c60361610783fda59d38c87211408",
+      "approved_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "target_kind": "active",
+      "target_path": "evaluation/ragas/state.py",
+      "migrated_sha256": "9ec2ed18e19c646dc02c1436fe5efad55937e460fe34cf8691c2eba721d8897a"
+    },
+    {
+      "original_path": "evaluation/research_ragas_v2.py",
+      "original_sha256": "c09d97d680a355850b82f3f611710ea221e6074fe3665414749852b1d5f5267c",
+      "approved_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "target_kind": "active",
+      "target_path": "evaluation/ragas/prompts.py",
+      "migrated_sha256": "91067a683a585239c539cafa594acd0f2475c9dbf63918aa993f804b50ec0828"
+    },
+    {
+      "original_path": "evaluation/run_ragas.py",
+      "original_sha256": "4aa9f3e3487442d72da9f1a6a7b8fc27ff232118ca8f24ceadf84bd5aceb1e3e",
+      "approved_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "target_kind": "active",
+      "target_path": "evaluation/run_ragas.py",
+      "migrated_sha256": "529c409f752609af711884604500fadb55520aa65987ec54cce50cd8269ece7a"
+    },
+    {
+      "original_path": "evaluation/run_ragas_v2.py",
+      "original_sha256": "f2d9eaae68537be407a0c0db7de3c78c8e140ce2ba5e7c08599343f6fd4344de",
+      "approved_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "target_kind": "archive",
+      "target_path": "evaluation/run_ragas_v2.py",
+      "migrated_sha256": "f2d9eaae68537be407a0c0db7de3c78c8e140ce2ba5e7c08599343f6fd4344de"
+    }
+  ],
+  "serving_migrations": [
+    {
+      "path": "backend/app/cli/rebuild.py",
+      "original_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "original_sha256": "3e9b2fa192fdbe7a7e6ee81883b79d49a976d323e8a9a56fc7f3f7f7e2575203",
+      "approved_commit": "8c9a5f1cc2d532cffe961e6634eb8cbf5c408450",
+      "migrated_sha256": "fa7463066190e7023abebd79ccf8d14b853736896df6a6605572092397dbc62f"
+    },
+    {
+      "path": "backend/app/cli/seed.py",
+      "original_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "original_sha256": "e5b975a9daea11985d4b4cd59308bd8f595bde2ef586274097619f381c478f60",
+      "approved_commit": "8c9a5f1cc2d532cffe961e6634eb8cbf5c408450",
+      "migrated_sha256": "9f2ba0c504089837c27c996bfe292adc99454b2a30b39e4766b59f62c042244c"
+    },
+    {
+      "path": "backend/app/cli/serve.py",
+      "original_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "original_sha256": "2241ec67b25ffbd7b932e95875693a2a93e115e291820609c3486afa6e48afa3",
+      "approved_commit": "8c9a5f1cc2d532cffe961e6634eb8cbf5c408450",
+      "migrated_sha256": "75786817252a35f8923fa4873849df55ffc8113ea216c0ce9c70fdfee90b8e2e"
+    },
+    {
+      "path": "backend/app/core/config.py",
+      "original_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "original_sha256": "5e5ff24c7986f9fe84673c19e63f0feba402dd6c59417f6d74749e429049aa7d",
+      "approved_commit": "8c9a5f1cc2d532cffe961e6634eb8cbf5c408450",
+      "migrated_sha256": "a3109cd0b26eb791d67b1602119b5937ded8ee368ea4dcfd3520eea3c008279a"
+    },
+    {
+      "path": "backend/app/core/deploy_test.py",
+      "original_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "original_sha256": null,
+      "approved_commit": "8c9a5f1cc2d532cffe961e6634eb8cbf5c408450",
+      "migrated_sha256": "f9976bebcb6237fd10f2d95ba187ad54148381eb749aab15a30373f10acf5b65"
+    },
+    {
+      "path": "backend/app/db/retry.py",
+      "original_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "original_sha256": null,
+      "approved_commit": "8c9a5f1cc2d532cffe961e6634eb8cbf5c408450",
+      "migrated_sha256": "bb05ebe15a6f211c1a3b2c9a9f65cce01cfb1e744b6cedb79205f92d9ee72398"
+    },
+    {
+      "path": "backend/app/main.py",
+      "original_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "original_sha256": "de636c50f19ccce62440eab192ab2accbe3fe4f885a57e2a5b5ccf72dba179ba",
+      "approved_commit": "8c9a5f1cc2d532cffe961e6634eb8cbf5c408450",
+      "migrated_sha256": "e47c8da4737205420ad0bff9468848a6f13f64f59d2d00a52742aba2821bdba0"
+    },
+    {
+      "path": "backend/app/model_service_main.py",
+      "original_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "original_sha256": "6cb427523c15cafcde9f4bf7dcd2ca4220d5d71f0a84f66413c7df264f9d4643",
+      "approved_commit": "8c9a5f1cc2d532cffe961e6634eb8cbf5c408450",
+      "migrated_sha256": "7f5895d15c54823a412c58dbf0efe2554e358fe437409187ce18b2d5464d10a4"
+    },
+    {
+      "path": "backend/app/observability/__init__.py",
+      "original_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "original_sha256": null,
+      "approved_commit": "8c9a5f1cc2d532cffe961e6634eb8cbf5c408450",
+      "migrated_sha256": "c2ea71bc2f36104d9f31529f9d05294a05ebc99b0ebc6fa3d08e9484ce818ec9"
+    },
+    {
+      "path": "backend/app/observability/collector.py",
+      "original_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "original_sha256": null,
+      "approved_commit": "8c9a5f1cc2d532cffe961e6634eb8cbf5c408450",
+      "migrated_sha256": "981c220ff7f9a0193e6d68f0918175ca930d03513a9946e176fa4bdc2886c142"
+    },
+    {
+      "path": "backend/app/observability/metrics.py",
+      "original_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "original_sha256": null,
+      "approved_commit": "8c9a5f1cc2d532cffe961e6634eb8cbf5c408450",
+      "migrated_sha256": "fc76256239f6387152b50b55d4a105a2b020af6329abd3b8121c81acf162cbdd"
+    },
+    {
+      "path": "backend/app/providers/llm.py",
+      "original_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "original_sha256": "0f9035a1bd177a1b897bd134b74739f1aab3e23b5765b37820d1b0108265e375",
+      "approved_commit": "8c9a5f1cc2d532cffe961e6634eb8cbf5c408450",
+      "migrated_sha256": "5f8ecafc89125d5bf79286357008761b43a908bc380de2e86e407400e0d8d693"
+    },
+    {
+      "path": "backend/app/retrieval/milvus_store.py",
+      "original_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "original_sha256": "93e595ab9d707c916e8bf2e3c6d7bbdf718e03ee9a24b2b8fa8708950f8c3fa2",
+      "approved_commit": "8c9a5f1cc2d532cffe961e6634eb8cbf5c408450",
+      "migrated_sha256": "f82de65bcc425390e119435141997bfe949e1709898537df2e87fad712537d0d"
+    },
+    {
+      "path": "backend/app/workers/reconciler.py",
+      "original_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "original_sha256": "e7621af98b515bb41e2ddee609fdec69a0d02baf87966794869e11a8d2bbaef2",
+      "approved_commit": "8c9a5f1cc2d532cffe961e6634eb8cbf5c408450",
+      "migrated_sha256": "cc41cafd5fe1e942d469272e8d32978eab9840169948500482288cf6f6e83d14"
+    },
+    {
+      "path": "backend/app/workers/worker.py",
+      "original_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+      "original_sha256": "5261b8e211fad4e226edc849b3453efd364abe628e44edea175940007c383581",
+      "approved_commit": "8c9a5f1cc2d532cffe961e6634eb8cbf5c408450",
+      "migrated_sha256": "f29fa1eff2898afdfb08840d27ae865495eed1ff68029b1ec4b69f4b00848cc1"
+    }
+  ]
+}

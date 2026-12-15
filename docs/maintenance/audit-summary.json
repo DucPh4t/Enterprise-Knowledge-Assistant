@@ -1,198 +1,116 @@
 {
-  "scope": "Recursive local inventory; source/code/dependency review; no inference API or experiment",
-  "baseline_commit": "8c9a5f1",
-  "before": {
-    "tracked_n": 715,
-    "directory_n": 6606,
-    "file_n": 57773,
-    "summary": {
-      "os-metadata": {
-        "files": 6,
-        "bytes": 38936
+  "schema": 2,
+  "updated_date": "2026-12-15",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "branch": "feature/repository-polish",
+  "base_release": "v1.0 / 8c9a5f1",
+  "scope": "Repository maintenance, exact historical/source migration verification; no serving behavior change",
+  "initial_inventory": {
+    "file_entries": 57773,
+    "directory_entries": 6606,
+    "original_tracked_files": 715,
+    "tracked_subdirectories": 80,
+    "direct_dependency_declarations_reviewed": 49
+  },
+  "initial_local_cleanup": {
+    "deleted_regenerable_files": 648,
+    "deleted_logical_bytes": 286107155,
+    "moved_agent_records": 288,
+    "moved_agent_bytes_hash_verified": 3530153,
+    "receipt_bound_raw_log_preserved": true,
+    "official_evidence_deleted": 0,
+    "dependencies_removed": 0
+  },
+  "detailed_inventory_retention": {
+    "decision": "LOCAL_ONLY_WORKING_PAPERS",
+    "copies_read_only": true,
+    "original_hashes_verified_against_source_commit": true,
+    "files": [
+      {
+        "original_path": "docs/maintenance/tracked-file-audit.tsv",
+        "retained_path": ".local/repository-polish/retained-tsv/fff80b5b97cfd7c13830780dd61f439579008a95/tracked-file-audit.tsv",
+        "source_commit": "fff80b5b97cfd7c13830780dd61f439579008a95",
+        "bytes": 304799,
+        "sha256": "8c3874fa0bf35d58bd9779e1327679e11fb6dd9d47e73053845c125d32929a5c"
       },
-      "tracked": {
-        "files": 715,
-        "bytes": 20968035
+      {
+        "original_path": "docs/maintenance/directory-audit.tsv",
+        "retained_path": ".local/repository-polish/retained-tsv/fff80b5b97cfd7c13830780dd61f439579008a95/directory-audit.tsv",
+        "source_commit": "fff80b5b97cfd7c13830780dd61f439579008a95",
+        "bytes": 15159,
+        "sha256": "d23e1c4638edae2325184d86d9fbea47e03629d5a5c82454c4727500aa3dab91"
       },
-      "private-environment": {
-        "files": 1,
-        "bytes": 2607
+      {
+        "original_path": "docs/maintenance/dependency-audit.tsv",
+        "retained_path": ".local/repository-polish/retained-tsv/fff80b5b97cfd7c13830780dd61f439579008a95/dependency-audit.tsv",
+        "source_commit": "fff80b5b97cfd7c13830780dd61f439579008a95",
+        "bytes": 9745,
+        "sha256": "4b2bcf927cfa3e0b230546cc55becd6217989b42b197c2c885def524fdb71755"
       },
-      "generated-build-or-browser-output": {
-        "files": 4,
-        "bytes": 357258
-      },
-      "installed-dependencies": {
-        "files": 32222,
-        "bytes": 887968975
-      },
-      "regenerable-tool-cache": {
-        "files": 644,
-        "bytes": 286080515
-      },
-      "private-runtime-and-evidence": {
-        "files": 9284,
-        "bytes": 2815514291
-      },
-      "git-metadata": {
-        "files": 2507,
-        "bytes": 39241674
-      },
-      "agent-work-records": {
-        "files": 289,
-        "bytes": 3685153
-      },
-      "historical-data-or-fixtures": {
-        "files": 301,
-        "bytes": 49452413
-      },
-      "dependency-download-cache": {
-        "files": 11800,
-        "bytes": 424322531
+      {
+        "original_path": "docs/maintenance/local-file-actions.tsv",
+        "retained_path": ".local/repository-polish/retained-tsv/fff80b5b97cfd7c13830780dd61f439579008a95/local-file-actions.tsv",
+        "source_commit": "fff80b5b97cfd7c13830780dd61f439579008a95",
+        "bytes": 339730,
+        "sha256": "e300e87c9bc8a9eddd52c9cc832d64af705ce8d6f5484ded16aae502dad85e27"
       }
-    }
-  },
-  "tracked_logical_bytes_before": 20968035,
-  "all_original_tracked_paths_audited": 715,
-  "tracked_subdirectories_reviewed": 80,
-  "python_modules_ast_parsed": 214,
-  "python_parse_errors": [],
-  "byte_identical_groups_preserved": [
-    [
-      "docs/results/phase7-a07-supplement.json",
-      "docs/results/phase7-final/primary-evidence-audit.json"
-    ],
-    [
-      "docs/results/phase7-premerge/build.log",
-      "docs/results/phase8/verification/strict-final-build.log"
-    ],
-    [
-      "docs/results/phase7-premerge/fresh-audit.json",
-      "docs/results/phase7-premerge/official-audit.json"
-    ],
-    [
-      "docs/results/phase8/live/evidence/execution-startup.json",
-      "docs/results/phase8/live/evidence/state-execution-startup.json"
-    ],
-    [
-      "docs/results/phase8/live/verification/captured-evaluation.log",
-      "docs/results/phase8/verification/strict-final-captured-evaluation.log"
-    ],
-    [
-      "docs/results/phase8/live/verification/dependency-runtime.json",
-      "docs/results/phase8/security/verification/safe-codec-identity-final.json",
-      "docs/results/phase8/verification/security-linux-amd64-release.json",
-      "docs/results/phase8/verification/security-linux-arm64-release.json"
-    ],
-    [
-      "docs/results/phase8/security/verification/audit-linux-report.json",
-      "docs/results/phase8/security/verification/pip-audit-all-images-fixed.json"
-    ],
-    [
-      "docs/results/phase8/security/verification/audit-linux-strict.log",
-      "docs/results/phase8/security/verification/pip-audit-all-images-fixed.stderr"
-    ],
-    [
-      "docs/results/phase8/verification/ci-portability-lint.log",
-      "docs/results/phase8/verification/lint-release-final.log"
-    ],
-    [
-      "docs/results/ragas/sources/official-test-quota.json.gz",
-      "docs/results/ragas/sources/official-test-raw-quota-snapshot.json.gz"
     ]
-  ],
-  "direct_dependency_declarations_reviewed": 49,
-  "deleted_local_files": 648,
-  "deleted_logical_bytes": 286107155,
-  "agent_files_moved_local_only": 288,
-  "agent_bytes_preserved": 3530153,
-  "bound_agent_raw_log": "RETAINED_AT_ORIGINAL_PATH",
-  "private_env_files": {
-    "count": 4,
-    "all_git_ignored": true,
-    "all_mode": "0600"
   },
-  "tracked_files_deleted": 0,
-  "tracked_files_moved": 0,
-  "dependencies_removed": 0,
-  "major_refactor": false,
-  "paid_api_calls": 0,
-  "benchmarks_rerun": false,
+  "historical_audit_fix": {
+    "original_manifest_and_archive_modified": false,
+    "prefix_exemptions_removed": true,
+    "migration_contract": "evaluation/ragas/source-migrations.json",
+    "phase7_approved_commit": "646f1406f9914ef04e9bf3a928e02e307de4e891",
+    "phase8_approved_commit": "8c9a5f1cc2d532cffe961e6634eb8cbf5c408450",
+    "explicit_protected_migrations": 51,
+    "archive_only_migrations": 38,
+    "canonical_active_targets": 12,
+    "phase8_protected_serving_replacements": 1,
+    "complete_serving_inventory": 85,
+    "serving_transitions_verified": 15,
+    "original_protected_bindings": 282,
+    "archive_members": 627,
+    "raw_execution_paths": 231,
+    "status": "PASS_LOCAL_REAL_HISTORY_AND_APPROVED_GIT_OBJECTS"
+  },
   "verification": {
-    "offline_release_aggregator": "PASS",
-    "lint_typecheck_build": "PASS",
-    "evaluator_tests": 62,
+    "offline_aggregate": "PASS",
+    "evaluator_tests": 100,
+    "new_migration_regressions": 38,
     "backend_tests": 298,
     "backend_opt_in_skips": 1,
     "frontend_tests": 45,
-    "canonical_captured_result_audit": "PASS_57_OFFICIAL_FILES_360_PROMPT_BINDINGS",
-    "immutable_archive_audit": "PASS_627_MEMBERS_282_ORIGINAL_HASH_BINDINGS",
-    "original_raw_execution_paths_unchanged": 231,
-    "tracked_protected_paths_unchanged": 447,
-    "live_raw_and_delivery_manifests": "PASS_55_AND_75_UNCHANGED",
-    "local_moved_file_hashes": "PASS_288",
-    "script_output_namespace_probe": "RED_THEN_GREEN_OFFLINE",
-    "typescript_relative_imports": {
-      "checked": 71,
-      "missing": []
-    },
-    "compose_configs": {
-      "base": {
-        "status": "PASS",
-        "services": 10
-      },
-      "test": {
-        "status": "PASS",
-        "services": 10
-      }
-    },
-    "readme_setup": "PASS_disposable_only_refuses_overwrite_0600",
-    "active_markdown_links": "PASS_22_LOCAL_LINKS",
-    "secret_scan": {
-      "raw": 78,
+    "lint_typecheck_build": "PASS",
+    "official_captured_result_audit": "PASS",
+    "historical_audit": "PASS_627_ARCHIVE_282_ORIGINALS_231_RAW_51_EXACT_MIGRATIONS",
+    "full_serving_source_and_generated_code_inventory": "PASS_85_SOURCE_FILES_15_TRANSITIONS",
+    "tsv_original_copies_and_hashes": "PASS_4_READ_ONLY_COPIES_MATCH_FFF80B5",
+    "local_links_checked": 18,
+    "missing_links": [],
+    "independent_review": "P2 native-shadowing gap reproduced then fixed; reviewer reran38tests and confirmed no remaining blocker",
+    "exact_final_head_ci": "See PR8 checks after final push; no future PASS preclaimed",
+    "source_secret_scan": {
+      "raw_findings": 78,
       "unresolved": 0,
       "suppressed": 0
-    },
-    "optional_history_retention_command": "FAIL_PRE_EXISTING_PHASE8_SOURCE_COMPATIBILITY",
-    "optional_history_root_cause": "backend/app/model_service_main.py",
-    "guard_and_original_manifests_modified": false,
-    "exact_head_ci": "See new PR checks; no future status preclaimed",
-    "clean_source_operator_imports": "PASS_5_NO_RUNTIME_OR_PROVIDER_STARTUP",
-    "immutable_history_guard_finding": "PRE_EXISTING; archived282/original627 and231 raw paths pass separately",
-    "independent_review": "COMPLETE: both documentation findings resolved; reviewer confirms ready for Draft PR; no other actionable source/security/evidence findings"
+    }
   },
-  "review_disposition": "READY_FOR_REVIEW_WITH_EXPLICIT_PRE_EXISTING_HISTORY_AUDIT_FINDING",
-  "after_local_verification_snapshot": {
-    "file_entries": 57343,
-    "directory_entries": 6610,
-    "regenerated_cache_files": 194,
-    "regenerated_cache_logical_bytes": 36722140,
-    "agent_records_remaining_at_original_path": 1,
-    "private_env_values_exposed": false,
-    "note": "Local audit snapshots/logs are new ignored evidence; dependency and Git trees remain; caches regenerate during checks."
-  },
-  "git_comparison": {
-    "original_tracked_files": 715,
-    "tracked_files_after_including_new_audit_documents": 721,
-    "original_paths_modified": [
-      ".gitignore",
-      "README.md",
-      "docs/runbooks/demo.md",
-      "scripts/phase8/smoke_proxy.py"
-    ],
-    "new_tracked_documents": [
-      "docs/maintenance/audit-summary.json",
-      "docs/maintenance/dependency-audit.tsv",
-      "docs/maintenance/directory-audit.tsv",
-      "docs/maintenance/local-file-actions.tsv",
-      "docs/maintenance/repository-audit.md",
-      "docs/maintenance/tracked-file-audit.tsv"
-    ],
-    "tracked_paths_deleted": [],
-    "tracked_paths_moved": [],
-    "v1_0_and_phase8_tag_objects": "UNCHANGED",
-    "git_history_rewritten": false,
+  "invariants": {
+    "release_tag_objects": "UNCHANGED",
     "closed_prs_edited": false,
-    "tracked_logical_bytes_after": 21662062
+    "git_history_rewritten": false,
+    "serving_architecture_changed": false,
+    "api_calls": 0,
+    "benchmarks_rerun": false,
+    "human_annotations_changed": false,
+    "phase9_implemented": false
+  },
+  "artifact_simplification": {
+    "detailed_tsv_files_removed_from_tracked_tree": 4,
+    "original_tsv_bytes_retained_locally": 669433,
+    "previous_pr_head_tracked_bytes": 21662062,
+    "current_tracked_file_count": 720,
+    "notes": "Original TSV objects remain in commit fff80b5; no official evidence removed. Functional migration contract and regression tests replace local inventory rows.",
+    "current_tracked_logical_bytes": 21047276
   }
 }
