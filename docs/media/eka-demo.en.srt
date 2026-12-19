@@ -1,0 +1,47 @@
+1
+00:00:02,100 --> 00:00:04,300
+Real session in the deployed application.
+
+2
+00:00:04,500 --> 00:00:09,200
+Only People Operations can read this document.
+
+3
+00:00:09,450 --> 00:00:12,650
+Maya · Employee · People Operations
+
+4
+00:00:13,000 --> 00:00:15,000
+A question in English.
+
+5
+00:00:15,400 --> 00:00:18,800
+A real answer, grounded in the policy.
+
+6
+00:00:18,900 --> 00:00:20,700
+S1 points to the original source.
+
+7
+00:00:21,000 --> 00:00:22,300
+Verify the cited source.
+
+8
+00:00:22,500 --> 00:00:27,700
+Original passage · Version 1 · Lines 5–7 · ACL checked
+
+9
+00:00:27,950 --> 00:00:31,150
+Same role: employee. Group: Engineering.
+
+10
+00:00:31,500 --> 00:00:33,100
+Exactly the same question.
+
+11
+00:00:33,500 --> 00:00:36,200
+Not in the document’s access group.
+
+12
+00:00:36,500 --> 00:00:39,200
+Same employee role. Different group membership.

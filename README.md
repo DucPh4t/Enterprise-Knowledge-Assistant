@@ -19,6 +19,17 @@ answers from insufficient evidence. Authorization and version checks extend thro
 retrieval, conversation history and answer delivery. The **v1.0** release targets a
 private local Docker Compose stack; production cloud capacity has not been established.
 
+## Demo
+
+[![Watch the EKA demo: upload a policy, ask a question and verify its source](docs/media/eka-demo.png)](docs/media/eka-demo.mp4)
+
+**[Watch the 59-second demo](docs/media/eka-demo.mp4)** · [English captions](docs/media/eka-demo.en.srt) · [Media credits](docs/media/CREDITS.md)
+
+Real local application footage with synthetic data: sign-in, document group ACLs,
+English questions and answers, source/version inspection, and insufficient-evidence
+abstention. Processing waits are shortened; the earlier capture and reading hold
+are labelled in the video.
+
 ## Key features
 
 | Area | Capabilities |
