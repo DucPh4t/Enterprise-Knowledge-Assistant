@@ -3,6 +3,7 @@ import { NavLink, useLocation } from 'react-router-dom'
 import { auth } from '../lib/auth'
 import type { Conversation, Role, User } from '../lib/types'
 import { Dialog } from './Dialog'
+import { BrandLogoIcon, FileTextIcon, LogOutIcon, MessageSquareIcon, PlusIcon, UsersIcon } from './Icons'
 import { Failure, Loading } from './Status'
 import { usePagedResource } from './requests'
 import { discardWorkspace, saveRoute } from './workspace'
@@ -11,6 +12,13 @@ export const roleNames: Record<Role, string> = {
   employee: 'Nhân viên',
   manager: 'Quản lý',
   admin: 'Quản trị viên',
+}
+
+export function initialsOf(name: string) {
+  const parts = name.trim().split(/\s+/).filter(Boolean)
+  if (parts.length === 0) return 'EK'
+  if (parts.length === 1) return Array.from(parts[0]).slice(0, 2).join('').toUpperCase()
+  return (Array.from(parts[0])[0] + Array.from(parts[parts.length - 1])[0]).toUpperCase()
 }
 
 export function WorkspaceShell({ user, children }: { user: User; children: ReactNode }) {
@@ -42,17 +50,20 @@ export function WorkspaceShell({ user, children }: { user: User; children: React
   const navigation = (
     <>
       <div className="brand">
-        <span className="brand-mark" aria-hidden="true">EKA</span>
-        <span>Trợ lý tri thức</span>
+        <span className="brand-mark" aria-hidden="true"><BrandLogoIcon width={30} height={30} /></span>
+        <div className="brand-copy">
+          <span>Trợ lý tri thức</span>
+          <small>Enterprise AI · v1.0</small>
+        </div>
       </div>
       <nav className="workspace-nav" aria-label="Không gian làm việc">
-        <NavLink to="/chat" onClick={closeMenu}>Chat</NavLink>
-        <NavLink to="/documents" onClick={closeMenu}>Tài liệu</NavLink>
-        {user.role === 'admin' && <NavLink to="/admin/users" onClick={closeMenu}>Quản lý người dùng</NavLink>}
+        <NavLink to="/chat" onClick={closeMenu}><MessageSquareIcon />Chat</NavLink>
+        <NavLink to="/documents" onClick={closeMenu}><FileTextIcon />Tài liệu</NavLink>
+        {user.role === 'admin' && <NavLink to="/admin/users" onClick={closeMenu}><UsersIcon />Quản lý người dùng</NavLink>}
       </nav>
       <section className="sidebar-history" aria-label="Lịch sử trò chuyện">
         <NavLink className="button new-chat" to="/chat" onClick={closeMenu}>
-          <span aria-hidden="true">+</span> Cuộc trò chuyện mới
+          <PlusIcon width={16} height={16} /> Cuộc trò chuyện mới
         </NavLink>
         <h2>Lịch sử trò chuyện</h2>
         {conversations.isPending && <Loading>Đang tải lịch sử…</Loading>}
@@ -62,13 +73,14 @@ export function WorkspaceShell({ user, children }: { user: User; children: React
             <nav className="conversation-nav" aria-label="Cuộc trò chuyện">
               {conversations.data.pages.flatMap((page) => page.items).map((conversation) => (
                 <NavLink key={conversation.id} to={`/chat/${encodeURIComponent(conversation.id)}`} end onClick={closeMenu}>
-                  {conversation.title}
+                  <MessageSquareIcon width={14} height={14} />
+                  <span>{conversation.title}</span>
                 </NavLink>
               ))}
             </nav>
-            {conversations.data.pages[0]?.items.length === 0 && <p className="muted">Chưa có cuộc trò chuyện.</p>}
+            {conversations.data.pages[0]?.items.length === 0 && <p className="nav-muted">Chưa có cuộc trò chuyện.</p>}
             {conversations.hasNextPage && (
-              <button className="button small" type="button" disabled={conversations.isFetching} onClick={() => void conversations.fetchNextPage()}>
+              <button className="button small nav-more" type="button" disabled={conversations.isFetching} onClick={() => void conversations.fetchNextPage()}>
                 Xem thêm cuộc trò chuyện
               </button>
             )}
@@ -76,14 +88,20 @@ export function WorkspaceShell({ user, children }: { user: User; children: React
         )}
       </section>
       <div className="sidebar-account">
-        <div className="account-identity">
-          <strong>{user.display_name}</strong>
-          <span>{roleNames[user.role]}</span>
+        <div className="account-dock">
+          <div className="account-card">
+            <span className="avatar-badge" aria-hidden="true">{initialsOf(user.display_name)}</span>
+            <div className="account-identity">
+              <strong>{user.display_name}</strong>
+              <span className="account-role">{roleNames[user.role]}</span>
+            </div>
+          </div>
+          {logoutError != null && <Failure error={logoutError} />}
+          <button className="button small nav-logout" type="button" onClick={() => void logout()} disabled={signingOut}>
+            <LogOutIcon />
+            {signingOut ? 'Đang đăng xuất…' : 'Đăng xuất'}
+          </button>
         </div>
-        {logoutError != null && <Failure error={logoutError} />}
-        <button className="button small" type="button" onClick={() => void logout()} disabled={signingOut}>
-          {signingOut ? 'Đang đăng xuất…' : 'Đăng xuất'}
-        </button>
       </div>
     </>
   )
@@ -94,7 +112,7 @@ export function WorkspaceShell({ user, children }: { user: User; children: React
       <aside className="sidebar">{navigation}</aside>
       <header className="mobile-bar">
         <div className="brand">
-          <span className="brand-mark" aria-hidden="true">EKA</span>
+          <span className="brand-mark" aria-hidden="true"><BrandLogoIcon width={27} height={27} /></span>
           <span>Trợ lý tri thức</span>
         </div>
         <button type="button" className="button small" onClick={() => setMenuOpen(true)} aria-expanded={menuOpen}>

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ApiError } from '../lib/types'
 import { auth } from '../lib/auth'
 import { downloadDocument } from './download'
+import { DownloadIcon } from './Icons'
 import { Failure } from './Status'
 
 export function DownloadButton({
@@ -48,6 +49,7 @@ export function DownloadButton({
   return (
     <div>
       <button className="button small" type="button" onClick={() => void download()} disabled={busy}>
+        <DownloadIcon width={14} height={14} />
         {busy ? 'Đang tải xuống…' : 'Tải xuống'}
       </button>
       {error != null && <Failure error={error} />}

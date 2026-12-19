@@ -2,8 +2,9 @@ import { useQueryClient } from '@tanstack/react-query'
 import { useState, type FormEvent } from 'react'
 import { Dialog } from '../components/Dialog'
 import { GroupField } from '../components/GroupField'
+import { LayersIcon, PlusIcon, ShieldCheckIcon, UsersIcon } from '../components/Icons'
 import { Empty, Failure, Loading, Notice } from '../components/Status'
-import { roleNames } from '../components/WorkspaceShell'
+import { initialsOf, roleNames } from '../components/WorkspaceShell'
 import { json, usePagedResource } from '../components/requests'
 import { auth } from '../lib/auth'
 import { ApiError, type AdminUser } from '../lib/types'
@@ -96,6 +97,8 @@ export function UsersPage() {
   const [notice, setNotice] = useState('')
   const query = usePagedResource<AdminUser>(['admin-users'], '/api/v1/admin/users', { limit: '20' })
   const users = query.data?.pages.flatMap((page) => page.items) ?? []
+  const activeCount = users.filter((item) => item.is_active).length
+  const privilegedCount = users.filter((item) => item.role === 'admin' || item.role === 'manager').length
 
   function refresh() {
     void client.invalidateQueries({ queryKey: ['admin-users'] })
@@ -104,9 +107,40 @@ export function UsersPage() {
   return (
     <section className="management" aria-labelledby="users-title">
       <header className="page-header">
-        <h1 id="users-title">Quản lý người dùng</h1>
-        {!query.isError && <button className="button primary" type="button" onClick={() => setEditor({ user: null })}>Thêm người dùng</button>}
+        <div className="page-heading">
+          <span className="header-eyebrow">Định danh &amp; phân quyền hệ thống</span>
+          <h1 id="users-title">Quản lý người dùng</h1>
+          <p className="muted">Quản trị định danh, vai trò hệ thống và phân nhóm quyền truy cập tài liệu ACL.</p>
+        </div>
+        {!query.isError && <button className="button primary" type="button" onClick={() => setEditor({ user: null })}><PlusIcon width={16} height={16} />Thêm người dùng</button>}
       </header>
+
+      {query.isSuccess && users.length > 0 && (
+        <div className="kpi-grid" aria-label="Tổng quan tài khoản">
+          <div className="kpi-card">
+            <span className="kpi-icon tone-terracotta"><UsersIcon width={17} height={17} /></span>
+            <div>
+              <span className="kpi-label">Tài khoản hiển thị</span>
+              <strong className="kpi-value">{users.length}{query.hasNextPage ? '+' : ''}</strong>
+            </div>
+          </div>
+          <div className="kpi-card">
+            <span className="kpi-icon tone-sage"><ShieldCheckIcon width={17} height={17} /></span>
+            <div>
+              <span className="kpi-label">Đang hoạt động</span>
+              <strong className="kpi-value">{activeCount}</strong>
+            </div>
+          </div>
+          <div className="kpi-card">
+            <span className="kpi-icon tone-indigo"><LayersIcon width={17} height={17} /></span>
+            <div>
+              <span className="kpi-label">Quản trị &amp; Quản lý</span>
+              <strong className="kpi-value">{privilegedCount}</strong>
+            </div>
+          </div>
+        </div>
+      )}
+
       {notice && <Notice tone="success">{notice}</Notice>}
       {query.isPending && <Loading>Đang tải danh sách người dùng…</Loading>}
       {query.isError && <Failure error={query.error} retry={() => void query.refetch()} />}
@@ -115,16 +149,28 @@ export function UsersPage() {
           {users.length === 0 ? <Empty title="Chưa có người dùng." /> : (
             <div className="table-wrap" tabIndex={0} role="region" aria-label="Bảng người dùng">
               <table>
-                <thead><tr><th scope="col">Tài khoản</th><th scope="col">Vai trò</th><th scope="col">Trạng thái</th><th scope="col">Nhóm</th><th scope="col">Thao tác</th></tr></thead>
+                <thead><tr><th scope="col">Tài khoản</th><th scope="col">Vai trò</th><th scope="col">Trạng thái</th><th scope="col">Nhóm ACL</th><th scope="col">Thao tác</th></tr></thead>
                 <tbody>
                   {users.map((user) => (
                     <tr key={user.id}>
-                      <th scope="row"><span className="table-title">{user.display_name}</span><small className="muted">{user.email}</small></th>
-                      <td>{roleNames[user.role]}</td>
+                      <th scope="row">
+                        <div className="entity-cell">
+                          <span className={`user-avatar avatar-${user.role}`} aria-hidden="true">{initialsOf(user.display_name)}</span>
+                          <div>
+                            <span className="table-title">{user.display_name}</span>
+                            <small className="muted">{user.email}</small>
+                          </div>
+                        </div>
+                      </th>
+                      <td><span className={`role-chip role-${user.role}`}>{roleNames[user.role]}</span></td>
                       <td><span className={`status-pill ${user.is_active ? 'status-ready' : 'status-pending'}`}>
                         {user.is_active ? 'Đang hoạt động' : 'Đã vô hiệu hóa'}
                       </span></td>
-                      <td>{user.group_ids.length}</td>
+                      <td>
+                        <span className={`group-chip ${user.group_ids.length === 0 ? 'group-chip-empty' : ''}`}>
+                          {user.group_ids.length > 0 ? `${user.group_ids.length} nhóm` : 'Chưa gán'}
+                        </span>
+                      </td>
                       <td><button className="button small" type="button" onClick={() => setEditor({ user })}
                         aria-label={`Chỉnh sửa ${user.display_name}`}>Chỉnh sửa</button></td>
                     </tr>

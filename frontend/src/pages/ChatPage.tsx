@@ -2,7 +2,17 @@ import { useInfiniteQuery, useQuery, useQueryClient } from '@tanstack/react-quer
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { ChatMessage } from '../components/ChatMessage'
-import { Empty, Failure, Loading, Notice } from '../components/Status'
+import {
+  ActivityIcon,
+  ArrowUpRightIcon,
+  BrandLogoIcon,
+  BriefcaseIcon,
+  ChibiMascotIllustration,
+  SendIcon,
+  ShieldCheckIcon,
+  UsersIcon,
+} from '../components/Icons'
+import { Failure, Loading, Notice } from '../components/Status'
 import { json, pagedResource, useSession } from '../components/requests'
 import { pendingTurn, readDraft, rememberTurn, saveDraft, settleTurn } from '../components/workspace'
 import { auth } from '../lib/auth'
@@ -59,6 +69,7 @@ export function ChatPage({ user }: { user: User }) {
   const [checking, setChecking] = useState(false)
   const active = useRef<Delivery | null>(null)
   const transcript = useRef<HTMLDivElement>(null)
+  const composerInput = useRef<HTMLTextAreaElement>(null)
   const lastConversation = useRef<string | null>(null)
   const stayAtBottom = useRef(true)
   const olderHeight = useRef<number | null>(null)
@@ -101,7 +112,8 @@ export function ChatPage({ user }: { user: User }) {
       panel.scrollTop += panel.scrollHeight - olderHeight.current
       olderHeight.current = null
     } else if (stayAtBottom.current) {
-      panel.scrollTop = panel.scrollHeight
+      const hasMessages = (history.data?.pages[0]?.items.length ?? 0) > 0 || Boolean(live.question)
+      panel.scrollTop = hasMessages ? panel.scrollHeight : 0
     }
   }, [conversationId, history.data, history.isFetchingNextPage, live])
 
@@ -181,7 +193,6 @@ export function ChatPage({ user }: { user: User }) {
         ? new ApiError(0, 'STREAM_INCOMPLETE', 'Đã dừng nhận phản hồi.')
         : error
       if (failure instanceof ApiError && failure.code === 'AUTH_REQUIRED') {
-        // A stream can discover an expired or revoked session after its HTTP headers.
         void auth.request('/api/v1/auth/me').catch(() => undefined)
       }
     }
@@ -240,22 +251,83 @@ export function ChatPage({ user }: { user: User }) {
     setRecovery(null)
   }, [history.data, loaded, path, problem, user.id])
 
+  const starterPrompts = [
+    {
+      tag: 'Nhân sự & Phúc lợi',
+      tone: 'tone-terracotta',
+      icon: <UsersIcon width={13} height={13} />,
+      prompt: 'Chính sách nghỉ phép năm và làm việc từ xa (WFH) hiện hành quy định thế nào?',
+    },
+    {
+      tag: 'Kỹ thuật & Vận hành',
+      tone: 'tone-indigo',
+      icon: <ActivityIcon width={13} height={13} />,
+      prompt: 'Quy trình phản ứng sự cố SEV-1 và thời hạn gửi báo cáo postmortem là bao lâu?',
+    },
+    {
+      tag: 'Tài chính & Công tác',
+      tone: 'tone-amber',
+      icon: <BriefcaseIcon width={13} height={13} />,
+      prompt: 'Định mức phụ cấp công tác phí và quy định đặt vé máy bay quốc tế ra sao?',
+    },
+    {
+      tag: 'Bảo mật & Tuân thủ AI',
+      tone: 'tone-plum',
+      icon: <ShieldCheckIcon width={13} height={13} />,
+      prompt: 'Quy định bảo vệ dữ liệu nội bộ khi sử dụng mô hình AI trong phát triển phần mềm?',
+    },
+  ]
+
+  const headerTitle = loaded && !problem ? conversation.data?.title ?? 'Cuộc trò chuyện mới' : 'Cuộc trò chuyện'
+  const isEmptyHero = !problem && loaded && !busy && items.length === 0
+
   return (
     <section className="chat-page" aria-labelledby="chat-title">
       <header className="chat-header">
-        <div className="chat-column"><h1 id="chat-title">{loaded && !problem ? conversation.data?.title ?? 'Cuộc trò chuyện mới' : 'Cuộc trò chuyện'}</h1></div>
+        <div className="chat-column chat-header-row">
+          <div className="chat-title-wrap">
+            <span className="header-eyebrow">{conversationId ? 'Phiên truy vấn tri thức' : 'Không gian trợ lý AI'}</span>
+            <h1 id="chat-title" title={headerTitle}>{headerTitle}</h1>
+          </div>
+          <span className="clearance-pill"><ShieldCheckIcon width={14} height={14} />Phân quyền RBAC · Nguồn xác thực</span>
+        </div>
       </header>
       <div className="chat-scroll" ref={transcript} onScroll={(event) => {
         const panel = event.currentTarget
         stayAtBottom.current = panel.scrollHeight - panel.clientHeight - panel.scrollTop < 48
       }}>
-        <div className="chat-column transcript">
+        <div className={`chat-column transcript${isEmptyHero ? ' transcript-empty' : ''}`}>
           {problem && <Failure error={problem} retry={() => { void conversation.refetch(); void history.refetch() }} />}
           {!problem && !loaded && !busy && <Loading>Đang tải cuộc trò chuyện…</Loading>}
           {!problem && loaded && !busy && items.length === 0 && (
-            <Empty title="Bạn muốn tìm thông tin gì?">
-              Đặt câu hỏi về các tài liệu nội bộ bạn có quyền truy cập.
-            </Empty>
+            <div className="chat-hero">
+              <div className="hero-mascot" aria-hidden="true">
+                <ChibiMascotIllustration width={88} height={88} />
+              </div>
+              <div className="hero-copy">
+                <strong>Bạn muốn tìm thông tin gì?</strong>
+                <p>Đặt câu hỏi về các tài liệu nội bộ bạn có quyền truy cập. Hệ thống tự động đối chiếu phiên bản hiệu lực và đính kèm trích dẫn gốc.</p>
+              </div>
+              <div className="prompt-grid" role="group" aria-label="Gợi ý câu hỏi nhanh">
+                {starterPrompts.map((item) => (
+                  <button
+                    key={item.tag}
+                    type="button"
+                    className="prompt-card"
+                    onClick={() => {
+                      changeDraft(item.prompt)
+                      composerInput.current?.focus()
+                    }}
+                  >
+                    <span className="prompt-card-top">
+                      <span className={`prompt-tag ${item.tone}`}>{item.icon}{item.tag}</span>
+                      <span className="prompt-arrow" aria-hidden="true"><ArrowUpRightIcon width={14} height={14} /></span>
+                    </span>
+                    <span className="prompt-text">{item.prompt}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
           )}
           {!problem && loaded && !checking && history.hasNextPage && (
             <button className="button small load-history" type="button" disabled={history.isFetching} onClick={() => {
@@ -273,8 +345,13 @@ export function ChatPage({ user }: { user: User }) {
             <>
               <article className="chat-message user-message"><p className="plain-text">{live.question}</p></article>
               <article className="chat-message assistant-message">
-                <div className="assistant-author"><span className="message-mark" aria-hidden="true">E</span> Trợ lý tri thức</div>
-                {live.text && <p className="plain-text" data-streaming="true">{live.text}</p>}
+                <div className="assistant-header">
+                  <div className="assistant-author">
+                    <span className="message-mark" aria-hidden="true"><BrandLogoIcon width={24} height={24} /></span>
+                    <span>Trợ lý tri thức</span>
+                  </div>
+                </div>
+                {live.text && <p className="plain-text assistant-body" data-streaming="true">{live.text}</p>}
                 {live.stage && <Loading>{live.stage}</Loading>}
               </article>
             </>
@@ -290,10 +367,11 @@ export function ChatPage({ user }: { user: User }) {
               <Notice tone="info">Bạn có thể gửi lại câu hỏi để kiểm tra yêu cầu trước đó.</Notice>
             )}
             <form className="composer" onSubmit={submit} aria-busy={busy}>
-              <label htmlFor="question">Câu hỏi</label>
+              <label htmlFor="question" className="sr-only">Câu hỏi</label>
               <textarea
+                ref={composerInput}
                 id="question"
-                placeholder="Nhập câu hỏi về tài liệu nội bộ…"
+                placeholder="Nhập câu hỏi về quy trình, chính sách hoặc tài liệu nội bộ…"
                 maxLength={4000}
                 rows={2}
                 value={question}
@@ -307,13 +385,20 @@ export function ChatPage({ user }: { user: User }) {
                 }}
               />
               <div className="composer-actions">
-                <small className="muted">{Array.from(question).length.toLocaleString('vi-VN')} / 2.000</small>
-                {busy && !checking ? (
-                  <button className="button" type="button" onClick={() => active.current?.controller.abort()}>Dừng chờ</button>
-                ) : <button className="button primary" type="submit" disabled={busy || !question.trim() || Array.from(question.trim()).length > 2000}>
-                  {currentRecovery?.action === 'new-id' && currentRecovery.turn.question === question.trim()
-                    ? 'Gửi lại câu hỏi' : 'Gửi câu hỏi'}
-                </button>}
+                <div className="composer-meta">
+                  <span className="composer-acl-badge"><ShieldCheckIcon width={13} height={13} />Chỉ truy xuất nguồn trong ACL</span>
+                  <small className="muted char-count">{Array.from(question).length.toLocaleString('vi-VN')} / 2.000</small>
+                </div>
+                <div className="composer-submit">
+                  <kbd className="keycap" aria-hidden="true">Ctrl + Enter</kbd>
+                  {busy && !checking ? (
+                    <button className="button" type="button" onClick={() => active.current?.controller.abort()}>Dừng chờ</button>
+                  ) : <button className="button primary composer-send" type="submit" disabled={busy || !question.trim() || Array.from(question.trim()).length > 2000}>
+                    <SendIcon width={15} height={15} />
+                    {currentRecovery?.action === 'new-id' && currentRecovery.turn.question === question.trim()
+                      ? 'Gửi lại câu hỏi' : 'Gửi câu hỏi'}
+                  </button>}
+                </div>
               </div>
             </form>
           </div>

@@ -3,6 +3,7 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { Dialog } from '../components/Dialog'
 import { DownloadButton } from '../components/DownloadButton'
 import { GroupField } from '../components/GroupField'
+import { FileTextIcon, SearchIcon, ShieldCheckIcon, SparklesIcon, UploadIcon } from '../components/Icons'
 import { Empty, Failure, Loading, Notice } from '../components/Status'
 import { json, usePagedResource, useSession } from '../components/requests'
 import { auth } from '../lib/auth'
@@ -187,10 +188,15 @@ function DocumentRow({
   return (
     <tr>
       <th scope="row">
-        <span className="table-title">{document.title}</span>
-        {document.latest_version && <small className="muted">{document.latest_version.original_filename}</small>}
+        <div className="entity-cell">
+          <span className="entity-icon" aria-hidden="true"><FileTextIcon width={16} height={16} /></span>
+          <div>
+            <span className="table-title">{document.title}</span>
+            {document.latest_version && <small className="muted">{document.latest_version.original_filename}</small>}
+          </div>
+        </div>
       </th>
-      <td>{document.latest_version?.version_number ?? 'Chưa có'}</td>
+      <td><span className="version-badge">{document.latest_version ? `v${document.latest_version.version_number}` : 'Chưa có'}</span></td>
       <td>
         <span className={`status-pill ${status === 'FAILED' ? 'status-failed' : pendingStatuses.has(status) ? 'status-pending' : 'status-ready'}`}>
           {statusLabels[status] ?? status}
@@ -238,6 +244,10 @@ export function DocumentsPage({ user }: { user: User }) {
     filter ? { limit: '20', q: filter } : { limit: '20' })
   const [stableRefresh] = useState(() => () => { void client.invalidateQueries({ queryKey: ['documents'] }) })
   const items = query.data?.pages.flatMap((page) => page.items) ?? []
+  const readyCount = items.filter((doc) => {
+    const st = doc.latest_version_status ?? doc.latest_version?.status ?? (doc.active_version_id ? 'READY' : 'UPLOADED')
+    return st === 'READY' || Boolean(doc.active_version_id)
+  }).length
 
   function openEditor(action: DocumentAction) {
     setNotice('')
@@ -258,15 +268,58 @@ export function DocumentsPage({ user }: { user: User }) {
   return (
     <section className="management" aria-labelledby="documents-title">
       <header className="page-header">
-        <h1 id="documents-title">Tài liệu</h1>
-        {user.role !== 'employee' && <button className="button primary" type="button" onClick={() => openEditor({ type: 'upload' })}>Tải tài liệu lên</button>}
+        <div className="page-heading">
+          <span className="header-eyebrow">Quản trị kho tri thức</span>
+          <h1 id="documents-title">Tài liệu</h1>
+          <p className="muted">Kho tri thức nội bộ có kiểm soát phiên bản hiệu lực và quyền truy cập theo nhóm.</p>
+        </div>
+        {user.role !== 'employee' && <button className="button primary" type="button" onClick={() => openEditor({ type: 'upload' })}><UploadIcon width={16} height={16} />Tải tài liệu lên</button>}
       </header>
+
+      {query.isSuccess && (
+        <div className="kpi-grid" aria-label="Tổng quan kho tài liệu">
+          <div className="kpi-card">
+            <span className="kpi-icon tone-terracotta"><FileTextIcon width={17} height={17} /></span>
+            <div>
+              <span className="kpi-label">Tài liệu trong phạm vi</span>
+              <strong className="kpi-value">{items.length}{query.hasNextPage ? '+' : ''}</strong>
+            </div>
+          </div>
+          <div className="kpi-card">
+            <span className="kpi-icon tone-sage"><SparklesIcon width={17} height={17} /></span>
+            <div>
+              <span className="kpi-label">Sẵn sàng truy xuất RAG</span>
+              <strong className="kpi-value">{readyCount}</strong>
+            </div>
+          </div>
+          <div className="kpi-card">
+            <span className="kpi-icon tone-indigo"><ShieldCheckIcon width={17} height={17} /></span>
+            <div>
+              <span className="kpi-label">Cơ chế bảo vệ</span>
+              <strong className="kpi-value kpi-text">RBAC · Group ACL</strong>
+            </div>
+          </div>
+        </div>
+      )}
+
       <form className="table-filter" onSubmit={(event) => { event.preventDefault(); setFilter(search.trim()) }}>
-        <label className="field">Tìm tài liệu
-          <input name="search" type="search" value={search} maxLength={200} onChange={(event) => setSearch(event.target.value)} />
+        <label className="field search-field">
+          <span className="sr-only">Tìm tài liệu</span>
+          <span className="input-icon-wrap">
+            <SearchIcon className="input-icon" />
+            <input
+              name="search"
+              type="search"
+              placeholder="Tìm kiếm theo tiêu đề tài liệu…"
+              value={search}
+              maxLength={200}
+              onChange={(event) => setSearch(event.target.value)}
+            />
+          </span>
         </label>
         <button className="button" type="submit">Tìm kiếm</button>
         {filter && <button className="button" type="button" onClick={() => { setSearch(''); setFilter('') }}>Xóa bộ lọc</button>}
+        <span className="filter-meta">Định dạng hỗ trợ: PDF · DOCX · MD · TXT</span>
       </form>
       {actionError && <Failure error={actionError} />}
       {notice && <Notice tone="success">{notice}</Notice>}

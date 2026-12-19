@@ -4,6 +4,15 @@ import { auth } from '../lib/auth'
 import { ApiError, type CitationItem, type MessageItem } from '../lib/types'
 import { Dialog } from './Dialog'
 import { DownloadButton } from './DownloadButton'
+import {
+  ArrowUpRightIcon,
+  BookOpenIcon,
+  BrandLogoIcon,
+  FileTextIcon,
+  ShieldCheckIcon,
+  ThumbsDownIcon,
+  ThumbsUpIcon,
+} from './Icons'
 import { json, useSession } from './requests'
 import { Failure, Loading, Notice } from './Status'
 
@@ -44,6 +53,8 @@ function SourceDrawer({
     if (query.error instanceof ApiError && [403, 404].includes(query.error.status)) onUnavailable()
   }, [query.error, onUnavailable])
 
+  const locationText = query.isSuccess ? sourceLocation(query.data.citation) : ''
+
   return (
     <Dialog title="Nguồn trích dẫn" drawer onClose={onClose}>
       {query.isFetching && <Loading>Đang kiểm tra quyền truy cập nguồn…</Loading>}
@@ -51,24 +62,46 @@ function SourceDrawer({
       {downloadError != null && <Failure error={downloadError} />}
       {query.isSuccess && !query.isFetching && (
         <div className="source-details">
-          <p className="source-label">{query.data.citation.label}</p>
-          <h3>{query.data.citation.title}</h3>
-          <p className="muted">
-            Phiên bản {query.data.citation.version_number}
-            {sourceLocation(query.data.citation) && ` · ${sourceLocation(query.data.citation)}`}
-          </p>
+          <div className="source-meta-card">
+            <div className="source-meta-top">
+              <span className="source-label">{query.data.citation.label}</span>
+              <span className="verified-pill"><ShieldCheckIcon width={13} height={13} />Đã xác thực ACL</span>
+            </div>
+            <div className="source-doc-heading">
+              <span className="entity-icon" aria-hidden="true"><FileTextIcon width={17} height={17} /></span>
+              <div>
+                <h3>{query.data.citation.title}</h3>
+                <p className="muted source-submeta">
+                  Phiên bản {query.data.citation.version_number}
+                  {locationText && ` · ${locationText}`}
+                </p>
+              </div>
+            </div>
+          </div>
+
           {query.data.citation.is_stale && <Notice tone="warning">Nguồn sử dụng phiên bản tài liệu cũ.</Notice>}
-          <blockquote className="plain-text">{query.data.snippet}</blockquote>
+
+          <div className="source-excerpt-card">
+            <span className="source-section-label"><BookOpenIcon width={13} height={13} />Đoạn trích nguyên văn</span>
+            <blockquote className="plain-text">{query.data.snippet}</blockquote>
+          </div>
+
           {query.data.can_download && !downloadError && (
-            <DownloadButton
-              documentId={query.data.citation.document_id}
-              versionId={query.data.citation.version_id}
-              onUnavailable={(failure) => {
-                setDownloadError(failure)
-                onUnavailable()
-                void query.refetch()
-              }}
-            />
+            <div className="source-download-bar">
+              <div className="source-download-copy">
+                <strong>Tệp tài liệu gốc</strong>
+                <small className="muted">Tải bản phát hành đúng phiên bản đã trích dẫn.</small>
+              </div>
+              <DownloadButton
+                documentId={query.data.citation.document_id}
+                versionId={query.data.citation.version_id}
+                onUnavailable={(failure) => {
+                  setDownloadError(failure)
+                  onUnavailable()
+                  void query.refetch()
+                }}
+              />
+            </div>
           )}
         </div>
       )}
@@ -96,8 +129,8 @@ function Feedback({ messageId, onUnavailable }: { messageId: string; onUnavailab
   return (
     <div className="feedback">
       <div className="button-row" aria-label="Phản hồi về câu trả lời" role="group">
-        <button type="button" className="button small" aria-pressed={rating === 1} disabled={busy} onClick={() => void submit(1)}>Hữu ích</button>
-        <button type="button" className="button small" aria-pressed={rating === -1} disabled={busy} onClick={() => void submit(-1)}>Chưa hữu ích</button>
+        <button type="button" className="button small feedback-btn" aria-pressed={rating === 1} disabled={busy} onClick={() => void submit(1)}><ThumbsUpIcon />Hữu ích</button>
+        <button type="button" className="button small feedback-btn" aria-pressed={rating === -1} disabled={busy} onClick={() => void submit(-1)}><ThumbsDownIcon />Chưa hữu ích</button>
       </div>
       {rating != null && <small className="muted" role="status">Đã gửi phản hồi.</small>}
       {error != null && <Failure error={error} />}
@@ -122,24 +155,39 @@ export function ChatMessage({
   const failed = message.storage_status === 'failed'
   return (
     <article className="chat-message assistant-message">
-      <div className="assistant-author"><span className="message-mark" aria-hidden="true">E</span> Trợ lý tri thức</div>
+      <div className="assistant-header">
+        <div className="assistant-author">
+          <span className="message-mark" aria-hidden="true"><BrandLogoIcon width={24} height={24} /></span>
+          <span>Trợ lý tri thức</span>
+        </div>
+        {complete && !redacted && message.citations.length > 0 && (
+          <span className="verified-pill"><ShieldCheckIcon width={13} height={13} />Đã đối chiếu nguồn</span>
+        )}
+      </div>
       {redacted ? <Notice tone="warning">Nội dung không còn khả dụng.</Notice> :
         complete ? (
           <>
             {message.visibility_status === 'stale' && <Notice tone="warning">Câu trả lời sử dụng phiên bản tài liệu cũ</Notice>}
-            <p className="plain-text">{message.answer}</p>
+            <p className="plain-text assistant-body">{message.answer}</p>
             {message.citations.length > 0 && (
-              <ul className="citation-list" aria-label="Nguồn trích dẫn">
-                {message.citations.map((citation) => (
-                  <li key={citation.label}>
-                    <button className="citation-button" type="button" aria-label={`Mở nguồn ${citation.label} ${citation.title}`}
-                      onClick={() => setSourcePath(`/api/v1/messages/${encodeURIComponent(message.message_id)}/sources/${encodeURIComponent(citation.label)}`)}>
-                      <strong>{citation.label}</strong>
-                      <span>{citation.title}{citation.is_stale && <small> Phiên bản cũ</small>}</span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
+              <div className="citation-block">
+                <span className="citation-heading" aria-hidden="true">
+                  <BookOpenIcon width={13} height={13} />
+                  Nguồn tham chiếu ({message.citations.length})
+                </span>
+                <ul className="citation-list" aria-label="Nguồn trích dẫn">
+                  {message.citations.map((citation) => (
+                    <li key={citation.label}>
+                      <button className="citation-button" type="button" aria-label={`Mở nguồn ${citation.label} ${citation.title}`}
+                        onClick={() => setSourcePath(`/api/v1/messages/${encodeURIComponent(message.message_id)}/sources/${encodeURIComponent(citation.label)}`)}>
+                        <strong>{citation.label}</strong>
+                        <span>{citation.title}{citation.is_stale && <small> Phiên bản cũ</small>}</span>
+                        <ArrowUpRightIcon width={13} height={13} className="citation-arrow" />
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             )}
             <Feedback messageId={message.message_id} onUnavailable={onUnavailable} />
             {sourcePath && <SourceDrawer path={sourcePath} onClose={() => setSourcePath(null)} onUnavailable={onUnavailable} />}
