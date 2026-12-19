@@ -458,31 +458,20 @@ class FakeLLMProvider:
                 ensure_ascii=False,
             )
         first_label = labels[0]
-        # Extract the first substantive body line within [S1] (skipping bare headings).
+        # Extract first non-empty body line after [S1] metadata header for deterministic test reply
         marker = f"[{first_label}]"
         idx = user_msg.find(marker)
         snippet = ""
         if idx >= 0:
             after = user_msg[idx:]
-            raw_lines = [ln.strip() for ln in after.splitlines() if ln.strip()]
-            body_lines: list[str] = []
-            for ln in raw_lines[1:]:
-                if ln.startswith(("[S", "Câu hỏi")):
-                    break
-                if ln.startswith("Nội dung:"):
-                    continue
-                body_lines.append(ln)
+            lines = [ln.strip() for ln in after.splitlines() if ln.strip()]
+            body_lines = [
+                ln for ln in lines[1:] if not ln.startswith(("[S", "Nội dung:", "Câu hỏi"))
+            ]
             if body_lines:
-                chosen = body_lines[0]
-                if (
-                    len(body_lines) > 1
-                    and len(chosen) <= 80
-                    and not chosen.endswith((".", "!", "?", ":", ";"))
-                ):
-                    chosen = body_lines[1]
-                snippet = chosen.rstrip(". ")[:240]
+                snippet = body_lines[0][:240]
         answer_text = (
-            f"Theo tài liệu nội bộ: {snippet} [{first_label}]."
+            f"Theo tài liệu nội bộ [{first_label}]: {snippet} [{first_label}]."
             if snippet
             else f"Thông tin được ghi nhận từ tài liệu nội bộ [{first_label}]."
         )
