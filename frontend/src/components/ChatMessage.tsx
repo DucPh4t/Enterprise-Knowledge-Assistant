@@ -1,13 +1,16 @@
 import { useQuery } from '@tanstack/react-query'
-import { useEffect, useState } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 import { auth } from '../lib/auth'
 import { ApiError, type CitationItem, type MessageItem } from '../lib/types'
+import { parseAnswerBlocks, type InlineToken } from './answer-format'
 import { Dialog } from './Dialog'
 import { DownloadButton } from './DownloadButton'
 import {
   ArrowUpRightIcon,
   BookOpenIcon,
   BrandLogoIcon,
+  CheckIcon,
+  CopyIcon,
   FileTextIcon,
   ShieldCheckIcon,
   ThumbsDownIcon,
@@ -32,6 +35,77 @@ function sourceLocation(citation: CitationItem) {
     line != null ? `Dòng ${line}${lineEnd != null && lineEnd !== line ? `–${lineEnd}` : ''}` : '',
     paragraph != null ? `Đoạn ${paragraph}${paragraphEnd != null && paragraphEnd !== paragraph ? `–${paragraphEnd}` : ''}` : '',
   ].filter(Boolean).join(' · ')
+}
+
+function renderTokens(
+  tokens: readonly InlineToken[],
+  citationMap: ReadonlyMap<string, CitationItem>,
+  onOpenCitation: (citation: CitationItem) => void,
+  keyPrefix: string,
+) {
+  return tokens.map((token, index) => {
+    const key = `${keyPrefix}-${index}`
+    if (token.type === 'text') return <Fragment key={key}>{token.value}</Fragment>
+    if (token.type === 'bold') {
+      return <strong key={key}>{renderTokens(token.children, citationMap, onOpenCitation, key)}</strong>
+    }
+    const citation = citationMap.get(token.label)
+    if (!citation) return <Fragment key={key}>[{token.label}]</Fragment>
+    return (
+      <button
+        key={key}
+        type="button"
+        className="inline-cite"
+        aria-label={`Xem trích dẫn ${citation.label}: ${citation.title}`}
+        title={`${citation.label} · ${citation.title}`}
+        onClick={() => onOpenCitation(citation)}
+      >
+        {citation.label}
+      </button>
+    )
+  })
+}
+
+function AnswerContent({
+  answer,
+  citations,
+  onOpenCitation,
+}: {
+  answer: string
+  citations: readonly CitationItem[]
+  onOpenCitation: (citation: CitationItem) => void
+}) {
+  const citationMap = new Map(citations.map((item) => [item.label, item]))
+  const blocks = parseAnswerBlocks(answer, citations)
+  if (blocks.length === 0) return null
+  return (
+    <div className="answer-content assistant-body">
+      {blocks.map((block, blockIndex) => {
+        if (block.type === 'paragraph') {
+          return (
+            <p key={`p-${blockIndex}`} className="answer-paragraph">
+              {block.lines.map((lineTokens, lineIndex) => (
+                <Fragment key={`l-${blockIndex}-${lineIndex}`}>
+                  {lineIndex > 0 && <br />}
+                  {renderTokens(lineTokens, citationMap, onOpenCitation, `p-${blockIndex}-${lineIndex}`)}
+                </Fragment>
+              ))}
+            </p>
+          )
+        }
+        const ListTag = block.type === 'ul' ? 'ul' : 'ol'
+        return (
+          <ListTag key={`${block.type}-${blockIndex}`} className="answer-list">
+            {block.items.map((itemTokens, itemIndex) => (
+              <li key={`li-${blockIndex}-${itemIndex}`}>
+                {renderTokens(itemTokens, citationMap, onOpenCitation, `li-${blockIndex}-${itemIndex}`)}
+              </li>
+            ))}
+          </ListTag>
+        )
+      })}
+    </div>
+  )
 }
 
 function SourceDrawer({
@@ -109,10 +183,35 @@ function SourceDrawer({
   )
 }
 
-function Feedback({ messageId, onUnavailable }: { messageId: string; onUnavailable: () => void }) {
+function MessageFooter({
+  messageId, answer, onUnavailable,
+}: {
+  messageId: string
+  answer: string
+  onUnavailable: () => void
+}) {
   const [rating, setRating] = useState<1 | -1 | null>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<unknown>(null)
+  const [copied, setCopied] = useState(false)
+  const timerRef = useRef<number | null>(null)
+
+  useEffect(() => () => {
+    if (timerRef.current != null) window.clearTimeout(timerRef.current)
+  }, [])
+
+  async function copyAnswer() {
+    if (!answer) return
+    try {
+      await navigator.clipboard.writeText(answer)
+      setCopied(true)
+      if (timerRef.current != null) window.clearTimeout(timerRef.current)
+      timerRef.current = window.setTimeout(() => setCopied(false), 1800)
+    } catch {
+      setCopied(false)
+    }
+  }
+
   async function submit(value: 1 | -1) {
     setBusy(true)
     setError(null)
@@ -127,12 +226,23 @@ function Feedback({ messageId, onUnavailable }: { messageId: string; onUnavailab
     }
   }
   return (
-    <div className="feedback">
-      <div className="button-row" aria-label="Phản hồi về câu trả lời" role="group">
-        <button type="button" className="button small feedback-btn" aria-pressed={rating === 1} disabled={busy} onClick={() => void submit(1)}><ThumbsUpIcon />Hữu ích</button>
-        <button type="button" className="button small feedback-btn" aria-pressed={rating === -1} disabled={busy} onClick={() => void submit(-1)}><ThumbsDownIcon />Chưa hữu ích</button>
+    <div className="message-footer">
+      <div className="footer-controls">
+        <button type="button" className="ghost-action" onClick={() => void copyAnswer()}>
+          {copied ? <CheckIcon /> : <CopyIcon />}
+          {copied ? 'Đã sao chép' : 'Sao chép'}
+        </button>
+        <span className="footer-divider" aria-hidden="true" />
+        <div className="button-row" aria-label="Phản hồi về câu trả lời" role="group">
+          <button type="button" className="ghost-action" aria-pressed={rating === 1} disabled={busy} onClick={() => void submit(1)}>
+            <ThumbsUpIcon />Hữu ích
+          </button>
+          <button type="button" className="ghost-action" aria-pressed={rating === -1} disabled={busy} onClick={() => void submit(-1)}>
+            <ThumbsDownIcon />Chưa hữu ích
+          </button>
+        </div>
+        {rating != null && <small className="muted" role="status">Đã gửi phản hồi.</small>}
       </div>
-      {rating != null && <small className="muted" role="status">Đã gửi phản hồi.</small>}
       {error != null && <Failure error={error} />}
     </div>
   )
@@ -153,6 +263,9 @@ export function ChatMessage({
   const redacted = message.visibility_status === 'redacted'
   const complete = message.storage_status === 'completed'
   const failed = message.storage_status === 'failed'
+  const openCitation = (citation: CitationItem) => {
+    setSourcePath(`/api/v1/messages/${encodeURIComponent(message.message_id)}/sources/${encodeURIComponent(citation.label)}`)
+  }
   return (
     <article className="chat-message assistant-message">
       <div className="assistant-header">
@@ -168,7 +281,7 @@ export function ChatMessage({
         complete ? (
           <>
             {message.visibility_status === 'stale' && <Notice tone="warning">Câu trả lời sử dụng phiên bản tài liệu cũ</Notice>}
-            <p className="plain-text assistant-body">{message.answer}</p>
+            <AnswerContent answer={message.answer ?? ''} citations={message.citations} onOpenCitation={openCitation} />
             {message.citations.length > 0 && (
               <div className="citation-block">
                 <span className="citation-heading" aria-hidden="true">
@@ -179,7 +292,7 @@ export function ChatMessage({
                   {message.citations.map((citation) => (
                     <li key={citation.label}>
                       <button className="citation-button" type="button" aria-label={`Mở nguồn ${citation.label} ${citation.title}`}
-                        onClick={() => setSourcePath(`/api/v1/messages/${encodeURIComponent(message.message_id)}/sources/${encodeURIComponent(citation.label)}`)}>
+                        onClick={() => openCitation(citation)}>
                         <strong>{citation.label}</strong>
                         <span>{citation.title}{citation.is_stale && <small> Phiên bản cũ</small>}</span>
                         <ArrowUpRightIcon width={13} height={13} className="citation-arrow" />
@@ -189,7 +302,7 @@ export function ChatMessage({
                 </ul>
               </div>
             )}
-            <Feedback messageId={message.message_id} onUnavailable={onUnavailable} />
+            <MessageFooter messageId={message.message_id} answer={message.answer ?? ''} onUnavailable={onUnavailable} />
             {sourcePath && <SourceDrawer path={sourcePath} onClose={() => setSourcePath(null)} onUnavailable={onUnavailable} />}
           </>
         ) : failed ? (

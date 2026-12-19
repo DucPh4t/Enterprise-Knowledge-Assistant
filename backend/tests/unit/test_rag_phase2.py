@@ -663,3 +663,21 @@ def test_rag_service_fail_closed_on_repo_error_scope_cap_and_post_gen_revoke() -
         asyncio.run(svc_revoke.answer(question="Phép năm?", principal=emp, as_of=date(2026, 1, 1)))
     assert exc_rev.value.status_code == 403
     assert exc_rev.value.code == DomainErrorCode.FORBIDDEN
+
+
+def test_fake_llm_skips_heading_line_and_cites_once() -> None:
+    llm = FakeLLMProvider()
+    prompt = (
+        "Tài liệu:\n"
+        "[S1] Chính sách nghỉ phép (v1)\n"
+        "Nội dung:\n"
+        "Chính sách nghỉ phép\n"
+        "Nhân viên được nghỉ phép mười lăm ngày mỗi năm.\n\n"
+        "Câu hỏi: Nghỉ phép bao nhiêu ngày?"
+    )
+    raw = asyncio.run(llm.generate([LLMMessage(role="user", content=prompt)], GenerationConfig()))
+    payload = json.loads(raw.content)
+    assert payload["status"] == "answered"
+    assert payload["citation_ids"] == ["S1"]
+    assert "mười lăm ngày mỗi năm" in payload["answer"]
+    assert payload["answer"].count("[S1]") == 1
