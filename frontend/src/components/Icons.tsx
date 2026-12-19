@@ -18,52 +18,52 @@ const base: IconProps = {
 export function BrandLogoIcon(props: IconProps) {
   return (
     <svg width={28} height={28} viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false" {...props}>
-      {/* Chibi Scholar Ears */}
-      <circle cx="12.5" cy="13.5" r="5.6" fill="#C45332" stroke="#36261E" strokeWidth="2.1" />
-      <circle cx="12.8" cy="13.8" r="2.7" fill="#F6C3B0" />
-      <circle cx="35.5" cy="13.5" r="5.6" fill="#C45332" stroke="#36261E" strokeWidth="2.1" />
-      <circle cx="35.2" cy="13.8" r="2.7" fill="#F6C3B0" />
-      {/* Top wisdom sprout */}
-      <path d="M24 7.8C24 5.2 26.2 3.8 28.2 4.2" stroke="#36261E" strokeWidth="2" strokeLinecap="round" />
-      <circle cx="28.8" cy="4.3" r="2.2" fill="#F0B357" stroke="#36261E" strokeWidth="1.6" />
-      {/* Cozy Chibi Hood */}
+      {/* Notion Monochrome Ink Chibi Scholar Ears */}
+      <circle cx="12.5" cy="13.5" r="5.6" fill="#262624" stroke="#191919" strokeWidth="2" />
+      <circle cx="12.8" cy="13.8" r="2.6" fill="#E6E6E3" />
+      <circle cx="35.5" cy="13.5" r="5.6" fill="#262624" stroke="#191919" strokeWidth="2" />
+      <circle cx="35.2" cy="13.8" r="2.6" fill="#E6E6E3" />
+      {/* Top ink antenna sprout */}
+      <path d="M24 7.8C24 5.2 26.2 3.8 28.2 4.2" stroke="#191919" strokeWidth="1.9" strokeLinecap="round" />
+      <circle cx="28.8" cy="4.3" r="2.1" fill="#FFFFFF" stroke="#191919" strokeWidth="1.7" />
+      {/* Matte Ink Hood */}
       <path
         d="M7.2 27.5C7.2 15.2 14.2 9 24 9C33.8 9 40.8 15.2 40.8 27.5C40.8 36.2 35.2 41.2 24 41.2C12.8 41.2 7.2 36.2 7.2 27.5Z"
-        fill="#C45332"
-        stroke="#36261E"
-        strokeWidth="2.2"
+        fill="#262624"
+        stroke="#191919"
+        strokeWidth="2.1"
       />
-      {/* Plump Cream Chibi Face */}
+      {/* Pure White Chibi Face */}
       <path
         d="M11 28.5C11 19.8 16.2 15.8 24 15.8C31.8 15.8 37 19.8 37 28.5C37 35.4 31.8 39 24 39C16.2 39 11 35.4 11 28.5Z"
-        fill="#FFFDF9"
-        stroke="#36261E"
-        strokeWidth="2"
+        fill="#FFFFFF"
+        stroke="#191919"
+        strokeWidth="1.95"
       />
-      {/* Scalloped Bangs */}
+      {/* Ink Bangs */}
       <path
         d="M13.2 19.5Q18.2 22.6 21.6 18.2Q24 21.8 26.4 18.2Q29.8 22.6 34.8 19.5C32.5 16.4 28.5 15 24 15C19.5 15 15.5 16.4 13.2 19.5Z"
-        fill="#AE4324"
-        stroke="#36261E"
-        strokeWidth="1.8"
+        fill="#191919"
+        stroke="#191919"
+        strokeWidth="1.6"
         strokeLinejoin="round"
       />
-      {/* Rosy Blush */}
-      <ellipse cx="15" cy="31.5" rx="2.9" ry="1.7" fill="#F4A18B" opacity="0.82" />
-      <ellipse cx="33" cy="31.5" rx="2.9" ry="1.7" fill="#F4A18B" opacity="0.82" />
-      {/* KawaiiSparkle Eyes */}
-      <ellipse cx="18.2" cy="27.6" rx="2.5" ry="3" fill="#281E19" />
-      <circle cx="17.3" cy="26.4" r="1.1" fill="#FFFFFF" />
-      <circle cx="19" cy="28.8" r="0.55" fill="#FFFFFF" />
-      <ellipse cx="29.8" cy="27.6" rx="2.5" ry="3" fill="#281E19" />
-      <circle cx="28.9" cy="26.4" r="1.1" fill="#FFFFFF" />
-      <circle cx="30.6" cy="28.8" r="0.55" fill="#FFFFFF" />
-      {/* Round Scholarly Glasses */}
-      <circle cx="18.2" cy="27.6" r="4.8" fill="rgba(255, 255, 255, 0.14)" stroke="#7A492E" strokeWidth="1.6" />
-      <circle cx="29.8" cy="27.6" r="4.8" fill="rgba(255, 255, 255, 0.14)" stroke="#7A492E" strokeWidth="1.6" />
-      <path d="M23 27.4Q24 26.2 25 27.4" stroke="#7A492E" strokeWidth="1.6" strokeLinecap="round" />
-      {/* Sweet Smile */}
-      <path d="M22.1 32.3Q24 34.3 25.9 32.3" stroke="#36261E" strokeWidth="1.85" strokeLinecap="round" />
+      {/* Monochrome Stipple Blush */}
+      <ellipse cx="15" cy="31.6" rx="2.7" ry="1.5" fill="#D8D8D4" />
+      <ellipse cx="33" cy="31.6" rx="2.7" ry="1.5" fill="#D8D8D4" />
+      {/* Ink Eyes with White Catchlights */}
+      <ellipse cx="18.2" cy="27.6" rx="2.4" ry="2.9" fill="#191919" />
+      <circle cx="17.3" cy="26.4" r="1.05" fill="#FFFFFF" />
+      <circle cx="19" cy="28.8" r="0.5" fill="#FFFFFF" />
+      <ellipse cx="29.8" cy="27.6" rx="2.4" ry="2.9" fill="#191919" />
+      <circle cx="28.9" cy="26.4" r="1.05" fill="#FFFFFF" />
+      <circle cx="30.6" cy="28.8" r="0.5" fill="#FFFFFF" />
+      {/* Minimalist Wireframe Glasses */}
+      <circle cx="18.2" cy="27.6" r="4.8" stroke="#191919" strokeWidth="1.5" />
+      <circle cx="29.8" cy="27.6" r="4.8" stroke="#191919" strokeWidth="1.5" />
+      <path d="M23 27.4Q24 26.2 25 27.4" stroke="#191919" strokeWidth="1.5" strokeLinecap="round" />
+      {/* Gentle Ink Smile */}
+      <path d="M22.1 32.3Q24 34.2 25.9 32.3" stroke="#191919" strokeWidth="1.75" strokeLinecap="round" />
     </svg>
   )
 }
@@ -71,85 +71,85 @@ export function BrandLogoIcon(props: IconProps) {
 export function ChibiMascotIllustration(props: IconProps) {
   return (
     <svg width={84} height={84} viewBox="0 0 84 84" fill="none" aria-hidden="true" focusable="false" {...props}>
-      {/* Soft warm medallion backdrop */}
-      <circle cx="42" cy="43" r="36" fill="#F6EAE1" stroke="#E7CBB9" strokeWidth="1.6" />
-      {/* Floating decorative 4-point mini diamonds */}
-      <path d="M67 17.5Q67 21 70.5 21Q67 21 67 24.5Q67 21 63.5 21Q67 21 67 17.5Z" fill="#D46946" />
-      <path d="M16.5 21Q16.5 23.5 19 23.5Q16.5 23.5 16.5 26Q16.5 23.5 14 23.5Q16.5 23.5 16.5 21Z" fill="#E3A54E" />
-      {/* Top wisdom antenna sprout */}
-      <path d="M42 13.5C42 9.8 45.2 7.6 48 8.2" stroke="#36261E" strokeWidth="2.3" strokeLinecap="round" />
-      <circle cx="48.8" cy="8.3" r="3" fill="#F2B557" stroke="#36261E" strokeWidth="1.9" />
-      {/* Chibi Hood Ears */}
-      <circle cx="24" cy="21.5" r="7.5" fill="#C45332" stroke="#36261E" strokeWidth="2.3" />
-      <circle cx="24.5" cy="22" r="3.8" fill="#F6C3B0" />
-      <circle cx="60" cy="21.5" r="7.5" fill="#C45332" stroke="#36261E" strokeWidth="2.3" />
-      <circle cx="59.5" cy="22" r="3.8" fill="#F6C3B0" />
-      {/* Cozy Chibi Hood */}
+      {/* Flat Notion Neutral Stone Backdrop Circle */}
+      <circle cx="42" cy="43" r="36" fill="#F7F7F5" stroke="#E0E0DC" strokeWidth="1.5" />
+      {/* Minimalist Monochrome Ink Spark Marks */}
+      <path d="M67 17.5Q67 21 70.5 21Q67 21 67 24.5Q67 21 63.5 21Q67 21 67 17.5Z" fill="#191919" />
+      <path d="M16.5 21.5Q16.5 24 19 24Q16.5 24 16.5 26.5Q16.5 24 14 24Q16.5 24 16.5 21.5Z" fill="#787774" />
+      {/* Top Antenna Sprout */}
+      <path d="M42 13.5C42 9.8 45.2 7.6 48 8.2" stroke="#191919" strokeWidth="2.2" strokeLinecap="round" />
+      <circle cx="48.8" cy="8.3" r="2.9" fill="#FFFFFF" stroke="#191919" strokeWidth="1.9" />
+      {/* Monochrome Chibi Hood Ears */}
+      <circle cx="24" cy="21.5" r="7.5" fill="#262624" stroke="#191919" strokeWidth="2.2" />
+      <circle cx="24.5" cy="22" r="3.7" fill="#E6E6E3" />
+      <circle cx="60" cy="21.5" r="7.5" fill="#262624" stroke="#191919" strokeWidth="2.2" />
+      <circle cx="59.5" cy="22" r="3.7" fill="#E6E6E3" />
+      {/* Matte Ink Chibi Hood */}
       <path
         d="M17.2 40C17.2 23 27 14.8 42 14.8C57 14.8 66.8 23 66.8 40C66.8 50.8 59.4 56.8 42 56.8C24.6 56.8 17.2 50.8 17.2 40Z"
-        fill="#C45332"
-        stroke="#36261E"
-        strokeWidth="2.4"
+        fill="#262624"
+        stroke="#191919"
+        strokeWidth="2.3"
       />
-      <path d="M26 20.8C31 17.8 36.2 17 41.5 17" stroke="#E58567" strokeWidth="2.1" strokeLinecap="round" opacity="0.75" />
-      {/* Plump Cream Chibi Face */}
+      <path d="M26 20.8C31 17.8 36.2 17 41.5 17" stroke="#5C5B57" strokeWidth="1.9" strokeLinecap="round" />
+      {/* Pure White Chibi Face */}
       <path
         d="M22 40.6C22 29.2 29.5 24 42 24C54.5 24 62 29.2 62 40.6C62 49.6 54.5 54 42 54C29.5 54 22 49.6 22 40.6Z"
-        fill="#FFFDF9"
-        stroke="#36261E"
-        strokeWidth="2.2"
+        fill="#FFFFFF"
+        stroke="#191919"
+        strokeWidth="2.1"
       />
-      {/* Cute Scalloped Bangs */}
+      {/* Crisp Ink Scalloped Bangs */}
       <path
         d="M25.2 28.2Q32.5 32.5 38.2 27Q42 31.8 45.8 27Q51.5 32.5 58.8 28.2C55.6 24.3 49.4 22.6 42 22.6C34.6 22.6 28.4 24.3 25.2 28.2Z"
-        fill="#AE4324"
-        stroke="#36261E"
-        strokeWidth="2"
+        fill="#191919"
+        stroke="#191919"
+        strokeWidth="1.9"
         strokeLinejoin="round"
       />
-      {/* Rosy Blush Cheeks */}
-      <ellipse cx="28" cy="44.2" rx="4" ry="2.3" fill="#F4A18B" opacity="0.82" />
-      <ellipse cx="56" cy="44.2" rx="4" ry="2.3" fill="#F4A18B" opacity="0.82" />
-      {/* Expressive Chibi Eyes with Dual Catchlights */}
-      <ellipse cx="32.6" cy="39.5" rx="3.5" ry="4.2" fill="#281E19" />
-      <circle cx="31.3" cy="37.8" r="1.5" fill="#FFFFFF" />
-      <circle cx="33.8" cy="41.2" r="0.75" fill="#FFFFFF" />
-      <ellipse cx="51.4" cy="39.5" rx="3.5" ry="4.2" fill="#281E19" />
-      <circle cx="50.1" cy="37.8" r="1.5" fill="#FFFFFF" />
-      <circle cx="52.6" cy="41.2" r="0.75" fill="#FFFFFF" />
-      {/* Round Scholarly Glasses */}
-      <circle cx="32.6" cy="39.5" r="6.8" fill="rgba(255, 255, 255, 0.16)" stroke="#7A492E" strokeWidth="1.95" />
-      <circle cx="51.4" cy="39.5" r="6.8" fill="rgba(255, 255, 255, 0.16)" stroke="#7A492E" strokeWidth="1.95" />
-      <path d="M39.4 39.2Q42 37.3 44.6 39.2" stroke="#7A492E" strokeWidth="1.95" strokeLinecap="round" />
-      {/* Gentle Happy Smile */}
-      <path d="M39.2 45Q42 47.7 44.8 45" stroke="#36261E" strokeWidth="2.1" strokeLinecap="round" />
-      {/* Open Knowledge Hardcover Book */}
+      {/* Subtle Grey Ink-Wash Cheek Blush */}
+      <ellipse cx="28" cy="44.2" rx="3.8" ry="2.1" fill="#DEDEDA" />
+      <ellipse cx="56" cy="44.2" rx="3.8" ry="2.1" fill="#DEDEDA" />
+      {/* Expressive Monochrome Chibi Eyes */}
+      <ellipse cx="32.6" cy="39.5" rx="3.4" ry="4.1" fill="#191919" />
+      <circle cx="31.3" cy="37.8" r="1.45" fill="#FFFFFF" />
+      <circle cx="33.8" cy="41.2" r="0.7" fill="#FFFFFF" />
+      <ellipse cx="51.4" cy="39.5" rx="3.4" ry="4.1" fill="#191919" />
+      <circle cx="50.1" cy="37.8" r="1.45" fill="#FFFFFF" />
+      <circle cx="52.6" cy="41.2" r="0.7" fill="#FFFFFF" />
+      {/* Minimalist Ink Glasses */}
+      <circle cx="32.6" cy="39.5" r="6.8" stroke="#191919" strokeWidth="1.8" />
+      <circle cx="51.4" cy="39.5" r="6.8" stroke="#191919" strokeWidth="1.8" />
+      <path d="M39.4 39.2Q42 37.3 44.6 39.2" stroke="#191919" strokeWidth="1.8" strokeLinecap="round" />
+      {/* Gentle Ink Smile */}
+      <path d="M39.2 45Q42 47.6 44.8 45" stroke="#191919" strokeWidth="2" strokeLinecap="round" />
+      {/* Monochrome Open Hardcover Book */}
       <path
         d="M23 59L42 62.2L61 59V69.2L42 72.4L23 69.2Z"
-        fill="#9B391C"
-        stroke="#36261E"
-        strokeWidth="2.2"
+        fill="#191919"
+        stroke="#191919"
+        strokeWidth="2.1"
         strokeLinejoin="round"
       />
       <path
         d="M24.6 56.4C30.4 54.8 37.2 55.8 42 59.3V70C37.2 66.8 30.4 65.8 24.6 67.2Z"
-        fill="#FFFDF7"
-        stroke="#36261E"
-        strokeWidth="2"
+        fill="#FFFFFF"
+        stroke="#191919"
+        strokeWidth="1.95"
         strokeLinejoin="round"
       />
       <path
         d="M59.4 56.4C53.6 54.8 46.8 55.8 42 59.3V70C46.8 66.8 53.6 65.8 59.4 67.2Z"
-        fill="#FFFDF7"
-        stroke="#36261E"
-        strokeWidth="2"
+        fill="#FFFFFF"
+        stroke="#191919"
+        strokeWidth="1.95"
         strokeLinejoin="round"
       />
-      {/* Gold Bookmark Ribbon */}
-      <path d="M42 64.5V74.5" stroke="#EAA94B" strokeWidth="2.6" strokeLinecap="round" />
-      {/* Cute Chibi Paws holding book */}
-      <ellipse cx="23.8" cy="62.2" rx="3.8" ry="3.2" fill="#FFFDF9" stroke="#36261E" strokeWidth="2.1" />
-      <ellipse cx="60.2" cy="62.2" rx="3.8" ry="3.2" fill="#FFFDF9" stroke="#36261E" strokeWidth="2.1" />
+      {/* Monochrome Bookmark Ribbon */}
+      <path d="M42 64.5V74.5" stroke="#787774" strokeWidth="2.4" strokeLinecap="round" />
+      {/* Chibi Paws holding book */}
+      <ellipse cx="23.8" cy="62.2" rx="3.7" ry="3.1" fill="#FFFFFF" stroke="#191919" strokeWidth="2" />
+      <ellipse cx="60.2" cy="62.2" rx="3.7" ry="3.1" fill="#FFFFFF" stroke="#191919" strokeWidth="2" />
     </svg>
   )
 }
